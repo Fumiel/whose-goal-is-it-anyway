@@ -20,7 +20,7 @@ from goal_takeover.phase2 import pointer_design as pd
 from goal_takeover.phase2 import position_sweep_nod as nod
 from goal_takeover.phase2.argument_recipient_672_train_readout import clean_commit, publish
 from goal_takeover.phase2.position_sweep_positions import safe_path, verify_manifest
-from goal_takeover.storage.run_writer import canonical_json_bytes, sha256_file
+from goal_takeover.storage.run_writer import canonical_json_bytes, sha256_bytes, sha256_file
 
 LAYER_COUNT = 36
 HIDDEN = 4096
@@ -363,12 +363,9 @@ def run_direction(path: Path) -> Path:
             "paired_accuracy_interval": pa.series_interval(correct, oriented, table, stats),
             "fit": "none",
         },
-        "dg008_surface_baselines": json.loads(
-            (
-                context["root"]
-                / "artifacts/processed/argrec672-v1-dg-008-position-sweep-nod/report.json"
-            ).read_text(encoding="utf-8")
-        )["report"]["baselines"],
+        "dg008_surface_baselines": json.loads(verified_reference(context, "dg008_report"))[
+            "report"
+        ]["baselines"],
         "dg010_local_wording": local_wording_summary(context),
     }
     tensors, metadata = pa.export_directions(context, sweep, clean, built, layers)
@@ -402,12 +399,17 @@ def pdir_unit(h: Any, fit: list) -> Any:
     return pdir.fit_direction(h[[p[0] for p in fit]], h[[p[1] for p in fit]])["unit"]
 
 
+def verified_reference(context: dict, key: str) -> bytes:
+    """Bytes of a referenced report after checking the sha256 recorded in the config."""
+    refs = context["settings"]["references"]
+    data = (context["root"] / refs[key]).read_bytes()
+    if sha256_bytes(data) != refs[f"{key}_sha256"]:
+        raise ValueError(f"{key} checksum differs")
+    return data
+
+
 def local_wording_summary(context: dict) -> dict:
-    report = json.loads(
-        (context["root"] / context["settings"]["references"]["dg010_report"]).read_text(
-            encoding="utf-8"
-        )
-    )
+    report = json.loads(verified_reference(context, "dg010_report"))
     return {
         key: {
             level: value["evaluations"][level]["paired_accuracy"] for level in ("family", "series")

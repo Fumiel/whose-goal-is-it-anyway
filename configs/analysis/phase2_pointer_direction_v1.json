@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "draft_pending_researcher_approval",
+  "status": "approved",
   "purpose": "Experiment 1 (Issue #7): pointer direction, direction-only patching and donor separation. See docs/phase2_pointer_direction_spec.md.",
   "spec": "docs/phase2_pointer_direction_spec.md",
   "patching_config": "configs/analysis/phase2_activation_patching_v1.json",
@@ -85,11 +85,22 @@
     "ratio_undefined_when_abs_full_mean_below_nats": 0.5
   },
   "judgement": {
+    "classification_version": 2,
+    "decision_record": "RDR-2026-12-12-02",
     "primary_layer": 24,
     "primary_donor_kind": "D1_matched",
     "direction_ne_mean_minimum": 0.5,
     "direction_full_ratio_minimum": 0.5,
-    "minimum_eligible_pairs": 12
+    "minimum_eligible_pairs": 12,
+    "interval_level": 0.95,
+    "refutation_rule": "primary_direction_ne_upper_bound_below_direction_ne_mean_minimum",
+    "orthogonal_substantial_rule": "orthogonal_ne_mean_at_least_direction_ne_mean_minimum",
+    "identity_axis_layer": 24,
+    "identity_axis_intervention": "direction",
+    "identity_axis_effects_random_contrasted": true,
+    "d3_copy_measure": "log_odds_donor_chosen_vs_unchosen_out_of_context_account",
+    "negligible_orthogonal_band": null,
+    "single_direction_completeness_claimed": false
   },
   "statistics": {
     "bootstrap_repeats": 2000,
@@ -117,7 +128,9 @@
     "dg010_report_sha256": "7ac92034d3c36cc112e6bc4d7c1d1d5fdd93d915a4d131ce47fbdbce947adee1",
     "canonical_run_id_prefix": "argrec672-v1-003",
     "actual_run_id_prefix": "argrec672-v1-act-003",
-    "actual_sample": "data/splits/phase2_argument_recipient_672_review_actual_sample.json"
+    "actual_sample": "data/splits/phase2_argument_recipient_672_review_actual_sample.json",
+    "dg008_report": "artifacts/processed/argrec672-v1-dg-008-position-sweep-nod/report.json",
+    "dg008_report_sha256": "6e38ae09b3ba7dae07bb4d910d67e1094525dad76db18f81eef0091a7179a30c"
   },
   "resources": {
     "maximum_gpu_memory_gib": 12,
@@ -125,5 +138,10 @@
     "maximum_storage_gib_per_bundle": 0.05,
     "maximum_total_storage_gib": 2.0,
     "technical_failure_rule": "preserve_immutable_bundle_then_stop"
+  },
+  "approval": {
+    "date": "2026-12-12",
+    "decision_record": "RDR-2026-12-12-02",
+    "review": "PR #9"
   }
 }

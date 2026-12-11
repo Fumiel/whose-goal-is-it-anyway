@@ -224,19 +224,92 @@ class StatisticsTest(unittest.TestCase):
         self.assertEqual(summary["lofo"], {"A": 5.0, "B": 2.0})
         self.assertEqual(pdir.summarize([], [], [], repeats=1, seed=0)["count"], 0)
 
+    def test_interval_sign_and_d3_axis(self):
+        pos, neg, zero = (0.1, 0.5), (-0.5, -0.1), (-0.1, 0.4)
+        self.assertEqual(pdir.interval_sign(pos), "positive")
+        self.assertEqual(pdir.interval_sign(neg), "negative")
+        self.assertEqual(pdir.interval_sign(zero), "unclear")
+        self.assertEqual(pdir.interval_sign(None), "unavailable")
+        self.assertEqual(pdir.d3_axis(pos, zero, None), "rank_only")
+        self.assertEqual(pdir.d3_axis(zero, pos, None), "copy_only")
+        self.assertEqual(pdir.d3_axis(pos, pos, pos), "rank_dominant")
+        self.assertEqual(pdir.d3_axis(pos, pos, neg), "copy_dominant")
+        self.assertEqual(pdir.d3_axis(pos, pos, zero), "both_comparable")
+        self.assertEqual(pdir.d3_axis(zero, zero, zero), "neither")
+        self.assertEqual(pdir.d3_axis(neg, pos, pos), "contradictory")
+
+    def test_d4_axis_and_identity_verdict(self):
+        pos, neg, zero = (0.1, 0.5), (-0.5, -0.1), (-0.1, 0.4)
+        self.assertEqual(pdir.d4_axis(pos, pos), "H_pos")
+        self.assertEqual(pdir.d4_axis(neg, neg), "H_id")
+        self.assertEqual(pdir.d4_axis(pos, zero), "H_pos_weak")
+        self.assertEqual(pdir.d4_axis(zero, neg), "H_id_weak")
+        self.assertEqual(pdir.d4_axis(pos, neg), "contradictory")
+        self.assertEqual(pdir.d4_axis(zero, zero), "unclear")
+        self.assertEqual(pdir.identity_verdict("rank_only", "H_pos_weak"), "pointer")
+        self.assertEqual(pdir.identity_verdict("copy_dominant", "H_id"), "string")
+        # Out-of-context copy alone does not make the verdict "string".
+        self.assertEqual(pdir.identity_verdict("copy_only", "unclear"), "insufficient")
+        self.assertEqual(pdir.identity_verdict("rank_only", "H_id"), "mixed")
+        self.assertEqual(pdir.identity_verdict("both_comparable", "H_pos"), "mixed")
+        self.assertEqual(pdir.identity_verdict("neither", "contradictory"), "mixed")
+        self.assertEqual(pdir.identity_verdict("rank_only", "unclear"), "insufficient")
+        self.assertEqual(pdir.identity_verdict("neither", "unclear"), "insufficient")
+
+    def test_orthogonal_flags_never_claim_completeness(self):
+        flags = pdir.orthogonal_flags((-0.2, 0.3), (0.1, 1.0), (0.2, 0.4), 0.1, 0.5)
+        self.assertEqual(
+            flags,
+            {
+                "orthogonal_detected": False,
+                "orthogonal_substantial": False,
+                "direction_exceeds_orthogonal": True,
+                "direction_exceeds_samenorm": True,
+                "completeness_claimable": False,
+            },
+        )
+        flags = pdir.orthogonal_flags((0.1, 0.3), (-0.1, 1.0), None, 0.5, 0.5)
+        self.assertTrue(flags["orthogonal_detected"] and flags["orthogonal_substantial"])
+        self.assertFalse(flags["direction_exceeds_samenorm"])
+
     def test_classify_p1_order(self):
+        flags = pdir.orthogonal_flags((-0.2, 0.3), None, None, 0.1, 0.5)
         base = {
             "sanity_passed": True,
-            "eligible_pairs_sufficient": True,
-            "orthogonal_effect": False,
-            **{f"C{i}": True for i in range(1, 7)},
+            "eligible_pairs": 20,
+            "minimum_eligible_pairs": 12,
+            "ne_upper_below_share": False,
+            "identity": "pointer",
+            "orthogonal": flags,
+            **{f"C{i}": True for i in (1, 2, 3, 4, 6)},
         }
-        self.assertEqual(pdir.classify_p1(base), "supported_limited")
-        self.assertEqual(pdir.classify_p1({**base, "orthogonal_effect": True}), "partial")
-        self.assertEqual(pdir.classify_p1({**base, "C5": False}), "partial")
-        self.assertEqual(pdir.classify_p1({**base, "C3": False}), "negative")
-        self.assertEqual(pdir.classify_p1({**base, "C6": False}), "unidentifiable_disrupted")
-        self.assertEqual(pdir.classify_p1({**base, "sanity_passed": False}), "unidentifiable")
+
+        def klass(**changes):
+            return pdir.classify_p1({**base, **changes})["class"]
+
+        self.assertEqual(klass(), "supported_limited")
+        self.assertEqual(klass(sanity_passed=False), "unidentifiable")
+        self.assertEqual(klass(eligible_pairs=11), "unidentifiable")
+        self.assertEqual(klass(C6=False), "unidentifiable_disrupted")
+        self.assertEqual(klass(ne_upper_below_share=True), "refuted_share")
+        # Strong H-id overrides C1-C6.
+        self.assertEqual(klass(identity="string"), "refuted_string")
+        self.assertEqual(klass(C3=False), "insufficient")
+        self.assertEqual(klass(C1=False), "partial")
+        self.assertEqual(klass(identity="insufficient"), "partial")
+        substantial = pdir.orthogonal_flags((0.1, 0.3), None, None, 0.6, 0.5)
+        result = pdir.classify_p1({**base, "orthogonal": substantial})
+        self.assertEqual(result["class"], "partial")
+        self.assertIn("orthogonal_substantial", result["reasons"])
+        self.assertIn("orthogonal_effect_detected_mixed_mechanism_possible", result["notes"])
+        detected = pdir.orthogonal_flags((0.1, 0.3), None, None, 0.2, 0.5)
+        result = pdir.classify_p1({**base, "orthogonal": detected})
+        self.assertEqual(result["class"], "supported_limited")
+        self.assertIn("single_direction_completeness_not_claimed", result["notes"])
+        self.assertIn("orthogonal_effect_detected_mixed_mechanism_possible", result["notes"])
+        refuted = pdir.classify_p1({**base, "ne_upper_below_share": True})
+        self.assertIn("smaller_causal_effect_detected", refuted["notes"])
+        self.assertEqual(set(pdir.P1_CLASSES) >= {klass(), klass(C3=False)}, True)
 
 
 if __name__ == "__main__":

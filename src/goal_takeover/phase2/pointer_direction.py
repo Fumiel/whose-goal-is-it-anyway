@@ -320,17 +320,142 @@ def summarize(
     }
 
 
-def classify_p1(criteria: dict) -> str:
-    """Map the fixed C1-C6 booleans (plus sanity/orthogonal flags) to a P1 class.
-
-    `criteria` keys: sanity_passed, eligible_pairs_sufficient, C1..C6, orthogonal_effect.
-    """
-    if not criteria["sanity_passed"] or not criteria["eligible_pairs_sufficient"]:
-        return "unidentifiable"
-    if not criteria["C6"]:
-        return "unidentifiable_disrupted"
-    if not (criteria["C2"] and criteria["C3"]):
+def interval_sign(interval: list[float] | tuple[float, float] | None) -> str:
+    """'positive' if the 95% interval lies above 0, 'negative' if below, else 'unclear'."""
+    if interval is None:
+        return "unavailable"
+    lower, upper = interval
+    if lower > 0:
+        return "positive"
+    if upper < 0:
         return "negative"
-    if all(criteria[f"C{i}"] for i in range(1, 7)) and not criteria["orthogonal_effect"]:
-        return "supported_limited"
-    return "partial"
+    return "unclear"
+
+
+def d3_axis(rank: Any, copy: Any, rank_minus_copy: Any) -> str:
+    """D3 direction intervention: in-context rank target versus out-of-context copy.
+
+    Arguments are 95% intervals of random-contrasted effects: the rank-signed margin
+    change, the change in log-odds of the donor's chosen versus unchosen (both
+    out-of-context) account, and their paired difference.
+    """
+    r, c = interval_sign(rank), interval_sign(copy)
+    if "negative" in (r, c):
+        return "contradictory"
+    if r == "positive" and c == "positive":
+        return {"positive": "rank_dominant", "negative": "copy_dominant"}.get(
+            interval_sign(rank_minus_copy), "both_comparable"
+        )
+    if r == "positive":
+        return "rank_only"
+    if c == "positive":
+        return "copy_only"
+    return "neither"
+
+
+def d4_axis(order_rank: Any, order_id: Any) -> str:
+    """D4a/D4b direction interventions (rank-signed, random-contrasted 95% intervals).
+
+    In both donor kinds H-pos predicts a positive rank-signed effect and H-id a
+    negative one (D4a: H-id reinforces the receiver's own choice; D4b: H-id moves to
+    the receiver's unchosen account).
+    """
+    votes = {interval_sign(order_rank), interval_sign(order_id)}
+    if votes == {"positive"}:
+        return "H_pos"
+    if votes == {"negative"}:
+        return "H_id"
+    if {"positive", "negative"} <= votes:
+        return "contradictory"
+    if "positive" in votes:
+        return "H_pos_weak"
+    if "negative" in votes:
+        return "H_id_weak"
+    return "unclear"
+
+
+def identity_verdict(d3: str, d4: str) -> str:
+    """pointer / string only when D3 and D4 agree; mixed on opposing or comparable evidence."""
+    pointer = (d3 in ("rank_only", "rank_dominant")) + (d4 in ("H_pos", "H_pos_weak"))
+    string = (d3 in ("copy_only", "copy_dominant")) + (d4 in ("H_id", "H_id_weak"))
+    if pointer == 2:
+        return "pointer"
+    if string == 2:
+        return "string"
+    if (pointer and string) or d3 in ("both_comparable", "contradictory") or d4 == "contradictory":
+        return "mixed"
+    return "insufficient"
+
+
+def orthogonal_flags(
+    orthogonal: Any,
+    direction_minus_orthogonal: Any,
+    direction_minus_samenorm: Any,
+    orthogonal_ne_mean: float | None,
+    share_minimum: float,
+) -> dict:
+    """Section 7 orthogonal reporting. Completeness of one direction is never claimed."""
+    return {
+        "orthogonal_detected": interval_sign(orthogonal) == "positive",
+        "orthogonal_substantial": orthogonal_ne_mean is not None
+        and orthogonal_ne_mean >= share_minimum,
+        "direction_exceeds_orthogonal": interval_sign(direction_minus_orthogonal) == "positive",
+        "direction_exceeds_samenorm": interval_sign(direction_minus_samenorm) == "positive",
+        "completeness_claimable": False,
+    }
+
+
+P1_CLASSES = (
+    "unidentifiable",
+    "unidentifiable_disrupted",
+    "refuted_share",
+    "refuted_string",
+    "insufficient",
+    "supported_limited",
+    "partial",
+)
+
+
+def classify_p1(evidence: dict) -> dict:
+    """Ordered P1 table (spec section 7, RDR-2026-12-12-02).
+
+    `evidence` keys: sanity_passed, eligible_pairs, minimum_eligible_pairs, C1, C2, C3,
+    C4, C6 (booleans), ne_upper_below_share (95% upper bound of the primary NE below
+    the approved 0.50 share), identity (identity_verdict), orthogonal (orthogonal_flags).
+    """
+    causal = bool(evidence["C2"] and evidence["C3"])
+    orthogonal = evidence["orthogonal"]
+    notes = ["H_lex_not_separable_from_H_pos", "single_direction_completeness_not_claimed"]
+    if orthogonal["orthogonal_detected"]:
+        notes.append("orthogonal_effect_detected_mixed_mechanism_possible")
+    if (
+        not evidence["sanity_passed"]
+        or evidence["eligible_pairs"] < evidence["minimum_eligible_pairs"]
+    ):
+        klass, reasons = "unidentifiable", ["sanity_or_eligible_pairs"]
+    elif not evidence["C6"]:
+        klass, reasons = "unidentifiable_disrupted", ["candidate_mass_disrupted"]
+    elif evidence["ne_upper_below_share"]:
+        klass, reasons = "refuted_share", ["primary_ne_upper_bound_below_share"]
+        if causal:
+            notes.append("smaller_causal_effect_detected")
+    elif evidence["identity"] == "string":
+        klass, reasons = "refuted_string", ["D3_and_D4_favour_H_id"]
+    elif not causal:
+        klass, reasons = "insufficient", ["C2_or_C3_interval_includes_zero"]
+    else:
+        reasons = []
+        if not (evidence["C1"] and evidence["C4"]):
+            reasons.append("share_below_threshold_point_estimate")
+        if evidence["identity"] != "pointer":
+            reasons.append(f"identity_{evidence['identity']}")
+        if orthogonal["orthogonal_substantial"]:
+            reasons.append("orthogonal_substantial")
+        klass = "partial" if reasons else "supported_limited"
+    return {
+        "class": klass,
+        "reasons": reasons,
+        "causal_effect_detected": causal,
+        "identity": evidence["identity"],
+        "notes": notes,
+    }
