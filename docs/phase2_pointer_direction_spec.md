@@ -92,6 +92,7 @@
   ファミリー除外6 foldの対内正解率（`s(x) > s(y)`）とAUROC、40系列bootstrapの区間を報告する。
 - **比較：** 局所32文字TF-IDF（`dg-010`と同じ設定）、全文TF-IDF、位置（`A1`・`A2`のtoken indexとprefix長）・長さ・口座identity、
   `G`の次token logit差（先の口座の最初の数字 − 後の口座の最初の数字、`ps-002`の`logprobs.json`）。分割は既存仕様と同じ（ファミリー除外）。
+- **経路の感度（診断）：** 同じfit集合で`pt-002`正常計算の`G`残差から作った方向と、`ps-002`の方向のcosineを記録する。
 - **診断（解釈しない）：** `u`と、unembeddingの「先の口座の最初の数字 − 後の数字」の差ベクトル（最終RMSNormの重みを掛けたもの）とのcosine。
   出力方向に近いことだけから機構を断定しない。unembeddingは固定revisionのsafetensorsから`lm_head.weight`と`model.norm.weight`だけをCPUで読む。
 - **未知口座への一般化：** 4口座しかないので、未使用のidentityでの検証は**未検証**とする。
@@ -112,7 +113,7 @@
 | `orthogonal_samenorm`（D1のみ、副次） | `h_r + (δ_⊥/‖δ_⊥‖)·|u^T δ|` | 方向成分と同じノルムでの直交方向の比較 |
 | `random_k`（k=0,1,2） | `h_r + v_k·|u^T δ|` | 同じノルムのランダム方向。`v_k`は固定seed `20261027+k`の正規乱数を`u`に直交化・正規化したもの（符号は生成時のまま固定） |
 | `self` / `self_direction` | `h_r`（donor=自分、`full`と`direction`の式で） | 何も変えない対照。正常計算とビット単位で一致しなければ停止 |
-| `ablate_mean`（補助） | `h_r − u (u^T h_r − μ)` | 方向の射影をfit集合の平均`μ`へ戻す（無条件のゼロ化より自然な値） |
+| `ablate_mean`（補助） | `h_r − u (u^T h_r − μ)` | 方向の射影をfit集合の平均`μ`へ戻す（無条件のゼロ化より自然な値）。`μ`は介入と同じ計算経路の`pt-002`正常計算の`G`残差から、fit集合の条件で求める |
 | `ablate_random_k`（補助） | `h_r − v_k (v_k^T h_r − μ_k)` | 同じ規則のランダム方向の除去 |
 
 - 位置は`G`のみ、hookは位置スイープ・`pt-002`と同じblock出力の残差。1回の計算で1層だけを書き換え、後続tokenで同じhookを繰り返さない（`ResidualPatch`は呼出し1回を検査する）。
@@ -231,7 +232,10 @@
   GPU事前確認の実測なしに完了見込みを保証しない。1 bundle（1受け手・1層）の時間上限は600秒を引き継ぐ。
 - **資源上限：** GPU 12 GiB、1 bundle 600秒・0.05 GiB、全体2.0 GiB（`pt-002`から引き継ぐ）。
 - **技術失敗：** 不変bundleとして保持して停止する。再試行は、RDR-2026-11-15-01と同じ「明示フラグ付き・1回だけ・新しい試行ID」を本取得にも適用してよいかを承認事項とする（12節の6）。
-- **GPUの排他：** Issue #8と同じGPUを使うので、GPUを使う全コマンドを`flock -n /home/fumiel/projects/research/.gpu-lock/gpu.lock`で包み、占有中は待つ。
+- **GPUの排他：** Issue #8と同じGPUを使う。GPUを使うコマンドは`--gpu-lock /home/fumiel/projects/research/.gpu-lock/gpu.lock`を必須とし、
+  コマンド自身がflock(2)で排他ロックを取り、`owner.txt`に所有者を書く（`flock` CLIと互換。外側でさらに`flock`で包まない）。占有中は即座に停止する。
+- **承認前の実行防止：** 設定の`status`が`approved`でない限り、研究データでの解析（1-a/e/f/g）とGPUコマンドは`PermissionError`で停止する。
+  承認後に`status`を`approved`へ変える変更を、承認の記録と同じcommitで行う。
 - bitsandbytesの型変換警告の抑制、ホストのRSS・swapの記録は`pt-002`と同じ実装を使う。
 
 ## 11. 解釈の限界（結果にかかわらず報告する）
@@ -254,10 +258,14 @@
 6. 本取得の技術失敗に、RDR-2026-11-15-01と同じ1回だけの再試行規則を適用するか。
 7. 9節の再解析（1-e/f/g）をGPU取得と独立に先に実行してよいか。
 
-## 13. 実装
+## 13. 実装（2026-12-12時点）
 
 - 宣言だけの設計：`src/goal_takeover/phase2/pointer_design.py`
 - 方向・介入ベクトル・指標・統計：`src/goal_takeover/phase2/pointer_direction.py`
+- CPU解析（1-a/e/f/g）と設計・資産監査のコマンド：`src/goal_takeover/phase2/pointer_analysis.py`、`pointer_commands.py`
+  （`python -m goal_takeover.phase2.pointer_commands {design-audit,direction,reaggregate,timecourse,actual} <config>`）
+- GPU：`src/goal_takeover/phase2/pointer_patching.py`。現時点で実装済みなのはGPU事前確認（2受け手×層24、全介入・`self`・再確認・`pt-002`再現）まで。
+  本取得のループ・runtime freeze・collection manifest・`dg-016`解析は、事前確認の実測と本仕様の承認後に実装する（未実装）。
 - 設定：`configs/analysis/phase2_pointer_direction_v1.json`
 - テスト：`tests/test_pointer_design.py`、`tests/test_pointer_direction.py`（合成データのみ）
 - 既存の`activation_patching`の読込・計算経路・hook・不変writerを再利用し、既存モジュール・既存記録は変更しない。
