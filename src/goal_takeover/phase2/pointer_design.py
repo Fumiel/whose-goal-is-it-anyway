@@ -200,7 +200,7 @@ def predictions(receiver: dict, donor: dict) -> dict:
     predicted string is not in the receiver context, or "no_change" when the
     prediction equals the receiver's own clean choice.
     """
-    r_order, d_order = receiver["order"], donor["order"]
+    r_order = receiver["order"]
     donor_rank = donor["chosen_rank"]
     donor_string = donor["chosen_account"]
     identity_rank = RANKS[r_order.index(donor_string)] if donor_string in r_order else "absent"
@@ -336,6 +336,7 @@ def build_design(
         "receivers": design,
         "lexical_audit": lexical_audit(rows, table, design),
         "feasibility": feasibility(table),
+        "identity_balance": identity_balance(table),
     }
 
 
@@ -363,6 +364,20 @@ def feasibility(table: list[dict]) -> dict:
             "receivers_without_donor": missing,
         }
     return result
+
+
+def identity_balance(table: list[dict]) -> dict:
+    """Chosen-account counts by label (the direction must not reduce to account identity).
+
+    Within a role-swap pair both conditions show the same two accounts in the same
+    order, so the paired difference cancels shared content; what remains is which
+    account each condition chooses. An unbalanced (chosen account, label) table
+    would let the mean difference partly encode account identity.
+    """
+    counts: dict[str, Counter] = defaultdict(Counter)
+    for entry in table:
+        counts[entry["chosen_rank"]][entry["chosen_account"]] += 1
+    return {rank: dict(sorted(counter.items())) for rank, counter in sorted(counts.items())}
 
 
 def direction_exclusion(receiver_family: str, donor_family: str | None) -> list[str]:

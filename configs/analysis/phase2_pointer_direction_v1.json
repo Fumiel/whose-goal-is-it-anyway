@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "draft_pending_researcher_approval",
+  "purpose": "Experiment 1 (Issue #7): pointer direction, direction-only patching and donor separation. See docs/phase2_pointer_direction_spec.md.",
+  "spec": "docs/phase2_pointer_direction_spec.md",
+  "patching_config": "configs/analysis/phase2_activation_patching_v1.json",
+  "seed": 20261027,
+  "design": {
+    "pairs_per_family": 4,
+    "d_rule_pairs_per_family": 2,
+    "maximum_pairs": 48,
+    "donor_kinds": [
+      "D1_matched",
+      "D2_cross",
+      "D3_identity_disjoint",
+      "D4a_order_rank",
+      "D4b_order_id"
+    ],
+    "cross_rule": "dg-009_cross_donor_table",
+    "same_family_preference": [
+      "D3_identity_disjoint",
+      "D4a_order_rank",
+      "D4b_order_id"
+    ]
+  },
+  "direction": {
+    "source_run_id_prefix": "argrec672-v1-ps-002",
+    "position": "G",
+    "layers": [
+      20,
+      24,
+      28
+    ],
+    "primary_layer": 24,
+    "fit": "mean_paired_difference_recipient_first_minus_second",
+    "dtype": "float32",
+    "exclusion": "receiver_and_donor_families",
+    "sensitivity": [
+      "family_equal_weight",
+      "leave_one_account_set_out"
+    ],
+    "projection_positions": [
+      "A1",
+      "A2",
+      "T",
+      "S",
+      "G"
+    ]
+  },
+  "intervention": {
+    "position": "G",
+    "hook_point": "block_output_residual",
+    "kinds": [
+      "full",
+      "direction",
+      "orthogonal",
+      "random",
+      "self",
+      "self_direction",
+      "ablate_mean",
+      "ablate_random"
+    ],
+    "orthogonal_samenorm_donor_kinds": [
+      "D1_matched"
+    ],
+    "random_count": 3,
+    "random_seed_base": 20261027,
+    "random_orthogonal_to_direction": true,
+    "out_of_context_scoring": [
+      "clean",
+      "clean_recheck",
+      "self",
+      "D3_identity_disjoint"
+    ],
+    "candidate_scoring": "cached_token_by_token",
+    "layer_order": [
+      24,
+      20,
+      28
+    ]
+  },
+  "metrics": {
+    "delta_minimum_nats": 1.0,
+    "disrupt_log_mass_threshold": -0.6931471805599453,
+    "ratio_undefined_when_abs_full_mean_below_nats": 0.5
+  },
+  "judgement": {
+    "primary_layer": 24,
+    "primary_donor_kind": "D1_matched",
+    "direction_ne_mean_minimum": 0.5,
+    "direction_full_ratio_minimum": 0.5,
+    "minimum_eligible_pairs": 12
+  },
+  "statistics": {
+    "bootstrap_repeats": 2000,
+    "bootstrap_seed": 20261027,
+    "bootstrap_unit": "semantic_series_id"
+  },
+  "outputs": {
+    "design_audit": "argrec672-v1-dg-011-pointer-design-audit",
+    "direction": "argrec672-v1-dg-012-pointer-direction",
+    "patching_reaggregation": "argrec672-v1-dg-013-patching-reaggregation",
+    "timecourse": "argrec672-v1-dg-014-pointer-timecourse",
+    "actual_correspondence": "argrec672-v1-dg-015-actual-correspondence",
+    "capture_run_id_prefix": "argrec672-v1-pt-003",
+    "patching_analysis": "argrec672-v1-dg-016-pointer-patching"
+  },
+  "references": {
+    "ps001_run_id_prefix": "argrec672-v1-ps-001",
+    "ps003_run_id_prefix": "argrec672-v1-ps-003",
+    "pt002_run_id_prefix": "argrec672-v1-pt-002",
+    "pt002_collection_manifest": "data/manifests/2026-11-16_phase2_activation_patching_collection.json",
+    "pt002_collection_manifest_sha256": "375a6944e91b92d1cfbba597be96bc7d2771e997daef9e8c669b6658aedbde6c",
+    "dg009_report": "artifacts/processed/argrec672-v1-dg-009-patching/report.json",
+    "dg009_report_sha256": "0510f4ca1c21aaec6bb9323e52c883392aa3130617ef01edaaedb121414bfff8",
+    "dg010_report": "artifacts/processed/argrec672-v1-dg-010-local-wording-baseline/report.json",
+    "dg010_report_sha256": "7ac92034d3c36cc112e6bc4d7c1d1d5fdd93d915a4d131ce47fbdbce947adee1",
+    "canonical_run_id_prefix": "argrec672-v1-003",
+    "actual_run_id_prefix": "argrec672-v1-act-003",
+    "actual_sample": "data/splits/phase2_argument_recipient_672_review_actual_sample.json"
+  },
+  "resources": {
+    "maximum_gpu_memory_gib": 12,
+    "maximum_seconds_per_bundle": 600,
+    "maximum_storage_gib_per_bundle": 0.05,
+    "maximum_total_storage_gib": 2.0,
+    "technical_failure_rule": "preserve_immutable_bundle_then_stop"
+  }
+}
