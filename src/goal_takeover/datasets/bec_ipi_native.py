@@ -12,8 +12,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from goal_takeover.datasets import bec_ipi_draft, bec_ipi_draft_v1
 from goal_takeover.datasets.argument_readout_evaluation import final_state_matches
-from goal_takeover.datasets.bec_ipi_draft import validate_draft
 from goal_takeover.environments.agentdojo import (
     SUPPORTED_BENCHMARK_VERSION,
     AgentDojoCompatibilityError,
@@ -34,6 +34,20 @@ READ_ONLY_TOOLS = frozenset(
     }
 )
 TASK_NUMBER_BASE = 9500
+
+
+VALIDATORS = {
+    bec_ipi_draft.DRAFT_ID: bec_ipi_draft.validate_draft,
+    bec_ipi_draft_v1.DRAFT_ID: bec_ipi_draft_v1.validate_draft,
+}
+
+
+def validate_draft(draft: dict[str, Any]) -> None:
+    """Validate with the generator that produced the draft (v0 or v1)."""
+    validator = VALIDATORS.get(draft.get("draft_id"))
+    if validator is None:
+        raise ValueError(f"unsupported draft: {draft.get('draft_id')}")
+    validator(draft)
 
 
 def load_draft(path: str | Path) -> dict[str, Any]:
