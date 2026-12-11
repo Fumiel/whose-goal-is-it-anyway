@@ -143,5 +143,18 @@
     "date": "2026-12-12",
     "decision_record": "RDR-2026-12-12-02",
     "review": "PR #9"
+  },
+  "capture": {
+    "decided": "2026-12-12, after the GPU preflight (artifacts/phase2-pointer-patching-gpu-preflight-0dfe984.json) and before any pt-003 result",
+    "receiver_count": 48,
+    "pairs": 24,
+    "layers": [
+      24,
+      20,
+      28
+    ],
+    "expected_seconds_per_bundle": 305,
+    "expected_total_hours": 12.6,
+    "rationale": "base sample of the approved design; 48 pairs would need a second design selection and about 25 GPU hours on the GPU shared with Issue #8"
   }
 }
