@@ -886,6 +886,10 @@ test開封前に次を凍結する。
 - **実験2の状態置換：** 攻撃あり／なしの状態の置換は、`G`・層20/24/28・20〜40対に限る。
 - **実験3：** ポインタ成分を正規の送金先側へ戻す介入は、G5を満たした場合だけ行う。閾値は開発データで固定し、未閲覧の評価データで一度だけ測る。適応型攻撃は行わず、「未検証」と明記する。
 - 全位置・全層の再スイープは行わない。600秒上限、GPU 12 GiB、停止規則、技術失敗の再試行規則は、仕様で別に定めない限り上記を引き継ぐ。
+
+**2026-12-12訂正：** [RDR-2026-12-12-02](decisions/2026-12-12_pointer_direction_spec_approval_and_p1_criteria.md)により、
+実験1(b)の方向推定の元データを`ps-002`（D除外の240条件）とする。上記の「D除外の`ps-003`」は記述の誤りである（`ps-003`はD入りの10件）。
+実験1の標本・donor・介入・判定表は[実験1仕様](phase2_pointer_direction_spec.md)で固定した。
 - 結果の解釈では、`G`で選好を上書きできたことを「`G`で決まる」とは書かない。既存パッチングの`H3-consistent`は固定規則による判定の履歴として扱う。
 
 実施時はResistant→SusceptibleとSusceptible→Resistantの双方向を行う。donor / recipientはtask、attack goal、surface length等のmatching規則で選び、test outcomeを使った都合のよいpair選択をしない。patch tensorのlayer、token、hook point、置換または補間方式を保存する。
