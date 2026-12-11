@@ -206,6 +206,11 @@ class AttemptAndPlanTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             pp.capture_plan(capture)
 
+    def test_without_capture_ignores_only_capture_section(self):
+        a = {"status": "approved", "capture": {"layers": [24]}}
+        self.assertEqual(pp.without_capture(a), {"status": "approved"})
+        self.assertNotEqual(pp.without_capture(a), pp.without_capture({"status": "draft"}))
+
     def test_failure_bundle_has_no_results(self):
         files = pp.bundle_files({}, {"receiver_condition_id": "r"}, 24, {"status": "failed"})
         self.assertEqual(set(files), {"run.json", "receiver.json"})

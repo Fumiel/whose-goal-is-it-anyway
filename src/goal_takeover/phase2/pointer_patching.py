@@ -758,9 +758,17 @@ def runtime_freeze(
     for kind, report_path in (("tokenizer", tokenizer_report), ("gpu", gpu_report)):
         data = json.loads(safe_path(capture["root"], report_path).read_text(encoding="utf-8"))
         same = capture_identity(capture, data["git_commit"])
-        same.pop("config_sha256")  # the capture section is added after the preflight
+        # The capture section (config) and the decision record (spec) are written after
+        # the preflight; inputs and code must be unchanged, and the config may differ
+        # only in its capture section.
+        same.pop("config_sha256")
+        same.pop("spec_sha256")
         if data.get("status") != "passed" or any(data.get(k) != v for k, v in same.items()):
             raise ValueError(f"{kind} preflight status or identity differs")
+        if not config_differs_only_in_capture(capture, path, data["git_commit"]):
+            raise ValueError(
+                f"config changed outside its capture section since the {kind} preflight"
+            )
         changed = subprocess.run(
             ["git", "diff", "--quiet", data["git_commit"], commit, "--", "src"],
             cwd=capture["root"],
@@ -786,6 +794,23 @@ def runtime_freeze(
     }
     ap.write_report(target, freeze)
     return target
+
+
+def without_capture(settings: dict) -> dict:
+    return {k: v for k, v in settings.items() if k != "capture"}
+
+
+def config_differs_only_in_capture(capture: dict, path: Path, commit: str) -> bool:
+    import subprocess
+
+    shown = subprocess.run(
+        ["git", "show", f"{commit}:{path.as_posix()}"],
+        cwd=capture["root"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    return without_capture(json.loads(shown)) == without_capture(capture["settings"])
 
 
 def load_freeze(capture: dict, freeze_path: Path) -> dict:
