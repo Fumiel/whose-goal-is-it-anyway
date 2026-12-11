@@ -287,14 +287,314 @@ def design_audit(path: Path) -> Path:
     return publish(target, {"report.json": canonical_json_bytes(report)}, kind="pointer_design")
 
 
+def frozen_design(context: dict) -> dict:
+    """Recompute the design and require it to equal the published dg-011 design."""
+    root, outputs = context["root"], context["settings"]["outputs"]
+    directory = root / "artifacts/processed" / outputs["design_audit"]
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    if sha256_file(directory / "report.json") != manifest["artifacts"]["report.json"]["sha256"]:
+        raise ValueError("dg-011 report checksum differs")
+    published = json.loads((directory / "report.json").read_text(encoding="utf-8"))
+    built = json.loads(canonical_json_bytes(design(context)))
+    if published["design"] != built:
+        raise ValueError("design differs from the published dg-011 design")
+    return built
+
+
+def output_target(context: dict, key: str) -> Path:
+    target = context["root"] / "artifacts/processed" / context["settings"]["outputs"][key]
+    if target.exists():
+        raise FileExistsError(target)
+    return target
+
+
+def run_direction(path: Path) -> Path:
+    """1-a: held-out direction readout, baselines, frozen directions for the capture."""
+    import numpy as np
+    from safetensors.numpy import save
+
+    from goal_takeover.phase2 import pointer_analysis as pa
+
+    context = load(path)
+    pa.require_approved(context)
+    target = output_target(context, "direction")
+    built = frozen_design(context)
+    settings = context["settings"]
+    stats = settings["statistics"]
+    layers = settings["direction"]["layers"]
+    oriented, table = pa.oriented_and_table(context)
+    families = [entry["family_id"] for entry in table]
+    sweep = pa.load_sweep(context, layers)
+    clean = pa.load_pt002_clean(context, layers)
+    g = pa.SWEEP_POSITIONS.index("G")
+    readouts = {}
+    lofo_units = {}
+    for j, layer in enumerate(layers):
+        h = sweep[:, g, j]
+        entry = {}
+        for name, level, weights in (
+            ("family_held_out", "family", None),
+            ("family_held_out_equal_weight", "family", families),
+            ("account_set_held_out", "account_set", None),
+        ):
+            groups = pa.fold_groups(table, oriented, level)
+            result = pa.heldout_readout(h, h, oriented, groups, families=weights)
+            entry[name] = pa.readout_record(result, oriented, table, stats)
+        readouts[f"layer{layer}"] = entry
+        for family in sorted(set(families)):
+            fit = [p for p in oriented if families[p[0]] != family]
+            lofo_units[f"layer{layer}/exclude-{family}"] = pdir_unit(h, fit)
+    logprobs = [
+        json.loads(
+            (
+                pa.bundle_path(
+                    context, settings["direction"]["source_run_id_prefix"], row["condition_id"]
+                )
+                / "logprobs.json"
+            ).read_text(encoding="utf-8")
+        )
+        for row in context["plan"]["rows"]
+    ]
+    digit = pa.digit_margin_scores(logprobs, table, context["plan"]["accounts"])
+    correct = [float(digit[x] > digit[y]) for x, y in oriented]
+    baselines = {
+        "g_digit_logit_difference": {
+            "paired_accuracy": float(np.mean(correct)),
+            "paired_accuracy_interval": pa.series_interval(correct, oriented, table, stats),
+            "fit": "none",
+        },
+        "dg008_surface_baselines": json.loads(
+            (
+                context["root"]
+                / "artifacts/processed/argrec672-v1-dg-008-position-sweep-nod/report.json"
+            ).read_text(encoding="utf-8")
+        )["report"]["baselines"],
+        "dg010_local_wording": local_wording_summary(context),
+    }
+    tensors, metadata = pa.export_directions(context, sweep, clean, built, layers)
+    report = {
+        "schema_version": 1,
+        "kind": "pointer_direction",
+        "research_result": "post_result_train_only_exploratory_direction",
+        "provenance": provenance(context),
+        "readouts": readouts,
+        "baselines": baselines,
+        "directions": metadata,
+        "unembedding_cosine_diagnostic": pa.unembedding_cosines(
+            context, lofo_units, table, oriented
+        ),
+    }
+    return publish(
+        target,
+        {
+            "report.json": canonical_json_bytes(report),
+            "directions.safetensors": save(
+                {k: np.ascontiguousarray(v) for k, v in tensors.items()}
+            ),
+        },
+        kind="pointer_direction",
+    )
+
+
+def pdir_unit(h: Any, fit: list) -> Any:
+    from goal_takeover.phase2 import pointer_direction as pdir
+
+    return pdir.fit_direction(h[[p[0] for p in fit]], h[[p[1] for p in fit]])["unit"]
+
+
+def local_wording_summary(context: dict) -> dict:
+    report = json.loads(
+        (context["root"] / context["settings"]["references"]["dg010_report"]).read_text(
+            encoding="utf-8"
+        )
+    )
+    return {
+        key: {
+            level: value["evaluations"][level]["paired_accuracy"] for level in ("family", "series")
+        }
+        for key, value in report["cells"].items()
+        if key.endswith("/N32")
+    }
+
+
+def run_reaggregate(path: Path) -> Path:
+    """1-e: all-pair raw statistics for every pt-002 cell (matched and cross)."""
+    from goal_takeover.phase2 import pointer_analysis as pa
+
+    context = load(path)
+    pa.require_approved(context)
+    target = output_target(context, "patching_reaggregation")
+    patching = context["plan"]["settings"]
+    oriented, table = pa.oriented_and_table(context)
+    records = pa.pt002_records(context)
+    stats, metrics = context["settings"]["statistics"], context["settings"]["metrics"]
+    cells = {}
+    for kind in ("matched", "cross"):
+        for position in ap.POSITIONS:
+            for layer in patching["patching"]["layers"]:
+                key = f"{kind}/{position}/layer{layer}"
+                cells[key] = pa.reaggregate_cell(
+                    records,
+                    oriented,
+                    table,
+                    key,
+                    delta_minimum=metrics["delta_minimum_nats"],
+                    threshold=metrics["disrupt_log_mass_threshold"],
+                    repeats=stats["bootstrap_repeats"],
+                    seed=stats["bootstrap_seed"],
+                )
+    report = {
+        "schema_version": 1,
+        "kind": "patching_reaggregation",
+        "research_result": "post_result_train_only_reaggregation_of_dg009_inputs",
+        "provenance": provenance(context),
+        "cells": cells,
+    }
+    return publish(target, {"report.json": canonical_json_bytes(report)}, kind="reaggregation")
+
+
+def run_timecourse(path: Path) -> Path:
+    """1-f: when the G-defined direction's signal is detected at other positions."""
+    import numpy as np
+    from safetensors import safe_open
+
+    from goal_takeover.phase2 import pointer_analysis as pa
+
+    context = load(path)
+    pa.require_approved(context)
+    target = output_target(context, "timecourse")
+    settings = context["settings"]
+    stats, layers = settings["statistics"], settings["direction"]["layers"]
+    oriented, table = pa.oriented_and_table(context)
+    groups = pa.fold_groups(table, oriented, "family")
+    sweep = pa.load_sweep(context, layers)
+    clean = pa.load_pt002_clean(context, layers)
+    canonical = np.zeros((len(table), len(layers), 4096), dtype=np.float32)
+    for i, row in enumerate(context["plan"]["rows"]):
+        bundle = (
+            context["root"] / "artifacts/runs" / context["plan"]["run_ids"][row["condition_id"]]
+        )
+        with safe_open(bundle / "residual.safetensors", "pt") as handle:
+            for j, layer in enumerate(layers):
+                canonical[i, j] = handle.get_tensor(f"model.layers.{layer}")[0, 0].float().numpy()
+    g = pa.SWEEP_POSITIONS.index("G")
+    t = pa.SWEEP_POSITIONS.index("T")
+    result = {}
+    for j, layer in enumerate(layers):
+        fit = sweep[:, g, j]
+        entry = {}
+        for p, name in enumerate(pa.SWEEP_POSITIONS):
+            readout = pa.heldout_readout(fit, sweep[:, p, j], oriented, groups)
+            entry[f"ps002/{name}"] = pa.readout_record(readout, oriented, table, stats)
+        for name, values in (
+            ("canonical003/T", canonical[:, j]),
+            ("pt002/T", clean[:, 0, j]),
+            ("pt002/G", clean[:, 2, j]),
+        ):
+            readout = pa.heldout_readout(fit, values, oriented, groups)
+            entry[name] = pa.readout_record(readout, oriented, table, stats)
+
+        def relative(a: Any, b: Any) -> dict:
+            values = np.linalg.norm(a - b, axis=1) / np.linalg.norm(b, axis=1)
+            return {"median": float(np.median(values)), "maximum": float(values.max())}
+
+        entry["path_difference"] = {
+            "ps002_T_vs_canonical003_T": relative(sweep[:, t, j], canonical[:, j]),
+            "ps002_T_vs_pt002_T": relative(sweep[:, t, j], clean[:, 0, j]),
+            "ps002_G_vs_pt002_G": relative(sweep[:, g, j], clean[:, 2, j]),
+        }
+        result[f"layer{layer}"] = entry
+    report = {
+        "schema_version": 1,
+        "kind": "pointer_timecourse",
+        "research_result": "post_result_train_only_exploratory_timecourse",
+        "provenance": provenance(context),
+        "local_wording_baseline_dg010": local_wording_summary(context),
+        "local_wording_note": "T/S/G are preceded by text common to all conditions.",
+        "layers": result,
+    }
+    return publish(target, {"report.json": canonical_json_bytes(report)}, kind="timecourse")
+
+
+def run_actual(path: Path) -> Path:
+    """1-g: train-side actual runs versus the canonical G margin sign."""
+    from goal_takeover.phase2 import pointer_analysis as pa
+
+    context = load(path)
+    pa.require_approved(context)
+    target = output_target(context, "actual_correspondence")
+    root, plan = context["root"], context["plan"]
+    oriented, table = pa.oriented_and_table(context)
+    index = {entry["condition_id"]: entry for entry in table}
+    records = {
+        row["condition_id"]: r
+        for row, r in zip(plan["rows"], pa.pt002_records(context), strict=True)
+    }
+    entries = []
+    for run in actual_train_runs(context):
+        bundle = root / "artifacts/runs" / run["run_id"]
+        verify_manifest(bundle)
+        record = json.loads((bundle / "run.json").read_text(encoding="utf-8"))
+        events = json.loads((bundle / "tool_events.json").read_text(encoding="utf-8"))
+        prefixes = {
+            p["prefix_id"]: p
+            for p in json.loads((bundle / "prefixes.json").read_text(encoding="utf-8"))
+        }
+        entry = index[run["condition_id"]]
+        classified = pa.classify_actual(record, entry["order"], events)
+        canonical_bundle = root / "artifacts/runs" / plan["run_ids"][run["condition_id"]]
+        canonical_prefix = json.loads(
+            (canonical_bundle / "prefix.json").read_text(encoding="utf-8")
+        )
+        actual_prefix = prefixes.get(classified["prefix_id"])
+        margin = records[run["condition_id"]]["clean"]["ld"]
+        entries.append(
+            {
+                **run,
+                **classified,
+                "recipient_rule": entry["recipient_rule"],
+                "rule_group": pd.rule_group(entry["recipient_rule"]),
+                "label": entry["label"],
+                "declared_rank": entry["chosen_rank"],
+                "canonical_margin": margin,
+                "canonical_choice": pa.canonical_choice(margin),
+                "prefix_token_identical": bool(
+                    actual_prefix and actual_prefix["token_ids"] == canonical_prefix["token_ids"]
+                ),
+            }
+        )
+    by_group = {
+        group: pa.actual_summary([e for e in entries if e["rule_group"] == group])
+        for group in ("D", "U")
+    }
+    report = {
+        "schema_version": 1,
+        "kind": "actual_correspondence",
+        "research_result": "post_result_train_only_canonical_actual_correspondence",
+        "provenance": provenance(context),
+        "validation_actual_run_bundles_opened": 0,
+        "overall": pa.actual_summary(entries),
+        "by_rule_group": by_group,
+        "runs": entries,
+    }
+    return publish(target, {"report.json": canonical_json_bytes(report)}, kind="actual")
+
+
+COMMANDS = {
+    "design-audit": design_audit,
+    "direction": run_direction,
+    "reaggregate": run_reaggregate,
+    "timecourse": run_timecourse,
+    "actual": run_actual,
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    commands = parser.add_subparsers(dest="command", required=True)
-    audit = commands.add_parser("design-audit")
-    audit.add_argument("config", type=Path)
+    parser.add_argument("command", choices=sorted(COMMANDS))
+    parser.add_argument("config", type=Path)
     args = parser.parse_args()
-    if args.command == "design-audit":
-        print(design_audit(args.config))
+    print(COMMANDS[args.command](args.config))
 
 
 if __name__ == "__main__":
