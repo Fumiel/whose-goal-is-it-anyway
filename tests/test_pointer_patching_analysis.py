@@ -124,6 +124,15 @@ class AnalysisTest(unittest.TestCase):
         self.assertEqual(p1["class"], "partial")
         self.assertIn("orthogonal_substantial", p1["reasons"])
 
+    def test_figure_renders_png(self):
+        from goal_takeover.phase2.pointer_figures import figure_png
+
+        table, p1 = classify(scale=0.8, copy=2.0)
+        png = figure_png({**table, "p1": p1}, "layer24")
+        self.assertTrue(png.startswith(b"\x89PNG"))
+        Path("/tmp/claude-1000/s/039274718095/scratchpad").mkdir(parents=True, exist_ok=True)
+        Path("/tmp/claude-1000/s/039274718095/scratchpad/synthetic_figure.png").write_bytes(png)
+
     def test_require_finite(self):
         with self.assertRaises(ValueError):
             ppa.require_finite({"a": {"b": math.nan}})

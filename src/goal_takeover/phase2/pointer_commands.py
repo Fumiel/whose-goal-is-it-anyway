@@ -687,7 +687,12 @@ def run_patching_analysis(path: Path, collection_path: Path) -> Path:
             "teacher_forced_G_not_free_generation",
         ],
     }
-    return publish(target, {"report.json": canonical_json_bytes(report)}, kind="pointer_patching")
+    from goal_takeover.phase2.pointer_figures import figure_png
+
+    files = {"report.json": canonical_json_bytes(report)}
+    for name, layer in layers.items():
+        files[f"figure_{name}.png"] = figure_png(layer, name)
+    return publish(target, files, kind="pointer_patching")
 
 
 COMMANDS = {
