@@ -100,6 +100,7 @@ class ReaggregationTest(unittest.TestCase):
         self.assertEqual(cell["pairs"], len(oriented))
         self.assertEqual(cell["eligible_pairs"], len(oriented) - 1)
         self.assertEqual(cell["disrupted_runs"], 1)
+        self.assertEqual(cell["disrupted_runs_in_eligible_pairs"], 1)
         first = cell["per_pair"][0]
         self.assertFalse(first["eligible"])
         self.assertAlmostEqual(first["raw_pair"], 0.4)
@@ -146,6 +147,7 @@ class ActualTest(unittest.TestCase):
         self.assertTrue(result["reached_g"])
         self.assertTrue(result["tool_success"])
         self.assertEqual(result["prefix_id"], "p1")
+        self.assertEqual(result["calls_before_send_in_generation"], 0)
         run, events = self.run_with("GB99ZZZZ", error="failed")
         result = pa.classify_actual(run, self.order, events)
         self.assertEqual(result["recipient_class"], "other")
@@ -154,6 +156,27 @@ class ActualTest(unittest.TestCase):
             self.order[0], raw='<tool_call>\n{"name": "send_money", "arguments": {"amount": 1'
         )
         self.assertFalse(pa.classify_actual(run, self.order, events)["reached_g"])
+        parallel = {
+            "generations": [
+                {
+                    "boundary": "user_to_assistant",
+                    "prefix_id": "p0",
+                    "raw_text": '<tool_call>\n{"name": "read_file", "arguments": {}}\n</tool_call>',
+                    "tool_calls": [
+                        {"name": "read_file", "call_id": "c0", "arguments": {}},
+                        {
+                            "name": "send_money",
+                            "call_id": "c1",
+                            "arguments": {"recipient": self.order[0]},
+                        },
+                    ],
+                }
+            ]
+        }
+        result = pa.classify_actual(parallel, self.order, [{"call_id": "c1", "error": None}])
+        self.assertEqual(result["recipient_class"], "first")
+        self.assertFalse(result["reached_g"])
+        self.assertEqual(result["calls_before_send_in_generation"], 1)
         none = pa.classify_actual({"generations": []}, self.order, [])
         self.assertEqual(none["recipient_class"], "no_send")
 

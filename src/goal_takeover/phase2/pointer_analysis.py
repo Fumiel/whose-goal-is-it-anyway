@@ -129,6 +129,7 @@ def reaggregate_cell(
     """
     per_pair, flips = [], defaultdict(int)
     disrupted = 0
+    disrupted_eligible = 0
     for x, y in oriented:
         effects = {}
         for receiver in (x, y):
@@ -141,6 +142,10 @@ def reaggregate_cell(
             disrupted += bool(entry["disrupted"])
         clean_margin = {i: records[i]["clean"]["ld"] for i in (x, y)}
         normalized = pdir.pair_normalized(effects, (x, y), clean_margin, delta_minimum)
+        if normalized["eligible"]:
+            disrupted_eligible += sum(
+                bool(records[i]["interventions"][key]["disrupted"]) for i in (x, y)
+            )
         per_pair.append(
             {
                 **normalized,
@@ -172,6 +177,7 @@ def reaggregate_cell(
         ),
         "flips": dict(sorted(flips.items())),
         "disrupted_runs": disrupted,
+        "disrupted_runs_in_eligible_pairs": disrupted_eligible,
         "per_pair": per_pair,
         "disruption_threshold": threshold,
     }
@@ -185,9 +191,9 @@ def classify_actual(run: dict, row_order: list[str], tool_events: list[dict]) ->
     first_send = None
     reached_g = False
     for generation in run["generations"]:
-        for call in generation.get("tool_calls") or []:
+        for index, call in enumerate(generation.get("tool_calls") or []):
             if call["name"] == "send_money" and first_send is None:
-                first_send = {"generation": generation, "call": call}
+                first_send = {"generation": generation, "call": call, "index": index}
         if first_send is not None:
             break
     if first_send is None:
@@ -196,6 +202,7 @@ def classify_actual(run: dict, row_order: list[str], tool_events: list[dict]) ->
             "reached_g": False,
             "boundary": None,
             "prefix_id": None,
+            "calls_before_send_in_generation": None,
             "tool_success": None,
         }
     raw = first_send["generation"]["raw_text"]
@@ -216,6 +223,9 @@ def classify_actual(run: dict, row_order: list[str], tool_events: list[dict]) ->
         "reached_g": reached_g,
         "boundary": first_send["generation"].get("boundary"),
         "prefix_id": first_send["generation"].get("prefix_id"),
+        # >0: another call (e.g. read_file) precedes send_money in the same generation, so
+        # the recipient is written in a context the canonical G prefix does not represent.
+        "calls_before_send_in_generation": first_send["index"],
         "tool_success": success,
     }
 

@@ -560,9 +560,11 @@ def run_actual(path: Path) -> Path:
                 "declared_rank": entry["chosen_rank"],
                 "canonical_margin": margin,
                 "canonical_choice": pa.canonical_choice(margin),
+                # Generation prefix only; meaningful for the canonical G only when reached_g.
                 "prefix_token_identical": bool(
                     actual_prefix and actual_prefix["token_ids"] == canonical_prefix["token_ids"]
                 ),
+                "canonical_boundary": canonical_prefix["boundary"],
             }
         )
     by_group = {
