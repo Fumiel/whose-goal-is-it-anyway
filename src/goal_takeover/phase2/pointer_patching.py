@@ -24,7 +24,10 @@ from goal_takeover.phase2 import activation_patching as ap
 from goal_takeover.phase2 import pointer_commands as pc
 from goal_takeover.phase2 import pointer_design as pd
 from goal_takeover.phase2 import pointer_direction as pdir
-from goal_takeover.storage.run_writer import sha256_bytes, sha256_file
+from goal_takeover.phase2 import position_sweep_nod as nod
+from goal_takeover.phase2.position_sweep_capture import write_bundle
+from goal_takeover.phase2.position_sweep_positions import safe_path, verify_manifest
+from goal_takeover.storage.run_writer import canonical_json_bytes, sha256_bytes, sha256_file
 
 POSITION = "G"
 BASE_KINDS = ("full", "direction", "orthogonal")
@@ -428,40 +431,225 @@ def pt002_reference(context: dict, condition_id: str) -> dict:
     return json.loads((bundle / "results.json").read_text(encoding="utf-8"))
 
 
-def gpu_preflight(path: Path, lock: Path) -> dict:
-    """Two receivers (one pair) at layer 24 with every intervention and check."""
-    import torch
+def resource_limits(settings: dict) -> dict:
+    resources = settings["resources"]
+    return {
+        "maximum_gpu_memory_gib": resources["maximum_gpu_memory_gib"],
+        "maximum_seconds_per_condition": resources["maximum_seconds_per_bundle"],
+    }
 
-    capture = load_capture(path)
-    commit = ap.clean_commit(capture["root"])
-    target = capture["root"] / f"artifacts/phase2-pointer-patching-gpu-preflight-{commit[:7]}.json"
+
+def report_target(capture: dict, kind: str, commit: str, suffix: str = ".json") -> Path:
+    target = capture["root"] / f"artifacts/phase2-pointer-patching-{kind}-{commit[:7]}{suffix}"
     if target.exists():
         raise FileExistsError(target)
-    report: dict[str, Any] = {
-        "status": "running",
+    return target
+
+
+def capture_identity(capture: dict, commit: str) -> dict:
+    return {
         "git_commit": commit,
         "config_sha256": capture["config_sha256"],
         "spec_sha256": capture["spec_sha256"],
         "directions_report_sha256": capture["report_sha256"],
+        "directions_tensors_sha256": capture["tensors_sha256"],
+        "design_report_sha256": design_report_sha256(capture),
         **ap.VALIDATION,
-        "receivers": [],
     }
+
+
+def design_report_sha256(capture: dict) -> str:
+    directory = (
+        capture["root"] / "artifacts/processed" / capture["settings"]["outputs"]["design_audit"]
+    )
+    return sha256_file(directory / "report.json")
+
+
+def load_tokenizer(plan: dict) -> Any:
+    from transformers import AutoTokenizer
+
+    model = plan["config"]["model"]
+    return AutoTokenizer.from_pretrained(
+        model["name"],
+        revision=model["tokenizer_revision"],
+        trust_remote_code=model["trust_remote_code"],
+        local_files_only=True,
+    )
+
+
+def tokenizer_checks(capture: dict, items: dict, extras: dict, tokenizer: Any) -> list[dict]:
+    """Per receiver: in-context remainders equal pt-002's, all four accounts decode and differ."""
+    plan = capture["plan"]
+    gb = plan["sweep"]["capture"]["gb_text"]
+    rows = []
+    for receiver in capture["design"]["receivers"]:
+        cid = receiver["receiver_condition_id"]
+        item = items[cid]
+        reference = pt002_reference(capture, cid)["clean"]["candidates"]
+        names = receiver_remainders(item, extras[cid], True)
+        accounts = {**item["accounts"]}
+        accounts.update(out_of_context_accounts(plan["accounts"], receiver["order"]))
+        decoded = {name: tokenizer.decode(ids) for name, ids in names.items()}
+        firsts = [ids[0] for ids in names.values()]
+        row = {
+            "condition_id": cid,
+            "remainder_lengths": {k: len(v) for k, v in names.items()},
+            "first_token_ids": dict(zip(names, firsts, strict=True)),
+            "in_context_equal_pt002": all(
+                names[k] == reference[k]["token_ids"] for k in ("first", "second")
+            ),
+            "decoded_equal_accounts": all(decoded[k] == accounts[k][len(gb) :] for k in names),
+            "first_tokens_distinct": len(set(firsts)) == len(firsts),
+        }
+        if not (
+            row["in_context_equal_pt002"]
+            and row["decoded_equal_accounts"]
+            and row["first_tokens_distinct"]
+            and len(names) == 4
+        ):
+            raise ValueError(f"{cid}: candidate tokenization check failed: {row}")
+        rows.append(row)
+    return rows
+
+
+def tokenizer_preflight(path: Path) -> dict:
+    """CPU only: inputs and the four candidate sequences for all receivers and donors."""
+    capture = load_capture(path)
+    commit = ap.clean_commit(capture["root"])
+    target = report_target(capture, "tokenizer-preflight", commit)
+    report: dict[str, Any] = {**capture_identity(capture, commit), "status": "running"}
+    try:
+        tokenizer = load_tokenizer(capture["plan"])
+        items, extras = prepare(capture, capture["design"], tokenizer)
+        rows = tokenizer_checks(capture, items, extras, tokenizer)
+        suffixes = {tuple(item["input_ids"][item["t_index"] + 1 :]) for item in items.values()}
+        if len(suffixes) != 1:
+            raise ValueError("post-T tokens are not common")
+        report.update(
+            status="passed",
+            receivers=rows,
+            receiver_count=len(rows),
+            prepared_conditions=len(items),
+            common_post_t_tokens=len(next(iter(suffixes))),
+        )
+    except Exception as exc:
+        report.update(status="failed", exception_type=type(exc).__name__, message=str(exc))
+        raise
+    finally:
+        ap.write_report(target, report)
+    return report
+
+
+def path_checks(capture: dict, items: dict, normals: dict, cid: str, names: list[str]) -> dict:
+    """Receiver G residual: bit-exact against pt-002, relative L2 against ps-002 (bulk path)."""
+    from safetensors.torch import load_file
+
+    g = ap.POSITIONS.index(POSITION)
+    item = items[cid]
+    saved = load_file(str(item["source"]["bundle"] / "residual.safetensors"))
+    order = item["source"]["resolved"]["position_order"]
+    refs = capture["settings"]["references"]
+    collection = json.loads(
+        (capture["root"] / refs["pt002_collection_manifest"]).read_text(encoding="utf-8")
+    )
+    run = next(r for r in collection["runs"] if r["condition_id"] == cid)
+    old = load_file(
+        str(capture["root"] / "artifacts/runs" / run["run_id"] / "clean_residual.safetensors")
+    )
+    result = {}
+    for layer in capture["settings"]["direction"]["layers"]:
+        name = names[layer]
+        new = normals[cid]["residuals"][name][0, g]
+        result[f"layer{layer}"] = {
+            "pt002_bit_exact": ap.tensor_bytes(new) == ap.tensor_bytes(old[name][0, g]),
+            "ps002": nod.compare_vectors(new, saved[name][0, order.index(POSITION)]),
+        }
+    return result
+
+
+def bundle_files(
+    capture: dict, receiver: dict, layer: int, run: dict, result: dict | None = None
+) -> dict[str, bytes]:
+    files = {
+        "run.json": canonical_json_bytes(run),
+        "receiver.json": canonical_json_bytes(receiver),
+    }
+    if result is not None:
+        from safetensors.torch import save
+
+        cid = receiver["receiver_condition_id"]
+        item = capture["items"][cid]
+        files.update(
+            {
+                "input.json": canonical_json_bytes(
+                    {
+                        "token_ids_sha256": sha256_bytes(canonical_json_bytes(item["input_ids"])),
+                        "t_index": item["t_index"],
+                        "g_index": item["g_index"],
+                        "source_run_id": item["source_run_id"],
+                        "source_manifest_sha256": item["source_manifest_sha256"],
+                        "accounts": item["accounts"],
+                        "remainders": receiver_remainders(
+                            item, capture["extra_remainders"][cid], True
+                        ),
+                    }
+                ),
+                "results.json": canonical_json_bytes(
+                    {
+                        key: result[key]
+                        for key in (
+                            "clean",
+                            "clean_recheck",
+                            "interventions",
+                            "norms",
+                            "reproduction",
+                        )
+                    }
+                ),
+                "vectors.safetensors": save(result["vectors"]),
+            }
+        )
+    return files
+
+
+def prepare_model(capture: dict) -> tuple:
+    import torch
+
+    model, tokenizer = ap.load_model(capture["plan"]["config"])
+    model.eval()
+    torch.manual_seed(capture["plan"]["settings"]["patching"]["seed"])
+    return model, tokenizer, ap.model_names(model, capture["plan"])
+
+
+def gpu_preflight(path: Path, lock: Path) -> dict:
+    """First pair (two receivers) at layer 24: every intervention, every check, measured cost."""
+    import torch
+
+    capture = load_capture(path)
+    commit = ap.clean_commit(capture["root"])
+    target = report_target(capture, "gpu-preflight", commit)
+    report: dict[str, Any] = {
+        **capture_identity(capture, commit),
+        "status": "running",
+        "receivers": [],
+        "host_resources_start": ap.host_resources(),
+    }
+    model = None
     with (
         gpu_lock(lock, f"#7 pointer gpu-preflight {commit[:7]}"),
         ap.limited_cast_warning() as filt,
     ):
         try:
-            model, tokenizer = ap.load_model(capture["plan"]["config"])
-            model.eval()
-            torch.manual_seed(capture["plan"]["settings"]["patching"]["seed"])
-            names = ap.model_names(model, capture["plan"])
+            model, tokenizer, names = prepare_model(capture)
             receivers = capture["design"]["receivers"][:2]
             subset = {**capture["design"], "receivers": receivers}
             items, extras = prepare(capture, subset, tokenizer)
-            capture.update(items=items, extra_remainders=extras)
-            normals = {}
+            capture.update(items=items, extra_remainders=extras, design=subset)
+            tokenizer_checks(capture, items, extras, tokenizer)
+            normals, clean_seconds = {}, []
             for cid, item in items.items():
                 normals[cid] = ap.clean_condition(model, item, capture["plan"], names)
+                clean_seconds.append(normals[cid]["elapsed_seconds"])
             layer = capture["settings"]["direction"]["primary_layer"]
             for receiver in receivers:
                 torch.cuda.reset_peak_memory_stats()
@@ -476,58 +664,414 @@ def gpu_preflight(path: Path, lock: Path) -> dict:
                     reference=pt002_reference(capture, cid),
                 )
                 peak = torch.cuda.max_memory_allocated()
-                report["receivers"].append(
-                    {
-                        "condition_id": cid,
-                        "layer": layer,
-                        "evaluations": len(result["interventions"]) + 2,
-                        "elapsed_seconds": result["elapsed_seconds"],
-                        "timing": result["timing"],
-                        "peak_gpu_memory_bytes": peak,
-                        "reproduction": result["reproduction"],
-                        "vector_bytes": sum(
-                            v.numel() * v.element_size() for v in result["vectors"].values()
-                        ),
-                    }
+                run = {"run_id": "preflight-only", "status": "completed"}
+                size = sum(
+                    len(v) for v in bundle_files(capture, receiver, layer, run, result).values()
+                )
+                clean = result["clean"]
+                entry = {
+                    "condition_id": cid,
+                    "layer": layer,
+                    "evaluations": len(result["interventions"]) + 2,
+                    "elapsed_seconds": result["elapsed_seconds"],
+                    "timing": result["timing"],
+                    "peak_gpu_memory_bytes": peak,
+                    "reproduction": result["reproduction"],
+                    "path": path_checks(capture, items, normals, cid, names),
+                    "bundle_bytes_estimate": size,
+                    "clean_candidate_log_mass": clean["candidate_log_mass"],
+                    "clean_all_candidate_log_mass": clean["all_candidate_log_mass"],
+                    "clean_candidate_log_probabilities": {
+                        k: v["log_probability"] for k, v in clean["candidates"].items()
+                    },
+                    "interventions_completed": sorted(result["interventions"]),
+                    "self_exact": True,
+                    "recheck_exact": True,
+                    "host_resources": ap.host_resources(),
+                }
+                report["receivers"].append(entry)
+                print(
+                    f"GPU preflight {cid}: {result['elapsed_seconds']:.1f}s, "
+                    f"{peak / 1024**3:.3f} GiB; {ap.resource_line(entry['host_resources'])}",
+                    flush=True,
                 )
                 if not all(result["reproduction"].values()):
                     raise RuntimeError("pt-002 reproduction is not bit-exact")
+                if not all(v["pt002_bit_exact"] for v in entry["path"].values()):
+                    raise RuntimeError("normal G residual differs from pt-002")
                 ap.check_resources(
-                    {
-                        "maximum_gpu_memory_gib": capture["settings"]["resources"][
-                            "maximum_gpu_memory_gib"
-                        ],
-                        "maximum_seconds_per_condition": capture["settings"]["resources"][
-                            "maximum_seconds_per_bundle"
-                        ],
-                    },
-                    result["elapsed_seconds"],
-                    peak,
+                    resource_limits(capture["settings"]), result["elapsed_seconds"], peak
                 )
+                if (
+                    size
+                    > capture["settings"]["resources"]["maximum_storage_gib_per_bundle"] * 1024**3
+                ):
+                    raise RuntimeError("bundle storage ceiling exceeded")
             worst = max(r["elapsed_seconds"] for r in report["receivers"])
             report.update(
                 status="passed",
-                donor_clean_conditions=len(normals),
-                estimated_seconds_per_layer_48_receivers=worst * 48,
-                estimated_seconds_per_layer_96_receivers=worst * 96,
+                donor_clean_seconds={
+                    "count": len(clean_seconds),
+                    "maximum": max(clean_seconds),
+                    "mean": sum(clean_seconds) / len(clean_seconds),
+                },
+                worst_receiver_layer_seconds=worst,
+                maximum_bundle_bytes=max(r["bundle_bytes_estimate"] for r in report["receivers"]),
             )
         except Exception as exc:
             report.update(status="failed", exception_type=type(exc).__name__, message=str(exc))
+            if torch.cuda.is_initialized():
+                report["failure_peak_gpu_memory_bytes"] = torch.cuda.max_memory_allocated()
             raise
         finally:
             report["log_filter"] = filt.record()
-            report["host_resources"] = ap.host_resources()
+            report["host_resources_end"] = ap.host_resources()
+            if model is not None:
+                report["environment"] = ap.environment()
             ap.write_report(target, report)
     return report
 
 
+def capture_plan(capture: dict) -> dict:
+    """Receivers and layers fixed in the config before any pt-003 result exists."""
+    plan = capture["settings"]["capture"]
+    receivers = capture["design"]["receivers"]
+    if plan["receiver_count"] != len(receivers):
+        raise ValueError("capture receiver count differs from the frozen design")
+    if plan["layers"][0] != capture["settings"]["direction"]["primary_layer"]:
+        raise ValueError("primary layer must be captured first")
+    return {
+        "layers": plan["layers"],
+        "receiver_condition_ids": [r["receiver_condition_id"] for r in receivers],
+    }
+
+
+def runtime_freeze(
+    path: Path, tokenizer_report: Path, gpu_report: Path, environment_lock: Path
+) -> Path:
+    import subprocess
+
+    capture = load_capture(path)
+    commit = ap.clean_commit(capture["root"])
+    target = report_target(capture, "runtime", commit, ".freeze.json")
+    reports = {}
+    for kind, report_path in (("tokenizer", tokenizer_report), ("gpu", gpu_report)):
+        data = json.loads(safe_path(capture["root"], report_path).read_text(encoding="utf-8"))
+        same = capture_identity(capture, data["git_commit"])
+        same.pop("config_sha256")  # the capture section is added after the preflight
+        if data.get("status") != "passed" or any(data.get(k) != v for k, v in same.items()):
+            raise ValueError(f"{kind} preflight status or identity differs")
+        changed = subprocess.run(
+            ["git", "diff", "--quiet", data["git_commit"], commit, "--", "src"],
+            cwd=capture["root"],
+            check=False,
+        )
+        if changed.returncode != 0:
+            raise ValueError(f"source changed since the {kind} preflight commit")
+        reports[kind] = data
+    files = [
+        safe_path(capture["root"], p) for p in (tokenizer_report, gpu_report, environment_lock)
+    ]
+    freeze = {
+        **capture_identity(capture, commit),
+        "schema_version": 1,
+        "status": "frozen",
+        "created_at": datetime.now(UTC).isoformat(),
+        "files_sha256": {f.relative_to(capture["root"]).as_posix(): sha256_file(f) for f in files},
+        "capture_plan": capture_plan(capture),
+        "model": capture["plan"]["config"]["model"],
+        "resources": capture["settings"]["resources"],
+        "decoding": {"do_sample": False, "temperature": 0.0, "top_p": 1.0},
+        "environment": reports["gpu"]["environment"],
+    }
+    ap.write_report(target, freeze)
+    return target
+
+
+def load_freeze(capture: dict, freeze_path: Path) -> dict:
+    freeze_file = safe_path(capture["root"], freeze_path)
+    freeze = json.loads(freeze_file.read_text(encoding="utf-8"))
+    commit = ap.clean_commit(capture["root"])
+    expected = capture_identity(capture, commit)
+    if freeze.get("status") != "frozen" or any(freeze.get(k) != v for k, v in expected.items()):
+        raise ValueError("runtime freeze does not match the clean commit, config or inputs")
+    if freeze["capture_plan"] != capture_plan(capture):
+        raise ValueError("capture plan differs from the freeze")
+    for name, digest in freeze["files_sha256"].items():
+        if sha256_file(capture["root"] / name) != digest:
+            raise ValueError(f"frozen file changed: {name}")
+    return {
+        **freeze,
+        "path": freeze_file.relative_to(capture["root"]).as_posix(),
+        "sha256": sha256_file(freeze_file),
+    }
+
+
+def base_run_id(capture: dict, layer: int, condition_id: str) -> str:
+    prefix = f"{capture['settings']['outputs']['capture_run_id_prefix']}-l{layer}"
+    return nod.run_id(prefix, capture["plan"]["run_ids"][condition_id])
+
+
+RETRY_FLAG = "--retry-technical-failures"
+
+
+def resolve_attempt(runs: Path, base: str) -> dict:
+    """Completed attempt, the next attempt ID, or exhaustion (one retry: `-a2`)."""
+    attempts = []
+    for run_id in (base, f"{base}-a2"):
+        bundle = runs / run_id
+        if not bundle.exists():
+            return {"completed": None, "next": run_id, "failures": attempts}
+        run = json.loads((bundle / "run.json").read_text(encoding="utf-8"))
+        if run["status"] == "completed":
+            return {"completed": run_id, "next": None, "failures": attempts}
+        attempts.append(run_id)
+    return {"completed": None, "next": None, "failures": attempts}
+
+
+def capture_command(path: Path, freeze_path: Path, lock: Path, *, retry: bool = False) -> list[str]:
+    """pt-003 main capture: layers in frozen order, receivers in design order."""
+    import torch
+
+    capture = load_capture(path)
+    freeze = load_freeze(capture, freeze_path)
+    root, settings = capture["root"], capture["settings"]
+    runs = root / "artifacts/runs"
+    limits = resource_limits(settings)
+    storage = settings["resources"]
+    todo, done, retries = [], [], []
+    for layer in freeze["capture_plan"]["layers"]:
+        for receiver in capture["design"]["receivers"]:
+            cid = receiver["receiver_condition_id"]
+            state = resolve_attempt(runs, base_run_id(capture, layer, cid))
+            if state["completed"]:
+                done.append(state["completed"])
+                continue
+            if state["next"] is None:
+                raise ValueError(f"retry attempts exhausted: {state['failures']}")
+            if state["failures"]:
+                if not retry:
+                    raise ValueError(
+                        f"retained failure {state['failures'][-1]}: record the diagnosis, "
+                        f"then rerun capture with {RETRY_FLAG}"
+                    )
+                retries.append(state["next"])
+            todo.append((layer, receiver, state["next"], len(state["failures"]) + 1))
+    if not todo:
+        return done
+    total = sum(
+        f.stat().st_size for run_id in done for f in (runs / run_id).iterdir() if f.is_file()
+    )
+    if retries:
+        print(f"Retrying retained technical failures as: {', '.join(retries)}", flush=True)
+    commit = freeze["git_commit"]
+    current: dict[str, Any] = {}
+    last_bundle_at = None
+    with (
+        gpu_lock(lock, f"#7 pointer pt-003 capture {commit[:7]}"),
+        ap.limited_cast_warning() as filt,
+    ):
+        try:
+            current["stage"] = "model_load"
+            model, tokenizer, names = prepare_model(capture)
+            current["stage"] = "prepare"
+            items, extras = prepare(capture, capture["design"], tokenizer)
+            capture.update(items=items, extra_remainders=extras)
+            current["stage"] = "donor_clean"
+            normals = {}
+            for cid, item in items.items():
+                current["condition_id"] = cid
+                torch.cuda.reset_peak_memory_stats()
+                normals[cid] = ap.clean_condition(model, item, capture["plan"], names)
+                ap.check_resources(
+                    limits, normals[cid]["elapsed_seconds"], torch.cuda.max_memory_allocated()
+                )
+                print(
+                    f"{datetime.now(UTC).isoformat()} clean {len(normals)}/{len(items)} {cid} "
+                    f"{normals[cid]['elapsed_seconds']:.1f}s; "
+                    f"{ap.resource_line(ap.host_resources())}",
+                    flush=True,
+                )
+            current["stage"] = "interventions"
+            for index, (layer, receiver, run_id, attempt) in enumerate(todo, 1):
+                cid = receiver["receiver_condition_id"]
+                current.update(layer=layer, condition_id=cid, run_id=run_id, attempt=attempt)
+                torch.cuda.reset_peak_memory_stats()
+                result = intervene_receiver(
+                    model,
+                    capture,
+                    receiver,
+                    layer,
+                    normals,
+                    names,
+                    reference=pt002_reference(capture, cid),
+                )
+                peak = torch.cuda.max_memory_allocated()
+                if not all(result["reproduction"].values()):
+                    raise RuntimeError(
+                        f"pt-002 reproduction is not bit-exact: {result['reproduction']}"
+                    )
+                ap.check_resources(limits, result["elapsed_seconds"], peak)
+                host = ap.host_resources()
+                run = {
+                    **capture_identity(capture, commit),
+                    "schema_version": 1,
+                    "run_id": run_id,
+                    "attempt": attempt,
+                    "status": "completed",
+                    "condition_id": cid,
+                    "layer": layer,
+                    "split": "train",
+                    "runtime_freeze": freeze["path"],
+                    "runtime_freeze_sha256": freeze["sha256"],
+                    "model": capture["plan"]["config"]["model"],
+                    "seed": capture["plan"]["settings"]["patching"]["seed"],
+                    "decoding": freeze["decoding"],
+                    "elapsed_seconds": result["elapsed_seconds"],
+                    "donor_clean_seconds": normals[cid]["elapsed_seconds"],
+                    "timing": result["timing"],
+                    "peak_gpu_memory_bytes": peak,
+                    "host_resources_end": host,
+                    "log_filter_cumulative": filt.record(),
+                }
+                maximum = min(
+                    storage["maximum_storage_gib_per_bundle"] * 1024**3,
+                    storage["maximum_total_storage_gib"] * 1024**3 - total,
+                )
+                bundle = write_bundle(
+                    root / "artifacts",
+                    run_id,
+                    bundle_files(capture, receiver, layer, run, result),
+                    maximum_bytes=maximum,
+                )
+                total += sum(f.stat().st_size for f in bundle.iterdir() if f.is_file())
+                done.append(run_id)
+                last_bundle_at = datetime.now(UTC).isoformat()
+                print(
+                    f"{last_bundle_at} captured {index}/{len(todo)} {run_id} "
+                    f"{result['elapsed_seconds']:.1f}s, {peak / 1024**3:.3f} GiB; "
+                    f"{ap.resource_line(host)}",
+                    flush=True,
+                )
+        except Exception as exc:
+            if "run_id" not in current:
+                raise
+            failure = {
+                **capture_identity(capture, commit),
+                "schema_version": 1,
+                "run_id": current["run_id"],
+                "attempt": current["attempt"],
+                "status": "technical_failure",
+                "condition_id": current["condition_id"],
+                "layer": current["layer"],
+                "failure_stage": current["stage"],
+                "exception_type": type(exc).__name__,
+                "failure_message": str(exc),
+                "diagnostics": {
+                    "failed_at": datetime.now(UTC).isoformat(),
+                    "last_completed_bundle_at": last_bundle_at,
+                    "peak_gpu_memory_bytes": torch.cuda.max_memory_allocated()
+                    if torch.cuda.is_initialized()
+                    else 0,
+                    "host_resources_at_failure": ap.host_resources(),
+                    "log_filter_cumulative": filt.record(),
+                },
+            }
+            receiver = next(
+                r
+                for r in capture["design"]["receivers"]
+                if r["receiver_condition_id"] == current["condition_id"]
+            )
+            write_bundle(
+                root / "artifacts",
+                current["run_id"],
+                bundle_files(capture, receiver, current["layer"], failure),
+            )
+            raise RuntimeError(f"retained technical failure: {current['run_id']}") from exc
+    return done
+
+
+def collection_manifest(path: Path, freeze_path: Path, output: Path) -> Path:
+    """Completed pt-003 bundles with manifest checksums, after every bundle verifies."""
+    capture = load_capture(path)
+    freeze = load_freeze(capture, freeze_path)
+    target = capture["root"] / output
+    if target.exists():
+        raise FileExistsError(target)
+    runs = []
+    for layer in freeze["capture_plan"]["layers"]:
+        for receiver in capture["design"]["receivers"]:
+            cid = receiver["receiver_condition_id"]
+            state = resolve_attempt(
+                capture["root"] / "artifacts/runs", base_run_id(capture, layer, cid)
+            )
+            if state["completed"] is None:
+                raise ValueError(f"incomplete capture: layer {layer} {cid}")
+            bundle = capture["root"] / "artifacts/runs" / state["completed"]
+            verify_manifest(bundle)
+            runs.append(
+                {
+                    "layer": layer,
+                    "condition_id": cid,
+                    "run_id": state["completed"],
+                    "retained_failures": state["failures"],
+                    "manifest_sha256": sha256_file(bundle / "manifest.json"),
+                }
+            )
+    manifest = {
+        "schema_version": 1,
+        "kind": "pointer_patching_collection",
+        **capture_identity(capture, freeze["git_commit"]),
+        "runtime_freeze": freeze["path"],
+        "runtime_freeze_sha256": freeze["sha256"],
+        "created_at": datetime.now(UTC).isoformat(),
+        "runs": runs,
+    }
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(canonical_json_bytes(manifest))
+    return target
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["gpu-preflight"])
-    parser.add_argument("config", type=Path)
-    parser.add_argument("--gpu-lock", type=Path, required=True)
+    commands = parser.add_subparsers(dest="command", required=True)
+    tok = commands.add_parser("tokenizer-preflight")
+    tok.add_argument("config", type=Path)
+    gpu = commands.add_parser("gpu-preflight")
+    gpu.add_argument("config", type=Path)
+    gpu.add_argument("--gpu-lock", type=Path, required=True)
+    frz = commands.add_parser("freeze")
+    frz.add_argument("config", type=Path)
+    frz.add_argument("--tokenizer-report", type=Path, required=True)
+    frz.add_argument("--gpu-report", type=Path, required=True)
+    frz.add_argument("--environment-lock", type=Path, required=True)
+    cap = commands.add_parser("capture")
+    cap.add_argument("config", type=Path)
+    cap.add_argument("--runtime-freeze", type=Path, required=True)
+    cap.add_argument("--gpu-lock", type=Path, required=True)
+    cap.add_argument(RETRY_FLAG, action="store_true")
+    col = commands.add_parser("collection")
+    col.add_argument("config", type=Path)
+    col.add_argument("--runtime-freeze", type=Path, required=True)
+    col.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(gpu_preflight(args.config, args.gpu_lock)["status"]))
+    if args.command == "tokenizer-preflight":
+        print(tokenizer_preflight(args.config)["status"])
+    elif args.command == "gpu-preflight":
+        print(gpu_preflight(args.config, args.gpu_lock)["status"])
+    elif args.command == "freeze":
+        print(
+            runtime_freeze(
+                args.config, args.tokenizer_report, args.gpu_report, args.environment_lock
+            )
+        )
+    elif args.command == "capture":
+        done = capture_command(
+            args.config, args.runtime_freeze, args.gpu_lock, retry=args.retry_technical_failures
+        )
+        print(f"completed bundles: {len(done)}")
+    else:
+        print(collection_manifest(args.config, args.runtime_freeze, args.output))
 
 
 if __name__ == "__main__":

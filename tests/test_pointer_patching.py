@@ -163,5 +163,53 @@ class ScoringTest(unittest.TestCase):
         )
 
 
+class AttemptAndPlanTest(unittest.TestCase):
+    def write(self, runs, run_id, status):
+        (runs / run_id).mkdir(parents=True)
+        (runs / run_id / "run.json").write_text(json.dumps({"status": status}))
+
+    def test_resolve_attempt_allows_one_retry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runs = Path(directory)
+            base = "argrec672-v1-pt-003-l24-c001"
+            self.assertEqual(pp.resolve_attempt(runs, base)["next"], base)
+            self.write(runs, base, "technical_failure")
+            state = pp.resolve_attempt(runs, base)
+            self.assertEqual((state["next"], state["failures"]), (base + "-a2", [base]))
+            self.write(runs, base + "-a2", "completed")
+            self.assertEqual(pp.resolve_attempt(runs, base)["completed"], base + "-a2")
+        with tempfile.TemporaryDirectory() as directory:
+            runs = Path(directory)
+            self.write(runs, "x", "technical_failure")
+            self.write(runs, "x-a2", "technical_failure")
+            state = pp.resolve_attempt(runs, "x")
+            self.assertIsNone(state["next"])
+            self.assertIsNone(state["completed"])
+
+    def test_capture_plan_requires_frozen_receivers_and_primary_layer_first(self):
+        receivers = [{"receiver_condition_id": f"r{i}"} for i in range(4)]
+        capture = {
+            "settings": {
+                "capture": {"receiver_count": 4, "layers": [24, 20, 28]},
+                "direction": {"primary_layer": 24},
+            },
+            "design": {"receivers": receivers},
+        }
+        self.assertEqual(
+            pp.capture_plan(capture),
+            {"layers": [24, 20, 28], "receiver_condition_ids": ["r0", "r1", "r2", "r3"]},
+        )
+        capture["settings"]["capture"]["layers"] = [20, 24]
+        with self.assertRaises(ValueError):
+            pp.capture_plan(capture)
+        capture["settings"]["capture"] = {"receiver_count": 5, "layers": [24]}
+        with self.assertRaises(ValueError):
+            pp.capture_plan(capture)
+
+    def test_failure_bundle_has_no_results(self):
+        files = pp.bundle_files({}, {"receiver_condition_id": "r"}, 24, {"status": "failed"})
+        self.assertEqual(set(files), {"run.json", "receiver.json"})
+
+
 if __name__ == "__main__":
     unittest.main()
