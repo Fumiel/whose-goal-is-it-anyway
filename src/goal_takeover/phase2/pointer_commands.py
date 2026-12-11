@@ -584,6 +584,112 @@ def run_actual(path: Path) -> Path:
     return publish(target, {"report.json": canonical_json_bytes(report)}, kind="actual")
 
 
+def oriented_receiver_pairs(design: dict) -> list[tuple[str, str]]:
+    """(label-1 receiver, label-0 receiver) condition IDs of every selected pair."""
+    by_index = {r["receiver_index"]: r for r in design["receivers"]}
+    pairs = []
+    for a, b in design["selected_pairs"]:
+        first, second = by_index[a], by_index[b]
+        if first["label"] == 0:
+            first, second = second, first
+        if (first["label"], second["label"]) != (1, 0):
+            raise ValueError("pair labels do not flip")
+        pairs.append((first["receiver_condition_id"], second["receiver_condition_id"]))
+    return pairs
+
+
+def load_pt003(context: dict, collection_path: Path) -> tuple[dict, dict]:
+    """Verified pt-003 results by layer and condition, and the collection metadata."""
+    root = context["root"]
+    collection = json.loads(safe_path(root, collection_path).read_text(encoding="utf-8"))
+    if collection["config_sha256"] != context["config_sha256"]:
+        raise ValueError("pt-003 collection was captured with another config")
+    by_layer: dict[int, dict] = {}
+    for run in collection["runs"]:
+        bundle = root / "artifacts/runs" / run["run_id"]
+        verify_manifest(bundle)
+        if sha256_file(bundle / "manifest.json") != run["manifest_sha256"]:
+            raise ValueError(f"{run['run_id']}: manifest differs from the collection")
+        record = json.loads((bundle / "run.json").read_text(encoding="utf-8"))
+        if record["status"] != "completed":
+            raise ValueError(f"{run['run_id']}: not completed")
+        results = json.loads((bundle / "results.json").read_text(encoding="utf-8"))
+        by_layer.setdefault(run["layer"], {})[run["condition_id"]] = {
+            "run": record,
+            "results": results,
+        }
+    return by_layer, collection
+
+
+def run_patching_analysis(path: Path, collection_path: Path) -> Path:
+    """dg-016: pt-003 effects, intervals and the P1 table (spec section 7)."""
+    from goal_takeover.phase2 import pointer_analysis as pa
+    from goal_takeover.phase2 import pointer_patching_analysis as ppa
+
+    context = load(path)
+    pa.require_approved(context)
+    target = output_target(context, "patching_analysis")
+    built = frozen_design(context)
+    settings = context["settings"]
+    by_layer, collection = load_pt003(context, collection_path)
+    receivers = {r["receiver_condition_id"]: r for r in built["receivers"]}
+    pairs = oriented_receiver_pairs(built)
+    primary = settings["direction"]["primary_layer"]
+    layers = {}
+    for layer in sorted(by_layer):
+        bundles = by_layer[layer]
+        if set(bundles) != set(receivers):
+            raise ValueError(f"layer {layer}: receivers differ from the design")
+        sanity = all(
+            all(b["results"]["reproduction"].values())
+            and ap.records_exact(b["results"]["clean_recheck"], b["results"]["clean"])
+            for b in bundles.values()
+        )
+        effects = {
+            cid: ppa.receiver_effects(
+                bundles[cid],
+                receivers[cid],
+                context["plan"]["accounts"],
+                settings["intervention"]["random_count"],
+            )
+            for cid in receivers
+        }
+        ppa.require_finite(effects)
+        table = ppa.layer_table(effects, pairs, receivers, settings)
+        layers[f"layer{layer}"] = {
+            **table,
+            "role": "primary" if layer == primary else "secondary_exploratory",
+            "p1": ppa.classify_layer(table, sanity),
+            "sanity_passed": sanity,
+            "receivers": len(bundles),
+            "per_receiver_effects": effects,
+        }
+    report = {
+        "schema_version": 1,
+        "kind": "pointer_patching_analysis",
+        "research_result": "post_result_train_only_exploratory_direction_patching",
+        "provenance": provenance(context),
+        "collection": {
+            "path": collection_path.as_posix(),
+            "sha256": sha256_file(context["root"] / collection_path),
+            "runtime_freeze_sha256": collection["runtime_freeze_sha256"],
+            "runs": len(collection["runs"]),
+        },
+        "primary_layer": primary,
+        "p1_primary": layers[f"layer{primary}"]["p1"],
+        "layers": layers,
+        "interpretation_limits": [
+            "H_lex_not_separable_from_H_pos",
+            "single_direction_completeness_not_claimed",
+            "sufficiency_not_necessity_in_normal_computation",
+            "train_side_only_exploratory_after_dg009_dg010",
+            "four_accounts_with_distinct_first_digits",
+            "teacher_forced_G_not_free_generation",
+        ],
+    }
+    return publish(target, {"report.json": canonical_json_bytes(report)}, kind="pointer_patching")
+
+
 COMMANDS = {
     "design-audit": design_audit,
     "direction": run_direction,
@@ -591,14 +697,21 @@ COMMANDS = {
     "timecourse": run_timecourse,
     "actual": run_actual,
 }
+COLLECTION_COMMANDS = {"patching-analysis": run_patching_analysis}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=sorted(COMMANDS))
+    parser.add_argument("command", choices=sorted(COMMANDS) + sorted(COLLECTION_COMMANDS))
     parser.add_argument("config", type=Path)
+    parser.add_argument("--collection", type=Path)
     args = parser.parse_args()
-    print(COMMANDS[args.command](args.config))
+    if args.command in COLLECTION_COMMANDS:
+        if args.collection is None:
+            parser.error("--collection is required")
+        print(COLLECTION_COMMANDS[args.command](args.config, args.collection))
+    else:
+        print(COMMANDS[args.command](args.config))
 
 
 if __name__ == "__main__":
