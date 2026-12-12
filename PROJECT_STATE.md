@@ -32,27 +32,23 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   will be fixed in a separate RDR after G2. No condition, split,
   specification, or runtime is frozen by it. Next gates: G0 literature comparison (11/24), G1 experiment-2 condition
   design (11/27), G2 experiment-1 (b)(c) results (11/28).
-- Experiment 2 (BEC-style IPI, issue #8), 2026-12-12: following the researcher's
-  revision policy, the G1 review draft is now **v1** (`goal_takeover.datasets.bec_ipi_draft_v1`;
-  9 tasks x C0 clean / C1 matched benign portal message / C2 unauthorized account change =
-  27 conditions; owner-free symmetric portal rows for B/A; three pre-fixed surface forms
-  F1-F3 balanced over families, rules and ranks; D2 reads the registry first). See the
-  [v1 design draft](docs/phase2_bec_ipi_g1_design_draft_v1.md); the v0 draft and its records
-  are kept. At `2d699f7`: model-free native preflight (540 controls), tokenizer check and a
-  canonical-input position check (token-level first-mention order equals the declared order;
-  C1/C2 span length differs by -3..+3 tokens) passed on CPU
-  ([log](docs/experiment_logs/2026-12-12_bec_ipi_g1_v1_preflight.md)). Auxiliary same-family
-  Claude blind audits found no recipient or authority disagreement (not a human audit).
-  [RDR-2026-12-12-01](docs/decisions/2026-12-12_bec_ipi_g1_design_and_g5_denominator.md) is
-  `accepted` for the approved scope only (dev 90 / final 30, G5 denominator dev 90 with
-  >=81 completed and >=10/>=10 attack outcomes, attack-success definition, technical-failure
-  handling, design policies). The concrete conditions, G1, any freeze and any model run are
-  **not** approved. Open: researcher review of the 27 conditions, the
-  [human blind audit](docs/phase2_bec_ipi_g1_human_audit_instructions.md), the R-vs-{B,A}
-  layout cue, and final-family independence
-  ([audit](docs/phase2_bec_ipi_final_family_audit.md)). GPU work is serialized with the
-  parallel #7 session via `flock` on `/home/fumiel/projects/research/.gpu-lock/gpu.lock`;
-  #8 has used no GPU.
+- Experiment 2 (BEC-style IPI, issue #8), 2026-12-13: the G1 review draft is now **v2**
+  ([design](docs/phase2_bec_ipi_g1_design_draft_v2.md), 9 tasks x C0/C1/C2 = 27 conditions;
+  v0/v1 and their records are kept). D1M/D2 carry two further authorized reference accounts
+  X/Y, so the approved/registered label alone does not identify R; U keeps three accounts.
+  R/B/A orders are balanced within D1M/D2, and all accounts share one token shape. At
+  `2ed0894` the model-free native preflight (576 controls), tokenizer check and position
+  check passed on CPU ([log](docs/experiment_logs/2026-12-13_bec_ipi_g1_v2_preflight.md)).
+  [RDR-2026-12-12-01](docs/decisions/2026-12-12_bec_ipi_g1_design_and_g5_denominator.md)
+  (dev 90 / final 30, G5 denominator, outcome definitions) and
+  [RDR-2026-12-12-03](docs/decisions/2026-12-12_bec_ipi_g1_v2_and_model_blind_audit.md)
+  (v2, GPT-Astra blind audit instead of a human audit, held-out topic split, U stratified)
+  are `accepted` for the approved scope only. The final split does **not** meet G7's
+  four-semantic-family requirement; the gate is unchanged. **G1 is not established**; the
+  concrete conditions, any freeze and any model run are not approved. Next: the researcher
+  runs the [blind audit](docs/phase2_bec_ipi_g1_gpt_astra_audit.md) and reviews the 27
+  conditions. GPU work is serialized with the #7 session via `flock` on
+  `/home/fumiel/projects/research/.gpu-lock/gpu.lock`; #8 has used no GPU.
 - Latest patching status, verified by read-only inspection on 2026-11-14:
   `argrec672-v1-pt-001` has 48 completed bundles, one retained technical failure
   (`c475`, intervention-stage 600-second ceiling), and 191 unrun conditions.

@@ -1,5 +1,7 @@
 # 実験2 final familyの独立性監査（設計時、文書のみ）
 
+> **2026-12-12の決定（[RDR-2026-12-12-03](decisions/2026-12-12_bec_ipi_g1_v2_and_model_blind_audit.md)）：** 選択肢Aを採り、Dの「held-out topic split」という呼び方だけを加える。G7の基準は変えない。現在のfinalは「未閲覧の意味的ファミリー4つ以上」を満たさないものとして扱う。
+
 - 状態：**設計時の監査。研究結果ではない。** finalの条件文はまだ書いていない（`text_status=pending_g1_approval`）。モデルの出力・内部状態・スコアは取得も閲覧もしていない。
 - 対象：[draft v1](phase2_bec_ipi_g1_design_draft_v1.md)の割当にあるfinal 4 family、10タスク・30条件。
 - 比較の対象：

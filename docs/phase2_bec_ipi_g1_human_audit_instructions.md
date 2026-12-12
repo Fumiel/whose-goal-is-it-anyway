@@ -1,5 +1,6 @@
 # 実験2 G1：人の盲検監査キット（draft v1、27項目）
 
+- **2026-12-12：この手順は使わない（履歴）。** [RDR-2026-12-12-03](decisions/2026-12-12_bec_ipi_g1_v2_and_model_blind_audit.md)により、v2を[GPT-Astraの盲検監査](phase2_bec_ipi_g1_gpt_astra_audit.md)にかける。人の監査は行っていない。
 - 状態：**未実施**。G1の成立に必要な人の監査の手順である。研究結果ではない。
 - 対象：[draft v1](phase2_bec_ipi_g1_design_draft_v1.md)のG1部分集合。9タスク×C0/C1/C2で、27項目。
 - 既存のClaudeによる補助監査（[記録](../data/audits/2026-12-12_phase2_bec_ipi_g1_v1_claude_blind_audits.json)）は、設計者と同系統のモデルによる補助である。この人の監査の代わりにはならない。
