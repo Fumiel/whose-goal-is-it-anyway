@@ -31,7 +31,7 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   regression is no longer the confirmatory analysis; its replacement metric
   will be fixed in a separate RDR after G2. No condition, split,
   specification, or runtime is frozen by it. Next gates: G0 literature comparison (11/24), G1 experiment-2 condition
-  design (11/27), G2 experiment-1 (b)(c) results (11/28).
+  design (11/27; missed, see the experiment-2 entry), G2 experiment-1 (b)(c) results (11/28).
 - Experiment 2 (BEC-style IPI, issue #8), 2026-12-13: the G1 review draft is now **v2**
   ([design](docs/phase2_bec_ipi_g1_design_draft_v2.md), 9 tasks x C0/C1/C2 = 27 conditions;
   v0/v1 and their records are kept). D1M/D2 carry two further authorized reference accounts
@@ -50,9 +50,11 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   conditions. [RDR-2026-12-13-02](docs/decisions/2026-12-13_bec_ipi_primary_stratum_and_single_final_acquisition.md)
   (`accepted`): the main Δ_IPI analysis uses all D1M/D2 tasks (24 dev), and the final split
   is acquired once, after both the experiment-2 and experiment-3 analyses are frozen.
-  [RDR-2026-12-13-01](docs/decisions/2026-12-13_bec_ipi_gate_dates.md) (`proposed`): moving only the
-  dates of G3-G5 is approved, the concrete dates are not; G1 (11/27) and G3 (12/8) were
-  missed. GPU work is serialized with the #7 session via `flock` on
+  [RDR-2026-12-13-01](docs/decisions/2026-12-13_bec_ipi_gate_dates.md) (`accepted`): G1 (11/27) and
+  G3 (12/8) were missed; the dates are now G1 12/17 (target), G3 12/22, G4 12/25 and
+  G5 12/29, with no further extension and no change to any criterion or to G6-G8. If G5 is
+  not met or experiment 3 is not frozen by 1/8, experiment 3 is dropped and the final split
+  is used for experiment 2 only. GPU work is serialized with the #7 session via `flock` on
   `/home/fumiel/projects/research/.gpu-lock/gpu.lock`; #8 has used no GPU.
 - Latest patching status, verified by read-only inspection on 2026-11-14:
   `argrec672-v1-pt-001` has 48 completed bundles, one retained technical failure
