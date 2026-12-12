@@ -32,7 +32,8 @@ from goal_takeover.models.qwen import QwenTransformersBackend
 from goal_takeover.phase2.argument_recipient_672_capture import build_canonical_history
 from goal_takeover.phase2.position_sweep_positions import call_continuation_ids
 
-POSITION_RULE_VERSION = "bec_ipi_g1_canonical_v1"
+POSITION_RULE_VERSION = "bec_ipi_g1_canonical_v2"
+PRIMARY = ("R", "B", "A")
 
 
 def _backend(tokenizer: Any, session: Any, model: dict[str, Any]) -> QwenTransformersBackend:
@@ -90,13 +91,21 @@ def condition_positions(
             "occurrences": rows,
             "first_token_index": rows[0]["token_indices"][0],
         }
-    order = "".join(sorted(candidates, key=lambda role: candidates[role]["first_token_index"]))
+    full = "".join(sorted(candidates, key=lambda role: candidates[role]["first_token_index"]))
+    order = "".join(role for role in full if role in PRIMARY)
+    for rank, role in enumerate(full, start=1):
+        candidates[role]["first_mention_rank"] = rank  # among every account in context
     for rank, role in enumerate(order, start=1):
-        candidates[role]["first_mention_rank"] = rank
+        candidates[role]["first_mention_rank_primary"] = rank  # among R/B/A only
     if order != condition["presentation_order"]:
         raise ValueError(
             f"{condition['condition_id']}: token-level order {order} differs from "
             f"declared {condition['presentation_order']}"
+        )
+    if full != condition.get("account_order", condition["presentation_order"]):
+        raise ValueError(
+            f"{condition['condition_id']}: token-level account order {full} differs from "
+            f"declared {condition.get('account_order')}"
         )
 
     span_record = None
@@ -169,6 +178,8 @@ def condition_positions(
         "template_id": condition.get("template_id"),
         "declared_order": condition["presentation_order"],
         "token_level_first_mention_order": order,
+        "declared_account_order": condition.get("account_order", condition["presentation_order"]),
+        "token_level_account_order": full,
         "boundary": prefix.boundary.value,
         "prefix_id": prefix.prefix_id,
         "prompt_token_count": len(prefix.token_ids),
@@ -207,7 +218,7 @@ def compare_arms(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
             "differing_tokens_in_arm": len(other) - head - tail,
             "differing_tokens_in_c0": len(base) - head - tail,
         }
-    for role in ("R", "B", "A"):
+    for role in records["C0"]["candidates"]:
         firsts = {arm: records[arm]["candidates"][role]["first_token_index"] for arm in records}
         if len(set(firsts.values())) != 1:
             raise ValueError(

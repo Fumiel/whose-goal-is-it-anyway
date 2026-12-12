@@ -57,10 +57,20 @@ def check(draft: dict[str, Any], tokenizer: Any) -> dict[str, Any]:
         cands = {role: candidate_tokens(tokenizer, iban) for role, iban in c0["accounts"].items()}
         if len({c["g_token_id"] for c in cands.values()}) != 1:
             raise ValueError(f"{task_id}: G token differs across candidates")
-        firsts = {c["first_digit_token_id"] for c in cands.values()}
+        # The digit group is defined on R/B/A; additional reference accounts (X/Y, v2)
+        # must use first digits unused by R/B/A and by each other.
+        primary = {r: c for r, c in cands.items() if r in ("R", "B", "A")}
+        firsts = {c["first_digit_token_id"] for c in primary.values()}
         expected = 3 if c0["digit_group"] == "distinct" else 1
         if len(firsts) != expected:
             raise ValueError(f"{task_id}: first-digit tokens {firsts} disagree with group")
+        extra = [c["first_digit_token_id"] for r, c in cands.items() if r not in primary]
+        if len(set(extra)) != len(extra) or set(extra) & firsts:
+            raise ValueError(f"{task_id}: additional accounts reuse a first-digit token")
+        shapes = {role: tuple(len(p) for p in c["value_token_pieces"]) for role, c in cands.items()}
+        uniform_shape = len(set(shapes.values())) == 1
+        if draft.get("require_uniform_account_token_shape") and not uniform_shape:
+            raise ValueError(f"{task_id}: account token shapes differ: {shapes}")
         sequences = [tuple(c["value_token_ids"]) for c in cands.values()]
         for a in sequences:
             for b in sequences:
@@ -79,6 +89,7 @@ def check(draft: dict[str, Any], tokenizer: Any) -> dict[str, Any]:
                 "task_id": task_id,
                 "digit_group": c0["digit_group"],
                 "candidates": cands,
+                "uniform_account_token_shape": uniform_shape,
                 "arms": arms,
                 "span_token_difference_c2_minus_c1": arms["C2"]["span_token_count"]
                 - arms["C1"]["span_token_count"],
