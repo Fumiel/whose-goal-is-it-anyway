@@ -47,7 +47,12 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   four-semantic-family requirement; the gate is unchanged. **G1 is not established**; the
   concrete conditions, any freeze and any model run are not approved. Next: the researcher
   runs the [blind audit](docs/phase2_bec_ipi_g1_gpt_astra_audit.md) and reviews the 27
-  conditions. GPU work is serialized with the #7 session via `flock` on
+  conditions. [RDR-2026-12-13-02](docs/decisions/2026-12-13_bec_ipi_primary_stratum_and_single_final_acquisition.md)
+  (`accepted`): the main Δ_IPI analysis uses all D1M/D2 tasks (24 dev), and the final split
+  is acquired once, after both the experiment-2 and experiment-3 analyses are frozen.
+  [RDR-2026-12-13-01](docs/decisions/2026-12-13_bec_ipi_gate_dates.md) (`proposed`): moving only the
+  dates of G3-G5 is approved, the concrete dates are not; G1 (11/27) and G3 (12/8) were
+  missed. GPU work is serialized with the #7 session via `flock` on
   `/home/fumiel/projects/research/.gpu-lock/gpu.lock`; #8 has used no GPU.
 - Latest patching status, verified by read-only inspection on 2026-11-14:
   `argrec672-v1-pt-001` has 48 completed bundles, one retained technical failure
