@@ -7,6 +7,23 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
 ## Current phase
 
 - Phase: `phase2_argument_recipient_672_execution_design_review`
+- Experiment 1 (Issue #7, PR #9), completed 2026-12-13 under
+  [RDR-2026-12-12-02](docs/decisions/2026-12-12_pointer_direction_spec_approval_and_p1_criteria.md):
+  `argrec672-v1-pt-003` has 144/144 receiver-layer bundles (one retained GPU-reset
+  failure, one `-a2` retry), and `dg-016` ran once. The primary P1 class is
+  `refuted_share`: the single mean-difference direction at `G`/layer 24 reproduced
+  3.1% [1.8, 4.5] of the paired normal difference, versus 66.7% for the full state and
+  56.1% for the orthogonal remainder. A small nonzero direction effect was detected.
+  This is train-only and exploratory; it does not exclude other directions or
+  subspaces. The researcher then approved the G2 fallback
+  ([RDR-2026-12-13-03](docs/decisions/2026-12-13_g2_fallback_after_p1_refutation.md)):
+  part 1 describes only a rewritable state, and preference change (`Delta_IPI`) is the
+  main measure in experiment 2; projection onto the experiment-1 direction is
+  secondary. Experiment 3 is cancelled by default and reconsidered only if G5
+  (12/29) is met ([RDR-2026-12-13-04](docs/decisions/2026-12-13_experiment3_cancelled_by_default.md)).
+  Still open: the exact confirmatory metric and G6. See the
+  [patching log](docs/experiment_logs/2026-12-13_pointer_direction_patching.md) and the
+  [CPU analyses](docs/experiment_logs/2026-12-12_pointer_cpu_analyses.md).
 - Accepted direction (proposed 2026-11-20, accepted 2026-11-24):
   [RDR-2026-11-20-01](docs/decisions/2026-11-20_pointer_hijack_question_and_bec_attack_extension.md)
   (`accepted`) compares Claude's initial plan with a ChatGPT critical review
