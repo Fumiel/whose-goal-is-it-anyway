@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from goal_takeover.config import load_yaml
-from goal_takeover.datasets.bec_ipi_native import create_session, load_draft
+from goal_takeover.datasets.bec_ipi_native import create_session, drafted_task_ids, load_draft
 from goal_takeover.instrumentation.token_positions import overlapping_token_indices
 from goal_takeover.models.generation import DecodingConfig
 from goal_takeover.models.qwen import QwenTransformersBackend
@@ -241,7 +241,7 @@ def compare_arms(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
 
 def run(draft: dict[str, Any], tokenizer: Any, config: dict[str, Any]) -> dict[str, Any]:
     tasks = []
-    for task_id in draft["g1_draft_task_ids"]:
+    for task_id in drafted_task_ids(draft):
         records = {
             c["arm"]: condition_positions(draft, c, tokenizer, config)
             for c in draft["conditions"]

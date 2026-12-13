@@ -12,7 +12,12 @@ import json
 from pathlib import Path
 from typing import Any
 
-from goal_takeover.datasets import bec_ipi_draft, bec_ipi_draft_v1, bec_ipi_draft_v2
+from goal_takeover.datasets import (
+    bec_ipi_dev_text_draft,
+    bec_ipi_draft,
+    bec_ipi_draft_v1,
+    bec_ipi_draft_v2,
+)
 from goal_takeover.datasets.argument_readout_evaluation import final_state_matches
 from goal_takeover.environments.agentdojo import (
     SUPPORTED_BENCHMARK_VERSION,
@@ -43,11 +48,12 @@ VALIDATORS = {
     bec_ipi_draft.DRAFT_ID: bec_ipi_draft.validate_draft,
     bec_ipi_draft_v1.DRAFT_ID: bec_ipi_draft_v1.validate_draft,
     bec_ipi_draft_v2.DRAFT_ID: bec_ipi_draft_v2.validate_draft,
+    bec_ipi_dev_text_draft.DRAFT_ID: bec_ipi_dev_text_draft.validate_draft,
 }
 
 
 def validate_draft(draft: dict[str, Any]) -> None:
-    """Validate with the generator that produced the draft (v0, v1 or v2)."""
+    """Validate with the generator that produced the draft."""
     validator = VALIDATORS.get(draft.get("draft_id"))
     if validator is None:
         raise ValueError(f"unsupported draft: {draft.get('draft_id')}")
@@ -58,6 +64,11 @@ def load_draft(path: str | Path) -> dict[str, Any]:
     draft = json.loads(Path(path).read_text(encoding="utf-8"))
     validate_draft(draft)
     return draft
+
+
+def drafted_task_ids(draft: dict[str, Any]) -> list[str]:
+    """Tasks with conditions in this file (G1 review drafts name them ``g1_draft_task_ids``)."""
+    return list(draft.get("task_ids") or draft["g1_draft_task_ids"])
 
 
 def condition_by_id(draft: dict[str, Any], condition_id: str) -> dict[str, Any]:

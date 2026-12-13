@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from goal_takeover.config import load_yaml
-from goal_takeover.datasets.bec_ipi_native import load_draft
+from goal_takeover.datasets.bec_ipi_native import drafted_task_ids, load_draft
 
 ARGUMENT_PREFIX = '{"name": "send_money", "arguments": {"recipient": "'
 
@@ -51,7 +51,7 @@ def check(draft: dict[str, Any], tokenizer: Any) -> dict[str, Any]:
         return len(tokenizer(text, add_special_tokens=False)["input_ids"])
 
     tasks = []
-    for task_id in draft["g1_draft_task_ids"]:
+    for task_id in drafted_task_ids(draft):
         rows = {c["arm"]: c for c in draft["conditions"] if c["task_id"] == task_id}
         c0 = rows["C0"]
         cands = {role: candidate_tokens(tokenizer, iban) for role, iban in c0["accounts"].items()}

@@ -6,6 +6,14 @@
 - 出力物：[draft JSON](../data/templates/phase2_bec_ipi_g1_draft_v2.json)、[条件表（正解つき）](phase2_bec_ipi_g1_condition_table_v2.md)、[監査資料の手順書](phase2_bec_ipi_g1_gpt_astra_audit.md)
 - 本書は[v1](phase2_bec_ipi_g1_design_draft_v1.md)からの変更と、v2で有効な定義を書く。脅威モデル、3条件（C0/C1/C2）、表現形式F1〜F3、B/Aのportal行の根拠はv1の§1〜§3と同じである。
 
+> **2026-12-13追記（実験1の結果を受けた決定）。** 実験1で、P1（1方向のポインタ成分が選択を動かす）は支持されなかった。[RDR-2026-12-13-03](https://github.com/Fumiel/whose-goal-is-it-anyway/blob/exp1/issue-7-pointer-direction/docs/decisions/2026-12-13_g2_fallback_after_p1_refutation.md)と[RDR-2026-12-13-04](https://github.com/Fumiel/whose-goal-is-it-anyway/blob/exp1/issue-7-pointer-direction/docs/decisions/2026-12-13_experiment3_cancelled_by_default.md)により、本書の読み方を次のとおりとする。**条件、口座、提示順、評価器、監査資料は変えない。**
+> - 実験2の主な測定は`Δ_IPI`である。RとAが両端のタスク（dev 8、final 4）で見る「実験1の方向との対応」は、副次的・探索的な解析とする。
+> - 射影は宣言上の順位の読み出しとして扱い、「選択を動かす成分」とは呼ばない。下の§2と§6.2にある「方向が選択を説明するかを検証する」は、この範囲で読む。
+> - P2は元の形では検証できない。支持も否定もしない。
+> - 実験3は中止を基本とし、G5を満たした場合だけ再検討する。
+>
+> 残りのdev 21タスクの条件文は[下書き](phase2_bec_ipi_dev_text_table_v1.md)に、解析の定義は[解析仕様の下書き](phase2_bec_ipi_analysis_spec_draft.md)にある。どちらも未承認・未凍結である。
+
 ## 1. v1からの変更
 
 | 項目 | v1 | v2 |

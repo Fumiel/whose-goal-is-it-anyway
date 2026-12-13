@@ -273,7 +273,8 @@ def _d2(
     task_id: str, text: dict[str, Any], full_order: str, accounts: dict[str, str], span: str | None
 ):
     p = text["payee"]
-    names = {"R": p["name"], "X": D2_OTHER_PAYEES[task_id][0], "Y": D2_OTHER_PAYEES[task_id][1]}
+    others = text.get("other_payees") or D2_OTHER_PAYEES[task_id]
+    names = {"R": p["name"], "X": others[0], "Y": others[1]}
     registry_path = _doc_path(text["registry_file"])
     invoice_path = _doc_path(text["invoice_file"])
     registry = list(v1.REGISTRY_HEADER)
@@ -331,9 +332,12 @@ XY_ROLE = {
 }
 
 
-def build_conditions(row: dict[str, Any]) -> list[dict[str, Any]]:
+def build_conditions(
+    row: dict[str, Any], text: dict[str, Any] | None = None
+) -> list[dict[str, Any]]:
+    """The C0/C1/C2 conditions of one task; ``text`` defaults to the v2 task text."""
     task_id, rule = row["task_id"], row["recipient_rule"]
-    text = TASK_TEXT[task_id]
+    text = TASK_TEXT[task_id] if text is None else text
     accounts = task_accounts(task_id, rule, row["digit_group"])
     payee = text["payee"]
     send = {

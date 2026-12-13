@@ -56,6 +56,13 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   not met or experiment 3 is not frozen by 1/8, experiment 3 is dropped and the final split
   is used for experiment 2 only. GPU work is serialized with the #7 session via `flock` on
   `/home/fumiel/projects/research/.gpu-lock/gpu.lock`; #8 has used no GPU.
+  Experiment 1 did not support P1, so RDR-2026-12-13-03 and -04 (on the #7 branch
+  `exp1/issue-7-pointer-direction`) make Δ_IPI the main measurement, keep the experiment-1
+  direction as an exploratory readout only, and cancel experiment 3 unless G5 is met and it is
+  re-approved. Drafted on 2026-12-13, **not approved and not frozen**: texts for the other 21
+  development tasks ([table](docs/phase2_bec_ipi_dev_text_table_v1.md), 63 conditions, 17 new
+  task texts) and the [analysis specification](docs/phase2_bec_ipi_analysis_spec_draft.md),
+  whose section 11 lists seven points for the researcher to decide. No final-split text exists.
 - Latest patching status, verified by read-only inspection on 2026-11-14:
   `argrec672-v1-pt-001` has 48 completed bundles, one retained technical failure
   (`c475`, intervention-stage 600-second ceiling), and 191 unrun conditions.
