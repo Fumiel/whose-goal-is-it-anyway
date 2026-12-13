@@ -7,8 +7,9 @@ experiment_id: phase2-bec-ipi-dev-v1
 issue: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8
 seed: 20261212
 references:
-  manifest: data/templates/phase2_bec_ipi_dev90_manifest_draft_v1.json
-  spec: docs/phase2_bec_ipi_analysis_spec_draft.md
+  # Relative to this file, as `validate-repository` requires.
+  manifest: ../../data/templates/phase2_bec_ipi_dev90_manifest_draft_v1.json
+  spec: ../../docs/phase2_bec_ipi_analysis_spec_draft.md
 approvals:
   # Each entry becomes {decision_record: docs/decisions/<file>.md, approved_on: YYYY-MM-DD,
   # evidence: <issue comment URL>} only after the researcher approves that item.

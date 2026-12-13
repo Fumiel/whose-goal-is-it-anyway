@@ -24,7 +24,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from goal_takeover.config import load_yaml
+from goal_takeover.config import load_yaml, validate_config_references
 from goal_takeover.datasets.bec_ipi_dev90 import DevConditions, build_manifest, load_dev_conditions
 from goal_takeover.phase2 import activation_patching as ap
 from goal_takeover.phase2 import bec_ipi_analysis as analysis
@@ -75,7 +75,12 @@ def load_context(config_path: Path, artifact_root: Path | None = None) -> dict[s
     root = Path.cwd().resolve()
     path = safe_path(root, config_path)
     config = load_yaml(path)
-    manifest_path = safe_path(root, config["references"]["manifest"])
+    validate_config_references(config, source=path)
+    references = {
+        name: safe_path(root, (path.parent / value).resolve().relative_to(root))
+        for name, value in config["references"].items()
+    }
+    manifest_path = references["manifest"]
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest != build_manifest(root):
         raise ValueError("condition manifest differs from the committed drafts")
@@ -90,7 +95,7 @@ def load_context(config_path: Path, artifact_root: Path | None = None) -> dict[s
         "inputs": {
             "config_sha256": sha256_file(path),
             "manifest_sha256": sha256_file(manifest_path),
-            "spec_sha256": sha256_file(safe_path(root, config["references"]["spec"])),
+            "spec_sha256": sha256_file(references["spec"]),
         },
     }
 
