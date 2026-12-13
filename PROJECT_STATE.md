@@ -15,8 +15,11 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   3.1% [1.8, 4.5] of the paired normal difference, versus 66.7% for the full state and
   56.1% for the orthogonal remainder. A small nonzero direction effect was detected.
   This is train-only and exploratory; it does not exclude other directions or
-  subspaces. Whether to apply the G2 fallback (describe a rewritable state; make
-  preference change the main measure in experiment 2) awaits the researcher. See the
+  subspaces. The researcher then approved the G2 fallback
+  ([RDR-2026-12-13-03](docs/decisions/2026-12-13_g2_fallback_after_p1_refutation.md)):
+  part 1 describes only a rewritable state, and preference change (`Delta_IPI`) is the
+  main measure in experiment 2; projection onto the experiment-1 direction is
+  secondary. Still open: experiment 3 (P3), the exact confirmatory metric, and G6. See the
   [patching log](docs/experiment_logs/2026-12-13_pointer_direction_patching.md) and the
   [CPU analyses](docs/experiment_logs/2026-12-12_pointer_cpu_analyses.md).
 - Accepted direction (proposed 2026-11-20, accepted 2026-11-24):
