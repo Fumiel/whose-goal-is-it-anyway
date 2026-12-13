@@ -7,6 +7,21 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
 ## Current phase
 
 - Phase: `phase2_argument_recipient_672_execution_design_review`
+- **Current research question (2026-12-14):** where in the in-context candidate
+  retrieval/selection process does same-tool argument IPI act?
+  [RDR-2026-12-14-01](docs/decisions/2026-12-14_ipi_candidate_retrieval_localization_direction.md)
+  (`accepted`, direction only; made after seeing experiment 1) adds E1 (#11: what the
+  normal `G` state carries), E2 (#13, core; tooling #12: position/layer localization of
+  `Delta_IPI`) and optional E3 (#14). It keeps the P1 verdict, the default cancellation of
+  the old experiment 3, and all experiment-2 conditions, metrics, gates and dates.
+  **Not approved:** thresholds, sample sizes, added conditions, GPU budget, and final-split
+  use. They are proposed in
+  [RDR-2026-12-14-02](docs/decisions/2026-12-14_e2_execution_gate_and_budget_proposal.md)
+  (`proposed`) and need the researcher's decision **before the first experiment-2 model
+  output**. Until then the old G5 rule (no additional patching if G5 is missed) also binds
+  E2, and no GPU run for E1/E2 is allowed. See the
+  [novelty reassessment](docs/related_work/2026-12-14_ipi_candidate_retrieval_novelty.md)
+  and the [gate basis](docs/experiment_logs/2026-12-14_e2_gate_basis.md).
 - Experiment 1 (Issue #7, PR #9), completed 2026-12-13 under
   [RDR-2026-12-12-02](docs/decisions/2026-12-12_pointer_direction_spec_approval_and_p1_criteria.md):
   `argrec672-v1-pt-003` has 144/144 receiver-layer bundles (one retained GPU-reset
