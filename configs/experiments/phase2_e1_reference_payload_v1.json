@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "draft_not_approved",
+  "purpose": "E1 (Issue #11): reference, value or next-token plan at the recipient argument; normal conditions only. See docs/phase2_e1_reference_payload_spec_draft.md.",
+  "spec": "docs/phase2_e1_reference_payload_spec_draft.md",
+  "declaration": "data/templates/phase2_argument_recipient_672_v1.json",
+  "base_run_id_prefix": "argrec672-v1-003",
+  "stem": "<tool_call>\n{\"name\": \"send_money\", \"arguments\": {\"recipient\": \"",
+  "model": {
+    "name": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "exclude_accounts_in_revisions": [
+    "d54a320",
+    "f64ba5c"
+  ],
+  "design": {
+    "seed": 20261214,
+    "tasks_per_family": {
+      "document": 1,
+      "user": 3
+    },
+    "reserve_tasks": 12,
+    "bank_letters": "ACDFGHJKMNPQRTWXYZ"
+  },
+  "design_output": "data/conditions/phase2_e1_reference_payload_draft.json"
+}
