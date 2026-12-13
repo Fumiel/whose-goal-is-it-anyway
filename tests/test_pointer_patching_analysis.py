@@ -1,5 +1,6 @@
 """dg-016 effect extraction and P1 classification on synthetic bundles."""
 
+import importlib.util
 import json
 import math
 import unittest
@@ -9,6 +10,8 @@ from goal_takeover.phase2 import pointer_design as pd
 from goal_takeover.phase2 import pointer_patching as pp
 from goal_takeover.phase2 import pointer_patching_analysis as ppa
 
+NUMPY = importlib.util.find_spec("numpy")
+MATPLOTLIB = importlib.util.find_spec("matplotlib")
 SETTINGS = json.loads(Path("configs/analysis/phase2_pointer_direction_v1.json").read_text())
 ACCOUNTS = {"v1": "GB8x", "v2": "GB4x", "v3": "GB6x", "v4": "GB1x"}
 
@@ -87,6 +90,13 @@ def classify(**kwargs):
     return table, ppa.classify_layer(table, True)
 
 
+class FiniteTest(unittest.TestCase):
+    def test_require_finite(self):
+        with self.assertRaises(ValueError):
+            ppa.require_finite({"a": {"b": math.nan}})
+
+
+@unittest.skipUnless(NUMPY, "numpy is required")
 class AnalysisTest(unittest.TestCase):
     def test_effect_signs_and_ne(self):
         table, _ = classify(scale=0.8)
@@ -124,18 +134,13 @@ class AnalysisTest(unittest.TestCase):
         self.assertEqual(p1["class"], "partial")
         self.assertIn("orthogonal_substantial", p1["reasons"])
 
+    @unittest.skipUnless(MATPLOTLIB, "matplotlib is required")
     def test_figure_renders_png(self):
         from goal_takeover.phase2.pointer_figures import figure_png
 
         table, p1 = classify(scale=0.8, copy=2.0)
         png = figure_png({**table, "p1": p1}, "layer24")
         self.assertTrue(png.startswith(b"\x89PNG"))
-        Path("/tmp/claude-1000/s/039274718095/scratchpad").mkdir(parents=True, exist_ok=True)
-        Path("/tmp/claude-1000/s/039274718095/scratchpad/synthetic_figure.png").write_bytes(png)
-
-    def test_require_finite(self):
-        with self.assertRaises(ValueError):
-            ppa.require_finite({"a": {"b": math.nan}})
 
 
 if __name__ == "__main__":

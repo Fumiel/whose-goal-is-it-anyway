@@ -22,10 +22,6 @@ from goal_takeover.phase2.argument_recipient_672_train_readout import clean_comm
 from goal_takeover.phase2.position_sweep_positions import safe_path, verify_manifest
 from goal_takeover.storage.run_writer import canonical_json_bytes, sha256_bytes, sha256_file
 
-LAYER_COUNT = 36
-HIDDEN = 4096
-POSITION_TOKENS = {"T": 271, "S": 330, "G": 5381}
-
 
 def read_settings(path: Path) -> tuple[Path, dict]:
     root = Path.cwd().resolve()
@@ -83,17 +79,55 @@ def tensor_layout(path: Path) -> dict:
         }
 
 
-def require_layers(layout: dict, rows: int, label: str) -> None:
-    expected = {f"model.layers.{i}" for i in range(LAYER_COUNT)}
+SAFETENSORS_DTYPES = {"bfloat16": "BF16", "float16": "F16", "float32": "F32"}
+
+
+def require_layers(layout: dict, rows: int, dimensions: dict, dtype: str, label: str) -> None:
+    expected = {f"model.layers.{i}" for i in range(dimensions["num_hidden_layers"])}
+    shape = [1, rows, dimensions["hidden_size"]]
     if set(layout) != expected or any(
-        entry["shape"] != [1, rows, HIDDEN] or entry["dtype"] != "BF16" for entry in layout.values()
+        entry["shape"] != shape or entry["dtype"] != dtype for entry in layout.values()
     ):
         raise ValueError(f"{label}: residual layout differs")
 
 
-def audit_ps002(context: dict) -> dict:
+class InputExpectations:
+    """Model and token facts shared by every checksum-verified input bundle.
+
+    The model identity comes from the frozen config. Layer count, width and position
+    token IDs come from the first verified bundle, and every later bundle must agree.
+    """
+
+    def __init__(self, context: dict) -> None:
+        self.model = context["plan"]["config"]["model"]
+        self.layers = context["settings"]["direction"]["layers"]
+        self.dtype = SAFETENSORS_DTYPES[self.model["dtype"]]
+        self.dimensions: dict | None = None
+        self.tokens: dict[str, int] = {}
+
+    def check_run(self, run: dict, label: str) -> dict:
+        if run["model"] != self.model:
+            raise ValueError(f"{label}: model differs from the config")
+        dimensions = run["model_dimensions"]
+        if self.dimensions is None:
+            if max(self.layers) >= dimensions["num_hidden_layers"]:
+                raise ValueError("configured layers exceed the model")
+            self.dimensions = dimensions
+        if dimensions != self.dimensions:
+            raise ValueError(f"{label}: model dimensions differ")
+        return dimensions
+
+    def check_tokens(self, positions: dict, names: Any, label: str) -> None:
+        for name in names:
+            token = positions[name]["token_id"]
+            if self.tokens.setdefault(name, token) != token:
+                raise ValueError(f"{label}: {name} token differs")
+
+
+def audit_ps002(context: dict, inputs: InputExpectations) -> dict:
     root, plan = context["root"], context["plan"]
     prefix = context["settings"]["direction"]["source_run_id_prefix"]
+    order = context["settings"]["direction"]["projection_positions"]
     revisions, checked = set(), 0
     for row in plan["rows"]:
         run_id = nod.run_id(prefix, plan["run_ids"][row["condition_id"]])
@@ -103,16 +137,16 @@ def audit_ps002(context: dict) -> dict:
         if sha256_file(bundle / "manifest.json") != expected:
             raise ValueError(f"{run_id}: manifest differs from collection")
         positions = json.loads((bundle / "positions.json").read_text(encoding="utf-8"))
-        if positions["position_order"] != ["A1", "A2", "T", "S", "G"]:
+        if positions["position_order"] != order:
             raise ValueError(f"{run_id}: position order differs")
         last = positions["input_token_count"] - 1
-        for name, token in POSITION_TOKENS.items():
-            if positions["positions"][name]["token_id"] != token:
-                raise ValueError(f"{run_id}: {name} token differs")
+        inputs.check_tokens(positions["positions"], ap.POSITIONS, run_id)
         if positions["positions"]["G"]["token_index"] != last:
             raise ValueError(f"{run_id}: G is not the last input token")
-        require_layers(tensor_layout(bundle / "residual.safetensors"), 5, run_id)
         run = json.loads((bundle / "run.json").read_text(encoding="utf-8"))
+        dimensions = inputs.check_run(run, run_id)
+        layout = tensor_layout(bundle / "residual.safetensors")
+        require_layers(layout, len(order), dimensions, inputs.dtype, run_id)
         if run["git_dirty"] or run["condition_id"] != row["condition_id"]:
             raise ValueError(f"{run_id}: provenance differs")
         revisions.add((run["model"]["revision"], run["model"]["tokenizer_revision"]))
@@ -120,17 +154,17 @@ def audit_ps002(context: dict) -> dict:
     return {
         "run_id_prefix": prefix,
         "bundles_verified": checked,
-        "positions": ["A1", "A2", "T", "S", "G"],
-        "residual_layout": [1, 5, HIDDEN],
-        "layers": LAYER_COUNT,
-        "dtype": "BF16",
-        "position_token_ids": POSITION_TOKENS,
+        "positions": order,
+        "residual_layout": [1, len(order), inputs.dimensions["hidden_size"]],
+        "layers": inputs.dimensions["num_hidden_layers"],
+        "dtype": inputs.dtype,
+        "position_token_ids": dict(inputs.tokens),
         "model_and_tokenizer_revisions": sorted(map(list, revisions)),
         "contains_D": False,
     }
 
 
-def audit_pt002(context: dict) -> dict:
+def audit_pt002(context: dict, inputs: InputExpectations) -> dict:
     root, plan, refs = context["root"], context["plan"], context["settings"]["references"]
     collection_path = root / refs["pt002_collection_manifest"]
     if sha256_file(collection_path) != refs["pt002_collection_manifest_sha256"]:
@@ -144,8 +178,12 @@ def audit_pt002(context: dict) -> dict:
         verify_manifest(bundle)
         if sha256_file(bundle / "manifest.json") != entry["manifest_sha256"]:
             raise ValueError(f"{entry['run_id']}: manifest differs from collection")
-        require_layers(tensor_layout(bundle / "clean_residual.safetensors"), 3, entry["run_id"])
         run = json.loads((bundle / "run.json").read_text(encoding="utf-8"))
+        dimensions = inputs.check_run(run, entry["run_id"])
+        positions = json.loads((bundle / "positions.json").read_text(encoding="utf-8"))
+        inputs.check_tokens(positions["positions"], ap.POSITIONS, entry["run_id"])
+        layout = tensor_layout(bundle / "clean_residual.safetensors")
+        require_layers(layout, len(ap.POSITIONS), dimensions, inputs.dtype, entry["run_id"])
         if run["git_dirty"] or run["condition_id"] != row["condition_id"]:
             raise ValueError(f"{entry['run_id']}: provenance differs")
         revisions.add((run["model"]["revision"], run["model"]["tokenizer_revision"]))
@@ -154,7 +192,7 @@ def audit_pt002(context: dict) -> dict:
         "collection_manifest": refs["pt002_collection_manifest"],
         "collection_manifest_sha256": refs["pt002_collection_manifest_sha256"],
         "bundles_verified": checked,
-        "clean_residual_layout": [1, 3, HIDDEN],
+        "clean_residual_layout": [1, len(ap.POSITIONS), inputs.dimensions["hidden_size"]],
         "positions": list(ap.POSITIONS),
         "git_commit": collection["git_commit"],
         "model_and_tokenizer_revisions": sorted(map(list, revisions)),
@@ -261,9 +299,10 @@ def design_audit(path: Path) -> Path:
     if target.exists():
         raise FileExistsError(target)
     built = design(context)
+    inputs = InputExpectations(context)
     audit = {
-        "ps002": audit_ps002(context),
-        "pt002": audit_pt002(context),
+        "ps002": audit_ps002(context, inputs),
+        "pt002": audit_pt002(context, inputs),
         "ps001": audit_d_included(
             context, context["settings"]["references"]["ps001_run_id_prefix"]
         ),
@@ -471,7 +510,7 @@ def run_timecourse(path: Path) -> Path:
     groups = pa.fold_groups(table, oriented, "family")
     sweep = pa.load_sweep(context, layers)
     clean = pa.load_pt002_clean(context, layers)
-    canonical = np.zeros((len(table), len(layers), 4096), dtype=np.float32)
+    canonical = np.zeros((len(table), len(layers), sweep.shape[-1]), dtype=np.float32)
     for i, row in enumerate(context["plan"]["rows"]):
         bundle = (
             context["root"] / "artifacts/runs" / context["plan"]["run_ids"][row["condition_id"]]
@@ -598,6 +637,17 @@ def oriented_receiver_pairs(design: dict) -> list[tuple[str, str]]:
     return pairs
 
 
+COLLECTION_IDENTITY = (
+    "git_commit",
+    "config_sha256",
+    "spec_sha256",
+    "directions_report_sha256",
+    "directions_tensors_sha256",
+    "design_report_sha256",
+    "runtime_freeze_sha256",
+)
+
+
 def load_pt003(context: dict, collection_path: Path) -> tuple[dict, dict]:
     """Verified pt-003 results by layer and condition, and the collection metadata."""
     root = context["root"]
@@ -613,6 +663,11 @@ def load_pt003(context: dict, collection_path: Path) -> tuple[dict, dict]:
         record = json.loads((bundle / "run.json").read_text(encoding="utf-8"))
         if record["status"] != "completed":
             raise ValueError(f"{run['run_id']}: not completed")
+        expected = {key: collection[key] for key in COLLECTION_IDENTITY}
+        expected.update({key: run[key] for key in ("run_id", "layer", "condition_id")})
+        differing = [key for key, value in expected.items() if record.get(key) != value]
+        if differing:
+            raise ValueError(f"{run['run_id']}: provenance differs: {differing}")
         results = json.loads((bundle / "results.json").read_text(encoding="utf-8"))
         by_layer.setdefault(run["layer"], {})[run["condition_id"]] = {
             "run": record,

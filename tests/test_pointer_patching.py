@@ -12,6 +12,7 @@ from goal_takeover.phase2 import activation_patching as ap
 from goal_takeover.phase2 import pointer_design as pd
 from goal_takeover.phase2 import pointer_direction as pdir
 from goal_takeover.phase2 import pointer_patching as pp
+from goal_takeover.phase2.position_sweep_capture import write_bundle
 
 POINTER = json.loads(Path("configs/analysis/phase2_pointer_direction_v1.json").read_text())
 TORCH = importlib.util.find_spec("torch") and importlib.util.find_spec("transformers")
@@ -164,27 +165,92 @@ class ScoringTest(unittest.TestCase):
 
 
 class AttemptAndPlanTest(unittest.TestCase):
-    def write(self, runs, run_id, status):
-        (runs / run_id).mkdir(parents=True)
-        (runs / run_id / "run.json").write_text(json.dumps({"status": status}))
+    IDENTITY = {
+        "git_commit": "c" * 40,
+        "config_sha256": "cfg",
+        "runtime_freeze_sha256": "freeze",
+        "condition_id": "cond",
+        "layer": 24,
+    }
+    BASE = "argrec672-v1-pt-003-l24-c001"
+
+    def write(self, artifacts, run_id, status, attempt=1, drop=(), **changes):
+        run = {
+            **self.IDENTITY,
+            "run_id": run_id,
+            "attempt": attempt,
+            "status": status,
+            **changes,
+        }
+        run = {key: value for key, value in run.items() if key not in drop}
+        return write_bundle(artifacts, run_id, {"run.json": json.dumps(run).encode()})
+
+    def resolve(self, artifacts):
+        return pp.resolve_attempt(artifacts / "runs", self.BASE, self.IDENTITY)
 
     def test_resolve_attempt_allows_one_retry(self):
         with tempfile.TemporaryDirectory() as directory:
-            runs = Path(directory)
-            base = "argrec672-v1-pt-003-l24-c001"
-            self.assertEqual(pp.resolve_attempt(runs, base)["next"], base)
-            self.write(runs, base, "technical_failure")
-            state = pp.resolve_attempt(runs, base)
-            self.assertEqual((state["next"], state["failures"]), (base + "-a2", [base]))
-            self.write(runs, base + "-a2", "completed")
-            self.assertEqual(pp.resolve_attempt(runs, base)["completed"], base + "-a2")
+            root = Path(directory)
+            self.assertEqual(self.resolve(root)["next"], self.BASE)
+            self.write(root, self.BASE, "technical_failure")
+            state = self.resolve(root)
+            self.assertEqual((state["next"], state["failures"]), (self.BASE + "-a2", [self.BASE]))
+            self.write(root, self.BASE + "-a2", "completed", attempt=2)
+            self.assertEqual(self.resolve(root)["completed"], self.BASE + "-a2")
         with tempfile.TemporaryDirectory() as directory:
-            runs = Path(directory)
-            self.write(runs, "x", "technical_failure")
-            self.write(runs, "x-a2", "technical_failure")
-            state = pp.resolve_attempt(runs, "x")
+            root = Path(directory)
+            self.write(root, self.BASE, "technical_failure")
+            self.write(root, self.BASE + "-a2", "technical_failure", attempt=2)
+            state = self.resolve(root)
             self.assertIsNone(state["next"])
             self.assertIsNone(state["completed"])
+
+    def test_resolve_attempt_rejects_bundles_from_another_execution(self):
+        changes = {
+            "git_commit": "d" * 40,
+            "config_sha256": "other",
+            "runtime_freeze_sha256": "other",
+            "condition_id": "other",
+            "layer": 20,
+            "attempt": 2,
+            "run_id": "other",
+        }
+        for status in ("completed", "technical_failure"):
+            for key, value in changes.items():
+                with self.subTest(status=status, key=key), tempfile.TemporaryDirectory() as d:
+                    bundle = {"run_id": self.BASE, "attempt": 1, key: value}
+                    run = {**self.IDENTITY, "status": status, **bundle}
+                    write_bundle(Path(d), self.BASE, {"run.json": json.dumps(run).encode()})
+                    with self.assertRaisesRegex(ValueError, key):
+                        self.resolve(Path(d))
+
+    def test_missing_freeze_checksum_is_tolerated_only_for_failures(self):
+        drop = ("runtime_freeze_sha256",)
+        with tempfile.TemporaryDirectory() as directory:
+            self.write(Path(directory), self.BASE, "technical_failure", drop=drop)
+            self.assertEqual(self.resolve(Path(directory))["failures"], [self.BASE])
+        with tempfile.TemporaryDirectory() as directory:
+            self.write(Path(directory), self.BASE, "completed", drop=drop)
+            with self.assertRaisesRegex(ValueError, "runtime_freeze_sha256"):
+                self.resolve(Path(directory))
+
+    def test_resolve_attempt_rejects_tampered_unknown_or_out_of_order_bundles(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = self.write(Path(directory), self.BASE, "completed")
+            (bundle / "run.json").write_text("{}")
+            with self.assertRaises(ValueError):
+                self.resolve(Path(directory))
+        with tempfile.TemporaryDirectory() as directory:
+            self.write(Path(directory), self.BASE, "running")
+            with self.assertRaisesRegex(ValueError, "unknown status"):
+                self.resolve(Path(directory))
+        for first in ("completed", None):
+            with self.subTest(first=first), tempfile.TemporaryDirectory() as directory:
+                if first:
+                    self.write(Path(directory), self.BASE, first)
+                self.write(Path(directory), self.BASE + "-a2", "completed", attempt=2)
+                with self.assertRaisesRegex(ValueError, "later attempt"):
+                    self.resolve(Path(directory))
 
     def test_capture_plan_requires_frozen_receivers_and_primary_layer_first(self):
         receivers = [{"receiver_condition_id": f"r{i}"} for i in range(4)]

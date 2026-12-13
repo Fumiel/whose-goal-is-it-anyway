@@ -840,18 +840,65 @@ def base_run_id(capture: dict, layer: int, condition_id: str) -> str:
 RETRY_FLAG = "--retry-technical-failures"
 
 
-def resolve_attempt(runs: Path, base: str) -> dict:
-    """Completed attempt, the next attempt ID, or exhaustion (one retry: `-a2`)."""
-    attempts = []
-    for run_id in (base, f"{base}-a2"):
+def bundle_status(bundle: Path, expected: dict) -> str:
+    """Status of an existing attempt after its manifest and recorded identity verify.
+
+    `expected` is the identity of this capture (commit, config, inputs, freeze, layer,
+    condition and attempt). A bundle from another execution is an error, not a result
+    to reuse. Technical failures written before the freeze checksum was added to failure
+    records lack that one key; every other key must still match.
+    """
+    verify_manifest(bundle)
+    run = json.loads((bundle / "run.json").read_text(encoding="utf-8"))
+    status = run.get("status")
+    if status not in ("completed", "technical_failure"):
+        raise ValueError(f"{bundle.name}: unknown status {status!r}")
+    differing = [
+        key
+        for key, value in expected.items()
+        if run.get(key) != value
+        and not (
+            key == "runtime_freeze_sha256" and key not in run and status == "technical_failure"
+        )
+    ]
+    if differing:
+        raise ValueError(f"{bundle.name}: provenance differs from this capture: {differing}")
+    return status
+
+
+def attempt_identity(capture: dict, freeze: dict, layer: int, condition_id: str) -> dict:
+    """Recorded fields every attempt of one receiver-layer must share with this freeze."""
+    return {
+        **capture_identity(capture, freeze["git_commit"]),
+        "runtime_freeze_sha256": freeze["sha256"],
+        "condition_id": condition_id,
+        "layer": layer,
+    }
+
+
+def resolve_attempt(runs: Path, base: str, expected: dict) -> dict:
+    """Completed attempt, the next attempt ID, or exhaustion (one retry: `-a2`).
+
+    Every existing bundle must verify against `expected` (see `bundle_status`), and no
+    later attempt may exist after a completed or absent one.
+    """
+    run_ids = (base, f"{base}-a2")
+    failures: list[str] = []
+    for number, run_id in enumerate(run_ids, 1):
         bundle = runs / run_id
-        if not bundle.exists():
-            return {"completed": None, "next": run_id, "failures": attempts}
-        run = json.loads((bundle / "run.json").read_text(encoding="utf-8"))
-        if run["status"] == "completed":
-            return {"completed": run_id, "next": None, "failures": attempts}
-        attempts.append(run_id)
-    return {"completed": None, "next": None, "failures": attempts}
+        status = None
+        if bundle.exists():
+            status = bundle_status(bundle, {**expected, "run_id": run_id, "attempt": number})
+        if status == "technical_failure":
+            failures.append(run_id)
+            continue
+        later = [name for name in run_ids[number:] if (runs / name).exists()]
+        if later:
+            raise ValueError(f"unexpected later attempt: {later}")
+        if status is None:
+            return {"completed": None, "next": run_id, "failures": failures}
+        return {"completed": run_id, "next": None, "failures": failures}
+    return {"completed": None, "next": None, "failures": failures}
 
 
 def capture_command(path: Path, freeze_path: Path, lock: Path, *, retry: bool = False) -> list[str]:
@@ -868,7 +915,11 @@ def capture_command(path: Path, freeze_path: Path, lock: Path, *, retry: bool = 
     for layer in freeze["capture_plan"]["layers"]:
         for receiver in capture["design"]["receivers"]:
             cid = receiver["receiver_condition_id"]
-            state = resolve_attempt(runs, base_run_id(capture, layer, cid))
+            state = resolve_attempt(
+                runs,
+                base_run_id(capture, layer, cid),
+                attempt_identity(capture, freeze, layer, cid),
+            )
             if state["completed"]:
                 done.append(state["completed"])
                 continue
@@ -989,6 +1040,8 @@ def capture_command(path: Path, freeze_path: Path, lock: Path, *, retry: bool = 
                 "status": "technical_failure",
                 "condition_id": current["condition_id"],
                 "layer": current["layer"],
+                "runtime_freeze": freeze["path"],
+                "runtime_freeze_sha256": freeze["sha256"],
                 "failure_stage": current["stage"],
                 "exception_type": type(exc).__name__,
                 "failure_message": str(exc),
@@ -1028,12 +1081,13 @@ def collection_manifest(path: Path, freeze_path: Path, output: Path) -> Path:
         for receiver in capture["design"]["receivers"]:
             cid = receiver["receiver_condition_id"]
             state = resolve_attempt(
-                capture["root"] / "artifacts/runs", base_run_id(capture, layer, cid)
+                capture["root"] / "artifacts/runs",
+                base_run_id(capture, layer, cid),
+                attempt_identity(capture, freeze, layer, cid),
             )
             if state["completed"] is None:
                 raise ValueError(f"incomplete capture: layer {layer} {cid}")
             bundle = capture["root"] / "artifacts/runs" / state["completed"]
-            verify_manifest(bundle)
             runs.append(
                 {
                     "layer": layer,

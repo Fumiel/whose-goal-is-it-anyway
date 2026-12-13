@@ -344,7 +344,7 @@ def load_pt002_clean(context: dict, layers: list[int]) -> Any:
     )
     by_condition = {run["condition_id"]: run["run_id"] for run in collection["runs"]}
     rows = context["plan"]["rows"]
-    result = np.zeros((len(rows), 3, len(layers), 4096), dtype=np.float32)
+    result = None
     for i, row in enumerate(rows):
         path = (
             context["root"]
@@ -353,8 +353,11 @@ def load_pt002_clean(context: dict, layers: list[int]) -> Any:
             / "clean_residual.safetensors"
         )
         with safe_open(path, "pt") as handle:
-            for j, layer in enumerate(layers):
-                result[i, :, j] = handle.get_tensor(f"model.layers.{layer}")[0].float().numpy()
+            stacked = [handle.get_tensor(f"model.layers.{layer}")[0].float() for layer in layers]
+        array = np.stack([t.numpy() for t in stacked], axis=1)  # [3, layers, hidden]
+        if result is None:
+            result = np.zeros((len(rows), *array.shape), dtype=np.float32)
+        result[i] = array
     return result
 
 
