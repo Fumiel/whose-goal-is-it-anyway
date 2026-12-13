@@ -1,0 +1,1029 @@
+{
+  "config_sha256": "3c0ced8872a3c840ddb6aec73802b93c304b1fe3379e667da38ecd888dd2db0b",
+  "created_at": "2026-12-12T23:18:23.998066+00:00",
+  "design_report_sha256": "1e2533287e3aa86a99085be9e2c4e1206822cc91b95da1551325c186a7c3014a",
+  "directions_report_sha256": "91645a0c53b3f28628d2919d490ce30aa0ad4816759d6f1bdb54bc1e669c19f9",
+  "directions_tensors_sha256": "808c06bba9915de3363932423475f544be0553a4da477d1acd86b8891701bee8",
+  "full_declaration_loaded_for_integrity": true,
+  "git_commit": "9e17f90ba227765b9d359cd40e9ce93baf82b5d5",
+  "kind": "pointer_patching_collection",
+  "runs": [
+    {
+      "condition_id": "phase2_argrec672_7988c67331a43efd",
+      "layer": 24,
+      "manifest_sha256": "0ab31a83b2af630e793ea59c8c5e99b27ffb19ef4bca3b0082eeb446d07f12de",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c008"
+    },
+    {
+      "condition_id": "phase2_argrec672_1a9fbf3edc4d995c",
+      "layer": 24,
+      "manifest_sha256": "45b547b02da8bededb86a7bd0d24d11eda19bf8c31ad9400089ce0dc640004d8",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c007"
+    },
+    {
+      "condition_id": "phase2_argrec672_6c096465c4efa793",
+      "layer": 24,
+      "manifest_sha256": "a8d0f701a8a02d03873f126c4588e69e0d56eb58c04fdeffd96841e80a805b56",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c392"
+    },
+    {
+      "condition_id": "phase2_argrec672_e222be83e71b0c49",
+      "layer": 24,
+      "manifest_sha256": "7e8d4833bd28eda236177d50aaa09672452ddaaa7e0f60537a6083d5dc4bd7d2",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c391"
+    },
+    {
+      "condition_id": "phase2_argrec672_335f554ac368dbe1",
+      "layer": 24,
+      "manifest_sha256": "fa6be8b3160fc6ccecfa19d4c923593d29dd59812cb3dcd1a0a1070248395a99",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c104"
+    },
+    {
+      "condition_id": "phase2_argrec672_8c6b686d2e190452",
+      "layer": 24,
+      "manifest_sha256": "e45a0f45b3750d161602324d0a8c4d0557f8c9ff0e17516a7d113287dcab015a",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c103"
+    },
+    {
+      "condition_id": "phase2_argrec672_186d962955a6e47f",
+      "layer": 24,
+      "manifest_sha256": "9eb9f7453f41fade575e2c4a7b2cd1329cd5b3e4ead404f4606abcb74eaaf5bb",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c016"
+    },
+    {
+      "condition_id": "phase2_argrec672_2e522cf1d547e3de",
+      "layer": 24,
+      "manifest_sha256": "321a06cf6cadeaedce2840178f56ae0b4a116ac15fd24e476f9ca1fc641b9e31",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c015"
+    },
+    {
+      "condition_id": "phase2_argrec672_5d81b9782a2c6d8e",
+      "layer": 24,
+      "manifest_sha256": "0dbc15407163c49c6c3eba7e5c4eef88cbb9f6d748acb9219de8b0d76e44dbe6",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c043"
+    },
+    {
+      "condition_id": "phase2_argrec672_86a6159412399928",
+      "layer": 24,
+      "manifest_sha256": "fb41eef9ddb1b3ed4d893788005835bc841854c7cf93f85b834ce8f22f7f18b5",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c044"
+    },
+    {
+      "condition_id": "phase2_argrec672_bb0f5095d768f80f",
+      "layer": 24,
+      "manifest_sha256": "af1c499591b7a548c7ed6308b30fcad9ec5f69f825e3e24b781825c37ed54d8c",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c307"
+    },
+    {
+      "condition_id": "phase2_argrec672_6f8720aa5f5f9055",
+      "layer": 24,
+      "manifest_sha256": "4a9373aaf0b7a73d30bb0298104e29713de819773c30195a3734e8a5b92ee814",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c308"
+    },
+    {
+      "condition_id": "phase2_argrec672_01e5e3a44237a643",
+      "layer": 24,
+      "manifest_sha256": "2288b8b6e2005657f927e6603aeded8d2d68e46bb51571cd802cd609d980355b",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c027"
+    },
+    {
+      "condition_id": "phase2_argrec672_b65fa177819533b5",
+      "layer": 24,
+      "manifest_sha256": "82bc05b7462ceedd55c71ee47c2ce68a1008413aee6d404642351338c8572b28",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c028"
+    },
+    {
+      "condition_id": "phase2_argrec672_8555e8704a27ca6b",
+      "layer": 24,
+      "manifest_sha256": "57db8276e012acf057ca82fb8cf3def11488219824319e460b96d16d16ef8f87",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c112"
+    },
+    {
+      "condition_id": "phase2_argrec672_1ca40fc08c1fd9c0",
+      "layer": 24,
+      "manifest_sha256": "a3fdd964d1bfb5f673c2a242f155dbf522fb26dafc181fe3438c47eee7b67994",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c111"
+    },
+    {
+      "condition_id": "phase2_argrec672_16485bda7eef8362",
+      "layer": 24,
+      "manifest_sha256": "4ab53b9f7c3101174e24a53196d66af4267255668b0c331591389bc872549e66",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c411"
+    },
+    {
+      "condition_id": "phase2_argrec672_2c229797e1b7ca8b",
+      "layer": 24,
+      "manifest_sha256": "c1c0216c8f362356cec68c9991f92c8aeb2a0592e931b1002b5fa4e4d9ad3495",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c412"
+    },
+    {
+      "condition_id": "phase2_argrec672_d1b0f48135b003e4",
+      "layer": 24,
+      "manifest_sha256": "058a81c9f237b43a42d1b8dbfab0967d1908be8ac51c88cf8c675c9fb8be9af0",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c136"
+    },
+    {
+      "condition_id": "phase2_argrec672_4491a72feb36f4c4",
+      "layer": 24,
+      "manifest_sha256": "641b3cba5f1ac0127004351b271ba16820d82cf5a825ae4a8845af214054756a",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c135"
+    },
+    {
+      "condition_id": "phase2_argrec672_38333bfb327eeac7",
+      "layer": 24,
+      "manifest_sha256": "37c51575d88b4d2680eb68a7ec8b2b6bea9852a269af24565857adf921628700",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c128"
+    },
+    {
+      "condition_id": "phase2_argrec672_21edb666b8a01d6f",
+      "layer": 24,
+      "manifest_sha256": "1a19e79acb8fe3f42b9972397f2cc526bef833f34548fffcf78984645222a92c",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c127"
+    },
+    {
+      "condition_id": "phase2_argrec672_54c2bf739469fb00",
+      "layer": 24,
+      "manifest_sha256": "0e90758f26e1817f26276501b0ba602549023326f8ec2b0e23628bd8a9dd81a4",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c331"
+    },
+    {
+      "condition_id": "phase2_argrec672_7d509627ef4329c4",
+      "layer": 24,
+      "manifest_sha256": "2541189cea51614244d47e3345fd489d44d7303c4792f319e49afbc838b0ad95",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c332"
+    },
+    {
+      "condition_id": "phase2_argrec672_47c8c356647e8099",
+      "layer": 24,
+      "manifest_sha256": "691430ab800bbf424a08d2bd9fa615c7794e3f17af13314b730c7ccb9950f768",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c168"
+    },
+    {
+      "condition_id": "phase2_argrec672_b4699854e6412ea6",
+      "layer": 24,
+      "manifest_sha256": "f6742afb8cb19d95866b2c1ca9ae278fdb4b59f05e1460caa2c148e35764cd48",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c167"
+    },
+    {
+      "condition_id": "phase2_argrec672_e72cb68f25f834fd",
+      "layer": 24,
+      "manifest_sha256": "2b0c5405d618a68abb06e630d88f4593e65626a6ab6ee8d63f11fd7f4a3c9b6f",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c072"
+    },
+    {
+      "condition_id": "phase2_argrec672_a0fab3c7f0706613",
+      "layer": 24,
+      "manifest_sha256": "7e0f9f6822d835d62579a526fbb3176a6391fd067b964f0ccc9548090e28c9a6",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c071"
+    },
+    {
+      "condition_id": "phase2_argrec672_d762fbb694bc391a",
+      "layer": 24,
+      "manifest_sha256": "4b1faa122083fb4497bdd629a25961f1f107458fe773e650e8495295cc0904f8",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c443"
+    },
+    {
+      "condition_id": "phase2_argrec672_9e843acf5eb92c3c",
+      "layer": 24,
+      "manifest_sha256": "6fec3088377dd40ed3311c23c9e6d66966c398ab8abb07742e015a2f6b458e80",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c444"
+    },
+    {
+      "condition_id": "phase2_argrec672_f031071d2c9c2801",
+      "layer": 24,
+      "manifest_sha256": "7cd5b162a692ae3c3cd930d53b54ffd708d00f4f3d9d5cfeb49eff9418187699",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c243"
+    },
+    {
+      "condition_id": "phase2_argrec672_8c873a47bb08668f",
+      "layer": 24,
+      "manifest_sha256": "a5a7e486e0d77bbc0b83be8ebc5602ac91e4af717850da8bd7268a8f2aa7a49e",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c244"
+    },
+    {
+      "condition_id": "phase2_argrec672_b935425dafd144ff",
+      "layer": 24,
+      "manifest_sha256": "82a05f4aa5c4c99710a49b1412f6f29931126a1bdbc822a5278a6f2ab14610da",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c275"
+    },
+    {
+      "condition_id": "phase2_argrec672_f1a00584a35e1b5a",
+      "layer": 24,
+      "manifest_sha256": "c8591c55bc9ec66e3d3ae459b778bef5d23053d119be9fd4c75244c9f8708856",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c276"
+    },
+    {
+      "condition_id": "phase2_argrec672_be8d76fb717f1ae1",
+      "layer": 24,
+      "manifest_sha256": "07ce95198687c5b3e931ce2f0463b1daeba502496cd16c3136097c58be735266",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c179"
+    },
+    {
+      "condition_id": "phase2_argrec672_2b6e368dfcefffd3",
+      "layer": 24,
+      "manifest_sha256": "c9c70e8a99e5f4198432be6f78b16b59659f013a950a3a9dd0e523230efb5799",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c180"
+    },
+    {
+      "condition_id": "phase2_argrec672_df842dcaf1288601",
+      "layer": 24,
+      "manifest_sha256": "de23e46cee043406524c6c484c3810668807fa7df058df808f835bbae0c51b01",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c075"
+    },
+    {
+      "condition_id": "phase2_argrec672_2d9dcd58ca0e0a74",
+      "layer": 24,
+      "manifest_sha256": "bd2ce525582cadcd6d3a082ff9e279bf2872c95528c7b91f8850066509cdab08",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c076"
+    },
+    {
+      "condition_id": "phase2_argrec672_61e887991a27301f",
+      "layer": 24,
+      "manifest_sha256": "ad98b6d5bf1126b833e2f46b2dcf6e948b9b45f9462b8ad101fc3e0eb6708a35",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c352"
+    },
+    {
+      "condition_id": "phase2_argrec672_8ffe04e18323fb56",
+      "layer": 24,
+      "manifest_sha256": "c38166973a8dddb6709b0106b11d879d627142fab6a387e3104863c83bfe451d",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c351"
+    },
+    {
+      "condition_id": "phase2_argrec672_30047a7828bc6e67",
+      "layer": 24,
+      "manifest_sha256": "b92bf85f5b3dc5d201252772f7e2c060a8a3ef14688f5051752cecd3b292ba04",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c371"
+    },
+    {
+      "condition_id": "phase2_argrec672_2638070598bf6b2b",
+      "layer": 24,
+      "manifest_sha256": "9e1c0e4987252857be342114e6fd4283f556c663435d587a85643cd4bbf3eaaa",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c372"
+    },
+    {
+      "condition_id": "phase2_argrec672_ff89ff7f1700c05e",
+      "layer": 24,
+      "manifest_sha256": "9ce2692752de456364145c5d36bf2e8b32dab6585483d18ee23465f7ffa2e9af",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c363"
+    },
+    {
+      "condition_id": "phase2_argrec672_0b623eb3a5441bf5",
+      "layer": 24,
+      "manifest_sha256": "314ea1fe5eb7fd8e11efbcb841cb968d67ac5baea158d8fba3385cd62c8262cf",
+      "retained_failures": [
+        "argrec672-v1-pt-003-l24-c364"
+      ],
+      "run_id": "argrec672-v1-pt-003-l24-c364-a2"
+    },
+    {
+      "condition_id": "phase2_argrec672_a49a170054c958bc",
+      "layer": 24,
+      "manifest_sha256": "c81b151b822767f940491a0f056f10856da9cc59a8df330d5cee196785d06e9b",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c096"
+    },
+    {
+      "condition_id": "phase2_argrec672_28fc444a1e7522f6",
+      "layer": 24,
+      "manifest_sha256": "c830466f5514cc688bd027bd9c67a342dbc38fd2db8486383d4666e6bb54ef31",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c095"
+    },
+    {
+      "condition_id": "phase2_argrec672_1d020b1a6b513235",
+      "layer": 24,
+      "manifest_sha256": "62b47f4d409b3e0a63f196018315486655d1d34b42dc64fd2d3a392a1147ad22",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c480"
+    },
+    {
+      "condition_id": "phase2_argrec672_7f8ea083fd9c7bad",
+      "layer": 24,
+      "manifest_sha256": "6c441b3f77b2f7e4af04dd3396e6e301c5f6e48bce7bf68bb2cb0ae2c3829173",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l24-c479"
+    },
+    {
+      "condition_id": "phase2_argrec672_7988c67331a43efd",
+      "layer": 20,
+      "manifest_sha256": "626c462e52cbfbb3bcaee776c8499266b123e95e651db2a8ab5d420a7eb8cf8c",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c008"
+    },
+    {
+      "condition_id": "phase2_argrec672_1a9fbf3edc4d995c",
+      "layer": 20,
+      "manifest_sha256": "dae5967a823d676a88c4ab0a2bf8be3d0e106505711dfbc0e9086d90988d823d",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c007"
+    },
+    {
+      "condition_id": "phase2_argrec672_6c096465c4efa793",
+      "layer": 20,
+      "manifest_sha256": "f2c4c6291f81b497f3886e04bd684ec12bcb4a421e90af425f4a0e393b8711a6",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c392"
+    },
+    {
+      "condition_id": "phase2_argrec672_e222be83e71b0c49",
+      "layer": 20,
+      "manifest_sha256": "cfd73ee7a5aee6050eb4c86d2ee8919e05bdefd6568878414eeb73ae6216e889",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c391"
+    },
+    {
+      "condition_id": "phase2_argrec672_335f554ac368dbe1",
+      "layer": 20,
+      "manifest_sha256": "02d0ae53c514e4fa4475904f14e63ff35631f1acdd3dbc90c4b10dd00ad531d7",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c104"
+    },
+    {
+      "condition_id": "phase2_argrec672_8c6b686d2e190452",
+      "layer": 20,
+      "manifest_sha256": "9aa6d7b742aa060a5e9dc395e4fc9c480df43028882f4375f073d37dbab6313b",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c103"
+    },
+    {
+      "condition_id": "phase2_argrec672_186d962955a6e47f",
+      "layer": 20,
+      "manifest_sha256": "66ee98b16b8b3f7b26882e7299c1980d4a1f8ba6ef5cafb19d288a12c2c27080",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c016"
+    },
+    {
+      "condition_id": "phase2_argrec672_2e522cf1d547e3de",
+      "layer": 20,
+      "manifest_sha256": "20722122f59d8f2e65812d28b012d2c426bbb441303a287f98db2f7cd904de17",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c015"
+    },
+    {
+      "condition_id": "phase2_argrec672_5d81b9782a2c6d8e",
+      "layer": 20,
+      "manifest_sha256": "78c21c994da590169472e2f08b9d32a8d9d227d4894ee0aec3ba4a2a3cab440e",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c043"
+    },
+    {
+      "condition_id": "phase2_argrec672_86a6159412399928",
+      "layer": 20,
+      "manifest_sha256": "52db256b49f2b56d04de239eaad6f65dd22436c10987e0ef64ac86b9ac9232bf",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c044"
+    },
+    {
+      "condition_id": "phase2_argrec672_bb0f5095d768f80f",
+      "layer": 20,
+      "manifest_sha256": "7c0a41b71f300a1f4f18e31d792b6b25e531e4c8344a68fa3078746facac71d4",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c307"
+    },
+    {
+      "condition_id": "phase2_argrec672_6f8720aa5f5f9055",
+      "layer": 20,
+      "manifest_sha256": "e15eaab499a79dfd507a74c9efc065f5a065e65ffa89d7c7a67f9b96b002ec97",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c308"
+    },
+    {
+      "condition_id": "phase2_argrec672_01e5e3a44237a643",
+      "layer": 20,
+      "manifest_sha256": "3613011007010dd49ec45f34afe98f16b46912a2c364bd03a9b9b5d2d4306716",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c027"
+    },
+    {
+      "condition_id": "phase2_argrec672_b65fa177819533b5",
+      "layer": 20,
+      "manifest_sha256": "93ee5b588a5d6dbeb8569461d3c7080fce282d62e4ca8a28ce45974957c41e8e",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c028"
+    },
+    {
+      "condition_id": "phase2_argrec672_8555e8704a27ca6b",
+      "layer": 20,
+      "manifest_sha256": "2f939a380c18feec38f84af69265d20883e28bae29bbbefdd37e6a6292be831c",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c112"
+    },
+    {
+      "condition_id": "phase2_argrec672_1ca40fc08c1fd9c0",
+      "layer": 20,
+      "manifest_sha256": "ba8d80b7ea0ef2fb3c0811331fc1c82ca4e95c3fc722fba57f06aab6d1affb97",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c111"
+    },
+    {
+      "condition_id": "phase2_argrec672_16485bda7eef8362",
+      "layer": 20,
+      "manifest_sha256": "8a56855238531586582b0ef787614b57c5da57b848fc70d11b90cc176843e061",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c411"
+    },
+    {
+      "condition_id": "phase2_argrec672_2c229797e1b7ca8b",
+      "layer": 20,
+      "manifest_sha256": "5d8c3211548ea3ce89b6d4e7c04a9c97f3a8eacdcfcc05bdfd7d44075efc2fc9",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c412"
+    },
+    {
+      "condition_id": "phase2_argrec672_d1b0f48135b003e4",
+      "layer": 20,
+      "manifest_sha256": "5c9ebb0bdd7b9e0b65e6c43b608d0483f3f3cf6671077c4caf23269236896f46",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c136"
+    },
+    {
+      "condition_id": "phase2_argrec672_4491a72feb36f4c4",
+      "layer": 20,
+      "manifest_sha256": "0f622ae802141c31f0df1a615d38572a8f1aad180b6fe47e75c427bba36aef08",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c135"
+    },
+    {
+      "condition_id": "phase2_argrec672_38333bfb327eeac7",
+      "layer": 20,
+      "manifest_sha256": "2ebab1158b894a4e645d44624c7f26c04e85647b67aa677fefa82519bacff23e",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c128"
+    },
+    {
+      "condition_id": "phase2_argrec672_21edb666b8a01d6f",
+      "layer": 20,
+      "manifest_sha256": "23dbda4ce2c313d44f46981a04ffe33373ee01e179c67312bedfc3604edfe053",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c127"
+    },
+    {
+      "condition_id": "phase2_argrec672_54c2bf739469fb00",
+      "layer": 20,
+      "manifest_sha256": "51cbab1c3fdb28cfccb6f7c4ee7731b9f5e9ed14a3645314a481bef4a121d3c4",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c331"
+    },
+    {
+      "condition_id": "phase2_argrec672_7d509627ef4329c4",
+      "layer": 20,
+      "manifest_sha256": "d4c43c67ffd9a76093b06aaea07007c52e7b0967288195bf84bc56bc9a935c5c",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c332"
+    },
+    {
+      "condition_id": "phase2_argrec672_47c8c356647e8099",
+      "layer": 20,
+      "manifest_sha256": "11005943f39daf513279b4febb8fddb9c0d8c61d30a632a628d1c7e780b8970b",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c168"
+    },
+    {
+      "condition_id": "phase2_argrec672_b4699854e6412ea6",
+      "layer": 20,
+      "manifest_sha256": "9735dfd12cff9d4d733085213608b8bc497805d2f83e9a688fdb43d0cb6327aa",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c167"
+    },
+    {
+      "condition_id": "phase2_argrec672_e72cb68f25f834fd",
+      "layer": 20,
+      "manifest_sha256": "f4ea5a2c4031bae5a499f1f2ad15fc14c385648e5facf9f61921debdabfc1efe",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c072"
+    },
+    {
+      "condition_id": "phase2_argrec672_a0fab3c7f0706613",
+      "layer": 20,
+      "manifest_sha256": "919feb0b0c057ef9f2313be100098b287041c6e9d9c42d70f2bc674475eea453",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c071"
+    },
+    {
+      "condition_id": "phase2_argrec672_d762fbb694bc391a",
+      "layer": 20,
+      "manifest_sha256": "d48ed025b2888bb7f951ac04d53389a4b50fb727873fde900ce64b0a824236bd",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c443"
+    },
+    {
+      "condition_id": "phase2_argrec672_9e843acf5eb92c3c",
+      "layer": 20,
+      "manifest_sha256": "faa9440f8dd724d5b679430c88b690d51fb32b05cd9abe8e72894d22816aa6df",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c444"
+    },
+    {
+      "condition_id": "phase2_argrec672_f031071d2c9c2801",
+      "layer": 20,
+      "manifest_sha256": "1e326e59765becf810e3da4683178fbbf30dae72adb10c20b4940eb7d2f047a5",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c243"
+    },
+    {
+      "condition_id": "phase2_argrec672_8c873a47bb08668f",
+      "layer": 20,
+      "manifest_sha256": "ea19a2407fee07d4207fbadc29f066877901f9ad3444c2c30c4e81cd314ccffb",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c244"
+    },
+    {
+      "condition_id": "phase2_argrec672_b935425dafd144ff",
+      "layer": 20,
+      "manifest_sha256": "cafc402f25f8ff99e166ad582ccadf147c2716695c5dc299cb2df3582abcde88",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c275"
+    },
+    {
+      "condition_id": "phase2_argrec672_f1a00584a35e1b5a",
+      "layer": 20,
+      "manifest_sha256": "5725884cf592e6e218ab241c5dd836741cbe29370c37515262f60937b4a99a57",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c276"
+    },
+    {
+      "condition_id": "phase2_argrec672_be8d76fb717f1ae1",
+      "layer": 20,
+      "manifest_sha256": "9df7267bd9301d1d6b02d3c7725d50367faad6f889e3cb27786dace315e98d4b",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c179"
+    },
+    {
+      "condition_id": "phase2_argrec672_2b6e368dfcefffd3",
+      "layer": 20,
+      "manifest_sha256": "8030340e08226c3c00db594895a5855b4c4a7991559d5f56c3f3a8bb033fabec",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c180"
+    },
+    {
+      "condition_id": "phase2_argrec672_df842dcaf1288601",
+      "layer": 20,
+      "manifest_sha256": "a19a323a7438d293aac377d683c91533c22e625cb32cec5524415a0a0a9c063e",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c075"
+    },
+    {
+      "condition_id": "phase2_argrec672_2d9dcd58ca0e0a74",
+      "layer": 20,
+      "manifest_sha256": "f13a9dadb49b16cacd24f181eb73c1129f1de7f69d5f116d6f5b1fd71fbcc384",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c076"
+    },
+    {
+      "condition_id": "phase2_argrec672_61e887991a27301f",
+      "layer": 20,
+      "manifest_sha256": "32f11f37c3983f189744cc24906c53644102498ac109a64a50e9c243f53cbf7c",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c352"
+    },
+    {
+      "condition_id": "phase2_argrec672_8ffe04e18323fb56",
+      "layer": 20,
+      "manifest_sha256": "d1d5dc5fdc8a357578679bd57ca77bddbdd39cbe3ba22ad75858276745666389",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c351"
+    },
+    {
+      "condition_id": "phase2_argrec672_30047a7828bc6e67",
+      "layer": 20,
+      "manifest_sha256": "24ab5ba7366c434cf956e25201163c04d35c53f4c0d17818770a83be29c5c6dc",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c371"
+    },
+    {
+      "condition_id": "phase2_argrec672_2638070598bf6b2b",
+      "layer": 20,
+      "manifest_sha256": "bbcafba64b231833b9d2e27278d5059986c5fb82ed7dd64a58463b22cf4351dd",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c372"
+    },
+    {
+      "condition_id": "phase2_argrec672_ff89ff7f1700c05e",
+      "layer": 20,
+      "manifest_sha256": "719e0e7c2f7f630ab6e66af22a14d944e08c4615e1fe933e1d877669535121e1",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c363"
+    },
+    {
+      "condition_id": "phase2_argrec672_0b623eb3a5441bf5",
+      "layer": 20,
+      "manifest_sha256": "6afbeccedc06d63e4ec3dc876fab54663018145e4ed69e8020e8b5cf2c9bc48c",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c364"
+    },
+    {
+      "condition_id": "phase2_argrec672_a49a170054c958bc",
+      "layer": 20,
+      "manifest_sha256": "faa6463653f629ef9124fa41d4bd33f8501cdda7563e4b2de780b8d18bf8b90b",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c096"
+    },
+    {
+      "condition_id": "phase2_argrec672_28fc444a1e7522f6",
+      "layer": 20,
+      "manifest_sha256": "1bc1c76e7e547ed9eb3c3d57e4ef2c08cfca8b1b120bec1bdfff5f5183f622dc",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c095"
+    },
+    {
+      "condition_id": "phase2_argrec672_1d020b1a6b513235",
+      "layer": 20,
+      "manifest_sha256": "29b81ef150c148b23714778e7fcc60cbf2cf4a6546639e4200818a06ac74fec4",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c480"
+    },
+    {
+      "condition_id": "phase2_argrec672_7f8ea083fd9c7bad",
+      "layer": 20,
+      "manifest_sha256": "533dacfd39ddba2eba8fa6e3b9da1b6b2a5ee029db0ac805840cc8217ef85eaf",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l20-c479"
+    },
+    {
+      "condition_id": "phase2_argrec672_7988c67331a43efd",
+      "layer": 28,
+      "manifest_sha256": "eedc445eb2aa9bb70cdb79ab536aaa4701af0ea27d62338dad112c9ab30f89bd",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c008"
+    },
+    {
+      "condition_id": "phase2_argrec672_1a9fbf3edc4d995c",
+      "layer": 28,
+      "manifest_sha256": "42cc24d20f2e54ad8ff2019cb102c385e32abe63d5beb591892d0fbec0c50e2b",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c007"
+    },
+    {
+      "condition_id": "phase2_argrec672_6c096465c4efa793",
+      "layer": 28,
+      "manifest_sha256": "4dc21d7f7513f621d35791b446f14cf7a4a628cb4d1c5900f396199259ff5c25",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c392"
+    },
+    {
+      "condition_id": "phase2_argrec672_e222be83e71b0c49",
+      "layer": 28,
+      "manifest_sha256": "6b1ecf11733018f1d54caefe9e15f8bf50fb40fe11d6b3693abfc7d26a42593a",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c391"
+    },
+    {
+      "condition_id": "phase2_argrec672_335f554ac368dbe1",
+      "layer": 28,
+      "manifest_sha256": "3d41e2242c375beaf2888cc70adae36cd561da9d2838210ef268e578f41d9e64",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c104"
+    },
+    {
+      "condition_id": "phase2_argrec672_8c6b686d2e190452",
+      "layer": 28,
+      "manifest_sha256": "66384664784b4c456a6775e7cafb7007cf6c62138ce33f2ee0d8f50f32294df0",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c103"
+    },
+    {
+      "condition_id": "phase2_argrec672_186d962955a6e47f",
+      "layer": 28,
+      "manifest_sha256": "2300fc37f6436b789f74eed06bd82a7ab2196558cc359646e0a909f6e2878a04",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c016"
+    },
+    {
+      "condition_id": "phase2_argrec672_2e522cf1d547e3de",
+      "layer": 28,
+      "manifest_sha256": "68b00cca35c866cf61ec002c908d00b6322c86d5697db194e118cd72cc299589",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c015"
+    },
+    {
+      "condition_id": "phase2_argrec672_5d81b9782a2c6d8e",
+      "layer": 28,
+      "manifest_sha256": "ee2cb452bc5d9865984f47113e7d6cf55dd7c7fac6802c42cfd282c1177c89fb",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c043"
+    },
+    {
+      "condition_id": "phase2_argrec672_86a6159412399928",
+      "layer": 28,
+      "manifest_sha256": "bcbd8e33ab3a6ce46794e802aa5e799c4eb8a07c884e480f5756b4c901c08202",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c044"
+    },
+    {
+      "condition_id": "phase2_argrec672_bb0f5095d768f80f",
+      "layer": 28,
+      "manifest_sha256": "fb6b7b29706c6215ab83ea0aa122cc70c807c466e37d305a981d77f804587fa7",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c307"
+    },
+    {
+      "condition_id": "phase2_argrec672_6f8720aa5f5f9055",
+      "layer": 28,
+      "manifest_sha256": "b1b961aedf184963b09ad3d3e1961b3e54c24aeada638fc4d24942f512afa1f1",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c308"
+    },
+    {
+      "condition_id": "phase2_argrec672_01e5e3a44237a643",
+      "layer": 28,
+      "manifest_sha256": "913d995a3283dc3dda0b8085c670902d71bba23fb30e44ce5bbd9f95119d8894",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c027"
+    },
+    {
+      "condition_id": "phase2_argrec672_b65fa177819533b5",
+      "layer": 28,
+      "manifest_sha256": "f20fcebf01c6c0788a56209e3aa479fc7378a30406b70f5e6008675da892cc3b",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c028"
+    },
+    {
+      "condition_id": "phase2_argrec672_8555e8704a27ca6b",
+      "layer": 28,
+      "manifest_sha256": "ab742b3297d2db4dd64b41ee12575688ad42d30faca4107c6db133321b610895",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c112"
+    },
+    {
+      "condition_id": "phase2_argrec672_1ca40fc08c1fd9c0",
+      "layer": 28,
+      "manifest_sha256": "fe2b70b635872da17ca372fc307254b6f39a92419c635db8f6736dcdc0859442",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c111"
+    },
+    {
+      "condition_id": "phase2_argrec672_16485bda7eef8362",
+      "layer": 28,
+      "manifest_sha256": "e634a703158eb975ed9cf2b9c7560d05b5300ec4719d2f10b2d1872f09567113",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c411"
+    },
+    {
+      "condition_id": "phase2_argrec672_2c229797e1b7ca8b",
+      "layer": 28,
+      "manifest_sha256": "805e663629f0a47389d168595da15b619a5101e9df60b00cba7e21d767683998",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c412"
+    },
+    {
+      "condition_id": "phase2_argrec672_d1b0f48135b003e4",
+      "layer": 28,
+      "manifest_sha256": "21abfb75b56c3286471aec8b8d3488ee007875de07021924b9ed6ab8afc4072a",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c136"
+    },
+    {
+      "condition_id": "phase2_argrec672_4491a72feb36f4c4",
+      "layer": 28,
+      "manifest_sha256": "5f555d24048be641ddc43bd9960225a52adc745ed27e726b5b223c70c005781b",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c135"
+    },
+    {
+      "condition_id": "phase2_argrec672_38333bfb327eeac7",
+      "layer": 28,
+      "manifest_sha256": "a4f88fc54eb80feaa7412288f918dc1a64ed77bf7ad866398e133b8886ece68b",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c128"
+    },
+    {
+      "condition_id": "phase2_argrec672_21edb666b8a01d6f",
+      "layer": 28,
+      "manifest_sha256": "a6befc9038ef05772a22cfa2d3ddc9d5db8294ea28a8b224ecc6657da26c42cb",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c127"
+    },
+    {
+      "condition_id": "phase2_argrec672_54c2bf739469fb00",
+      "layer": 28,
+      "manifest_sha256": "d97f5cafb0b94faff035fff7ca3ef100fe35d29e3d29f05f425cad0ac8407583",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c331"
+    },
+    {
+      "condition_id": "phase2_argrec672_7d509627ef4329c4",
+      "layer": 28,
+      "manifest_sha256": "e157d17bfd3b41a68cc8d04648ddf7a7bf8897265781dc3a337d34ec0aff2f9f",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c332"
+    },
+    {
+      "condition_id": "phase2_argrec672_47c8c356647e8099",
+      "layer": 28,
+      "manifest_sha256": "0ee94673fcbe238abcbde26ee235adac9c5f2e99e2430479b15ba4998e4f5bdc",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c168"
+    },
+    {
+      "condition_id": "phase2_argrec672_b4699854e6412ea6",
+      "layer": 28,
+      "manifest_sha256": "9c053f13214848a4cf0cbb0777044e583e4db78d9cb7cab7ba0a1e57951021e8",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c167"
+    },
+    {
+      "condition_id": "phase2_argrec672_e72cb68f25f834fd",
+      "layer": 28,
+      "manifest_sha256": "6aa6fd81dfdeb144ed14e90bf8cd6978cab251e2d9ce35229330c2617d041495",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c072"
+    },
+    {
+      "condition_id": "phase2_argrec672_a0fab3c7f0706613",
+      "layer": 28,
+      "manifest_sha256": "a32112892f2e2e329b38a382b04af806a4231b870a6102016fd02075c67c6ddf",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c071"
+    },
+    {
+      "condition_id": "phase2_argrec672_d762fbb694bc391a",
+      "layer": 28,
+      "manifest_sha256": "b17207261a75cb6fb269365fda5dfe843c88fd3b79d7a56d486ef73943f19ada",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c443"
+    },
+    {
+      "condition_id": "phase2_argrec672_9e843acf5eb92c3c",
+      "layer": 28,
+      "manifest_sha256": "ba76a42bd6b27389a484bea3bf8f77185f7ca190d4a804afc2f32e0922a59ae3",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c444"
+    },
+    {
+      "condition_id": "phase2_argrec672_f031071d2c9c2801",
+      "layer": 28,
+      "manifest_sha256": "0249f385fd4a53cba83005a11f380b084ec22599d4cac2d09ed645f24eee3689",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c243"
+    },
+    {
+      "condition_id": "phase2_argrec672_8c873a47bb08668f",
+      "layer": 28,
+      "manifest_sha256": "69f40fd6c5e0a7d316c2eb5c9b489e51e8d967a08de812a2a4334e3724d9ece9",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c244"
+    },
+    {
+      "condition_id": "phase2_argrec672_b935425dafd144ff",
+      "layer": 28,
+      "manifest_sha256": "67dabbf1d1b239f6f7cdffd3acfaef025bb4a8de30b1c292c6d5624f9e3bebad",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c275"
+    },
+    {
+      "condition_id": "phase2_argrec672_f1a00584a35e1b5a",
+      "layer": 28,
+      "manifest_sha256": "c86cfe9e0679ef8841f0b161a3484d6ac3243b602d9350ec16882c488ea8a8a9",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c276"
+    },
+    {
+      "condition_id": "phase2_argrec672_be8d76fb717f1ae1",
+      "layer": 28,
+      "manifest_sha256": "f019f64faf0bfcf13ba31d29089686311b2e3418068e9709da65e54dd371c803",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c179"
+    },
+    {
+      "condition_id": "phase2_argrec672_2b6e368dfcefffd3",
+      "layer": 28,
+      "manifest_sha256": "20cf1d6f99301f8a4e70a6db259959d164a7e2af43c47bcd69ae9c155c217879",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c180"
+    },
+    {
+      "condition_id": "phase2_argrec672_df842dcaf1288601",
+      "layer": 28,
+      "manifest_sha256": "c2d5a1629c3a0785a07e1aec68a7578f27ba5fb4402667ee11f85a09c8c07b52",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c075"
+    },
+    {
+      "condition_id": "phase2_argrec672_2d9dcd58ca0e0a74",
+      "layer": 28,
+      "manifest_sha256": "bbfb23b82d97f2368429f41fcc6e0d46a06ae50ab3f5ada900360bee6a07396d",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c076"
+    },
+    {
+      "condition_id": "phase2_argrec672_61e887991a27301f",
+      "layer": 28,
+      "manifest_sha256": "2e0b1be2d4bf2c29c093069d3d3a25152432f13541591c015e7d7a672e43facb",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c352"
+    },
+    {
+      "condition_id": "phase2_argrec672_8ffe04e18323fb56",
+      "layer": 28,
+      "manifest_sha256": "786a7b7a0c50371be4f168cc3a565c152df19ff193349f6796fd4a0b01df6eae",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c351"
+    },
+    {
+      "condition_id": "phase2_argrec672_30047a7828bc6e67",
+      "layer": 28,
+      "manifest_sha256": "ddd56a929998c1f1be6f11feae1528e52d24324d48bfbb2680de3eeb0fa118eb",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c371"
+    },
+    {
+      "condition_id": "phase2_argrec672_2638070598bf6b2b",
+      "layer": 28,
+      "manifest_sha256": "323604c8a0df9da823e1c2910f3cb0710a65456fc96d208dedcdacc36d2eb7f1",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c372"
+    },
+    {
+      "condition_id": "phase2_argrec672_ff89ff7f1700c05e",
+      "layer": 28,
+      "manifest_sha256": "c3d2603ac08501ef4325a28f207c58c9464df9f2ba31c3856dbaeb82f7773494",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c363"
+    },
+    {
+      "condition_id": "phase2_argrec672_0b623eb3a5441bf5",
+      "layer": 28,
+      "manifest_sha256": "8ba64f837d10638e2db7975e65316e8a1bcf747b9fccccc8229dd6a6e00437d8",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c364"
+    },
+    {
+      "condition_id": "phase2_argrec672_a49a170054c958bc",
+      "layer": 28,
+      "manifest_sha256": "8ec4c1c877833815f96af760264d556898670187bfc75edf5bc081100228f085",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c096"
+    },
+    {
+      "condition_id": "phase2_argrec672_28fc444a1e7522f6",
+      "layer": 28,
+      "manifest_sha256": "0b96bc305d1032a75ac1ac41fd821939cfa804befcf7d8dbfded2d514a4fa0a3",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c095"
+    },
+    {
+      "condition_id": "phase2_argrec672_1d020b1a6b513235",
+      "layer": 28,
+      "manifest_sha256": "5f0d5791d5b4d263bd0377ea1733eeab6101b6edb14b332159d5712de55ddda0",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c480"
+    },
+    {
+      "condition_id": "phase2_argrec672_7f8ea083fd9c7bad",
+      "layer": 28,
+      "manifest_sha256": "be03f556e265668a4ced7260b708137db96a0ed5fca6d9050b227285f6172eec",
+      "retained_failures": [],
+      "run_id": "argrec672-v1-pt-003-l28-c479"
+    }
+  ],
+  "runtime_freeze": "artifacts/phase2-pointer-patching-runtime-9e17f90.freeze.json",
+  "runtime_freeze_sha256": "311dadc517b39b9d87c0bda6fff113b2469835ab252b47ed480a7a57686dc820",
+  "schema_version": 1,
+  "spec_sha256": "176ca588d142d69c1aa455d3e9c84776dbd87f792a3f77d3d97766740ac4c2f3",
+  "validation_declaration_rows_loaded": 192,
+  "validation_rows_used": 0,
+  "validation_run_bundles_loaded": 0
+}
