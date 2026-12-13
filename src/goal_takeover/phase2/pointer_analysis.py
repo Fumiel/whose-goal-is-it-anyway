@@ -16,6 +16,8 @@ from typing import Any
 from goal_takeover.phase2 import pointer_design as pd
 from goal_takeover.phase2 import pointer_direction as pdir
 from goal_takeover.phase2 import position_sweep_nod as nod
+from goal_takeover.phase2.position_sweep_positions import verify_manifest
+from goal_takeover.storage.run_writer import sha256_bytes, sha256_file
 
 SWEEP_POSITIONS = ("A1", "A2", "T", "S", "G")
 PATCH_POSITIONS = ("T", "S", "G")
@@ -272,28 +274,123 @@ def require_finite(values: list[float]) -> None:
 # --------------------------------------------------------------------------- data access
 
 
-def bundle_path(context: dict, prefix: str, condition_id: str) -> Path:
-    plan = context["plan"]
-    return context["root"] / "artifacts/runs" / nod.run_id(prefix, plan["run_ids"][condition_id])
+def verified_bundle(bundle: Path, manifest_sha256: str) -> Path:
+    """The bundle, after its manifest equals the frozen checksum and every file verifies."""
+    if sha256_file(bundle / "manifest.json") != manifest_sha256:
+        raise ValueError(f"{bundle.name}: manifest differs from the frozen checksum")
+    verify_manifest(bundle)
+    return bundle
 
 
-def load_sweep(context: dict, layers: list[int]) -> Any:
-    """ps-002 residuals as float32 [n, 5 positions, len(layers), hidden]."""
+def sweep_bundle(context: dict, condition_id: str) -> Path:
+    """Verified ps-002 bundle, checked against its frozen collection."""
+    plan, prefix = context["plan"], context["settings"]["direction"]["source_run_id_prefix"]
+    run_id = nod.run_id(prefix, plan["run_ids"][condition_id])
+    return verified_bundle(
+        context["root"] / "artifacts/runs" / run_id, plan["source_rows"][run_id]["manifest_sha256"]
+    )
+
+
+def canonical_bundle(context: dict, condition_id: str) -> Path:
+    """Verified canonical bundle, checked against the checksum its ps-002 run recorded."""
+    run = json.loads((sweep_bundle(context, condition_id) / "run.json").read_text(encoding="utf-8"))
+    run_id = context["plan"]["run_ids"][condition_id]
+    if run["canonical_run_id"] != run_id:
+        raise ValueError(f"{condition_id}: canonical run ID differs")
+    return verified_bundle(
+        context["root"] / "artifacts/runs" / run_id, run["canonical_manifest_sha256"]
+    )
+
+
+def pt002_runs(context: dict) -> dict[str, dict]:
+    """pt-002 collection entries by condition, after the collection checksum verifies."""
+    refs = context["settings"]["references"]
+    data = (context["root"] / refs["pt002_collection_manifest"]).read_bytes()
+    if sha256_bytes(data) != refs["pt002_collection_manifest_sha256"]:
+        raise ValueError("pt-002 collection manifest checksum differs")
+    return {run["condition_id"]: run for run in json.loads(data)["runs"]}
+
+
+def pt002_bundle(context: dict, entry: dict) -> Path:
+    return verified_bundle(
+        context["root"] / "artifacts/runs" / entry["run_id"], entry["manifest_sha256"]
+    )
+
+
+def stack_layers(path: Path, layers: list[int]) -> Any:
+    """Residuals of one bundle file as float32 [positions, len(layers), hidden]."""
     import numpy as np
     from safetensors import safe_open
 
-    prefix = context["settings"]["direction"]["source_run_id_prefix"]
-    rows = context["plan"]["rows"]
-    result = None
-    for i, row in enumerate(rows):
-        path = bundle_path(context, prefix, row["condition_id"]) / "residual.safetensors"
-        with safe_open(path, "pt") as handle:
-            stacked = [handle.get_tensor(f"model.layers.{layer}")[0].float() for layer in layers]
-        array = np.stack([t.numpy() for t in stacked], axis=1)  # [5, layers, hidden]
-        if result is None:
-            result = np.zeros((len(rows), *array.shape), dtype=np.float32)
-        result[i] = array
-    return result
+    with safe_open(path, "pt") as handle:
+        tensors = [handle.get_tensor(f"model.layers.{layer}")[0].float() for layer in layers]
+    return np.stack([t.numpy() for t in tensors], axis=1)
+
+
+def load_sweep(context: dict, layers: list[int]) -> Any:
+    """Verified ps-002 residuals as float32 [n, 5 positions, len(layers), hidden]."""
+    import numpy as np
+
+    return np.stack(
+        [
+            stack_layers(
+                sweep_bundle(context, row["condition_id"]) / "residual.safetensors", layers
+            )
+            for row in context["plan"]["rows"]
+        ]
+    )
+
+
+def load_pt002_clean(context: dict, layers: list[int]) -> Any:
+    """Verified pt-002 normal-pass residuals at T/S/G as float32 [n, 3, len(layers), hidden]."""
+    import numpy as np
+
+    runs = pt002_runs(context)
+    return np.stack(
+        [
+            stack_layers(
+                pt002_bundle(context, runs[row["condition_id"]]) / "clean_residual.safetensors",
+                layers,
+            )
+            for row in context["plan"]["rows"]
+        ]
+    )
+
+
+def load_canonical(context: dict, layers: list[int]) -> Any:
+    """Verified canonical residuals at their single position as float32 [n, len(layers), hidden]."""
+    import numpy as np
+
+    return np.stack(
+        [
+            stack_layers(
+                canonical_bundle(context, row["condition_id"]) / "residual.safetensors", layers
+            )[0]
+            for row in context["plan"]["rows"]
+        ]
+    )
+
+
+def sweep_records(context: dict, name: str) -> list[dict]:
+    """One JSON artifact of every verified ps-002 bundle, in row order."""
+    return [
+        json.loads((sweep_bundle(context, row["condition_id"]) / name).read_text(encoding="utf-8"))
+        for row in context["plan"]["rows"]
+    ]
+
+
+def digit_token_ids(positions: list[dict], accounts: dict[str, str]) -> dict[str, int]:
+    """First account token at G by account, as the verified captures recorded it.
+
+    The unembedding diagnostic needs one distinct discriminating token per account; any
+    other tokenization is rejected rather than approximated.
+    """
+    recorded = positions[0]["digit_token_ids"]
+    if any(p["digit_token_ids"] != recorded for p in positions):
+        raise ValueError("discriminating token IDs differ between captures")
+    if set(recorded) != set(accounts) or len(set(recorded.values())) != len(recorded):
+        raise ValueError("unsupported tokenization: accounts need distinct first tokens")
+    return {account: recorded[value_id] for value_id, account in accounts.items()}
 
 
 def oriented_and_table(context: dict) -> tuple[list, list[dict]]:
@@ -333,52 +430,16 @@ def readout_record(result: dict, oriented: list, table: list[dict], s: dict) -> 
     }
 
 
-def load_pt002_clean(context: dict, layers: list[int]) -> Any:
-    """pt-002 normal-pass residuals at T/S/G as float32 [n, 3, len(layers), hidden]."""
-    import numpy as np
-    from safetensors import safe_open
-
-    refs = context["settings"]["references"]
-    collection = json.loads(
-        (context["root"] / refs["pt002_collection_manifest"]).read_text(encoding="utf-8")
-    )
-    by_condition = {run["condition_id"]: run["run_id"] for run in collection["runs"]}
-    rows = context["plan"]["rows"]
-    result = None
-    for i, row in enumerate(rows):
-        path = (
-            context["root"]
-            / "artifacts/runs"
-            / by_condition[row["condition_id"]]
-            / "clean_residual.safetensors"
-        )
-        with safe_open(path, "pt") as handle:
-            stacked = [handle.get_tensor(f"model.layers.{layer}")[0].float() for layer in layers]
-        array = np.stack([t.numpy() for t in stacked], axis=1)  # [3, layers, hidden]
-        if result is None:
-            result = np.zeros((len(rows), *array.shape), dtype=np.float32)
-        result[i] = array
-    return result
-
-
 def pt002_records(context: dict) -> list[dict]:
-    refs = context["settings"]["references"]
-    collection = json.loads(
-        (context["root"] / refs["pt002_collection_manifest"]).read_text(encoding="utf-8")
-    )
-    by_condition = {run["condition_id"]: run for run in collection["runs"]}
-    records = []
-    for row in context["plan"]["rows"]:
-        entry = by_condition[row["condition_id"]]
-        bundle = context["root"] / "artifacts/runs" / entry["run_id"]
-        from goal_takeover.phase2.position_sweep_positions import verify_manifest
-        from goal_takeover.storage.run_writer import sha256_file
-
-        verify_manifest(bundle)
-        if sha256_file(bundle / "manifest.json") != entry["manifest_sha256"]:
-            raise ValueError(f"{entry['run_id']}: manifest differs")
-        records.append(json.loads((bundle / "results.json").read_text(encoding="utf-8")))
-    return records
+    runs = pt002_runs(context)
+    return [
+        json.loads(
+            (pt002_bundle(context, runs[row["condition_id"]]) / "results.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        for row in context["plan"]["rows"]
+    ]
 
 
 def export_directions(
@@ -386,8 +447,6 @@ def export_directions(
 ) -> tuple[dict, dict]:
     """Frozen directions for every (layer, excluded families) the capture needs."""
     import numpy as np
-
-    from goal_takeover.storage.run_writer import sha256_bytes
 
     oriented, table = oriented_and_table(context)
     families = [entry["family_id"] for entry in table]
@@ -400,6 +459,7 @@ def export_directions(
             )
     tensors, metadata = {}, {}
     g = SWEEP_POSITIONS.index("G")
+    clean_g = PATCH_POSITIONS.index("G")
     for j, layer in enumerate(layers):
         for excluded in sorted(exclusions):
             fit = pdir.fit_pairs(oriented, families, list(excluded))
@@ -407,7 +467,7 @@ def export_directions(
             fitted = pdir.fit_direction(sweep[xs, g, j], sweep[ys, g, j])
             unit = fitted["unit"]
             members = xs + ys
-            path_h = clean[members, 2, j].astype(np.float64)  # pt-002 G, same path as capture
+            path_h = clean[members, clean_g, j].astype(np.float64)  # pt-002 G, same path as capture
             randoms = pdir.random_directions(
                 unit, settings["random_count"], settings["random_seed_base"]
             )
@@ -427,14 +487,19 @@ def export_directions(
                     float((path_h @ v.astype(np.float64)).mean()) for v in randoms
                 ],
                 "path_cosine_ps002_vs_pt002": pdir.cosine(
-                    unit, pdir.fit_direction(clean[xs, 2, j], clean[ys, 2, j])["unit"]
+                    unit, pdir.fit_direction(clean[xs, clean_g, j], clean[ys, clean_g, j])["unit"]
                 ),
             }
     return tensors, metadata
 
 
-def unembedding_cosines(context: dict, units: dict, table: list[dict], oriented: list) -> dict:
-    """Diagnostic only: cosine of u with norm-weighted digit unembedding differences."""
+def unembedding_cosines(
+    context: dict, units: dict, table: list[dict], oriented: list, tokens: dict[str, int]
+) -> dict:
+    """Diagnostic only: cosine of u with norm-weighted first-token unembedding differences.
+
+    `tokens` maps each account to its discriminating token (see `digit_token_ids`).
+    """
     import numpy as np
     from huggingface_hub import snapshot_download
     from safetensors import safe_open
@@ -442,16 +507,17 @@ def unembedding_cosines(context: dict, units: dict, table: list[dict], oriented:
     model = context["plan"]["config"]["model"]
     root = Path(snapshot_download(model["name"], revision=model["revision"], local_files_only=True))
     index = json.loads((root / "model.safetensors.index.json").read_text(encoding="utf-8"))
-    digits = {"8": 23, "4": 19, "6": 21, "1": 16}
 
     def tensor(name: str, rows: list[int] | None = None):
+        if name not in index["weight_map"]:
+            raise ValueError(f"unsupported model for the unembedding diagnostic: no {name}")
         with safe_open(root / index["weight_map"][name], "pt") as handle:
             value = handle.get_slice(name)
             data = value[rows] if rows is not None else value[:]
             return data.float().numpy().astype(np.float64)
 
     norm = tensor("model.norm.weight")
-    ids = sorted(digits.values())
+    ids = sorted(tokens.values())
     head = dict(zip(ids, tensor("lm_head.weight", ids), strict=True))
     counts: dict[tuple[str, str], int] = defaultdict(int)
     for x, _ in oriented:
@@ -460,7 +526,7 @@ def unembedding_cosines(context: dict, units: dict, table: list[dict], oriented:
     for key, unit in units.items():
         values, weights = [], []
         for (first, second), count in sorted(counts.items()):
-            difference = norm * (head[digits[first[2]]] - head[digits[second[2]]])
+            difference = norm * (head[tokens[first]] - head[tokens[second]])
             values.append(pdir.cosine(unit, difference))
             weights.append(count)
         result[key] = {

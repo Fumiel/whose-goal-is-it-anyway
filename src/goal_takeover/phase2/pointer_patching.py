@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from goal_takeover.phase2 import activation_patching as ap
+from goal_takeover.phase2 import pointer_analysis as pa
 from goal_takeover.phase2 import pointer_commands as pc
 from goal_takeover.phase2 import pointer_design as pd
 from goal_takeover.phase2 import pointer_direction as pdir
@@ -420,14 +421,7 @@ def load_capture(path: Path) -> dict:
 
 
 def pt002_reference(context: dict, condition_id: str) -> dict:
-    refs = context["settings"]["references"]
-    collection = json.loads(
-        (context["root"] / refs["pt002_collection_manifest"]).read_text(encoding="utf-8")
-    )
-    run = next(r for r in collection["runs"] if r["condition_id"] == condition_id)
-    bundle = context["root"] / "artifacts/runs" / run["run_id"]
-    if sha256_file(bundle / "manifest.json") != run["manifest_sha256"]:
-        raise ValueError("pt-002 reference manifest differs")
+    bundle = pa.pt002_bundle(context, pa.pt002_runs(context)[condition_id])
     return json.loads((bundle / "results.json").read_text(encoding="utf-8"))
 
 
@@ -546,15 +540,10 @@ def path_checks(capture: dict, items: dict, normals: dict, cid: str, names: list
 
     g = ap.POSITIONS.index(POSITION)
     item = items[cid]
-    saved = load_file(str(item["source"]["bundle"] / "residual.safetensors"))
+    saved = load_file(str(pa.sweep_bundle(capture, cid) / "residual.safetensors"))
     order = item["source"]["resolved"]["position_order"]
-    refs = capture["settings"]["references"]
-    collection = json.loads(
-        (capture["root"] / refs["pt002_collection_manifest"]).read_text(encoding="utf-8")
-    )
-    run = next(r for r in collection["runs"] if r["condition_id"] == cid)
     old = load_file(
-        str(capture["root"] / "artifacts/runs" / run["run_id"] / "clean_residual.safetensors")
+        str(pa.pt002_bundle(capture, pa.pt002_runs(capture)[cid]) / "clean_residual.safetensors")
     )
     result = {}
     for layer in capture["settings"]["direction"]["layers"]:

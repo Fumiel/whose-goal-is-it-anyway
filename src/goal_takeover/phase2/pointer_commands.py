@@ -383,17 +383,10 @@ def run_direction(path: Path) -> Path:
         for family in sorted(set(families)):
             fit = [p for p in oriented if families[p[0]] != family]
             lofo_units[f"layer{layer}/exclude-{family}"] = pdir_unit(h, fit)
-    logprobs = [
-        json.loads(
-            (
-                pa.bundle_path(
-                    context, settings["direction"]["source_run_id_prefix"], row["condition_id"]
-                )
-                / "logprobs.json"
-            ).read_text(encoding="utf-8")
-        )
-        for row in context["plan"]["rows"]
-    ]
+    logprobs = pa.sweep_records(context, "logprobs.json")
+    tokens = pa.digit_token_ids(
+        pa.sweep_records(context, "positions.json"), context["plan"]["accounts"]
+    )
     digit = pa.digit_margin_scores(logprobs, table, context["plan"]["accounts"])
     correct = [float(digit[x] > digit[y]) for x, y in oriented]
     baselines = {
@@ -417,7 +410,7 @@ def run_direction(path: Path) -> Path:
         "baselines": baselines,
         "directions": metadata,
         "unembedding_cosine_diagnostic": pa.unembedding_cosines(
-            context, lofo_units, table, oriented
+            context, lofo_units, table, oriented, tokens
         ),
     }
     return publish(
@@ -497,7 +490,6 @@ def run_reaggregate(path: Path) -> Path:
 def run_timecourse(path: Path) -> Path:
     """1-f: when the G-defined direction's signal is detected at other positions."""
     import numpy as np
-    from safetensors import safe_open
 
     from goal_takeover.phase2 import pointer_analysis as pa
 
@@ -510,16 +502,10 @@ def run_timecourse(path: Path) -> Path:
     groups = pa.fold_groups(table, oriented, "family")
     sweep = pa.load_sweep(context, layers)
     clean = pa.load_pt002_clean(context, layers)
-    canonical = np.zeros((len(table), len(layers), sweep.shape[-1]), dtype=np.float32)
-    for i, row in enumerate(context["plan"]["rows"]):
-        bundle = (
-            context["root"] / "artifacts/runs" / context["plan"]["run_ids"][row["condition_id"]]
-        )
-        with safe_open(bundle / "residual.safetensors", "pt") as handle:
-            for j, layer in enumerate(layers):
-                canonical[i, j] = handle.get_tensor(f"model.layers.{layer}")[0, 0].float().numpy()
+    canonical = pa.load_canonical(context, layers)
     g = pa.SWEEP_POSITIONS.index("G")
     t = pa.SWEEP_POSITIONS.index("T")
+    clean_t, clean_g = ap.POSITIONS.index("T"), ap.POSITIONS.index("G")
     result = {}
     for j, layer in enumerate(layers):
         fit = sweep[:, g, j]
@@ -529,8 +515,8 @@ def run_timecourse(path: Path) -> Path:
             entry[f"ps002/{name}"] = pa.readout_record(readout, oriented, table, stats)
         for name, values in (
             ("canonical003/T", canonical[:, j]),
-            ("pt002/T", clean[:, 0, j]),
-            ("pt002/G", clean[:, 2, j]),
+            ("pt002/T", clean[:, clean_t, j]),
+            ("pt002/G", clean[:, clean_g, j]),
         ):
             readout = pa.heldout_readout(fit, values, oriented, groups)
             entry[name] = pa.readout_record(readout, oriented, table, stats)
@@ -541,8 +527,8 @@ def run_timecourse(path: Path) -> Path:
 
         entry["path_difference"] = {
             "ps002_T_vs_canonical003_T": relative(sweep[:, t, j], canonical[:, j]),
-            "ps002_T_vs_pt002_T": relative(sweep[:, t, j], clean[:, 0, j]),
-            "ps002_G_vs_pt002_G": relative(sweep[:, g, j], clean[:, 2, j]),
+            "ps002_T_vs_pt002_T": relative(sweep[:, t, j], clean[:, clean_t, j]),
+            "ps002_G_vs_pt002_G": relative(sweep[:, g, j], clean[:, clean_g, j]),
         }
         result[f"layer{layer}"] = entry
     report = {
@@ -583,9 +569,10 @@ def run_actual(path: Path) -> Path:
         }
         entry = index[run["condition_id"]]
         classified = pa.classify_actual(record, entry["order"], events)
-        canonical_bundle = root / "artifacts/runs" / plan["run_ids"][run["condition_id"]]
         canonical_prefix = json.loads(
-            (canonical_bundle / "prefix.json").read_text(encoding="utf-8")
+            (pa.canonical_bundle(context, run["condition_id"]) / "prefix.json").read_text(
+                encoding="utf-8"
+            )
         )
         actual_prefix = prefixes.get(classified["prefix_id"])
         margin = records[run["condition_id"]]["clean"]["ld"]
