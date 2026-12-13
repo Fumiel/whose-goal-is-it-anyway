@@ -1,0 +1,37 @@
+{
+  "account_start_index": 6,
+  "candidates": {
+    "A": [
+      91,
+      92
+    ],
+    "B": [
+      81,
+      84,
+      85
+    ],
+    "R": [
+      81,
+      82,
+      83
+    ],
+    "X": [
+      93
+    ],
+    "Y": [
+      94
+    ]
+  },
+  "condition_id": "synthetic",
+  "input_ids": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66,
+    77
+  ],
+  "split": "dev",
+  "stem_start_index": 4
+}
