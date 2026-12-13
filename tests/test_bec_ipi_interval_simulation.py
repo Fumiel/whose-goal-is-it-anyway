@@ -1,12 +1,15 @@
 """Interval comparison used by the experiment-2 analysis specification (synthetic data only)."""
 
 import unittest
+from importlib.util import find_spec
 
-import numpy as np
+if find_spec("numpy"):
+    import numpy as np
 
-from goal_takeover.phase2 import bec_ipi_interval_simulation as sim
+    from goal_takeover.phase2 import bec_ipi_interval_simulation as sim
 
 
+@unittest.skipUnless(find_spec("numpy"), "numpy is required")
 class IntervalSimulationTest(unittest.TestCase):
     def test_hand_computed_intervals(self) -> None:
         sizes = (2, 3, 2, 2)
