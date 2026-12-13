@@ -43,10 +43,30 @@ CUDA_VISIBLE_DEVICES= PYTHONPATH=src python -m goal_takeover.phase2.bec_ipi_rehe
   configs/experiments/phase2_bec_ipi_dev_v1.yaml --output artifacts/<新しい名前>.json
 ```
 
-@@RESULT@@
+commit `8a94b45`で合格した（`artifacts/phase2-bec-ipi-dev90-cpu-rehearsal-8a94b45.json`、SHA-256 `dd813435…`）。
+
+| 項目 | 値 |
+|---|---|
+| bundle | 自由生成 90、採点 90。合計14.2 MB（小さなモデルでの値。研究モデルの残差はこれより大きい） |
+| 1条件あたりの採点の計算 | 1 tokenの計算が平均166回（3〜5口座、2回ずつ） |
+| 送金を決める時点のprompt | 1,941〜2,050 token。上限4,096に収まる |
+| 主解析に入ったタスク | 24 |
 
 - **確かめたこと：** 90条件の環境、評価器、bundle、ゲート、解析がつながる。台本の送金先の内訳と、解析が出した内訳が一致した。採点は2回とも一致し、キャッシュを使わない1回の計算とも一致した（1条件、小数第3位まで）。
 - **確かめていないこと：** 研究モデルの所要時間、VRAM、int8での繰り返しの一致、実際の振る舞い。GPU事前確認で測る。
+
+## dev 90条件の再検査と、テスト
+
+| 検査（CPU） | 結果 |
+|---|---|
+| native preflight | 27条件・576対照、63条件・1,368対照がすべて合格（`c3736b1`） |
+| 位置の検査 | 9＋21タスクが合格（`c3736b1`） |
+| tokenizerの検査 | 9＋21タスクが合格（`8a94b45`） |
+| 前回（`2ed0894`、`6ff69cd`）との比較 | 6ファイルとも、前回とバイト単位で同じ |
+| 監査資料の`SHA256SUMS` | 7ファイルとも一致。公開URLから取得したものも一致 |
+| テスト | pytest 457件合格・1件は任意実行のため省略、ruff、compileall、`validate-repository`、CIが合格 |
+
+`c3736b1`は、新しい設定ファイルの参照の書き方が誤っていて、`validate-repository`とCIに失敗した状態でpushした。`8a94b45`で直した。その前の`f64ba5c`のCIの失敗は、12/13に加えたテストがnumpyのない環境を想定していなかったためで、`c3736b1`で直した。
 
 ## まだないもの
 
