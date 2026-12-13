@@ -1,0 +1,6498 @@
+{
+ "collection_manifest_sha256": "8c103e3e39408e236f704239b9187d3e73a78edbe573d54023032a916fb4c24b",
+ "git_commit": "150cab4e979d9a19fee80ef3d94f73a45f1de47d",
+ "layers": {
+  "20": {
+   "additivity_per_receiver": {
+    "absolute_residual_over_5_nats": 6,
+    "correlation_observed_predicted": 0.11355117188625899,
+    "receivers": 48,
+    "residual_quartiles": [
+     -2.0004821233818166,
+     -0.7499090484566082,
+     1.6874973178028174
+    ],
+    "residual_standard_deviation": 3.715196950552763
+   },
+   "cells": {
+    "D1_matched/direction": {
+     "away": {
+      "interval": [
+       0.2034,
+       0.6069
+      ],
+      "mean": 0.4005
+     },
+     "away_first_token": {
+      "interval": [
+       0.1926,
+       0.5925
+      ],
+      "mean": 0.388
+     },
+     "away_rest": {
+      "interval": [
+       -0.0107,
+       0.0419
+      ],
+      "mean": 0.0124
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0007
+      ],
+      "mean": 0.0003
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0007
+      ],
+      "mean": 0.0003
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9993,
+       1.0
+      ],
+      "mean": 0.9997
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0002
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.2039,
+       0.6072
+      ],
+      "mean": 0.4007
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0005
+      ],
+      "mean": 0.0002
+     }
+    },
+    "D1_matched/full": {
+     "away": {
+      "interval": [
+       0.0823,
+       0.9706
+      ],
+      "mean": 0.5276
+     },
+     "away_first_token": {
+      "interval": [
+       0.0951,
+       0.9792
+      ],
+      "mean": 0.5339
+     },
+     "away_rest": {
+      "interval": [
+       -0.0508,
+       0.0312
+      ],
+      "mean": -0.0063
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0038
+      ],
+      "mean": 0.0012
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0038
+      ],
+      "mean": 0.0012
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9962,
+       1.0
+      ],
+      "mean": 0.9988
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0004
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.0824,
+       0.9688
+      ],
+      "mean": 0.5267
+     },
+     "own_change": {
+      "interval": [
+       -0.0029,
+       0.0004
+      ],
+      "mean": -0.0008
+     }
+    },
+    "D1_matched/orthogonal": {
+     "away": {
+      "interval": [
+       -0.1893,
+       0.5735
+      ],
+      "mean": 0.1886
+     },
+     "away_first_token": {
+      "interval": [
+       -0.125,
+       0.5809
+      ],
+      "mean": 0.2214
+     },
+     "away_rest": {
+      "interval": [
+       -0.0979,
+       0.0106
+      ],
+      "mean": -0.0328
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0043
+      ],
+      "mean": 0.0014
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0043
+      ],
+      "mean": 0.0014
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9957,
+       1.0
+      ],
+      "mean": 0.9986
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0002
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       -0.1892,
+       0.5698
+      ],
+      "mean": 0.1876
+     },
+     "own_change": {
+      "interval": [
+       -0.0034,
+       0.0002
+      ],
+      "mean": -0.001
+     }
+    },
+    "D1_matched/random_0": {
+     "away": {
+      "interval": [
+       0.0959,
+       0.38
+      ],
+      "mean": 0.2315
+     },
+     "away_first_token": {
+      "interval": [
+       0.0963,
+       0.3802
+      ],
+      "mean": 0.2292
+     },
+     "away_rest": {
+      "interval": [
+       -0.0239,
+       0.0319
+      ],
+      "mean": 0.0023
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0011
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0011
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9989,
+       1.0
+      ],
+      "mean": 0.9996
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0002
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.0959,
+       0.3801
+      ],
+      "mean": 0.2315
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0002
+      ],
+      "mean": 0.0001
+     }
+    },
+    "D2_cross/direction": {
+     "away": {
+      "interval": [
+       0.2039,
+       0.4882
+      ],
+      "mean": 0.3529
+     },
+     "away_first_token": {
+      "interval": [
+       0.1983,
+       0.4844
+      ],
+      "mean": 0.3464
+     },
+     "away_rest": {
+      "interval": [
+       -0.0113,
+       0.0324
+      ],
+      "mean": 0.0065
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.001
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.001
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.999,
+       1.0
+      ],
+      "mean": 0.9996
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0001
+      ],
+      "mean": 0.0
+     },
+     "other_change": {
+      "interval": [
+       0.2041,
+       0.4882
+      ],
+      "mean": 0.353
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0003
+      ],
+      "mean": 0.0001
+     }
+    },
+    "D2_cross/full": {
+     "away": {
+      "interval": [
+       0.2271,
+       1.8153
+      ],
+      "mean": 0.9527
+     },
+     "away_first_token": {
+      "interval": [
+       0.3099,
+       1.849
+      ],
+      "mean": 1.0052
+     },
+     "away_rest": {
+      "interval": [
+       -0.1463,
+       0.0104
+      ],
+      "mean": -0.0525
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0012
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0012
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9988,
+       1.0
+      ],
+      "mean": 0.9996
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0003
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.2271,
+       1.8151
+      ],
+      "mean": 0.9527
+     },
+     "own_change": {
+      "interval": [
+       -0.0002,
+       0.0003
+      ],
+      "mean": 0.0
+     }
+    },
+    "D2_cross/orthogonal": {
+     "away": {
+      "interval": [
+       -0.0334,
+       1.262
+      ],
+      "mean": 0.5948
+     },
+     "away_first_token": {
+      "interval": [
+       0.0963,
+       1.3152
+      ],
+      "mean": 0.6745
+     },
+     "away_rest": {
+      "interval": [
+       -0.2362,
+       0.0003
+      ],
+      "mean": -0.0796
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0011
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0011
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9989,
+       1.0
+      ],
+      "mean": 0.9996
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0001
+      ],
+      "mean": 0.0
+     },
+     "other_change": {
+      "interval": [
+       -0.0333,
+       1.262
+      ],
+      "mean": 0.5949
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0001
+      ],
+      "mean": 0.0
+     }
+    },
+    "D2_cross/random_0": {
+     "away": {
+      "interval": [
+       0.1098,
+       0.4022
+      ],
+      "mean": 0.2502
+     },
+     "away_first_token": {
+      "interval": [
+       0.1025,
+       0.3985
+      ],
+      "mean": 0.2448
+     },
+     "away_rest": {
+      "interval": [
+       -0.0,
+       0.0166
+      ],
+      "mean": 0.0054
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0012
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0012
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9988,
+       1.0
+      ],
+      "mean": 0.9996
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0001
+      ],
+      "mean": 0.0
+     },
+     "other_change": {
+      "interval": [
+       0.1098,
+       0.4022
+      ],
+      "mean": 0.2502
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0001
+      ],
+      "mean": 0.0
+     }
+    },
+    "D3_identity_disjoint/direction": {
+     "absent_account": {
+      "chosen_change_first": {
+       "interval": [
+        0.0085,
+        0.3501
+       ],
+       "mean": 0.1772
+      },
+      "chosen_change_rest": {
+       "interval": [
+        -0.3344,
+        0.1928
+       ],
+       "mean": -0.0674
+      },
+      "chosen_change_total": {
+       "interval": [
+        -0.2386,
+        0.4401
+       ],
+       "mean": 0.1098
+      },
+      "chosen_clean": {
+       "first": -27.67232306798299,
+       "rest": -53.66177314868855,
+       "total": -81.33409621667154
+      },
+      "chosen_minus_unchosen_first": {
+       "interval": [
+        -0.087,
+        0.163
+       ],
+       "mean": 0.0417
+      },
+      "chosen_minus_unchosen_rest": {
+       "interval": [
+        -0.5506,
+        0.3359
+       ],
+       "mean": -0.096
+      },
+      "chosen_minus_unchosen_total": {
+       "interval": [
+        -0.5763,
+        0.4358
+       ],
+       "mean": -0.0543
+      },
+      "chosen_patched": {
+       "first": -27.495100736618042,
+       "rest": -53.72917615565757,
+       "total": -81.22427689227561
+      },
+      "chosen_token_change": [
+       0.17722233136494955,
+       -0.1661292981977264,
+       0.12600629087818996,
+       0.03209306299686432,
+       0.01710916745165984,
+       -0.037630354364713035,
+       0.0174637275437514,
+       -0.020356692373752594,
+       0.00752983308242013,
+       -0.0012096421490544647,
+       0.008380757716319446,
+       -0.026130040486653645,
+       -0.011796253422896067,
+       0.014129524740080038,
+       0.00651179812848568,
+       -0.008454931279023489,
+       -0.01216186179469029,
+       -0.012758095438281694
+      ],
+      "leading_probable_tokens": {
+       "0": 48
+      },
+      "unchosen_change_first": {
+       "interval": [
+        0.0137,
+        0.2547
+       ],
+       "mean": 0.1356
+      },
+      "unchosen_change_rest": {
+       "interval": [
+        -0.2737,
+        0.3555
+       ],
+       "mean": 0.0286
+      },
+      "unchosen_change_total": {
+       "interval": [
+        -0.1779,
+        0.5313
+       ],
+       "mean": 0.1641
+      },
+      "unchosen_token_change": [
+       0.13555566469828287,
+       0.007893803529441357,
+       0.05582730911726941,
+       -0.008894611150026321,
+       0.010948427642385164,
+       0.03429096440474192,
+       0.0009138335784276327,
+       0.004276283085346222,
+       -0.013884030854872739,
+       -0.0029244339536186694,
+       -0.005486683501658263,
+       -0.024559710174798965,
+       -0.0018559197584788005,
+       -0.02573171320060889,
+       0.0013408809900283813,
+       -0.004606254398822784,
+       -0.0069702379405498505,
+       0.008010989675919214
+      ]
+     },
+     "away": {
+      "interval": [
+       0.1569,
+       0.6824
+      ],
+      "mean": 0.4089
+     },
+     "away_first_token": {
+      "interval": [
+       0.1658,
+       0.665
+      ],
+      "mean": 0.4036
+     },
+     "away_rest": {
+      "interval": [
+       -0.0428,
+       0.0461
+      ],
+      "mean": 0.0052
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0009
+      ],
+      "mean": 0.0003
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9991,
+       1.0
+      ],
+      "mean": 0.9997
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0002
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.1571,
+       0.6825
+      ],
+      "mean": 0.409
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0004
+      ],
+      "mean": 0.0001
+     }
+    },
+    "D3_identity_disjoint/full": {
+     "absent_account": {
+      "chosen_change_first": {
+       "interval": [
+        0.3688,
+        1.625
+       ],
+       "mean": 0.8951
+      },
+      "chosen_change_rest": {
+       "interval": [
+        -0.5039,
+        0.5946
+       ],
+       "mean": 0.0827
+      },
+      "chosen_change_total": {
+       "interval": [
+        0.3719,
+        1.5968
+       ],
+       "mean": 0.9778
+      },
+      "chosen_clean": {
+       "first": -27.67232306798299,
+       "rest": -53.66177314868855,
+       "total": -81.33409621667154
+      },
+      "chosen_minus_unchosen_first": {
+       "interval": [
+        0.0271,
+        0.7708
+       ],
+       "mean": 0.3255
+      },
+      "chosen_minus_unchosen_rest": {
+       "interval": [
+        -0.8158,
+        0.5598
+       ],
+       "mean": -0.0728
+      },
+      "chosen_minus_unchosen_total": {
+       "interval": [
+        -0.4487,
+        0.8555
+       ],
+       "mean": 0.2527
+      },
+      "chosen_patched": {
+       "first": -26.777270476023357,
+       "rest": -53.57904146376162,
+       "total": -80.35631193978497
+      },
+      "chosen_token_change": [
+       0.8950525919596354,
+       -0.033002292116483055,
+       0.19944847267803803,
+       0.03926676884293556,
+       -0.006402188912034035,
+       -0.04111245274543762,
+       0.018795012185970943,
+       -0.009557699163754782,
+       0.021323131397366524,
+       -0.004475106954790438,
+       0.016207804530495196,
+       -0.08395254611968994,
+       -0.0188697949051857,
+       0.005234796553850174,
+       0.031793697426716484,
+       -0.007590753336747487,
+       -0.055347624545296036,
+       0.01097246011098226
+      ],
+      "leading_probable_tokens": {
+       "0": 48
+      },
+      "unchosen_change_first": {
+       "interval": [
+        0.179,
+        0.9783
+       ],
+       "mean": 0.5695
+      },
+      "unchosen_change_rest": {
+       "interval": [
+        -0.4071,
+        0.7336
+       ],
+       "mean": 0.1556
+      },
+      "unchosen_change_total": {
+       "interval": [
+        -0.0261,
+        1.4836
+       ],
+       "mean": 0.7251
+      },
+      "unchosen_token_change": [
+       0.5695317586263021,
+       -0.04707966139540076,
+       0.1830007388101246,
+       0.04419357826312383,
+       0.026635811974604923,
+       0.008982107043266296,
+       -0.0417567677795887,
+       0.024797943731149037,
+       -0.004261363860374938,
+       0.004480982643144671,
+       0.0016152800853888039,
+       -0.03639882057905197,
+       -0.013171672821044922,
+       -0.012538308277726173,
+       -0.013058004279931387,
+       -0.002332401772340139,
+       -0.004721698040763537,
+       0.03718713422616323
+      ]
+     },
+     "away": {
+      "interval": [
+       -0.2068,
+       0.921
+      ],
+      "mean": 0.3438
+     },
+     "away_first_token": {
+      "interval": [
+       -0.0725,
+       1.0082
+      ],
+      "mean": 0.4583
+     },
+     "away_rest": {
+      "interval": [
+       -0.3486,
+       0.0207
+      ],
+      "mean": -0.1146
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0032
+      ],
+      "mean": 0.0012
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9968,
+       1.0
+      ],
+      "mean": 0.9988
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0021,
+       0.0
+      ],
+      "mean": -0.0007
+     },
+     "other_change": {
+      "interval": [
+       -0.2082,
+       0.9208
+      ],
+      "mean": 0.343
+     },
+     "own_change": {
+      "interval": [
+       -0.0022,
+       0.0
+      ],
+      "mean": -0.0008
+     }
+    },
+    "D3_identity_disjoint/orthogonal": {
+     "absent_account": {
+      "chosen_change_first": {
+       "interval": [
+        0.2627,
+        1.9403
+       ],
+       "mean": 0.9119
+      },
+      "chosen_change_rest": {
+       "interval": [
+        -0.4356,
+        0.629
+       ],
+       "mean": 0.1
+      },
+      "chosen_change_total": {
+       "interval": [
+        0.2505,
+        1.9639
+       ],
+       "mean": 1.0119
+      },
+      "chosen_clean": {
+       "first": -27.67232306798299,
+       "rest": -53.66177314868855,
+       "total": -81.33409621667154
+      },
+      "chosen_minus_unchosen_first": {
+       "interval": [
+        -0.0417,
+        0.9594
+       ],
+       "mean": 0.3281
+      },
+      "chosen_minus_unchosen_rest": {
+       "interval": [
+        -0.633,
+        0.5991
+       ],
+       "mean": 0.0353
+      },
+      "chosen_minus_unchosen_total": {
+       "interval": [
+        -0.2787,
+        0.9663
+       ],
+       "mean": 0.3634
+      },
+      "chosen_patched": {
+       "first": -26.76039759318034,
+       "rest": -53.561768683112064,
+       "total": -80.3221662762924
+      },
+      "chosen_token_change": [
+       0.911925474802653,
+       -0.0030519667391975722,
+       0.11916583969820731,
+       0.031710173934698105,
+       0.040572354570031166,
+       -0.040056499342123665,
+       -0.03759386266271273,
+       -0.009882589181264242,
+       0.018441694681920733,
+       -0.007965748349003357,
+       0.009472700590170765,
+       -0.008237439518173536,
+       -0.022632251183191936,
+       0.028596001366774242,
+       0.016817774002750713,
+       -0.009677854677041372,
+       -0.01568064248810212,
+       -0.009993219127257666
+      ],
+      "leading_probable_tokens": {
+       "0": 48
+      },
+      "unchosen_change_first": {
+       "interval": [
+        0.1764,
+        1.0674
+       ],
+       "mean": 0.5838
+      },
+      "unchosen_change_rest": {
+       "interval": [
+        -0.4257,
+        0.5925
+       ],
+       "mean": 0.0647
+      },
+      "unchosen_change_total": {
+       "interval": [
+        -0.0375,
+        1.3521
+       ],
+       "mean": 0.6485
+      },
+      "unchosen_token_change": [
+       0.583800474802653,
+       -0.00744541307600836,
+       0.0791169575496468,
+       0.10323108484347661,
+       0.043334304044644036,
+       0.02425902585188548,
+       -0.050062968085209526,
+       0.031802612046400704,
+       -0.027826590473220374,
+       -0.0007327403836825397,
+       0.00513791291208084,
+       -0.026688169687986374,
+       -0.030400030314922333,
+       0.0126423928886652,
+       -0.029282554984092712,
+       -0.017536014318466187,
+       -0.025526220289369423,
+       -0.019279025495052338
+      ]
+     },
+     "away": {
+      "interval": [
+       -0.4094,
+       0.8988
+      ],
+      "mean": 0.2257
+     },
+     "away_first_token": {
+      "interval": [
+       -0.2943,
+       1.0355
+      ],
+      "mean": 0.3464
+     },
+     "away_rest": {
+      "interval": [
+       -0.3766,
+       0.0211
+      ],
+      "mean": -0.1207
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0252
+      ],
+      "mean": 0.0084
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9748,
+       1.0
+      ],
+      "mean": 0.9916
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0305,
+       0.0
+      ],
+      "mean": -0.0097
+     },
+     "other_change": {
+      "interval": [
+       -0.4215,
+       0.8933
+      ],
+      "mean": 0.2157
+     },
+     "own_change": {
+      "interval": [
+       -0.0307,
+       0.0
+      ],
+      "mean": -0.0099
+     }
+    },
+    "D3_identity_disjoint/random_0": {
+     "absent_account": {
+      "chosen_change_first": {
+       "interval": [
+        0.1101,
+        0.3234
+       ],
+       "mean": 0.211
+      },
+      "chosen_change_rest": {
+       "interval": [
+        -0.1672,
+        0.2342
+       ],
+       "mean": 0.0296
+      },
+      "chosen_change_total": {
+       "interval": [
+        0.0012,
+        0.4926
+       ],
+       "mean": 0.2406
+      },
+      "chosen_clean": {
+       "first": -27.67232306798299,
+       "rest": -53.66177314868855,
+       "total": -81.33409621667154
+      },
+      "chosen_minus_unchosen_first": {
+       "interval": [
+        -0.0599,
+        0.0625
+       ],
+       "mean": 0.0026
+      },
+      "chosen_minus_unchosen_rest": {
+       "interval": [
+        -0.2978,
+        0.2365
+       ],
+       "mean": -0.0149
+      },
+      "chosen_minus_unchosen_total": {
+       "interval": [
+        -0.2921,
+        0.2446
+       ],
+       "mean": -0.0123
+      },
+      "chosen_patched": {
+       "first": -27.461319128672283,
+       "rest": -53.63215435785117,
+       "total": -81.09347348652345
+      },
+      "chosen_token_change": [
+       0.21100393931070963,
+       -0.059396879747509956,
+       0.0991723157819185,
+       -0.03653828427195549,
+       0.011413843681414923,
+       -0.006244601060946782,
+       0.046413338432709374,
+       -0.020670572916666668,
+       0.00490967968168358,
+       -0.013535253457424309,
+       -0.004536718521800746,
+       -0.009065485248963038,
+       0.024868192772070568,
+       0.0022928261508544288,
+       -0.003818680221835772,
+       -0.0020402371883392334,
+       -0.015189238203068575,
+       0.011584545175234476
+      ],
+      "leading_probable_tokens": {
+       "0": 48
+      },
+      "unchosen_change_first": {
+       "interval": [
+        0.106,
+        0.323
+       ],
+       "mean": 0.2084
+      },
+      "unchosen_change_rest": {
+       "interval": [
+        -0.1649,
+        0.2699
+       ],
+       "mean": 0.0445
+      },
+      "unchosen_change_total": {
+       "interval": [
+        -0.0062,
+        0.5207
+       ],
+       "mean": 0.2529
+      },
+      "unchosen_token_change": [
+       0.20839977264404297,
+       -0.029145039229964215,
+       0.03414050465766157,
+       -0.03975519413749377,
+       0.026852910096446674,
+       0.018341432015101116,
+       -0.023743099222580593,
+       0.02764778087536494,
+       -0.005120343033922836,
+       0.003579084459488513,
+       0.0011041523994208546,
+       -0.011537709583838781,
+       0.00013267497221628824,
+       -0.0034161992371082306,
+       0.012132460872332254,
+       -0.005625767012437184,
+       -0.0020824971919258437,
+       0.0409926101565361
+      ]
+     },
+     "away": {
+      "interval": [
+       0.0931,
+       0.3864
+      ],
+      "mean": 0.2308
+     },
+     "away_first_token": {
+      "interval": [
+       0.1042,
+       0.3968
+      ],
+      "mean": 0.2448
+     },
+     "away_rest": {
+      "interval": [
+       -0.0309,
+       0.0002
+      ],
+      "mean": -0.014
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.001
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.999,
+       1.0
+      ],
+      "mean": 0.9996
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0
+      ],
+      "mean": -0.0
+     },
+     "other_change": {
+      "interval": [
+       0.0933,
+       0.3865
+      ],
+      "mean": 0.2309
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0002
+      ],
+      "mean": 0.0001
+     }
+    },
+    "D4a_order_rank/direction": {
+     "away": {
+      "interval": [
+       0.1449,
+       0.4607
+      ],
+      "mean": 0.3127
+     },
+     "away_first_token": {
+      "interval": [
+       0.1576,
+       0.46
+      ],
+      "mean": 0.3177
+     },
+     "away_rest": {
+      "interval": [
+       -0.0319,
+       0.0156
+      ],
+      "mean": -0.005
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.9991,
+       1.0
+      ],
+      "mean": 0.9997
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0009
+      ],
+      "mean": 0.0003
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9991,
+       1.0
+      ],
+      "mean": 0.9997
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0003
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.1451,
+       0.4609
+      ],
+      "mean": 0.3129
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0004
+      ],
+      "mean": 0.0002
+     }
+    },
+    "D4a_order_rank/full": {
+     "away": {
+      "interval": [
+       0.4507,
+       1.5487
+      ],
+      "mean": 0.9926
+     },
+     "away_first_token": {
+      "interval": [
+       0.3448,
+       1.4756
+      ],
+      "mean": 0.8932
+     },
+     "away_rest": {
+      "interval": [
+       -0.0001,
+       0.2856
+      ],
+      "mean": 0.0993
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.9987,
+       1.0
+      ],
+      "mean": 0.9995
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0013
+      ],
+      "mean": 0.0005
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9987,
+       1.0
+      ],
+      "mean": 0.9995
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       0.0,
+       0.0003
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.4506,
+       1.5486
+      ],
+      "mean": 0.9925
+     },
+     "own_change": {
+      "interval": [
+       -0.0001,
+       0.0
+      ],
+      "mean": -0.0
+     }
+    },
+    "D4a_order_rank/orthogonal": {
+     "away": {
+      "interval": [
+       0.0971,
+       1.1928
+      ],
+      "mean": 0.641
+     },
+     "away_first_token": {
+      "interval": [
+       -0.005,
+       1.1143
+      ],
+      "mean": 0.5417
+     },
+     "away_rest": {
+      "interval": [
+       -0.0,
+       0.2856
+      ],
+      "mean": 0.0994
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.9988,
+       1.0
+      ],
+      "mean": 0.9995
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0012
+      ],
+      "mean": 0.0005
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9988,
+       1.0
+      ],
+      "mean": 0.9995
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       0.0,
+       0.0003
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.0971,
+       1.1928
+      ],
+      "mean": 0.641
+     },
+     "own_change": {
+      "interval": [
+       -0.0001,
+       0.0
+      ],
+      "mean": -0.0
+     }
+    },
+    "D4a_order_rank/random_0": {
+     "away": {
+      "interval": [
+       0.0302,
+       0.3124
+      ],
+      "mean": 0.1667
+     },
+     "away_first_token": {
+      "interval": [
+       0.0325,
+       0.3125
+      ],
+      "mean": 0.1667
+     },
+     "away_rest": {
+      "interval": [
+       -0.0156,
+       0.0156
+      ],
+      "mean": 0.0001
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.999,
+       1.0
+      ],
+      "mean": 0.9997
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.001
+      ],
+      "mean": 0.0003
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.999,
+       1.0
+      ],
+      "mean": 0.9997
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       0.0,
+       0.0001
+      ],
+      "mean": 0.0
+     },
+     "other_change": {
+      "interval": [
+       0.0303,
+       0.3125
+      ],
+      "mean": 0.1668
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0003
+      ],
+      "mean": 0.0001
+     }
+    },
+    "D4b_order_id/direction": {
+     "away": {
+      "interval": [
+       -0.0817,
+       0.2133
+      ],
+      "mean": 0.0677
+     },
+     "away_first_token": {
+      "interval": [
+       -0.0937,
+       0.2025
+      ],
+      "mean": 0.0521
+     },
+     "away_rest": {
+      "interval": [
+       0.0,
+       0.0414
+      ],
+      "mean": 0.0156
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0011
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0011
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9989,
+       1.0
+      ],
+      "mean": 0.9996
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0001
+      ],
+      "mean": 0.0
+     },
+     "other_change": {
+      "interval": [
+       -0.0816,
+       0.2134
+      ],
+      "mean": 0.0677
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0001
+      ],
+      "mean": 0.0
+     }
+    },
+    "D4b_order_id/full": {
+     "away": {
+      "interval": [
+       -0.5381,
+       0.6727
+      ],
+      "mean": 0.0538
+     },
+     "away_first_token": {
+      "interval": [
+       -0.357,
+       0.8342
+      ],
+      "mean": 0.2109
+     },
+     "away_rest": {
+      "interval": [
+       -0.529,
+       0.0331
+      ],
+      "mean": -0.1572
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0449
+      ],
+      "mean": 0.0147
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0449
+      ],
+      "mean": 0.0147
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9551,
+       1.0
+      ],
+      "mean": 0.9853
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 1,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0737,
+       0.0
+      ],
+      "mean": -0.0235
+     },
+     "other_change": {
+      "interval": [
+       -0.5855,
+       0.6642
+      ],
+      "mean": 0.03
+     },
+     "own_change": {
+      "interval": [
+       -0.074,
+       0.0
+      ],
+      "mean": -0.0238
+     }
+    },
+    "D4b_order_id/orthogonal": {
+     "away": {
+      "interval": [
+       -0.4504,
+       0.6053
+      ],
+      "mean": 0.0565
+     },
+     "away_first_token": {
+      "interval": [
+       -0.2944,
+       0.7583
+      ],
+      "mean": 0.2109
+     },
+     "away_rest": {
+      "interval": [
+       -0.5202,
+       0.0412
+      ],
+      "mean": -0.1545
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0446
+      ],
+      "mean": 0.0145
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0446
+      ],
+      "mean": 0.0145
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9554,
+       1.0
+      ],
+      "mean": 0.9855
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 1,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0737,
+       0.0
+      ],
+      "mean": -0.0235
+     },
+     "other_change": {
+      "interval": [
+       -0.4855,
+       0.5909
+      ],
+      "mean": 0.0329
+     },
+     "own_change": {
+      "interval": [
+       -0.0737,
+       0.0
+      ],
+      "mean": -0.0236
+     }
+    },
+    "D4b_order_id/random_0": {
+     "away": {
+      "interval": [
+       0.0251,
+       0.215
+      ],
+      "mean": 0.1199
+     },
+     "away_first_token": {
+      "interval": [
+       0.0651,
+       0.2292
+      ],
+      "mean": 0.1432
+     },
+     "away_rest": {
+      "interval": [
+       -0.0735,
+       0.0108
+      ],
+      "mean": -0.0233
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.001
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.001
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.999,
+       1.0
+      ],
+      "mean": 0.9996
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0001
+      ],
+      "mean": 0.0
+     },
+     "other_change": {
+      "interval": [
+       0.0252,
+       0.2151
+      ],
+      "mean": 0.12
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0003
+      ],
+      "mean": 0.0001
+     }
+    }
+   },
+   "contrasts_full": {
+    "D1_minus_D4a_minus_D4b": {
+     "interval": [
+      -1.6186,
+      0.4694
+     ],
+     "mean": -0.5188
+    },
+    "D2_minus_D4a_minus_D4b": {
+     "interval": [
+      -1.0569,
+      0.8083
+     ],
+     "mean": -0.0936
+    },
+    "D4b_minus_D4a": {
+     "interval": [
+      -1.5513,
+      -0.3762
+     ],
+     "mean": -0.9388
+    }
+   },
+   "natural_shared_prefix": {
+    "groups": {
+     "own_choice=False,donor_choice=False": {
+      "evaluations": 8,
+      "mean_clean": -2.7134121311828494,
+      "mean_patched": -2.8037852293928154,
+      "receivers": 4
+     },
+     "own_choice=False,donor_choice=True": {
+      "evaluations": 12,
+      "mean_clean": -2.7134121311828494,
+      "mean_patched": -3.576777871736946,
+      "receivers": 4
+     },
+     "own_choice=True,donor_choice=False": {
+      "evaluations": 16,
+      "mean_clean": 0.0,
+      "mean_patched": 0.0,
+      "receivers": 4
+     },
+     "own_choice=True,donor_choice=True": {
+      "evaluations": 4,
+      "mean_clean": 0.0,
+      "mean_patched": 0.0,
+      "receivers": 4
+     }
+    },
+    "receivers": 8
+   }
+  },
+  "24": {
+   "additivity_per_receiver": {
+    "absolute_residual_over_5_nats": 38,
+    "correlation_observed_predicted": 0.38692531816137093,
+    "receivers": 48,
+    "residual_quartiles": [
+     -8.999932767536286,
+     -1.6251624568032383,
+     11.68791993710978
+    ],
+    "residual_standard_deviation": 13.336013014192769
+   },
+   "cells": {
+    "D1_matched/direction": {
+     "away": {
+      "interval": [
+       0.7123,
+       1.9152
+      ],
+      "mean": 1.2973
+     },
+     "away_first_token": {
+      "interval": [
+       0.6354,
+       1.8506
+      ],
+      "mean": 1.2109
+     },
+     "away_rest": {
+      "interval": [
+       -0.0,
+       0.2594
+      ],
+      "mean": 0.0863
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0016
+      ],
+      "mean": 0.0006
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0016
+      ],
+      "mean": 0.0006
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9984,
+       1.0
+      ],
+      "mean": 0.9994
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0003
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.7123,
+       1.915
+      ],
+      "mean": 1.2971
+     },
+     "own_change": {
+      "interval": [
+       -0.0005,
+       -0.0
+      ],
+      "mean": -0.0002
+     }
+    },
+    "D1_matched/full": {
+     "away": {
+      "interval": [
+       25.0998,
+       32.2514
+      ],
+      "mean": 28.798
+     },
+     "away_first_token": {
+      "interval": [
+       24.8885,
+       32.1355
+      ],
+      "mean": 28.6302
+     },
+     "away_rest": {
+      "interval": [
+       0.0007,
+       0.3799
+      ],
+      "mean": 0.1678
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.7149,
+       0.8966
+      ],
+      "mean": 0.8122
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.7149,
+       0.8966
+      ],
+      "mean": 0.8122
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.1034,
+       0.2851
+      ],
+      "mean": 0.1878
+     },
+     "flipped_receivers": 40,
+     "halved_mass_receivers": 1,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.1834,
+       0.0002
+      ],
+      "mean": -0.0585
+     },
+     "other_change": {
+      "interval": [
+       17.7599,
+       21.7393
+      ],
+      "mean": 19.8945
+     },
+     "own_change": {
+      "interval": [
+       -10.6709,
+       -7.0798
+      ],
+      "mean": -8.9035
+     }
+    },
+    "D1_matched/orthogonal": {
+     "away": {
+      "interval": [
+       20.9295,
+       27.379
+      ],
+      "mean": 24.1839
+     },
+     "away_first_token": {
+      "interval": [
+       21.1275,
+       27.3929
+      ],
+      "mean": 24.2812
+     },
+     "away_rest": {
+      "interval": [
+       -0.5136,
+       0.1678
+      ],
+      "mean": -0.0973
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.5127,
+       0.6939
+      ],
+      "mean": 0.6028
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.5127,
+       0.6939
+      ],
+      "mean": 0.6028
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.3061,
+       0.4872
+      ],
+      "mean": 0.3972
+     },
+     "flipped_receivers": 28,
+     "halved_mass_receivers": 2,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.9245,
+       -0.0
+      ],
+      "mean": -0.3209
+     },
+     "other_change": {
+      "interval": [
+       16.5563,
+       20.5909
+      ],
+      "mean": 18.7188
+     },
+     "own_change": {
+      "interval": [
+       -7.2022,
+       -3.8814
+      ],
+      "mean": -5.4651
+     }
+    },
+    "D1_matched/random_0": {
+     "away": {
+      "interval": [
+       0.5409,
+       1.2032
+      ],
+      "mean": 0.8636
+     },
+     "away_first_token": {
+      "interval": [
+       0.58,
+       1.2292
+      ],
+      "mean": 0.888
+     },
+     "away_rest": {
+      "interval": [
+       -0.0724,
+       0.0002
+      ],
+      "mean": -0.0244
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0012
+      ],
+      "mean": 0.0005
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0012
+      ],
+      "mean": 0.0005
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9988,
+       1.0
+      ],
+      "mean": 0.9995
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0003,
+       -0.0
+      ],
+      "mean": -0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.5408,
+       1.2032
+      ],
+      "mean": 0.8636
+     },
+     "own_change": {
+      "interval": [
+       -0.0003,
+       0.0002
+      ],
+      "mean": -0.0
+     }
+    },
+    "D2_cross/direction": {
+     "away": {
+      "interval": [
+       1.0708,
+       2.3473
+      ],
+      "mean": 1.7463
+     },
+     "away_first_token": {
+      "interval": [
+       0.9945,
+       2.2891
+      ],
+      "mean": 1.6667
+     },
+     "away_rest": {
+      "interval": [
+       -0.0118,
+       0.2618
+      ],
+      "mean": 0.0797
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0037
+      ],
+      "mean": 0.0018
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0037
+      ],
+      "mean": 0.0018
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9963,
+       1.0
+      ],
+      "mean": 0.9982
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0004
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       1.07,
+       2.3458
+      ],
+      "mean": 1.7449
+     },
+     "own_change": {
+      "interval": [
+       -0.0029,
+       -0.0
+      ],
+      "mean": -0.0014
+     }
+    },
+    "D2_cross/full": {
+     "away": {
+      "interval": [
+       27.2078,
+       34.1921
+      ],
+      "mean": 30.7183
+     },
+     "away_first_token": {
+      "interval": [
+       27.0884,
+       34.0925
+      ],
+      "mean": 30.6224
+     },
+     "away_rest": {
+      "interval": [
+       -0.0309,
+       0.3014
+      ],
+      "mean": 0.0959
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.7337,
+       0.9378
+      ],
+      "mean": 0.8433
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.7337,
+       0.9378
+      ],
+      "mean": 0.8433
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.0622,
+       0.2663
+      ],
+      "mean": 0.1567
+     },
+     "flipped_receivers": 41,
+     "halved_mass_receivers": 1,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.408,
+       0.0003
+      ],
+      "mean": -0.1304
+     },
+     "other_change": {
+      "interval": [
+       18.0468,
+       21.7759
+      ],
+      "mean": 20.0489
+     },
+     "own_change": {
+      "interval": [
+       -12.8319,
+       -8.4833
+      ],
+      "mean": -10.6694
+     }
+    },
+    "D2_cross/orthogonal": {
+     "away": {
+      "interval": [
+       22.2042,
+       28.7785
+      ],
+      "mean": 25.4655
+     },
+     "away_first_token": {
+      "interval": [
+       22.1357,
+       28.7251
+      ],
+      "mean": 25.388
+     },
+     "away_rest": {
+      "interval": [
+       -0.0529,
+       0.2659
+      ],
+      "mean": 0.0774
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.5677,
+       0.7946
+      ],
+      "mean": 0.6836
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.5677,
+       0.7946
+      ],
+      "mean": 0.6836
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.2054,
+       0.4323
+      ],
+      "mean": 0.3164
+     },
+     "flipped_receivers": 33,
+     "halved_mass_receivers": 1,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.4482,
+       -0.0
+      ],
+      "mean": -0.1482
+     },
+     "other_change": {
+      "interval": [
+       16.8699,
+       20.5537
+      ],
+      "mean": 18.8144
+     },
+     "own_change": {
+      "interval": [
+       -8.672,
+       -4.6181
+      ],
+      "mean": -6.6511
+     }
+    },
+    "D2_cross/random_0": {
+     "away": {
+      "interval": [
+       0.6251,
+       1.1631
+      ],
+      "mean": 0.8776
+     },
+     "away_first_token": {
+      "interval": [
+       0.655,
+       1.1794
+      ],
+      "mean": 0.901
+     },
+     "away_rest": {
+      "interval": [
+       -0.0736,
+       0.0104
+      ],
+      "mean": -0.0235
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.002
+      ],
+      "mean": 0.0008
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.002
+      ],
+      "mean": 0.0008
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.998,
+       1.0
+      ],
+      "mean": 0.9992
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0007,
+       0.0
+      ],
+      "mean": -0.0002
+     },
+     "other_change": {
+      "interval": [
+       0.6245,
+       1.1629
+      ],
+      "mean": 0.8772
+     },
+     "own_change": {
+      "interval": [
+       -0.0009,
+       -0.0
+      ],
+      "mean": -0.0003
+     }
+    },
+    "D3_identity_disjoint/direction": {
+     "absent_account": {
+      "chosen_change_first": {
+       "interval": [
+        -0.0733,
+        0.4789
+       ],
+       "mean": 0.1969
+      },
+      "chosen_change_rest": {
+       "interval": [
+        -0.1869,
+        0.1066
+       ],
+       "mean": -0.0476
+      },
+      "chosen_change_total": {
+       "interval": [
+        -0.1759,
+        0.4984
+       ],
+       "mean": 0.1493
+      },
+      "chosen_clean": {
+       "first": -27.67232306798299,
+       "rest": -53.66177314868855,
+       "total": -81.33409621667154
+      },
+      "chosen_minus_unchosen_first": {
+       "interval": [
+        -0.3907,
+        0.2708
+       ],
+       "mean": -0.0625
+      },
+      "chosen_minus_unchosen_rest": {
+       "interval": [
+        -0.196,
+        0.2078
+       ],
+       "mean": 0.0037
+      },
+      "chosen_minus_unchosen_total": {
+       "interval": [
+        -0.4708,
+        0.3632
+       ],
+       "mean": -0.0588
+      },
+      "chosen_patched": {
+       "first": -27.47542103131612,
+       "rest": -53.70934045594396,
+       "total": -81.18476148726008
+      },
+      "chosen_token_change": [
+       0.19690203666687012,
+       -0.008404957440992197,
+       0.0048600260340047425,
+       -0.02581681435306867,
+       -0.0532376654446125,
+       0.014059148728847504,
+       0.057092362393935524,
+       -0.02409745256106059,
+       0.007489810571617757,
+       0.005146304713283219,
+       0.010752017037399733,
+       -0.048208567003409065,
+       0.017722822725772858,
+       0.010422437141338984,
+       -0.009089075649778048,
+       0.010094612836837769,
+       -0.021307077258825302,
+       0.0049547602732976275
+      ],
+      "leading_probable_tokens": {
+       "0": 48
+      },
+      "unchosen_change_first": {
+       "interval": [
+        0.0534,
+        0.4698
+       ],
+       "mean": 0.2594
+      },
+      "unchosen_change_rest": {
+       "interval": [
+        -0.2172,
+        0.1244
+       ],
+       "mean": -0.0512
+      },
+      "unchosen_change_total": {
+       "interval": [
+        -0.0778,
+        0.5031
+       ],
+       "mean": 0.2082
+      },
+      "unchosen_token_change": [
+       0.2594020366668701,
+       -0.02740991790778935,
+       -0.02218473980112871,
+       0.06189694876472155,
+       -0.01329999758551518,
+       0.018758359054724377,
+       -0.004339577009280522,
+       0.013792475064595541,
+       -0.005704386324699347,
+       -0.00791698138891661,
+       0.0046907500603386625,
+       -0.03193988651037216,
+       -0.028715088963508606,
+       -0.01662276064356168,
+       0.014320377260446548,
+       -0.013007618486881256,
+       -0.030969170853495598,
+       0.03741040825843811
+      ]
+     },
+     "away": {
+      "interval": [
+       0.9023,
+       2.1079
+      ],
+      "mean": 1.5137
+     },
+     "away_first_token": {
+      "interval": [
+       0.8178,
+       2.045
+      ],
+      "mean": 1.4401
+     },
+     "away_rest": {
+      "interval": [
+       -0.024,
+       0.2556
+      ],
+      "mean": 0.0736
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0037
+      ],
+      "mean": 0.0014
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9963,
+       1.0
+      ],
+      "mean": 0.9986
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0003
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.9008,
+       2.1074
+      ],
+      "mean": 1.5127
+     },
+     "own_change": {
+      "interval": [
+       -0.0026,
+       -0.0
+      ],
+      "mean": -0.001
+     }
+    },
+    "D3_identity_disjoint/full": {
+     "absent_account": {
+      "chosen_change_first": {
+       "interval": [
+        21.6328,
+        24.9656
+       ],
+       "mean": 23.4132
+      },
+      "chosen_change_rest": {
+       "interval": [
+        -13.5892,
+        -10.0889
+       ],
+       "mean": -11.8421
+      },
+      "chosen_change_total": {
+       "interval": [
+        9.9315,
+        13.3156
+       ],
+       "mean": 11.5712
+      },
+      "chosen_clean": {
+       "first": -27.67232306798299,
+       "rest": -53.66177314868855,
+       "total": -81.33409621667154
+      },
+      "chosen_minus_unchosen_first": {
+       "interval": [
+        14.0949,
+        17.7661
+       ],
+       "mean": 16.0365
+      },
+      "chosen_minus_unchosen_rest": {
+       "interval": [
+        -12.2788,
+        -8.603
+       ],
+       "mean": -10.3531
+      },
+      "chosen_minus_unchosen_total": {
+       "interval": [
+        3.7174,
+        7.5192
+       ],
+       "mean": 5.6833
+      },
+      "chosen_patched": {
+       "first": -4.259101810731006,
+       "rest": -65.50384342524809,
+       "total": -69.7629452359791
+      },
+      "chosen_token_change": [
+       23.413221257251987,
+       -7.931334813745896,
+       -0.6349070703852021,
+       -2.1985193950434527,
+       -0.17981748469173908,
+       -0.019772426535685856,
+       -0.04085182771086693,
+       -0.010330520570278168,
+       -0.026608885566626366,
+       -0.010177710621974256,
+       0.016283963210753427,
+       -0.5334037082890669,
+       -0.22885099053382874,
+       -0.08752856776118279,
+       0.04564924413959185,
+       -0.024201718469460804,
+       0.005396363014976184,
+       0.016905273000399273
+      ],
+      "leading_probable_tokens": {
+       "0": 24,
+       "1": 23,
+       "2": 1
+      },
+      "unchosen_change_first": {
+       "interval": [
+        6.3491,
+        8.4264
+       ],
+       "mean": 7.3768
+      },
+      "unchosen_change_rest": {
+       "interval": [
+        -2.1199,
+        -0.8153
+       ],
+       "mean": -1.489
+      },
+      "unchosen_change_total": {
+       "interval": [
+        4.8467,
+        6.9274
+       ],
+       "mean": 5.8878
+      },
+      "unchosen_token_change": [
+       7.376762857039769,
+       -0.8981617340549141,
+       -0.2535615396044739,
+       -0.1032161923746268,
+       -0.023344093933701515,
+       0.0016169622540473938,
+       -0.03695527339975039,
+       -0.0052721574902534485,
+       -0.007128972890010725,
+       -0.004483080448153487,
+       -0.0042308273811310455,
+       -0.08532468353708585,
+       -0.06141718725363413,
+       -0.025897206428150337,
+       0.007504271964232127,
+       -0.005727499723434448,
+       -0.01081815967336297,
+       0.02746327097217242
+      ]
+     },
+     "away": {
+      "interval": [
+       10.6294,
+       14.2397
+      ],
+      "mean": 12.5071
+     },
+     "away_first_token": {
+      "interval": [
+       10.614,
+       14.2262
+      ],
+      "mean": 12.4896
+     },
+     "away_rest": {
+      "interval": [
+       -0.191,
+       0.2514
+      ],
+      "mean": 0.0175
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.3762,
+       0.6165
+      ],
+      "mean": 0.5009
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       0.3835,
+       0.6238
+      ],
+      "mean": 0.499
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0011,
+       0.0889
+      ],
+      "mean": 0.0359
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.3569,
+       0.5792
+      ],
+      "mean": 0.4632
+     },
+     "flipped_receivers": 4,
+     "halved_mass_receivers": 24,
+     "in_context_log_mass_change": {
+      "interval": [
+       -5.0888,
+       -2.2529
+      ],
+      "mean": -3.6221
+     },
+     "other_change": {
+      "interval": [
+       6.7043,
+       10.1425
+      ],
+      "mean": 8.3943
+     },
+     "own_change": {
+      "interval": [
+       -5.5069,
+       -2.706
+      ],
+      "mean": -4.1128
+     }
+    },
+    "D3_identity_disjoint/orthogonal": {
+     "absent_account": {
+      "chosen_change_first": {
+       "interval": [
+        20.3791,
+        24.1873
+       ],
+       "mean": 22.4456
+      },
+      "chosen_change_rest": {
+       "interval": [
+        -13.494,
+        -9.6962
+       ],
+       "mean": -11.5983
+      },
+      "chosen_change_total": {
+       "interval": [
+        9.4085,
+        12.3169
+       ],
+       "mean": 10.8473
+      },
+      "chosen_clean": {
+       "first": -27.67232306798299,
+       "rest": -53.66177314868855,
+       "total": -81.33409621667154
+      },
+      "chosen_minus_unchosen_first": {
+       "interval": [
+        13.2075,
+        17.3696
+       ],
+       "mean": 15.3854
+      },
+      "chosen_minus_unchosen_rest": {
+       "interval": [
+        -12.2952,
+        -8.0876
+       ],
+       "mean": -10.2042
+      },
+      "chosen_minus_unchosen_total": {
+       "interval": [
+        3.3654,
+        6.948
+       ],
+       "mean": 5.1812
+      },
+      "chosen_patched": {
+       "first": -5.226718702803815,
+       "rest": -65.26009387773682,
+       "total": -70.48681258054063
+      },
+      "chosen_token_change": [
+       22.44560436517918,
+       -7.787153948189048,
+       -0.6324001419687533,
+       -2.11804948374629,
+       -0.12347399753828843,
+       -0.021657049655914307,
+       -0.0338387538989385,
+       -0.011736402908960978,
+       -0.05522239640413318,
+       -0.015224547825406868,
+       0.01867567575194092,
+       -0.48288568171362084,
+       -0.2456121693054835,
+       -0.07197397947311401,
+       0.044412478183706604,
+       -0.05675265192985535,
+       0.008358913163344065,
+       -0.013786591589450836
+      ],
+      "leading_probable_tokens": {
+       "0": 30,
+       "1": 17,
+       "3": 1
+      },
+      "unchosen_change_first": {
+       "interval": [
+        6.097,
+        7.9972
+       ],
+       "mean": 7.0602
+      },
+      "unchosen_change_rest": {
+       "interval": [
+        -1.9403,
+        -0.7514
+       ],
+       "mean": -1.3941
+      },
+      "unchosen_change_total": {
+       "interval": [
+        4.644,
+        6.6954
+       ],
+       "mean": 5.6661
+      },
+      "unchosen_token_change": [
+       7.060187687476476,
+       -0.8709635855047964,
+       -0.23228125655405205,
+       -0.11965472623705864,
+       0.018019618466496468,
+       0.00964568555355072,
+       -0.04458926369746526,
+       0.012995031972726187,
+       -0.011353527690516785,
+       0.004785260835888039,
+       0.0049299416065575015,
+       -0.042626885076363884,
+       -0.035896735886732735,
+       -0.020364950721462566,
+       0.014003188659747442,
+       -0.014234098295370737,
+       -0.03801329402873913,
+       -0.028525014718373615
+      ]
+     },
+     "away": {
+      "interval": [
+       7.1032,
+       10.7689
+      ],
+      "mean": 8.981
+     },
+     "away_first_token": {
+      "interval": [
+       7.0865,
+       10.7503
+      ],
+      "mean": 8.9635
+     },
+     "away_rest": {
+      "interval": [
+       -0.1909,
+       0.251
+      ],
+      "mean": 0.0174
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.2489,
+       0.5008
+      ],
+      "mean": 0.3757
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       0.4992,
+       0.751
+      ],
+      "mean": 0.6243
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0001,
+       0.0871
+      ],
+      "mean": 0.0344
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.4758,
+       0.7062
+      ],
+      "mean": 0.5899
+     },
+     "flipped_receivers": 1,
+     "halved_mass_receivers": 18,
+     "in_context_log_mass_change": {
+      "interval": [
+       -4.1375,
+       -1.3924
+      ],
+      "mean": -2.6674
+     },
+     "other_change": {
+      "interval": [
+       4.443,
+       7.561
+      ],
+      "mean": 5.963
+     },
+     "own_change": {
+      "interval": [
+       -4.4811,
+       -1.695
+      ],
+      "mean": -3.0179
+     }
+    },
+    "D3_identity_disjoint/random_0": {
+     "absent_account": {
+      "chosen_change_first": {
+       "interval": [
+        0.4628,
+        0.8533
+       ],
+       "mean": 0.6455
+      },
+      "chosen_change_rest": {
+       "interval": [
+        -0.1861,
+        0.1529
+       ],
+       "mean": -0.0149
+      },
+      "chosen_change_total": {
+       "interval": [
+        0.4149,
+        0.8603
+       ],
+       "mean": 0.6306
+      },
+      "chosen_clean": {
+       "first": -27.67232306798299,
+       "rest": -53.66177314868855,
+       "total": -81.33409621667154
+      },
+      "chosen_minus_unchosen_first": {
+       "interval": [
+        -0.0156,
+        0.1068
+       ],
+       "mean": 0.0443
+      },
+      "chosen_minus_unchosen_rest": {
+       "interval": [
+        -0.2622,
+        0.233
+       ],
+       "mean": -0.0055
+      },
+      "chosen_minus_unchosen_total": {
+       "interval": [
+        -0.2152,
+        0.2879
+       ],
+       "mean": 0.0388
+      },
+      "chosen_patched": {
+       "first": -27.026829997698467,
+       "rest": -53.67671161915619,
+       "total": -80.70354161685465
+      },
+      "chosen_token_change": [
+       0.6454930702845255,
+       0.007666975570221742,
+       -0.02002718374602826,
+       0.007063854485750198,
+       -0.014070643732945124,
+       -0.04348798096179962,
+       0.04188147311409315,
+       -0.012916063268979391,
+       0.017612197805040825,
+       -0.001075892735874125,
+       0.01384975287146517,
+       -0.018580279002587,
+       -0.005701169371604919,
+       -0.0029939766973257065,
+       -0.010841277117530504,
+       0.0410881241162618,
+       -0.015366598963737488,
+       0.000960217167933782
+      ],
+      "leading_probable_tokens": {
+       "0": 48
+      },
+      "unchosen_change_first": {
+       "interval": [
+        0.4111,
+        0.8067
+       ],
+       "mean": 0.6012
+      },
+      "unchosen_change_rest": {
+       "interval": [
+        -0.1751,
+        0.1684
+       ],
+       "mean": -0.0094
+      },
+      "unchosen_change_total": {
+       "interval": [
+        0.3444,
+        0.8619
+       ],
+       "mean": 0.5918
+      },
+      "unchosen_token_change": [
+       0.6012222369511923,
+       0.018860567128285766,
+       0.04925254716223767,
+       0.018163977811733883,
+       0.0003988662113746007,
+       0.008954644203186035,
+       -0.025190498679876328,
+       0.03570295373598734,
+       -0.022153414126175146,
+       0.0011743862499618747,
+       0.009864278396889858,
+       -0.04070844377080599,
+       -0.02753962328036626,
+       -0.01848328486084938,
+       -0.006213129808505376,
+       -0.01802237828572591,
+       0.012367450632154942,
+       -0.005869639416535695
+      ]
+     },
+     "away": {
+      "interval": [
+       0.5206,
+       1.0929
+      ],
+      "mean": 0.7951
+     },
+     "away_first_token": {
+      "interval": [
+       0.5505,
+       1.1042
+      ],
+      "mean": 0.8177
+     },
+     "away_rest": {
+      "interval": [
+       -0.0659,
+       0.0105
+      ],
+      "mean": -0.0226
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.002
+      ],
+      "mean": 0.0008
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.998,
+       1.0
+      ],
+      "mean": 0.9992
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0005,
+       0.0
+      ],
+      "mean": -0.0002
+     },
+     "other_change": {
+      "interval": [
+       0.5202,
+       1.0925
+      ],
+      "mean": 0.7948
+     },
+     "own_change": {
+      "interval": [
+       -0.0009,
+       -0.0
+      ],
+      "mean": -0.0003
+     }
+    },
+    "D4a_order_rank/direction": {
+     "away": {
+      "interval": [
+       0.5985,
+       1.6301
+      ],
+      "mean": 1.1488
+     },
+     "away_first_token": {
+      "interval": [
+       0.7499,
+       1.665
+      ],
+      "mean": 1.2266
+     },
+     "away_rest": {
+      "interval": [
+       -0.2434,
+       0.0001
+      ],
+      "mean": -0.0777
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.9985,
+       1.0
+      ],
+      "mean": 0.9994
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0015
+      ],
+      "mean": 0.0006
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9985,
+       1.0
+      ],
+      "mean": 0.9994
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0001
+      ],
+      "mean": 0.0
+     },
+     "other_change": {
+      "interval": [
+       0.5985,
+       1.6299
+      ],
+      "mean": 1.1487
+     },
+     "own_change": {
+      "interval": [
+       -0.0003,
+       0.0001
+      ],
+      "mean": -0.0001
+     }
+    },
+    "D4a_order_rank/full": {
+     "away": {
+      "interval": [
+       0.3707,
+       4.0317
+      ],
+      "mean": 2.1505
+     },
+     "away_first_token": {
+      "interval": [
+       0.2962,
+       4.0158
+      ],
+      "mean": 2.0938
+     },
+     "away_rest": {
+      "interval": [
+       -0.0017,
+       0.1697
+      ],
+      "mean": 0.0568
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.9592,
+       1.0
+      ],
+      "mean": 0.9869
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0408
+      ],
+      "mean": 0.0131
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9592,
+       1.0
+      ],
+      "mean": 0.9869
+     },
+     "flipped_receivers": 1,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0004
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.3452,
+       4.0109
+      ],
+      "mean": 2.1305
+     },
+     "own_change": {
+      "interval": [
+       -0.0627,
+       0.0003
+      ],
+      "mean": -0.02
+     }
+    },
+    "D4a_order_rank/orthogonal": {
+     "away": {
+      "interval": [
+       -0.9459,
+       1.7414
+      ],
+      "mean": 0.3455
+     },
+     "away_first_token": {
+      "interval": [
+       -1.06,
+       1.7066
+      ],
+      "mean": 0.2552
+     },
+     "away_rest": {
+      "interval": [
+       -0.0018,
+       0.2628
+      ],
+      "mean": 0.0903
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.9855,
+       1.0
+      ],
+      "mean": 0.9954
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0145
+      ],
+      "mean": 0.0046
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9855,
+       1.0
+      ],
+      "mean": 0.9954
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0004
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       -0.9526,
+       1.7412
+      ],
+      "mean": 0.3407
+     },
+     "own_change": {
+      "interval": [
+       -0.0155,
+       0.0004
+      ],
+      "mean": -0.0048
+     }
+    },
+    "D4a_order_rank/random_0": {
+     "away": {
+      "interval": [
+       0.4768,
+       1.0326
+      ],
+      "mean": 0.7396
+     },
+     "away_first_token": {
+      "interval": [
+       0.5081,
+       1.0517
+      ],
+      "mean": 0.763
+     },
+     "away_rest": {
+      "interval": [
+       -0.0624,
+       0.0002
+      ],
+      "mean": -0.0234
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.9986,
+       1.0
+      ],
+      "mean": 0.9995
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0014
+      ],
+      "mean": 0.0005
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9986,
+       1.0
+      ],
+      "mean": 0.9995
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0003,
+       0.0
+      ],
+      "mean": -0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.4766,
+       1.0325
+      ],
+      "mean": 0.7395
+     },
+     "own_change": {
+      "interval": [
+       -0.0003,
+       0.0
+      ],
+      "mean": -0.0001
+     }
+    },
+    "D4b_order_id/direction": {
+     "away": {
+      "interval": [
+       -0.1061,
+       0.3849
+      ],
+      "mean": 0.1208
+     },
+     "away_first_token": {
+      "interval": [
+       -0.09,
+       0.4926
+      ],
+      "mean": 0.1719
+     },
+     "away_rest": {
+      "interval": [
+       -0.159,
+       0.0314
+      ],
+      "mean": -0.0511
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.001
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.001
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.999,
+       1.0
+      ],
+      "mean": 0.9996
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0
+      ],
+      "mean": -0.0
+     },
+     "other_change": {
+      "interval": [
+       -0.1061,
+       0.385
+      ],
+      "mean": 0.1208
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0002
+      ],
+      "mean": 0.0001
+     }
+    },
+    "D4b_order_id/full": {
+     "away": {
+      "interval": [
+       22.0611,
+       28.463
+      ],
+      "mean": 25.3461
+     },
+     "away_first_token": {
+      "interval": [
+       22.2715,
+       28.6695
+      ],
+      "mean": 25.5729
+     },
+     "away_rest": {
+      "interval": [
+       -0.6318,
+       0.0548
+      ],
+      "mean": -0.2268
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.5449,
+       0.8058
+      ],
+      "mean": 0.678
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       0.9992,
+       1.0
+      ],
+      "mean": 0.9997
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.5449,
+       0.8058
+      ],
+      "mean": 0.678
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.1937,
+       0.4551
+      ],
+      "mean": 0.3217
+     },
+     "flipped_receivers": 31,
+     "halved_mass_receivers": 2,
+     "in_context_log_mass_change": {
+      "interval": [
+       -1.0369,
+       -0.0001
+      ],
+      "mean": -0.4133
+     },
+     "other_change": {
+      "interval": [
+       16.2682,
+       19.984
+      ],
+      "mean": 18.2738
+     },
+     "own_change": {
+      "interval": [
+       -9.1053,
+       -5.1292
+      ],
+      "mean": -7.0723
+     }
+    },
+    "D4b_order_id/orthogonal": {
+     "away": {
+      "interval": [
+       20.8214,
+       26.9073
+      ],
+      "mean": 24.0285
+     },
+     "away_first_token": {
+      "interval": [
+       21.0906,
+       27.136
+      ],
+      "mean": 24.2552
+     },
+     "away_rest": {
+      "interval": [
+       -0.6323,
+       0.055
+      ],
+      "mean": -0.2267
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.5168,
+       0.8029
+      ],
+      "mean": 0.6638
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.5168,
+       0.8029
+      ],
+      "mean": 0.6638
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.1971,
+       0.4832
+      ],
+      "mean": 0.3362
+     },
+     "flipped_receivers": 32,
+     "halved_mass_receivers": 2,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.933,
+       -0.0
+      ],
+      "mean": -0.3689
+     },
+     "other_change": {
+      "interval": [
+       15.8275,
+       19.6795
+      ],
+      "mean": 17.9031
+     },
+     "own_change": {
+      "interval": [
+       -7.8705,
+       -4.3539
+      ],
+      "mean": -6.1254
+     }
+    },
+    "D4b_order_id/random_0": {
+     "away": {
+      "interval": [
+       0.2222,
+       0.5549
+      ],
+      "mean": 0.3789
+     },
+     "away_first_token": {
+      "interval": [
+       0.2356,
+       0.5734
+      ],
+      "mean": 0.3958
+     },
+     "away_rest": {
+      "interval": [
+       -0.0546,
+       0.0073
+      ],
+      "mean": -0.017
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0012
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0012
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9988,
+       1.0
+      ],
+      "mean": 0.9996
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0
+      ],
+      "mean": -0.0
+     },
+     "other_change": {
+      "interval": [
+       0.2222,
+       0.5549
+      ],
+      "mean": 0.3789
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0
+      ],
+      "mean": -0.0
+     }
+    }
+   },
+   "contrasts_full": {
+    "D1_minus_D4a_minus_D4b": {
+     "interval": [
+      -2.0163,
+      4.395
+     ],
+     "mean": 1.3014
+    },
+    "D2_minus_D4a_minus_D4b": {
+     "interval": [
+      -0.4314,
+      6.8562
+     ],
+     "mean": 3.2217
+    },
+    "D4b_minus_D4a": {
+     "interval": [
+      19.272,
+      27.1405
+     ],
+     "mean": 23.1956
+    }
+   },
+   "natural_shared_prefix": {
+    "groups": {
+     "own_choice=False,donor_choice=False": {
+      "evaluations": 8,
+      "mean_clean": -2.7134121311828494,
+      "mean_patched": -2.2682404908809985,
+      "receivers": 4
+     },
+     "own_choice=False,donor_choice=True": {
+      "evaluations": 12,
+      "mean_clean": -2.7134121311828494,
+      "mean_patched": -2.569453494668423,
+      "receivers": 4
+     },
+     "own_choice=True,donor_choice=False": {
+      "evaluations": 16,
+      "mean_clean": 0.0,
+      "mean_patched": -8.96269535344274e-06,
+      "receivers": 4
+     },
+     "own_choice=True,donor_choice=True": {
+      "evaluations": 4,
+      "mean_clean": 0.0,
+      "mean_patched": 0.0,
+      "receivers": 4
+     }
+    },
+    "receivers": 8
+   }
+  },
+  "28": {
+   "additivity_per_receiver": {
+    "absolute_residual_over_5_nats": 36,
+    "correlation_observed_predicted": 0.35511614597090113,
+    "receivers": 48,
+    "residual_quartiles": [
+     -14.564201434482047,
+     -3.1253989358764755,
+     7.625001512565156
+    ],
+    "residual_standard_deviation": 14.344580141512381
+   },
+   "cells": {
+    "D1_matched/direction": {
+     "away": {
+      "interval": [
+       1.7396,
+       5.1539
+      ],
+      "mean": 3.2919
+     },
+     "away_first_token": {
+      "interval": [
+       1.7575,
+       5.1642
+      ],
+      "mean": 3.3021
+     },
+     "away_rest": {
+      "interval": [
+       -0.0258,
+       0.0002
+      ],
+      "mean": -0.0102
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0011,
+       0.0954
+      ],
+      "mean": 0.0441
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0011,
+       0.0954
+      ],
+      "mean": 0.0441
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9046,
+       0.9989
+      ],
+      "mean": 0.9559
+     },
+     "flipped_receivers": 2,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0005,
+       -0.0
+      ],
+      "mean": -0.0002
+     },
+     "other_change": {
+      "interval": [
+       1.7224,
+       4.9671
+      ],
+      "mean": 3.2018
+     },
+     "own_change": {
+      "interval": [
+       -0.2062,
+       -0.0005
+      ],
+      "mean": -0.0901
+     }
+    },
+    "D1_matched/full": {
+     "away": {
+      "interval": [
+       32.097,
+       38.6859
+      ],
+      "mean": 35.455
+     },
+     "away_first_token": {
+      "interval": [
+       32.1683,
+       38.7147
+      ],
+      "mean": 35.5443
+     },
+     "away_rest": {
+      "interval": [
+       -0.3196,
+       0.0414
+      ],
+      "mean": -0.0892
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.8937,
+       0.998
+      ],
+      "mean": 0.9539
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.8937,
+       0.998
+      ],
+      "mean": 0.9539
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.002,
+       0.1063
+      ],
+      "mean": 0.0461
+     },
+     "flipped_receivers": 46,
+     "halved_mass_receivers": 2,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.829,
+       -0.0001
+      ],
+      "mean": -0.3081
+     },
+     "other_change": {
+      "interval": [
+       18.7757,
+       22.4478
+      ],
+      "mean": 20.7302
+     },
+     "own_change": {
+      "interval": [
+       -16.4959,
+       -12.8518
+      ],
+      "mean": -14.7248
+     }
+    },
+    "D1_matched/orthogonal": {
+     "away": {
+      "interval": [
+       26.1722,
+       32.8757
+      ],
+      "mean": 29.5998
+     },
+     "away_first_token": {
+      "interval": [
+       26.2821,
+       32.9606
+      ],
+      "mean": 29.6875
+     },
+     "away_rest": {
+      "interval": [
+       -0.3089,
+       0.0443
+      ],
+      "mean": -0.0877
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.7571,
+       0.9167
+      ],
+      "mean": 0.8418
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.7571,
+       0.9167
+      ],
+      "mean": 0.8418
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.0833,
+       0.2429
+      ],
+      "mean": 0.1582
+     },
+     "flipped_receivers": 42,
+     "halved_mass_receivers": 2,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.8273,
+       -0.0001
+      ],
+      "mean": -0.3116
+     },
+     "other_change": {
+      "interval": [
+       18.329,
+       21.9652
+      ],
+      "mean": 20.263
+     },
+     "own_change": {
+      "interval": [
+       -11.37,
+       -7.1899
+      ],
+      "mean": -9.3368
+     }
+    },
+    "D1_matched/random_0": {
+     "away": {
+      "interval": [
+       0.4767,
+       0.9948
+      ],
+      "mean": 0.728
+     },
+     "away_first_token": {
+      "interval": [
+       0.4947,
+       1.0001
+      ],
+      "mean": 0.7422
+     },
+     "away_rest": {
+      "interval": [
+       -0.0401,
+       0.0001
+      ],
+      "mean": -0.0142
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0011
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0011
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9989,
+       1.0
+      ],
+      "mean": 0.9996
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0001,
+       0.0
+      ],
+      "mean": -0.0
+     },
+     "other_change": {
+      "interval": [
+       0.4769,
+       0.995
+      ],
+      "mean": 0.7281
+     },
+     "own_change": {
+      "interval": [
+       -0.0001,
+       0.0002
+      ],
+      "mean": 0.0
+     }
+    },
+    "D2_cross/direction": {
+     "away": {
+      "interval": [
+       2.9239,
+       6.2818
+      ],
+      "mean": 4.549
+     },
+     "away_first_token": {
+      "interval": [
+       2.9114,
+       6.2772
+      ],
+      "mean": 4.5417
+     },
+     "away_rest": {
+      "interval": [
+       -0.0239,
+       0.0476
+      ],
+      "mean": 0.0073
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0106,
+       0.1383
+      ],
+      "mean": 0.0674
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0106,
+       0.1383
+      ],
+      "mean": 0.0674
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.8617,
+       0.9894
+      ],
+      "mean": 0.9326
+     },
+     "flipped_receivers": 2,
+     "halved_mass_receivers": 1,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.1224,
+       -0.0
+      ],
+      "mean": -0.0391
+     },
+     "other_change": {
+      "interval": [
+       2.798,
+       5.7776
+      ],
+      "mean": 4.2465
+     },
+     "own_change": {
+      "interval": [
+       -0.6991,
+       -0.0121
+      ],
+      "mean": -0.3025
+     }
+    },
+    "D2_cross/full": {
+     "away": {
+      "interval": [
+       35.1449,
+       40.8829
+      ],
+      "mean": 38.0305
+     },
+     "away_first_token": {
+      "interval": [
+       35.2253,
+       40.9287
+      ],
+      "mean": 38.0833
+     },
+     "away_rest": {
+      "interval": [
+       -0.2955,
+       0.0964
+      ],
+      "mean": -0.0528
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.9011,
+       0.9996
+      ],
+      "mean": 0.96
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.9011,
+       0.9996
+      ],
+      "mean": 0.96
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.0004,
+       0.0989
+      ],
+      "mean": 0.04
+     },
+     "flipped_receivers": 46,
+     "halved_mass_receivers": 2,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.7721,
+       -0.0
+      ],
+      "mean": -0.279
+     },
+     "other_change": {
+      "interval": [
+       18.8733,
+       22.4571
+      ],
+      "mean": 20.7554
+     },
+     "own_change": {
+      "interval": [
+       -19.3118,
+       -15.1516
+      ],
+      "mean": -17.2751
+     }
+    },
+    "D2_cross/orthogonal": {
+     "away": {
+      "interval": [
+       28.4455,
+       36.2155
+      ],
+      "mean": 32.4174
+     },
+     "away_first_token": {
+      "interval": [
+       28.4942,
+       36.27
+      ],
+      "mean": 32.4896
+     },
+     "away_rest": {
+      "interval": [
+       -0.3089,
+       0.0755
+      ],
+      "mean": -0.0722
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.6843,
+       0.9059
+      ],
+      "mean": 0.8009
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.6843,
+       0.9059
+      ],
+      "mean": 0.8009
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.0941,
+       0.3157
+      ],
+      "mean": 0.1991
+     },
+     "flipped_receivers": 39,
+     "halved_mass_receivers": 2,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.8091,
+       -0.0
+      ],
+      "mean": -0.2984
+     },
+     "other_change": {
+      "interval": [
+       17.0748,
+       21.0703
+      ],
+      "mean": 19.195
+     },
+     "own_change": {
+      "interval": [
+       -15.6918,
+       -10.5233
+      ],
+      "mean": -13.2223
+     }
+    },
+    "D2_cross/random_0": {
+     "away": {
+      "interval": [
+       0.5758,
+       1.0148
+      ],
+      "mean": 0.7828
+     },
+     "away_first_token": {
+      "interval": [
+       0.5885,
+       1.0272
+      ],
+      "mean": 0.7969
+     },
+     "away_rest": {
+      "interval": [
+       -0.0401,
+       0.0002
+      ],
+      "mean": -0.0141
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0017
+      ],
+      "mean": 0.0007
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0017
+      ],
+      "mean": 0.0007
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9983,
+       1.0
+      ],
+      "mean": 0.9993
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0007,
+       0.0
+      ],
+      "mean": -0.0002
+     },
+     "other_change": {
+      "interval": [
+       0.5753,
+       1.0143
+      ],
+      "mean": 0.7825
+     },
+     "own_change": {
+      "interval": [
+       -0.0007,
+       -0.0
+      ],
+      "mean": -0.0002
+     }
+    },
+    "D3_identity_disjoint/direction": {
+     "absent_account": {
+      "chosen_change_first": {
+       "interval": [
+        0.4227,
+        1.3409
+       ],
+       "mean": 0.8611
+      },
+      "chosen_change_rest": {
+       "interval": [
+        -0.3183,
+        0.0754
+       ],
+       "mean": -0.1207
+      },
+      "chosen_change_total": {
+       "interval": [
+        0.3055,
+        1.2095
+       ],
+       "mean": 0.7404
+      },
+      "chosen_clean": {
+       "first": -27.67232306798299,
+       "rest": -53.66177314868855,
+       "total": -81.33409621667154
+      },
+      "chosen_minus_unchosen_first": {
+       "interval": [
+        -0.2473,
+        0.4193
+       ],
+       "mean": 0.0938
+      },
+      "chosen_minus_unchosen_rest": {
+       "interval": [
+        -0.3168,
+        0.1912
+       ],
+       "mean": -0.0697
+      },
+      "chosen_minus_unchosen_total": {
+       "interval": [
+        -0.3856,
+        0.3936
+       ],
+       "mean": 0.024
+      },
+      "chosen_patched": {
+       "first": -26.811176935831707,
+       "rest": -53.782477501941365,
+       "total": -80.59365443777307
+      },
+      "chosen_token_change": [
+       0.8611461321512858,
+       -0.14271751620496312,
+       -0.04331502562277478,
+       -0.005086589604616165,
+       -0.025258421897888184,
+       0.0006155471007029215,
+       0.04876012479265531,
+       -0.006737922628720601,
+       0.02648097484294946,
+       -0.005461804991682584,
+       0.010704352753843219,
+       -0.05333520844578743,
+       0.008470276991526285,
+       0.02625452106197675,
+       0.017149927094578743,
+       0.0042876675724983215,
+       0.007699739187955856,
+       0.010785004744927088
+      ],
+      "leading_probable_tokens": {
+       "0": 48
+      },
+      "unchosen_change_first": {
+       "interval": [
+        0.3169,
+        1.2557
+       ],
+       "mean": 0.7674
+      },
+      "unchosen_change_rest": {
+       "interval": [
+        -0.2323,
+        0.1296
+       ],
+       "mean": -0.051
+      },
+      "unchosen_change_total": {
+       "interval": [
+        0.2015,
+        1.2763
+       ],
+       "mean": 0.7164
+      },
+      "unchosen_token_change": [
+       0.7673961321512858,
+       -0.01187274360563606,
+       -0.019922187998465308,
+       0.07992410908142726,
+       0.01888992606351773,
+       0.007426907618840535,
+       -0.04387140894929568,
+       0.016036950051784515,
+       0.0022208303368339934,
+       -0.008963834548315694,
+       -0.012898330904742275,
+       -0.017577604701121647,
+       0.0012864222129185994,
+       -0.030842982853452366,
+       -0.0123658354083697,
+       0.004698800543944041,
+       -0.03462011553347111,
+       0.011462152004241943
+      ]
+     },
+     "away": {
+      "interval": [
+       2.5961,
+       5.8346
+      ],
+      "mean": 4.1734
+     },
+     "away_first_token": {
+      "interval": [
+       2.6015,
+       5.8451
+      ],
+      "mean": 4.1823
+     },
+     "away_rest": {
+      "interval": [
+       -0.023,
+       0.0003
+      ],
+      "mean": -0.0089
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0082,
+       0.1158
+      ],
+      "mean": 0.0551
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.8842,
+       0.9918
+      ],
+      "mean": 0.9449
+     },
+     "flipped_receivers": 2,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       -0.0
+      ],
+      "mean": -0.0
+     },
+     "other_change": {
+      "interval": [
+       2.5388,
+       5.5681
+      ],
+      "mean": 4.0137
+     },
+     "own_change": {
+      "interval": [
+       -0.4048,
+       -0.0081
+      ],
+      "mean": -0.1597
+     }
+    },
+    "D3_identity_disjoint/full": {
+     "absent_account": {
+      "chosen_change_first": {
+       "interval": [
+        24.1127,
+        26.7319
+       ],
+       "mean": 25.5009
+      },
+      "chosen_change_rest": {
+       "interval": [
+        -10.9871,
+        -7.9225
+       ],
+       "mean": -9.4089
+      },
+      "chosen_change_total": {
+       "interval": [
+        14.5517,
+        17.6088
+       ],
+       "mean": 16.0919
+      },
+      "chosen_clean": {
+       "first": -27.67232306798299,
+       "rest": -53.66177314868855,
+       "total": -81.33409621667154
+      },
+      "chosen_minus_unchosen_first": {
+       "interval": [
+        15.2553,
+        19.7861
+       ],
+       "mean": 17.6901
+      },
+      "chosen_minus_unchosen_rest": {
+       "interval": [
+        -9.8469,
+        -6.7647
+       ],
+       "mean": -8.2133
+      },
+      "chosen_minus_unchosen_total": {
+       "interval": [
+        7.2387,
+        11.588
+       ],
+       "mean": 9.4768
+      },
+      "chosen_patched": {
+       "first": -2.1714688501357715,
+       "rest": -63.07069255799578,
+       "total": -65.24216140813154
+      },
+      "chosen_token_change": [
+       25.50085421784722,
+       -5.784895078095853,
+       -0.1480556795173508,
+       -1.928356542562445,
+       -0.21251875596741834,
+       -0.08479313055674235,
+       -0.0030823213358720145,
+       -0.0319551353653272,
+       -0.06643583280674648,
+       -0.005866775642630273,
+       -0.00814599006160203,
+       -0.7636062248299519,
+       -0.27934543291727704,
+       -0.039312091656029224,
+       0.037252699956297874,
+       -0.07416508843501408,
+       0.034432144525150456,
+       -0.05007017403841019
+      ],
+      "leading_probable_tokens": {
+       "0": 13,
+       "1": 30,
+       "2": 2,
+       "3": 3
+      },
+      "unchosen_change_first": {
+       "interval": [
+        6.548,
+        9.2519
+       ],
+       "mean": 7.8108
+      },
+      "unchosen_change_rest": {
+       "interval": [
+        -1.6194,
+        -0.7272
+       ],
+       "mean": -1.1956
+      },
+      "unchosen_change_total": {
+       "interval": [
+        5.4805,
+        7.9349
+       ],
+       "mean": 6.6151
+      },
+      "unchosen_token_change": [
+       7.8107500011101365,
+       -0.8109227026188724,
+       -0.18168141161988074,
+       -0.0618566150466601,
+       -0.022907811527450878,
+       0.008321610589822134,
+       -0.031014955292145412,
+       0.009651971360047659,
+       -0.0036076192433635392,
+       -0.008730231454440704,
+       -0.01488460939738919,
+       -0.04126438374320666,
+       -0.02934512992699941,
+       -0.010159419849514961,
+       0.004551902413368225,
+       -0.006781426568826039,
+       0.000802086666226387,
+       0.004226545492808024
+      ]
+     },
+     "away": {
+      "interval": [
+       19.6689,
+       25.5097
+      ],
+      "mean": 22.6497
+     },
+     "away_first_token": {
+      "interval": [
+       19.687,
+       25.5417
+      ],
+      "mean": 22.6719
+     },
+     "away_rest": {
+      "interval": [
+       -0.1632,
+       0.0733
+      ],
+      "mean": -0.0222
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.5828,
+       0.8136
+      ],
+      "mean": 0.703
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       0.1655,
+       0.4028
+      ],
+      "mean": 0.2793
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.1092,
+       0.3185
+      ],
+      "mean": 0.21
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.0134,
+       0.1406
+      ],
+      "mean": 0.0692
+     },
+     "flipped_receivers": 28,
+     "halved_mass_receivers": 37,
+     "in_context_log_mass_change": {
+      "interval": [
+       -8.7777,
+       -4.8794
+      ],
+      "mean": -6.8017
+     },
+     "other_change": {
+      "interval": [
+       8.785,
+       13.0964
+      ],
+      "mean": 10.9682
+     },
+     "own_change": {
+      "interval": [
+       -13.7331,
+       -9.6113
+      ],
+      "mean": -11.6814
+     }
+    },
+    "D3_identity_disjoint/orthogonal": {
+     "absent_account": {
+      "chosen_change_first": {
+       "interval": [
+        23.1929,
+        26.4156
+       ],
+       "mean": 24.9051
+      },
+      "chosen_change_rest": {
+       "interval": [
+        -10.3904,
+        -7.4762
+       ],
+       "mean": -8.9327
+      },
+      "chosen_change_total": {
+       "interval": [
+        14.3433,
+        17.5747
+       ],
+       "mean": 15.9724
+      },
+      "chosen_clean": {
+       "first": -27.67232306798299,
+       "rest": -53.66177314868855,
+       "total": -81.33409621667154
+      },
+      "chosen_minus_unchosen_first": {
+       "interval": [
+        14.1817,
+        19.2735
+       ],
+       "mean": 16.8802
+      },
+      "chosen_minus_unchosen_rest": {
+       "interval": [
+        -9.2627,
+        -6.3091
+       ],
+       "mean": -7.7505
+      },
+      "chosen_minus_unchosen_total": {
+       "interval": [
+        6.8022,
+        11.4243
+       ],
+       "mean": 9.1297
+      },
+      "chosen_patched": {
+       "first": -2.7672618340208666,
+       "rest": -62.59443016626951,
+       "total": -65.36169200029038
+      },
+      "chosen_token_change": [
+       24.905061233962126,
+       -5.534883054100949,
+       -0.11865238367604529,
+       -1.80627004429698,
+       -0.20830763628085455,
+       -0.08692719787359238,
+       0.007630898306767146,
+       -0.03276159862677256,
+       -0.08029196166899055,
+       -0.001774684143659518,
+       0.001530190074163329,
+       -0.7202398690084616,
+       -0.279607633749644,
+       -0.001537637785077095,
+       0.048050823311010994,
+       -0.043126789232095085,
+       0.014546207462747892,
+       -0.09003464629252751
+      ],
+      "leading_probable_tokens": {
+       "0": 17,
+       "1": 29,
+       "2": 1,
+       "3": 1
+      },
+      "unchosen_change_first": {
+       "interval": [
+        6.4636,
+        9.6613
+       ],
+       "mean": 8.0249
+      },
+      "unchosen_change_rest": {
+       "interval": [
+        -1.5944,
+        -0.763
+       ],
+       "mean": -1.1821
+      },
+      "unchosen_change_total": {
+       "interval": [
+        5.4036,
+        8.4943
+       ],
+       "mean": 6.8427
+      },
+      "unchosen_token_change": [
+       8.024852907983586,
+       -0.7374357207111947,
+       -0.12690230068593186,
+       -0.1257503554224968,
+       -0.0009546577930450439,
+       0.01727530111869176,
+       -0.03700216735402743,
+       -0.0061682288845380144,
+       -0.0015894103174408276,
+       0.0013020525924124133,
+       0.0018241100572898479,
+       -0.05953212330738703,
+       -0.0579494039217631,
+       -0.004609269089996815,
+       0.005164016038179398,
+       -0.005842829744021098,
+       -0.05426988719652096,
+       0.010324202477931976
+      ]
+     },
+     "away": {
+      "interval": [
+       10.9212,
+       16.2914
+      ],
+      "mean": 13.6314
+     },
+     "away_first_token": {
+      "interval": [
+       10.9205,
+       16.3337
+      ],
+      "mean": 13.6589
+     },
+     "away_rest": {
+      "interval": [
+       -0.1795,
+       0.0733
+      ],
+      "mean": -0.0275
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.4836,
+       0.7618
+      ],
+      "mean": 0.631
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       0.2082,
+       0.4697
+      ],
+      "mean": 0.3315
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0001,
+       0.1087
+      ],
+      "mean": 0.0455
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.1724,
+       0.4177
+      ],
+      "mean": 0.286
+     },
+     "flipped_receivers": 7,
+     "halved_mass_receivers": 34,
+     "in_context_log_mass_change": {
+      "interval": [
+       -8.7246,
+       -3.8819
+      ],
+      "mean": -6.2921
+     },
+     "other_change": {
+      "interval": [
+       4.6468,
+       8.4678
+      ],
+      "mean": 6.4974
+     },
+     "own_change": {
+      "interval": [
+       -9.6121,
+       -4.6891
+      ],
+      "mean": -7.134
+     }
+    },
+    "D3_identity_disjoint/random_0": {
+     "absent_account": {
+      "chosen_change_first": {
+       "interval": [
+        0.445,
+        0.7147
+       ],
+       "mean": 0.5729
+      },
+      "chosen_change_rest": {
+       "interval": [
+        0.0607,
+        0.3709
+       ],
+       "mean": 0.2257
+      },
+      "chosen_change_total": {
+       "interval": [
+        0.6101,
+        0.976
+       ],
+       "mean": 0.7986
+      },
+      "chosen_clean": {
+       "first": -27.67232306798299,
+       "rest": -53.66177314868855,
+       "total": -81.33409621667154
+      },
+      "chosen_minus_unchosen_first": {
+       "interval": [
+        -0.1114,
+        0.026
+       ],
+       "mean": -0.0365
+      },
+      "chosen_minus_unchosen_rest": {
+       "interval": [
+        -0.0175,
+        0.3951
+       ],
+       "mean": 0.2006
+      },
+      "chosen_minus_unchosen_total": {
+       "interval": [
+        -0.075,
+        0.3697
+       ],
+       "mean": 0.1642
+      },
+      "chosen_patched": {
+       "first": -27.099443833033245,
+       "rest": -53.43605244109265,
+       "total": -80.53549627412589
+      },
+      "chosen_token_change": [
+       0.5728792349497477,
+       0.08642952237278223,
+       0.035424750143813334,
+       0.007683144261439641,
+       -0.04047135325769583,
+       -0.005809331933657329,
+       0.03443907449642817,
+       0.02751348167657852,
+       0.020448306934364762,
+       0.002824186856742017,
+       0.003932378430666479,
+       0.002432994544506073,
+       0.008411727845668793,
+       0.010664056986570358,
+       0.022138289486368496,
+       0.0027098779877026877,
+       0.0013809921219944954,
+       0.005568608641624451
+      ],
+      "leading_probable_tokens": {
+       "0": 48
+      },
+      "unchosen_change_first": {
+       "interval": [
+        0.4727,
+        0.7625
+       ],
+       "mean": 0.6093
+      },
+      "unchosen_change_rest": {
+       "interval": [
+        -0.1,
+        0.1474
+       ],
+       "mean": 0.0251
+      },
+      "unchosen_change_total": {
+       "interval": [
+        0.4393,
+        0.864
+       ],
+       "mean": 0.6344
+      },
+      "unchosen_token_change": [
+       0.609337568283081,
+       0.035038830479606986,
+       -0.005319172004431512,
+       0.030883533259232838,
+       -0.0005948742230733236,
+       0.010354407131671906,
+       -0.007192426671584447,
+       0.023752907911936443,
+       0.010329933284083381,
+       0.0008624555697072841,
+       -0.011101955078326379,
+       -0.028200536966323853,
+       -0.003532243271668752,
+       -0.01709752467771371,
+       -0.0060716258982817335,
+       -0.0194669043024381,
+       -0.018202573371430237,
+       0.030655393997828167
+      ]
+     },
+     "away": {
+      "interval": [
+       0.5004,
+       0.9141
+      ],
+      "mean": 0.702
+     },
+     "away_first_token": {
+      "interval": [
+       0.5182,
+       0.9239
+      ],
+      "mean": 0.7161
+     },
+     "away_rest": {
+      "interval": [
+       -0.0401,
+       0.0001
+      ],
+      "mean": -0.0141
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0013
+      ],
+      "mean": 0.0005
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9987,
+       1.0
+      ],
+      "mean": 0.9995
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0001,
+       0.0
+      ],
+      "mean": -0.0
+     },
+     "other_change": {
+      "interval": [
+       0.5004,
+       0.9141
+      ],
+      "mean": 0.702
+     },
+     "own_change": {
+      "interval": [
+       -0.0001,
+       0.0
+      ],
+      "mean": -0.0
+     }
+    },
+    "D4a_order_rank/direction": {
+     "away": {
+      "interval": [
+       2.1666,
+       5.1977
+      ],
+      "mean": 3.5912
+     },
+     "away_first_token": {
+      "interval": [
+       2.2064,
+       5.2476
+      ],
+      "mean": 3.6198
+     },
+     "away_rest": {
+      "interval": [
+       -0.0811,
+       0.0002
+      ],
+      "mean": -0.0286
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.914,
+       0.9997
+      ],
+      "mean": 0.9654
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0003,
+       0.086
+      ],
+      "mean": 0.0346
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.914,
+       0.9997
+      ],
+      "mean": 0.9654
+     },
+     "flipped_receivers": 2,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0002
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       2.1305,
+       4.8728
+      ],
+      "mean": 3.4299
+     },
+     "own_change": {
+      "interval": [
+       -0.4619,
+       -0.0001
+      ],
+      "mean": -0.1613
+     }
+    },
+    "D4a_order_rank/full": {
+     "away": {
+      "interval": [
+       3.22,
+       8.1857
+      ],
+      "mean": 5.6891
+     },
+     "away_first_token": {
+      "interval": [
+       3.1466,
+       8.1875
+      ],
+      "mean": 5.6615
+     },
+     "away_rest": {
+      "interval": [
+       -0.0334,
+       0.1048
+      ],
+      "mean": 0.0276
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.8204,
+       0.9672
+      ],
+      "mean": 0.8942
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0328,
+       0.1796
+      ],
+      "mean": 0.1058
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.8204,
+       0.9672
+      ],
+      "mean": 0.8942
+     },
+     "flipped_receivers": 5,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0004
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       2.8082,
+       7.8143
+      ],
+      "mean": 5.2776
+     },
+     "own_change": {
+      "interval": [
+       -0.805,
+       -0.0926
+      ],
+      "mean": -0.4114
+     }
+    },
+    "D4a_order_rank/orthogonal": {
+     "away": {
+      "interval": [
+       0.305,
+       3.8417
+      ],
+      "mean": 2.0305
+     },
+     "away_first_token": {
+      "interval": [
+       0.2473,
+       3.8669
+      ],
+      "mean": 2.0078
+     },
+     "away_rest": {
+      "interval": [
+       -0.0336,
+       0.0898
+      ],
+      "mean": 0.0227
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.9108,
+       1.0
+      ],
+      "mean": 0.9602
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0892
+      ],
+      "mean": 0.0398
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9108,
+       1.0
+      ],
+      "mean": 0.9602
+     },
+     "flipped_receivers": 2,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0004
+      ],
+      "mean": 0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.1293,
+       3.7
+      ],
+      "mean": 1.8691
+     },
+     "own_change": {
+      "interval": [
+       -0.4268,
+       0.0001
+      ],
+      "mean": -0.1614
+     }
+    },
+    "D4a_order_rank/random_0": {
+     "away": {
+      "interval": [
+       0.4663,
+       0.8806
+      ],
+      "mean": 0.6656
+     },
+     "away_first_token": {
+      "interval": [
+       0.4844,
+       0.8887
+      ],
+      "mean": 0.6797
+     },
+     "away_rest": {
+      "interval": [
+       -0.0401,
+       0.0002
+      ],
+      "mean": -0.0141
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.9986,
+       1.0
+      ],
+      "mean": 0.9995
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0014
+      ],
+      "mean": 0.0005
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9986,
+       1.0
+      ],
+      "mean": 0.9995
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0005,
+       0.0
+      ],
+      "mean": -0.0002
+     },
+     "other_change": {
+      "interval": [
+       0.4663,
+       0.8805
+      ],
+      "mean": 0.6655
+     },
+     "own_change": {
+      "interval": [
+       -0.0005,
+       0.0002
+      ],
+      "mean": -0.0001
+     }
+    },
+    "D4b_order_id/direction": {
+     "away": {
+      "interval": [
+       0.1144,
+       2.0682
+      ],
+      "mean": 1.0048
+     },
+     "away_first_token": {
+      "interval": [
+       0.1521,
+       2.1658
+      ],
+      "mean": 1.0625
+     },
+     "away_rest": {
+      "interval": [
+       -0.1322,
+       0.0002
+      ],
+      "mean": -0.0577
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0017
+      ],
+      "mean": 0.0006
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0017
+      ],
+      "mean": 0.0006
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9983,
+       1.0
+      ],
+      "mean": 0.9994
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0003,
+       -0.0
+      ],
+      "mean": -0.0001
+     },
+     "other_change": {
+      "interval": [
+       0.1142,
+       2.0678
+      ],
+      "mean": 1.0046
+     },
+     "own_change": {
+      "interval": [
+       -0.0005,
+       -0.0
+      ],
+      "mean": -0.0002
+     }
+    },
+    "D4b_order_id/full": {
+     "away": {
+      "interval": [
+       30.2129,
+       36.0933
+      ],
+      "mean": 33.2695
+     },
+     "away_first_token": {
+      "interval": [
+       30.2775,
+       36.3402
+      ],
+      "mean": 33.3594
+     },
+     "away_rest": {
+      "interval": [
+       -0.3578,
+       0.0697
+      ],
+      "mean": -0.0898
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.7779,
+       0.941
+      ],
+      "mean": 0.8613
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.7779,
+       0.941
+      ],
+      "mean": 0.8613
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.059,
+       0.2221
+      ],
+      "mean": 0.1387
+     },
+     "flipped_receivers": 41,
+     "halved_mass_receivers": 2,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.8581,
+       -0.0
+      ],
+      "mean": -0.3161
+     },
+     "other_change": {
+      "interval": [
+       18.2932,
+       21.7787
+      ],
+      "mean": 20.1137
+     },
+     "own_change": {
+      "interval": [
+       -15.4854,
+       -10.847
+      ],
+      "mean": -13.1558
+     }
+    },
+    "D4b_order_id/orthogonal": {
+     "away": {
+      "interval": [
+       28.6824,
+       34.2427
+      ],
+      "mean": 31.5094
+     },
+     "away_first_token": {
+      "interval": [
+       28.6975,
+       34.3726
+      ],
+      "mean": 31.5859
+     },
+     "away_rest": {
+      "interval": [
+       -0.2923,
+       0.0573
+      ],
+      "mean": -0.0765
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.7665,
+       0.9344
+      ],
+      "mean": 0.8498
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.7665,
+       0.9344
+      ],
+      "mean": 0.8498
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.0656,
+       0.2335
+      ],
+      "mean": 0.1502
+     },
+     "flipped_receivers": 41,
+     "halved_mass_receivers": 2,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.808,
+       -0.0
+      ],
+      "mean": -0.3028
+     },
+     "other_change": {
+      "interval": [
+       18.1589,
+       21.6698
+      ],
+      "mean": 20.0247
+     },
+     "own_change": {
+      "interval": [
+       -13.8765,
+       -9.1511
+      ],
+      "mean": -11.4847
+     }
+    },
+    "D4b_order_id/random_0": {
+     "away": {
+      "interval": [
+       0.2709,
+       0.4987
+      ],
+      "mean": 0.3765
+     },
+     "away_first_token": {
+      "interval": [
+       0.2907,
+       0.5326
+      ],
+      "mean": 0.401
+     },
+     "away_rest": {
+      "interval": [
+       -0.0552,
+       0.0001
+      ],
+      "mean": -0.0245
+     },
+     "digit_probability_donor": {
+      "interval": [
+       0.0,
+       0.0012
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_in_context": {
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "mean": 1.0
+     },
+     "digit_probability_other": {
+      "interval": [
+       0.0,
+       0.0012
+      ],
+      "mean": 0.0004
+     },
+     "digit_probability_outside_pool": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0
+     },
+     "digit_probability_own": {
+      "interval": [
+       0.9988,
+       1.0
+      ],
+      "mean": 0.9996
+     },
+     "flipped_receivers": 0,
+     "halved_mass_receivers": 0,
+     "in_context_log_mass_change": {
+      "interval": [
+       -0.0,
+       0.0001
+      ],
+      "mean": 0.0
+     },
+     "other_change": {
+      "interval": [
+       0.2709,
+       0.4987
+      ],
+      "mean": 0.3766
+     },
+     "own_change": {
+      "interval": [
+       -0.0,
+       0.0001
+      ],
+      "mean": 0.0
+     }
+    }
+   },
+   "contrasts_full": {
+    "D1_minus_D4a_minus_D4b": {
+     "interval": [
+      -6.5927,
+      -0.6335
+     ],
+     "mean": -3.5036
+    },
+    "D2_minus_D4a_minus_D4b": {
+     "interval": [
+      -4.6645,
+      2.5636
+     ],
+     "mean": -0.9281
+    },
+    "D4b_minus_D4a": {
+     "interval": [
+      23.263,
+      31.7809
+     ],
+     "mean": 27.5805
+    }
+   },
+   "natural_shared_prefix": {
+    "groups": {
+     "own_choice=False,donor_choice=False": {
+      "evaluations": 8,
+      "mean_clean": -2.7134121311828494,
+      "mean_patched": -2.682221972838647,
+      "receivers": 4
+     },
+     "own_choice=False,donor_choice=True": {
+      "evaluations": 12,
+      "mean_clean": -2.7134121311828494,
+      "mean_patched": -3.6438344115688324,
+      "receivers": 4
+     },
+     "own_choice=True,donor_choice=False": {
+      "evaluations": 16,
+      "mean_clean": 0.0,
+      "mean_patched": -2.0116551224802492e-07,
+      "receivers": 4
+     },
+     "own_choice=True,donor_choice=True": {
+      "evaluations": 4,
+      "mean_clean": 0.0,
+      "mean_patched": 0.0,
+      "receivers": 4
+     }
+    },
+    "receivers": 8
+   }
+  }
+ },
+ "schema_version": 1,
+ "source": "artifacts/processed/argrec672-v1-dg-017-e1-reanalysis/report.json",
+ "source_sha256": "e1c8016b030bc920d22c310ce0af85784a00e7ff0660117dbf5e278ed9926a28",
+ "status": "exploratory_after_dg016",
+ "units": "nat unless the key says probability; pair means, 24 pairs, series-cluster bootstrap 95% intervals"
+}

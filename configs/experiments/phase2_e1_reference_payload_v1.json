@@ -24,5 +24,78 @@
     "reserve_tasks": 12,
     "bank_letters": "ACDFGHJKMNPQRTWXYZ"
   },
-  "design_output": "data/conditions/phase2_e1_reference_payload_draft.json"
+  "design_output": "data/conditions/phase2_e1_reference_payload_draft.json",
+  "proposed_capture": {
+    "note": "Proposal only. Nothing here is approved; counts and limits are fixed after the GPU preflight and before any capture.",
+    "hook_point": "block_output_residual",
+    "replacement": "full_residual_one_position",
+    "layers_in_capture_order": [
+      24,
+      22,
+      20,
+      28,
+      26
+    ],
+    "tasks": 24,
+    "receivers_per_prefix_condition": 48,
+    "cells": [
+      {
+        "prefix_condition": "distinct",
+        "site": "G",
+        "donors": [
+          "same_rank/own_value",
+          "same_rank/other_value",
+          "same_rank/absent_value",
+          "other_rank/own_value",
+          "other_rank/other_value",
+          "other_rank/absent_value",
+          "pair_partner"
+        ],
+        "random_count": 2
+      },
+      {
+        "prefix_condition": "shared",
+        "site": "G",
+        "donors": [
+          "same_rank/own_value",
+          "same_rank/other_value",
+          "same_rank/absent_value",
+          "other_rank/own_value",
+          "other_rank/other_value",
+          "other_rank/absent_value"
+        ],
+        "random_count": 2
+      },
+      {
+        "prefix_condition": "shared",
+        "site": "BRANCH",
+        "donors": [
+          "same_rank/own_value",
+          "same_rank/other_value",
+          "same_rank/absent_value",
+          "other_rank/own_value"
+        ],
+        "random_count": 2
+      }
+    ],
+    "random_reference_donor": "same_rank/absent_value",
+    "random_seeds": [
+      20261214,
+      20261215
+    ],
+    "maximum_gpu_memory_gib": 12,
+    "maximum_seconds_per_bundle": 600,
+    "maximum_total_hours": 20
+  },
+  "proposed_analysis": {
+    "minimum_normal_difference_nats": 1.0,
+    "substantial_share": 0.5,
+    "minimum_tasks": 12,
+    "disrupted_log_threshold": -0.6931471805599453,
+    "primary_interval_level": 0.99,
+    "secondary_interval_level": 0.95,
+    "bootstrap_repeats": 10000,
+    "bootstrap_seed": 20261214,
+    "bootstrap_unit": "semantic_series_id"
+  }
 }
