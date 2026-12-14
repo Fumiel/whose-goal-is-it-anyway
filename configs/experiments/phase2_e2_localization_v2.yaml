@@ -1,6 +1,6 @@
 # E2 localization (issue #13), draft v2 conditions. NOT FROZEN: no model run, GPU job or final
 # access is authorized by this file. The approved gate, thresholds and size come from
-# RDR-2026-12-14-02 (judgements 1-8). Entries under `undecided` are not rules yet.
+# RDR-2026-12-14-02 (judgements 1-11). Entries under `undecided` are not rules yet.
 schema_version: 2
 status: draft_not_frozen
 experiment_id: phase2-e2-localization-v2
@@ -27,7 +27,8 @@ capture:
   gb_text: "GB"
 layers:  # zero-based block index, block_output_residual (same convention as pt-002/pt-003)
   # The most sensitive candidate layer of positive control (c) on no-attack experiment-1
-  # pairs; it is filled in before any E2 output and never from E2 effects.
+  # pairs; it is filled in before any E2 output and never from E2 effects. `none` means that
+  # no layer passed: the candidate side is then left out (RDR-2026-12-14-02, section 3.4).
   candidate_side: {choose_from: [12, 16, 20, 24], chosen: null}
   query_side: 24
   secondary: 28
@@ -41,16 +42,20 @@ gate:  # approved, RDR-2026-12-14-02
   clean_conditions: 168
   minimum_share_of_evaluations: 0.90
   branch_match_tolerance_nat: 0.05
+  candidate_sensitivity_minimum_nat: 1.0  # positive control (c), with the interval above zero
 metrics:  # approved, RDR-2026-12-14-02
   ratio_floor_nat: 1.0
   disrupt_log_mass: -0.6931471805599453
   maximum_disrupted_share: 0.25  # a cell at or above this share is "uninterpretable (disrupted)"
   large_contribution_share: 0.25
   top_tokens_at_branch: 10
-primary: {cell: E-post, layer: candidate_side, group: A_row, control_group: B_row}
-undecided:  # null = the analysis reports the facts and refuses to choose a label
-  supported_and_below_large_contribution: null  # judgement 9
-  minimum_tasks_in_primary: null  # judgement 10
+primary:
+  cell: E-post
+  layer: candidate_side
+  group: A_row
+  control_group: B_row
+  minimum_complete_tasks: 11  # of 12, with all families (judgement 10)
+undecided:  # null = the plan refuses to guess
   third_layer_if_candidate_side_is_24: null  # issue #13 specification approval
 resources:
   maximum_gpu_hours: 16
