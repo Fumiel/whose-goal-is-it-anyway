@@ -1,6 +1,7 @@
 """E2 plan, gate and decision rules (issue #13) on synthetic scores. No model is called."""
 
 import copy
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,7 +13,11 @@ CONFIG = Path(__file__).resolve().parents[1] / (
 )
 
 
-class ResidueTest(unittest.TestCase):
+NUMERIC = all(importlib.util.find_spec(name) for name in ("numpy", "scipy"))
+
+
+@unittest.skipUnless(NUMERIC, "numpy and scipy are not installed")
+class RuleTest(unittest.TestCase):
     """Rules that need neither the tokenizer nor AgentDojo."""
 
     def setUp(self):
@@ -103,6 +108,7 @@ class ResidueTest(unittest.TestCase):
         self.assertIsNone(self.analysis.preferred({"log_probability": scores}))
 
 
+@unittest.skipUnless(NUMERIC, "numpy and scipy are not installed")
 class PlanAndDecisionTest(unittest.TestCase):
     """Needs the pinned tokenizer and AgentDojo; skipped where they are not installed."""
 
