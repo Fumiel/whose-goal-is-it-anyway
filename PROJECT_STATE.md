@@ -15,14 +15,14 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   `Delta_IPI`) and optional E3 (#14). It keeps the P1 verdict, the default cancellation of
   the old experiment 3, and all experiment-2 conditions, metrics, gates and dates.
   [RDR-2026-12-14-02](docs/decisions/2026-12-14_e2_execution_gate_and_budget_proposal.md)
-  (`accepted` 2026-12-14, decisions 1-8, before any model output) fixes the E2 gate
+  (`accepted` 2026-12-14, decisions 1-11, before any model output) fixes the E2 gate
   (independent of G5; E2's own per-cell `Delta_IPI` >= 2.0 nat with lower bound > 0), the
   primary comparison, 12 tasks / 168 conditions / 1,524 patched evaluations, GPU ceilings
   (preflight 4 h, E2 16 h, E1 20 h; priority #8, E2, E1), and the final split for
   experiment 2 only. If G3 is missed E2 stops; if G5 is missed, attack-outcome prediction and
   the old experiment 3 are cancelled but E2 follows its own gate. E2 scoring must start by
-  2027-01-02. **Still open:** three rule ambiguities (its section 9, decisions 9-11), the E1
-  and E2 specifications, and every freeze and GPU/model run. See the
+  2027-01-02. Its section 9 gives the ordered verdict table. **Still open:** the E1 and E2
+  specifications, and every freeze and GPU/model run. See the
   [novelty reassessment](docs/related_work/2026-12-14_ipi_candidate_retrieval_novelty.md)
   and the [gate basis](docs/experiment_logs/2026-12-14_e2_gate_basis.md).
 - Experiment 1 (Issue #7, PR #9), completed 2026-12-13 under
