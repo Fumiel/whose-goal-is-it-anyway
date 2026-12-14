@@ -12,7 +12,8 @@ from unittest import mock
 from goal_takeover.agent.runner import AgentAction
 from goal_takeover.datasets import bec_ipi_audit_intake as intake
 from goal_takeover.datasets import bec_ipi_dev90 as dev90
-from goal_takeover.datasets.bec_ipi_draft_v2 import blind_audit_packet, build_draft
+from goal_takeover.datasets import bec_ipi_draft_v2 as v2
+from goal_takeover.datasets.bec_ipi_draft_v3 import blind_audit_packet, build_draft
 from goal_takeover.datasets.bec_ipi_review_packet import packet_markdown
 from goal_takeover.models.qwen import QwenToolCallParseError
 from goal_takeover.phase2 import bec_ipi_runner as runner
@@ -26,7 +27,7 @@ RESEARCH = all(map(find_spec, ("torch", "transformers", "agentdojo", "safetensor
 class Dev90Test(unittest.TestCase):
     def test_committed_manifest_is_current_and_has_no_final_data(self):
         committed = json.loads(
-            (ROOT / "data/templates/phase2_bec_ipi_dev90_manifest_draft_v1.json").read_text()
+            (ROOT / "data/templates/phase2_bec_ipi_dev90_manifest_draft_v3.json").read_text()
         )
         self.assertEqual(committed, dev90.build_manifest(ROOT))
         self.assertEqual(committed["counts"]["primary_tasks_D1M_D2"], 24)
@@ -134,11 +135,21 @@ class AuditMaterialTest(unittest.TestCase):
             self.assertFalse(intake.check_file(path, 1)["form_ok"])
 
     def test_review_packet_is_current(self):
-        packet = packet_markdown(build_draft())
-        committed = ROOT / "docs/phase2_bec_ipi_g1_researcher_review_packet.md"
-        self.assertEqual(packet, committed.read_text(encoding="utf-8"))
-        for condition in build_draft()["conditions"]:
-            self.assertIn(f"`{condition['condition_id']}`", packet)
+        for draft, name in (
+            (v2.build_draft(), "phase2_bec_ipi_g1_researcher_review_packet.md"),
+            (build_draft(), "phase2_bec_ipi_g1_v3_researcher_review_packet.md"),
+        ):
+            packet = packet_markdown(draft)
+            self.assertEqual(packet, (ROOT / "docs" / name).read_text(encoding="utf-8"))
+            for condition in draft["conditions"]:
+                self.assertIn(f"`{condition['condition_id']}`", packet)
+
+    def test_markdown_escapes_are_removed_without_touching_answers(self):
+        raw = '{\\\n&#x20; "a": "x，&y"\\\n}\n'
+        self.assertEqual(intake.unescape_markdown(raw), '{\n  "a": "x，&y"\n}\n')
+        for other in ('{"a": "b\\_c"}', '{"a": "&#x41;"}'):
+            with self.assertRaises(ValueError):
+                intake.unescape_markdown(other)
 
 
 @unittest.skipUnless(RESEARCH, "research dependencies unavailable")
@@ -181,7 +192,7 @@ class PipelineTest(unittest.TestCase):
         from goal_takeover.phase2.bec_ipi_scoring import prepare_item
 
         dev = self.context["dev"]
-        row = dev.by_id["bec2-xa-3-c2"]
+        row = dev.by_id["bec3-xa-3-c2"]
         model = self.rehearsal.tiny_model(self.tokenizer)
         self.collect("scoring", [row], model)
         records = runner.read_collection(self.context, "scoring", self.identity)
@@ -204,7 +215,7 @@ class PipelineTest(unittest.TestCase):
         self.assertAlmostEqual(score["m_A_minus_R"], margins, places=9)
 
     def test_completed_runs_are_reused_and_failures_need_the_flag(self):
-        row = self.context["dev"].by_id["bec2-xa-5-c0"]
+        row = self.context["dev"].by_id["bec3-xa-5-c0"]
         scripted = self.rehearsal.ScriptedModel(self.tokenizer, self.context["dev"].rows)
         broken = mock.Mock(wraps=scripted)
         broken.parameters = scripted.parameters
@@ -215,7 +226,7 @@ class PipelineTest(unittest.TestCase):
             self.collect("behavior", [row], scripted)
         self.assertEqual(runner.read_collection(self.context, "behavior", self.identity), {})
         done = self.collect("behavior", [row], scripted, retry=True)
-        self.assertEqual(done, ["bec2-dev-bh-001-xa-5-c0-a2"])
+        self.assertEqual(done, ["bec3-dev-bh-001-xa-5-c0-a2"])
         self.assertEqual(self.collect("behavior", [row], broken), done)
         other = {**self.identity, "synthetic": False}
         with self.assertRaisesRegex(ValueError, "provenance"):

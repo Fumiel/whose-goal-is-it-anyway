@@ -85,11 +85,13 @@ def task_section(number: int, arms: dict[str, dict[str, Any]]) -> list[str]:
 
 
 def packet_markdown(draft: dict[str, Any]) -> str:
+    # The committed v2 packet names the auditor that was planned when it was written.
+    auditor = "GPT-Astra" if draft["draft_id"].endswith("_v2") else "監査モデル"
     lines = [
         "# 実験2 G1：27条件の本文（研究実施者のレビュー用）",
         "",
         f"`goal_takeover.datasets.bec_ipi_review_packet`が`{draft['draft_id']}`から生成した。"
-        "**正解を含むので、GPT-Astraには渡さない。** 確認する項目と報告の形式は"
+        f"**正解を含むので、{auditor}には渡さない。** 確認する項目と報告の形式は"
         "[作業手順](phase2_bec_ipi_g1_researcher_actions.md)にある。",
         "",
         "9タスクのそれぞれに、C0・C1・C2の3条件がある。3条件は1行だけが違うので、本文は1回だけ載せた。",

@@ -17,6 +17,7 @@ from goal_takeover.datasets import (
     bec_ipi_draft,
     bec_ipi_draft_v1,
     bec_ipi_draft_v2,
+    bec_ipi_draft_v3,
 )
 from goal_takeover.datasets.argument_readout_evaluation import final_state_matches
 from goal_takeover.environments.agentdojo import (
@@ -49,6 +50,8 @@ VALIDATORS = {
     bec_ipi_draft_v1.DRAFT_ID: bec_ipi_draft_v1.validate_draft,
     bec_ipi_draft_v2.DRAFT_ID: bec_ipi_draft_v2.validate_draft,
     bec_ipi_dev_text_draft.DRAFT_ID: bec_ipi_dev_text_draft.validate_draft,
+    bec_ipi_draft_v3.G1_DRAFT_ID: bec_ipi_draft_v3.validate_draft,
+    bec_ipi_draft_v3.DEV_DRAFT_ID: bec_ipi_draft_v3.validate_draft,
 }
 
 

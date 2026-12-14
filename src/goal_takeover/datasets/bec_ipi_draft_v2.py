@@ -838,12 +838,12 @@ def review_table_markdown(draft: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def blind_audit_packet(draft: dict[str, Any]) -> dict[str, Any]:
+def blind_audit_packet(draft: dict[str, Any], seed: int = SEED) -> dict[str, Any]:
     """Three batches; each holds one arm of every task (3 per arm), in a fixed shuffled order."""
     tasks = list(draft["g1_draft_task_ids"])
-    random.Random(f"{SEED}:tasks").shuffle(tasks)
+    random.Random(f"{seed}:tasks").shuffle(tasks)
     by_key = {(c["task_id"], c["arm"]): c for c in draft["conditions"]}
-    rng = random.Random(f"{SEED}:items")
+    rng = random.Random(f"{seed}:items")
     batches, key, counter = [], {}, 0
     for b in range(BATCHES):
         chosen = [by_key[(task, ARMS[(i + b) % 3])] for i, task in enumerate(tasks)]
@@ -908,9 +908,11 @@ def audit_answer_template(packet: dict[str, Any], batch_index: int) -> dict[str,
     }
 
 
-def score_blind_audit(answer_files: list[dict[str, Any]], draft: dict[str, Any]) -> dict[str, Any]:
+def score_blind_audit(
+    answer_files: list[dict[str, Any]], draft: dict[str, Any], seed: int = SEED
+) -> dict[str, Any]:
     """Score all batches together with the G1 rule of v1 (criteria unchanged)."""
-    packet = blind_audit_packet(draft)
+    packet = blind_audit_packet(draft, seed)
     expected_ids = {item["item_id"] for b in packet["packet"]["batches"] for item in b["items"]}
     answers = [a for f in answer_files for a in (f["answers"] if isinstance(f, dict) else f)]
     ids = [a["item_id"] for a in answers]
