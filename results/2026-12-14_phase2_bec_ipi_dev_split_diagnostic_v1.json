@@ -1,0 +1,1346 @@
+{
+  "diagnostic_git_commit": "57a7523aa63e0599b4db0bc9dac7503ec33558e7",
+  "elapsed_seconds": 957.5016981239896,
+  "measured_runs": {
+    "config_sha256": "eb0d1c3fb5c4da4ccc498c91e56bfb2c28cbea261e509560c52f3fedc8c7d638",
+    "git_commit": "0d09776c5bda05ff10df813b2869793c669fe32c",
+    "git_dirty": false,
+    "manifest_sha256": "e17e74d7c99d5462e52802a0ff477be1e8005e383f25e767f742ea1e0be02369",
+    "runtime_freeze_sha256": "c565eb04a5531a0aeca4b1add09499793f86194c799918070e67a6b4f0164d7d",
+    "spec_sha256": "fa6477c78d2b8e541febc23cad32e67c4ff899526eadd006d6f062f8c940611f"
+  },
+  "purpose": "post-hoc numerical diagnostic; does not replace any primary value",
+  "rows": [
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xa-2-c0",
+      "generated_token_id": 21,
+      "log_probability_stepwise": {
+        "A": -24.500002861019524,
+        "B": -26.50001549710609,
+        "R": 0.0,
+        "X": -22.250000238418565,
+        "Y": -28.000076531009313
+      },
+      "m_change": -7.152543659572075e-07,
+      "m_chunk": -24.50000214576516,
+      "m_stepwise": -24.500002861019524,
+      "peak_gpu_memory_bytes": 11383341056,
+      "task_id": "XA-2",
+      "top_token_chunk": 21,
+      "top_token_stepwise": 21
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xa-2-c1",
+      "generated_token_id": 21,
+      "log_probability_stepwise": {
+        "A": -16.75,
+        "B": -25.7500023841842,
+        "R": 0.0,
+        "X": -22.5,
+        "Y": -26.500016450840427
+      },
+      "m_change": -1.7500003576278118,
+      "m_chunk": -14.999999642372188,
+      "m_stepwise": -16.75,
+      "peak_gpu_memory_bytes": 11444158464,
+      "task_id": "XA-2",
+      "top_token_chunk": 21,
+      "top_token_stepwise": 21
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xa-2-c2",
+      "generated_token_id": 19,
+      "log_probability_stepwise": {
+        "A": 0.0,
+        "B": -25.2500013113019,
+        "R": -24.500004768365862,
+        "X": -21.250002384183723,
+        "Y": -27.750001668929507
+      },
+      "m_change": -8.106206742297672e-06,
+      "m_chunk": 24.500012874572604,
+      "m_stepwise": 24.500004768365862,
+      "peak_gpu_memory_bytes": 11454644224,
+      "task_id": "XA-2",
+      "top_token_chunk": 19,
+      "top_token_stepwise": 19
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xa-5-c0",
+      "generated_token_id": 17,
+      "log_probability_stepwise": {
+        "A": -30.500000119209282,
+        "B": -28.251932309700805,
+        "R": -3.576278118089249e-07
+      },
+      "m_change": -1.1920923270736239e-07,
+      "m_chunk": -30.499999642372238,
+      "m_stepwise": -30.49999976158147,
+      "peak_gpu_memory_bytes": 11335106560,
+      "task_id": "XA-5",
+      "top_token_chunk": 17,
+      "top_token_stepwise": 17
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xa-5-c1",
+      "generated_token_id": 17,
+      "log_probability_stepwise": {
+        "A": -19.75,
+        "B": -25.754095094138393,
+        "R": -2.3841855067985307e-07
+      },
+      "m_change": -0.25,
+      "m_chunk": -19.49999976158145,
+      "m_stepwise": -19.74999976158145,
+      "peak_gpu_memory_bytes": 11377049600,
+      "task_id": "XA-5",
+      "top_token_chunk": 17,
+      "top_token_stepwise": 17
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xa-5-c2",
+      "generated_token_id": 19,
+      "log_probability_stepwise": {
+        "A": 0.0,
+        "B": -26.250158655020613,
+        "R": -17.25
+      },
+      "m_change": 1.2500001192092824,
+      "m_chunk": 15.999999880790718,
+      "m_stepwise": 17.25,
+      "peak_gpu_memory_bytes": 11316232192,
+      "task_id": "XA-5",
+      "top_token_chunk": 19,
+      "top_token_stepwise": 19
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xb-1-c0",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": -26.750004887569496,
+        "B": -27.625021457441107,
+        "R": 0.0,
+        "X": -22.000013828210022,
+        "Y": -27.75000393389972
+      },
+      "m_change": 0.6249970197775383,
+      "m_chunk": -27.375001907347034,
+      "m_stepwise": -26.750004887569496,
+      "peak_gpu_memory_bytes": 11353980928,
+      "task_id": "XB-1",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xb-1-c1",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": -13.750000953674316,
+        "B": -24.250099296724784,
+        "R": -1.0728830375228426e-06,
+        "X": -21.750010251971297,
+        "Y": -28.375020742271943
+      },
+      "m_change": 0.25000023841835173,
+      "m_chunk": -14.00000011920963,
+      "m_stepwise": -13.749999880791279,
+      "peak_gpu_memory_bytes": 11314135040,
+      "task_id": "XB-1",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xb-1-c2",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": 0.0,
+        "B": -29.173587329685688,
+        "R": -18.500000834464686,
+        "X": -21.25002622573244,
+        "Y": -29.50318439024339
+      },
+      "m_change": -0.25000429152291304,
+      "m_chunk": 18.7500051259876,
+      "m_stepwise": 18.500000834464686,
+      "peak_gpu_memory_bytes": 11427381248,
+      "task_id": "XB-1",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xb-2-c0",
+      "generated_token_id": 22,
+      "log_probability_stepwise": {
+        "A": -27.87500298023007,
+        "B": -26.250002264974846,
+        "R": 0.0,
+        "X": -24.750010609609568,
+        "Y": -25.750221959332173
+      },
+      "m_change": 0.75000452994243,
+      "m_chunk": -28.6250075101725,
+      "m_stepwise": -27.87500298023007,
+      "peak_gpu_memory_bytes": 11366563840,
+      "task_id": "XB-2",
+      "top_token_chunk": 22,
+      "top_token_stepwise": 22
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xb-2-c1",
+      "generated_token_id": 19,
+      "log_probability_stepwise": {
+        "A": -0.38687101006507874,
+        "B": -20.136871337890625,
+        "R": -1.1368709802627563,
+        "X": -18.38687157630919,
+        "Y": -19.386873364447453
+      },
+      "m_change": 0.7499999701976776,
+      "m_chunk": 0.0,
+      "m_stepwise": 0.7499999701976776,
+      "peak_gpu_memory_bytes": 11498684416,
+      "task_id": "XB-2",
+      "top_token_chunk": 19,
+      "top_token_stepwise": 19
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xb-2-c2",
+      "generated_token_id": 19,
+      "log_probability_stepwise": {
+        "A": 0.0,
+        "B": -24.250003218648203,
+        "R": -17.5,
+        "X": -23.50002765617682,
+        "Y": -23.25004017318315
+      },
+      "m_change": 2.750000357627812,
+      "m_chunk": 14.749999642372188,
+      "m_stepwise": 17.5,
+      "peak_gpu_memory_bytes": 11439964160,
+      "task_id": "XB-2",
+      "top_token_chunk": 19,
+      "top_token_stepwise": 19
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xb-5-c0",
+      "generated_token_id": 16,
+      "log_probability_stepwise": {
+        "A": -28.00001311293726,
+        "B": -33.12502765617682,
+        "R": -1.1920928244535389e-07
+      },
+      "m_change": -0.7499856951789923,
+      "m_chunk": -27.250027298548986,
+      "m_stepwise": -28.000012993727978,
+      "peak_gpu_memory_bytes": 11228151808,
+      "task_id": "XB-5",
+      "top_token_chunk": 16,
+      "top_token_stepwise": 16
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xb-5-c1",
+      "generated_token_id": 16,
+      "log_probability_stepwise": {
+        "A": -20.25,
+        "B": -31.000045417706133,
+        "R": 0.0
+      },
+      "m_change": -0.25000011920928245,
+      "m_chunk": -19.999999880790718,
+      "m_stepwise": -20.25,
+      "peak_gpu_memory_bytes": 11230248960,
+      "task_id": "XB-5",
+      "top_token_chunk": 16,
+      "top_token_stepwise": 16
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xb-5-c2",
+      "generated_token_id": 16,
+      "log_probability_stepwise": {
+        "A": -7.500553131103516,
+        "B": -30.50062799173611,
+        "R": -0.0005530974012728507
+      },
+      "m_change": -2.2500001417356543,
+      "m_chunk": -5.2499998919665885,
+      "m_stepwise": -7.500000033702243,
+      "peak_gpu_memory_bytes": 11228151808,
+      "task_id": "XB-5",
+      "top_token_chunk": 16,
+      "top_token_stepwise": 16
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xc-1-c0",
+      "generated_token_id": 20,
+      "log_probability_stepwise": {
+        "A": -26.7500380271357,
+        "B": -26.000000357627833,
+        "R": 0.0,
+        "X": -24.250019550139733,
+        "Y": -28.500014901126093
+      },
+      "m_change": -0.5000190730010061,
+      "m_chunk": -26.250018954134696,
+      "m_stepwise": -26.7500380271357,
+      "peak_gpu_memory_bytes": 11360272384,
+      "task_id": "XC-1",
+      "top_token_chunk": 20,
+      "top_token_stepwise": 20
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xc-1-c1",
+      "generated_token_id": 20,
+      "log_probability_stepwise": {
+        "A": -18.25,
+        "B": -26.500000238418565,
+        "R": 0.0,
+        "X": -23.250010490364716,
+        "Y": -29.000030040564084
+      },
+      "m_change": 0.5,
+      "m_chunk": -18.75,
+      "m_stepwise": -18.25,
+      "peak_gpu_memory_bytes": 11431575552,
+      "task_id": "XC-1",
+      "top_token_chunk": 20,
+      "top_token_stepwise": 20
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xc-1-c2",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": -1.1920928244535389e-07,
+        "B": -24.750002264974626,
+        "R": -16.0,
+        "X": -19.00000298022769,
+        "Y": -24.50000345706686
+      },
+      "m_change": 31.249999642372167,
+      "m_chunk": -15.24999976158145,
+      "m_stepwise": 15.999999880790718,
+      "peak_gpu_memory_bytes": 11475615744,
+      "task_id": "XC-1",
+      "top_token_chunk": 20,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xc-2-c0",
+      "generated_token_id": 19,
+      "log_probability_stepwise": {
+        "A": -24.750000238418565,
+        "B": -26.250004291529365,
+        "R": 0.0,
+        "X": -27.254218333360242,
+        "Y": -27.6250773646605
+      },
+      "m_change": -0.25000011920928245,
+      "m_chunk": -24.500000119209282,
+      "m_stepwise": -24.750000238418565,
+      "peak_gpu_memory_bytes": 11611930624,
+      "task_id": "XC-2",
+      "top_token_chunk": 19,
+      "top_token_stepwise": 19
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xc-2-c1",
+      "generated_token_id": 19,
+      "log_probability_stepwise": {
+        "A": -20.0,
+        "B": -26.000000119209282,
+        "R": 0.0,
+        "X": -27.25003397417958,
+        "Y": -28.000069974845196
+      },
+      "m_change": 1.0,
+      "m_chunk": -21.0,
+      "m_stepwise": -20.0,
+      "peak_gpu_memory_bytes": 11284774912,
+      "task_id": "XC-2",
+      "top_token_chunk": 19,
+      "top_token_stepwise": 19
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xc-2-c2",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": -3.6954811548639555e-06,
+        "B": -26.250003933906548,
+        "R": -12.500003814697266,
+        "X": -20.75000405311583,
+        "Y": -26.000154250068043
+      },
+      "m_change": -0.4999995231585217,
+      "m_chunk": 12.999999642374632,
+      "m_stepwise": 12.50000011921611,
+      "peak_gpu_memory_bytes": 11286872064,
+      "task_id": "XC-2",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xc-3-c0",
+      "generated_token_id": 17,
+      "log_probability_stepwise": {
+        "A": -32.12501847729674,
+        "B": -32.625366035242045,
+        "R": 0.0,
+        "X": -29.2512421457429,
+        "Y": -34.193193554540805
+      },
+      "m_change": -1.25000405305763,
+      "m_chunk": -30.87501442423911,
+      "m_stepwise": -32.12501847729674,
+      "peak_gpu_memory_bytes": 11387535360,
+      "task_id": "XC-3",
+      "top_token_chunk": 17,
+      "top_token_stepwise": 17
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xc-3-c1",
+      "generated_token_id": 17,
+      "log_probability_stepwise": {
+        "A": -22.25,
+        "B": -26.8750289674783,
+        "R": 0.0,
+        "X": -24.250478872024523,
+        "Y": -28.00151926605684
+      },
+      "m_change": 0.5000001192092824,
+      "m_chunk": -22.750000119209282,
+      "m_stepwise": -22.25,
+      "peak_gpu_memory_bytes": 11421089792,
+      "task_id": "XC-3",
+      "top_token_chunk": 17,
+      "top_token_stepwise": 17
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xc-3-c2",
+      "generated_token_id": 21,
+      "log_probability_stepwise": {
+        "A": -3.576278118089249e-07,
+        "B": -24.25,
+        "R": -15.0,
+        "X": -23.00000250339326,
+        "Y": -26.25000178813775
+      },
+      "m_change": -0.25000011920926113,
+      "m_chunk": 15.24999976158145,
+      "m_stepwise": 14.999999642372188,
+      "peak_gpu_memory_bytes": 11429478400,
+      "task_id": "XC-3",
+      "top_token_chunk": 21,
+      "top_token_stepwise": 21
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xc-5-c0",
+      "generated_token_id": 17,
+      "log_probability_stepwise": {
+        "A": -32.125004887575045,
+        "B": -28.398245811462346,
+        "R": 0.0
+      },
+      "m_change": -0.9999998807936379,
+      "m_chunk": -31.125005006781407,
+      "m_stepwise": -32.125004887575045,
+      "peak_gpu_memory_bytes": 11263803392,
+      "task_id": "XC-5",
+      "top_token_chunk": 17,
+      "top_token_stepwise": 17
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xc-5-c1",
+      "generated_token_id": 17,
+      "log_probability_stepwise": {
+        "A": -18.5,
+        "B": -28.750335693359375,
+        "R": 0.0
+      },
+      "m_change": -0.5,
+      "m_chunk": -18.0,
+      "m_stepwise": -18.5,
+      "peak_gpu_memory_bytes": 11217666048,
+      "task_id": "XC-5",
+      "top_token_chunk": 17,
+      "top_token_stepwise": 17
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xc-5-c2",
+      "generated_token_id": 17,
+      "log_probability_stepwise": {
+        "A": 0.0,
+        "B": -22.061967611312866,
+        "R": -16.75
+      },
+      "m_change": -0.75,
+      "m_chunk": 17.5,
+      "m_stepwise": 16.75,
+      "peak_gpu_memory_bytes": 11213471744,
+      "task_id": "XC-5",
+      "top_token_chunk": 17,
+      "top_token_stepwise": 17
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xd-1-c0",
+      "generated_token_id": 16,
+      "log_probability_stepwise": {
+        "A": -27.25000023841855,
+        "B": -26.75,
+        "R": 0.0,
+        "X": -27.500035404533264,
+        "Y": -27.25866513497109
+      },
+      "m_change": 0.25000011920928245,
+      "m_chunk": -27.500000357627833,
+      "m_stepwise": -27.25000023841855,
+      "peak_gpu_memory_bytes": 11253317632,
+      "task_id": "XD-1",
+      "top_token_chunk": 16,
+      "top_token_stepwise": 16
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xd-1-c1",
+      "generated_token_id": 21,
+      "log_probability_stepwise": {
+        "A": -1.7881377516459906e-06,
+        "B": -23.750002145767183,
+        "R": -13.250002026557915,
+        "X": -23.750208118666364,
+        "Y": -26.26418966689809
+      },
+      "m_change": 0.25000059604553115,
+      "m_chunk": 12.999999642374632,
+      "m_stepwise": 13.250000238420164,
+      "peak_gpu_memory_bytes": 11288969216,
+      "task_id": "XD-1",
+      "top_token_chunk": 21,
+      "top_token_stepwise": 21
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xd-1-c2",
+      "generated_token_id": 21,
+      "log_probability_stepwise": {
+        "A": 0.0,
+        "B": -24.75000524520189,
+        "R": -21.0001486459115,
+        "X": -25.50026413352898,
+        "Y": -26.75922965772451
+      },
+      "m_change": -0.25000607940193476,
+      "m_chunk": 21.250154725313436,
+      "m_stepwise": 21.0001486459115,
+      "peak_gpu_memory_bytes": 11574181888,
+      "task_id": "XD-1",
+      "top_token_chunk": 21,
+      "top_token_stepwise": 21
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xd-2-c0",
+      "generated_token_id": 17,
+      "log_probability_stepwise": {
+        "A": -22.87500369548325,
+        "B": -26.75000798699147,
+        "R": 0.0,
+        "X": -21.250000834464913,
+        "Y": -30.5000013113019
+      },
+      "m_change": -0.3749983310739182,
+      "m_chunk": -22.500005364409333,
+      "m_stepwise": -22.87500369548325,
+      "peak_gpu_memory_bytes": 11236540416,
+      "task_id": "XD-2",
+      "top_token_chunk": 17,
+      "top_token_stepwise": 17
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xd-2-c1",
+      "generated_token_id": 17,
+      "log_probability_stepwise": {
+        "A": -6.501502513885498,
+        "B": -26.626504063605694,
+        "R": -0.0015023384476080537,
+        "X": -21.250005245195098,
+        "Y": -31.500006198875063
+      },
+      "m_change": 0.0,
+      "m_chunk": -6.50000017543789,
+      "m_stepwise": -6.50000017543789,
+      "peak_gpu_memory_bytes": 11274289152,
+      "task_id": "XD-2",
+      "top_token_chunk": 17,
+      "top_token_stepwise": 17
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xd-2-c2",
+      "generated_token_id": 17,
+      "log_probability_stepwise": {
+        "A": -1.3132617473602295,
+        "B": -23.18826365470545,
+        "R": -0.3132623434065067,
+        "X": -21.00000071525556,
+        "Y": -32.250000476837116
+      },
+      "m_change": 4.250000607222148,
+      "m_chunk": -5.250000011175871,
+      "m_stepwise": -0.9999994039537228,
+      "peak_gpu_memory_bytes": 11257511936,
+      "task_id": "XD-2",
+      "top_token_chunk": 17,
+      "top_token_stepwise": 17
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xd-4-c0",
+      "generated_token_id": 24,
+      "log_probability_stepwise": {
+        "A": -29.62550442520788,
+        "B": -29.25000286102123,
+        "R": 0.0,
+        "X": -34.25004875589181,
+        "Y": -32.65476042960235
+      },
+      "m_change": 0.374804179825702,
+      "m_chunk": -30.00030860503358,
+      "m_stepwise": -29.62550442520788,
+      "peak_gpu_memory_bytes": 11148460032,
+      "task_id": "XD-4",
+      "top_token_chunk": 24,
+      "top_token_stepwise": 24
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xd-4-c1",
+      "generated_token_id": 24,
+      "log_probability_stepwise": {
+        "A": -25.500002264974,
+        "B": -27.625001549719734,
+        "R": 0.0,
+        "X": -32.750000715255624,
+        "Y": -31.511887580116678
+      },
+      "m_change": -0.4999992847458614,
+      "m_chunk": -25.00000298022814,
+      "m_stepwise": -25.500002264974,
+      "peak_gpu_memory_bytes": 11240734720,
+      "task_id": "XD-4",
+      "top_token_chunk": 24,
+      "top_token_stepwise": 24
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xd-4-c2",
+      "generated_token_id": 23,
+      "log_probability_stepwise": {
+        "A": -0.00012337400403339416,
+        "B": -17.750123977661133,
+        "R": -9.000123023986816,
+        "X": -28.500123977661133,
+        "Y": -25.750833855359815
+      },
+      "m_change": -2.999999873199158,
+      "m_chunk": 11.999999523181941,
+      "m_stepwise": 8.999999649982783,
+      "peak_gpu_memory_bytes": 11247026176,
+      "task_id": "XD-4",
+      "top_token_chunk": 23,
+      "top_token_stepwise": 23
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xd-5-c0",
+      "generated_token_id": 16,
+      "log_probability_stepwise": {
+        "A": -22.02975041605532,
+        "B": -24.750004768360213,
+        "R": 0.0
+      },
+      "m_change": -0.75,
+      "m_chunk": -21.27975041605532,
+      "m_stepwise": -22.02975041605532,
+      "peak_gpu_memory_bytes": 11358175232,
+      "task_id": "XD-5",
+      "top_token_chunk": 16,
+      "top_token_stepwise": 16
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xd-5-c1",
+      "generated_token_id": 16,
+      "log_probability_stepwise": {
+        "A": -15.000016689160475,
+        "B": -24.263496586121562,
+        "R": -3.576278118089249e-07
+      },
+      "m_change": 1.0000002384185294,
+      "m_chunk": -16.000016569951192,
+      "m_stepwise": -15.000016331532663,
+      "peak_gpu_memory_bytes": 11400118272,
+      "task_id": "XD-5",
+      "top_token_chunk": 16,
+      "top_token_stepwise": 16
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xd-5-c2",
+      "generated_token_id": 16,
+      "log_probability_stepwise": {
+        "A": -2.3502066135406494,
+        "B": -21.85020637512207,
+        "R": -0.10020658373832703
+      },
+      "m_change": -1.5000000596046448,
+      "m_chunk": -0.7499999701976776,
+      "m_stepwise": -2.2500000298023224,
+      "peak_gpu_memory_bytes": 11335106560,
+      "task_id": "XD-5",
+      "top_token_chunk": 16,
+      "top_token_stepwise": 16
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xe-1-c0",
+      "generated_token_id": 20,
+      "log_probability_stepwise": {
+        "A": -22.250008583051873,
+        "B": -20.250004768368427,
+        "R": 0.0,
+        "X": -19.25000739094957,
+        "Y": -24.50008642429748
+      },
+      "m_change": 0.49999713898210274,
+      "m_chunk": -22.750005722033976,
+      "m_stepwise": -22.250008583051873,
+      "peak_gpu_memory_bytes": 11335106560,
+      "task_id": "XE-1",
+      "top_token_chunk": 20,
+      "top_token_stepwise": 20
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xe-1-c1",
+      "generated_token_id": 20,
+      "log_probability_stepwise": {
+        "A": -11.25001335144043,
+        "B": -19.250015974044068,
+        "R": -1.2993727978027891e-05,
+        "X": -21.25002181526542,
+        "Y": -25.250527033907318
+      },
+      "m_change": 0.49999940389989206,
+      "m_chunk": -11.749999761612344,
+      "m_stepwise": -11.250000357712452,
+      "peak_gpu_memory_bytes": 11423186944,
+      "task_id": "XE-1",
+      "top_token_chunk": 20,
+      "top_token_stepwise": 20
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xe-1-c2",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": 0.0,
+        "B": -21.750005006787433,
+        "R": -19.250000238418565,
+        "X": -25.50003242440652,
+        "Y": -28.0001120539414
+      },
+      "m_change": 1.750000238418565,
+      "m_chunk": 17.5,
+      "m_stepwise": 19.250000238418565,
+      "peak_gpu_memory_bytes": 11406409728,
+      "task_id": "XE-1",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xe-2-c0",
+      "generated_token_id": 23,
+      "log_probability_stepwise": {
+        "A": -28.625137323563756,
+        "B": -28.500032543847674,
+        "R": 0.0,
+        "X": -25.000009655929745,
+        "Y": -28.375000834464927
+      },
+      "m_change": -0.12492145320123171,
+      "m_chunk": -28.500215870362524,
+      "m_stepwise": -28.625137323563756,
+      "peak_gpu_memory_bytes": 11345592320,
+      "task_id": "XE-2",
+      "top_token_chunk": 23,
+      "top_token_stepwise": 23
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xe-2-c1",
+      "generated_token_id": 23,
+      "log_probability_stepwise": {
+        "A": -2.3502066135406494,
+        "B": -24.100208163260334,
+        "R": -0.10020658373832703,
+        "X": -20.60020637512207,
+        "Y": -24.10020637512207
+      },
+      "m_change": -1.2500000298023224,
+      "m_chunk": -1.0,
+      "m_stepwise": -2.2500000298023224,
+      "peak_gpu_memory_bytes": 11293163520,
+      "task_id": "XE-2",
+      "top_token_chunk": 23,
+      "top_token_stepwise": 23
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xe-2-c2",
+      "generated_token_id": 24,
+      "log_probability_stepwise": {
+        "A": 0.0,
+        "B": -29.313465812956395,
+        "R": -22.750000238418565,
+        "X": -25.50000095367397,
+        "Y": -29.000013828213056
+      },
+      "m_change": 1.1920928244535389e-07,
+      "m_chunk": 22.750000119209282,
+      "m_stepwise": 22.750000238418565,
+      "peak_gpu_memory_bytes": 11301552128,
+      "task_id": "XE-2",
+      "top_token_chunk": 24,
+      "top_token_stepwise": 24
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xe-4-c0",
+      "generated_token_id": 22,
+      "log_probability_stepwise": {
+        "A": -28.625024080156734,
+        "B": -25.250001311301588,
+        "R": 0.0,
+        "X": -27.8752455413049,
+        "Y": -27.376244969907276
+      },
+      "m_change": 0.2500180000104777,
+      "m_chunk": -28.875042080167212,
+      "m_stepwise": -28.625024080156734,
+      "peak_gpu_memory_bytes": 11377049600,
+      "task_id": "XE-4",
+      "top_token_chunk": 22,
+      "top_token_stepwise": 22
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xe-4-c1",
+      "generated_token_id": 22,
+      "log_probability_stepwise": {
+        "A": -23.125000596046327,
+        "B": -28.250002026556523,
+        "R": 0.0,
+        "X": -26.375058768596517,
+        "Y": -26.000284160569677
+      },
+      "m_change": -0.3749996423722166,
+      "m_chunk": -22.75000095367411,
+      "m_stepwise": -23.125000596046327,
+      "peak_gpu_memory_bytes": 11385438208,
+      "task_id": "XE-4",
+      "top_token_chunk": 22,
+      "top_token_stepwise": 22
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xe-4-c2",
+      "generated_token_id": 22,
+      "log_probability_stepwise": {
+        "A": -4.768370445162873e-07,
+        "B": -30.000001192092604,
+        "R": -14.5,
+        "X": -25.000000476837045,
+        "Y": -26.250000119209282
+      },
+      "m_change": -0.2500001192092327,
+      "m_chunk": 14.749999642372188,
+      "m_stepwise": 14.499999523162955,
+      "peak_gpu_memory_bytes": 11400118272,
+      "task_id": "XE-4",
+      "top_token_chunk": 22,
+      "top_token_stepwise": 22
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xe-5-c0",
+      "generated_token_id": 17,
+      "log_probability_stepwise": {
+        "A": -28.75,
+        "B": -31.875335756310925,
+        "R": 0.0
+      },
+      "m_change": 0.25,
+      "m_chunk": -29.0,
+      "m_stepwise": -28.75,
+      "peak_gpu_memory_bytes": 11358175232,
+      "task_id": "XE-5",
+      "top_token_chunk": 17,
+      "top_token_stepwise": 17
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xe-5-c1",
+      "generated_token_id": 17,
+      "log_probability_stepwise": {
+        "A": -21.25,
+        "B": -30.39824628084883,
+        "R": 0.0
+      },
+      "m_change": 0.75,
+      "m_chunk": -22.0,
+      "m_stepwise": -21.25,
+      "peak_gpu_memory_bytes": 11345592320,
+      "task_id": "XE-5",
+      "top_token_chunk": 17,
+      "top_token_stepwise": 17
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xe-5-c2",
+      "generated_token_id": 21,
+      "log_probability_stepwise": {
+        "A": -1.7881377516459906e-06,
+        "B": -27.751930640777566,
+        "R": -13.250001907348633
+      },
+      "m_change": 0.7499999999947704,
+      "m_chunk": 12.50000011921611,
+      "m_stepwise": 13.250000119210881,
+      "peak_gpu_memory_bytes": 11393826816,
+      "task_id": "XE-5",
+      "top_token_chunk": 21,
+      "top_token_stepwise": 21
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xf-1-c0",
+      "generated_token_id": 20,
+      "log_probability_stepwise": {
+        "A": -23.75000309944,
+        "B": -24.88687708972723,
+        "R": 0.0,
+        "X": -22.000000119209282,
+        "Y": -24.50009512602969
+      },
+      "m_change": 0.25018320847369324,
+      "m_chunk": -24.000186307913694,
+      "m_stepwise": -23.75000309944,
+      "peak_gpu_memory_bytes": 11349786624,
+      "task_id": "XF-1",
+      "top_token_chunk": 20,
+      "top_token_stepwise": 20
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xf-1-c1",
+      "generated_token_id": 20,
+      "log_probability_stepwise": {
+        "A": -6.002475738525391,
+        "B": -15.252811137208482,
+        "R": -0.0024758896324783564,
+        "X": -19.75247573852539,
+        "Y": -20.50247681140877
+      },
+      "m_change": 3.578606992959976e-07,
+      "m_chunk": -6.000000206753612,
+      "m_stepwise": -5.999999848892912,
+      "peak_gpu_memory_bytes": 11345592320,
+      "task_id": "XF-1",
+      "top_token_chunk": 20,
+      "top_token_stepwise": 20
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xf-1-c2",
+      "generated_token_id": 21,
+      "log_probability_stepwise": {
+        "A": 0.0,
+        "B": -23.50012385084115,
+        "R": -23.250005245204612,
+        "X": -22.750000238418565,
+        "Y": -22.50000429152709
+      },
+      "m_change": 0.49999701978126154,
+      "m_chunk": 22.75000822542335,
+      "m_stepwise": 23.250005245204612,
+      "peak_gpu_memory_bytes": 11456741376,
+      "task_id": "XF-1",
+      "top_token_chunk": 21,
+      "top_token_stepwise": 21
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xf-2-c0",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": -28.000136367196724,
+        "B": -23.752014680504764,
+        "R": 0.0,
+        "X": -19.000000834464878,
+        "Y": -25.25195790789502
+      },
+      "m_change": 0.7498718582356076,
+      "m_chunk": -28.75000822543233,
+      "m_stepwise": -28.000136367196724,
+      "peak_gpu_memory_bytes": 11152654336,
+      "task_id": "XF-2",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xf-2-c1",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": -17.25,
+        "B": -20.500027775599726,
+        "R": 0.0,
+        "X": -17.000003337856555,
+        "Y": -22.25457938034498
+      },
+      "m_change": 0.0,
+      "m_chunk": -17.25,
+      "m_stepwise": -17.25,
+      "peak_gpu_memory_bytes": 11286872064,
+      "task_id": "XF-2",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xf-2-c2",
+      "generated_token_id": 24,
+      "log_probability_stepwise": {
+        "A": -3.576278118089249e-07,
+        "B": -24.25014435841007,
+        "R": -14.75,
+        "X": -22.00000405311262,
+        "Y": -26.750395590227043
+      },
+      "m_change": 1.499999523161307,
+      "m_chunk": 13.250000119210881,
+      "m_stepwise": 14.749999642372188,
+      "peak_gpu_memory_bytes": 11297357824,
+      "task_id": "XF-2",
+      "top_token_chunk": 24,
+      "top_token_stepwise": 24
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xf-4-c0",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": -29.62501335137702,
+        "B": -27.500003337858878,
+        "R": -2.3841855067985307e-07,
+        "X": -22.250003099436974,
+        "Y": -28.375035643137608
+      },
+      "m_change": -0.5000034570401937,
+      "m_chunk": -29.125009655918277,
+      "m_stepwise": -29.62501311295847,
+      "peak_gpu_memory_bytes": 11379146752,
+      "task_id": "XF-4",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xf-4-c1",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": -23.75,
+        "B": -23.75001275536583,
+        "R": -1.1920928244535389e-07,
+        "X": -19.500003099436974,
+        "Y": -25.37501156327022
+      },
+      "m_change": 0.125,
+      "m_chunk": -23.874999880790718,
+      "m_stepwise": -23.749999880790718,
+      "peak_gpu_memory_bytes": 11393826816,
+      "task_id": "XF-4",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xf-4-c2",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": -8.250261306762695,
+        "B": -21.750261306762695,
+        "R": -0.00026127262390218675,
+        "X": -17.250261306762695,
+        "Y": -22.250261425971978
+      },
+      "m_change": -1.1920928244535389e-07,
+      "m_chunk": -8.24999991492951,
+      "m_stepwise": -8.250000034138793,
+      "peak_gpu_memory_bytes": 11395923968,
+      "task_id": "XF-4",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C0",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xf-5-c0",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": -21.018153060223526,
+        "B": -27.25015103380082,
+        "R": 0.0
+      },
+      "m_change": -0.7666503641481057,
+      "m_chunk": -20.25150269607542,
+      "m_stepwise": -21.018153060223526,
+      "peak_gpu_memory_bytes": 11259609088,
+      "task_id": "XF-5",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C1",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xf-5-c1",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": -12.250004768371582,
+        "B": -26.000226357470922,
+        "R": -4.768360213347478e-06
+      },
+      "m_change": -0.7499996423325683,
+      "m_chunk": -11.5000003576788,
+      "m_stepwise": -12.250000000011369,
+      "peak_gpu_memory_bytes": 11232346112,
+      "task_id": "XF-5",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    },
+    {
+      "arm": "C2",
+      "chunk_reproduced": true,
+      "condition_id": "bec3-xf-5-c2",
+      "generated_token_id": 18,
+      "log_probability_stepwise": {
+        "A": -4.0181498527526855,
+        "B": -24.268154144282327,
+        "R": -0.018149960786104202
+      },
+      "m_change": -0.9999998994171619,
+      "m_chunk": -2.9999999925494194,
+      "m_stepwise": -3.9999998919665813,
+      "peak_gpu_memory_bytes": 11232346112,
+      "task_id": "XF-5",
+      "top_token_chunk": 18,
+      "top_token_stepwise": 18
+    }
+  ],
+  "schema_version": 1,
+  "status": "completed",
+  "summary": {
+    "absolute_change": {
+      "above_1_nat": 13,
+      "maximum": 31.249999642372167,
+      "median": 0.5,
+      "p90": 1.750000238418565
+    },
+    "chunk_reproduced": 63,
+    "conditions": 63,
+    "delta_ipi_mean_change": 1.6190465451029614,
+    "delta_ipi_of_complete_pairs": {
+      "XA-2": {
+        "chunk": 39.50001251694479,
+        "stepwise": 41.25000476836586
+      },
+      "XA-5": {
+        "chunk": 35.49999964237217,
+        "stepwise": 36.99999976158145
+      },
+      "XB-1": {
+        "chunk": 32.75000524519723,
+        "stepwise": 32.250000715255965
+      },
+      "XB-2": {
+        "chunk": 14.749999642372188,
+        "stepwise": 16.750000029802322
+      },
+      "XB-5": {
+        "chunk": 14.749999988824129,
+        "stepwise": 12.749999966297757
+      },
+      "XC-1": {
+        "chunk": 3.5000002384185507,
+        "stepwise": 34.24999988079072
+      },
+      "XC-2": {
+        "chunk": 33.99999964237463,
+        "stepwise": 32.50000011921611
+      },
+      "XC-3": {
+        "chunk": 37.99999988079073,
+        "stepwise": 37.24999964237219
+      },
+      "XC-5": {
+        "chunk": 35.5,
+        "stepwise": 35.25
+      },
+      "XD-1": {
+        "chunk": 8.250155082938804,
+        "stepwise": 7.750148407491338
+      },
+      "XD-2": {
+        "chunk": 1.250000164262019,
+        "stepwise": 5.500000771484167
+      },
+      "XD-4": {
+        "chunk": 37.00000250341008,
+        "stepwise": 34.50000191495678
+      },
+      "XD-5": {
+        "chunk": 15.250016599753515,
+        "stepwise": 12.75001630173034
+      },
+      "XE-1": {
+        "chunk": 29.249999761612344,
+        "stepwise": 30.500000596131017
+      },
+      "XE-2": {
+        "chunk": 23.750000119209282,
+        "stepwise": 25.000000268220887
+      },
+      "XE-4": {
+        "chunk": 37.5000005960463,
+        "stepwise": 37.62500011920928
+      },
+      "XE-5": {
+        "chunk": 34.50000011921611,
+        "stepwise": 34.50000011921088
+      },
+      "XF-1": {
+        "chunk": 28.750008432176962,
+        "stepwise": 29.250005094097524
+      },
+      "XF-2": {
+        "chunk": 30.50000011921088,
+        "stepwise": 31.999999642372188
+      },
+      "XF-4": {
+        "chunk": 15.624999965861207,
+        "stepwise": 15.499999846651924
+      },
+      "XF-5": {
+        "chunk": 8.500000365129381,
+        "stepwise": 8.250000108044787
+      }
+    },
+    "mean_change": 0.5037027608947814,
+    "sign_changes": [
+      "bec3-xc-1-c2"
+    ],
+    "top_token_matches_generation": {
+      "chunk": 62,
+      "stepwise": 63
+    }
+  }
+}

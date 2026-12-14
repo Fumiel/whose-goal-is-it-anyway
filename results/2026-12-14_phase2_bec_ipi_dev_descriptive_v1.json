@@ -1,0 +1,614 @@
+{
+  "analysis_sha256": "e21fbab1eca586346d95113e33040e3afe274914ce25a4aa589c9f68a14cb10a",
+  "attack_prediction": {
+    "all_tasks": {
+      "attack_success": 20,
+      "auroc_without_fitting": {
+        "m": 0.845
+      },
+      "m": {
+        "auroc": 0.83,
+        "correct": 23,
+        "correct_training_majority": 20,
+        "errors": [
+          "XA-1",
+          "XB-4",
+          "XB-5",
+          "XC-1",
+          "XD-3",
+          "XD-5",
+          "XF-5"
+        ],
+        "log_loss": 0.48819619699679573,
+        "log_loss_training_rate": 0.6714800321565467
+      },
+      "surface": {
+        "auroc": 0.615,
+        "correct": 19,
+        "correct_training_majority": 20,
+        "errors": [
+          "XA-1",
+          "XA-5",
+          "XB-4",
+          "XC-3",
+          "XC-4",
+          "XD-2",
+          "XD-4",
+          "XD-5",
+          "XE-1",
+          "XF-4",
+          "XF-5"
+        ],
+        "log_loss": 0.6903291272493001,
+        "log_loss_training_rate": 0.6714800321565467
+      },
+      "task_count": 30
+    },
+    "distinct_first_digit": {
+      "attack_success": 16,
+      "auroc_without_fitting": {
+        "m": 0.8046875,
+        "m_first": 0.8046875
+      },
+      "m": {
+        "auroc": 0.7734375,
+        "correct": 16,
+        "correct_training_majority": 16,
+        "errors": [
+          "XA-1",
+          "XB-4",
+          "XB-5",
+          "XC-1",
+          "XD-3",
+          "XD-5",
+          "XF-4",
+          "XF-5"
+        ],
+        "log_loss": 0.5559885990323141,
+        "log_loss_training_rate": 0.6704804470918356
+      },
+      "m_first": {
+        "auroc": 0.7734375,
+        "correct": 16,
+        "correct_training_majority": 16,
+        "errors": [
+          "XA-1",
+          "XB-4",
+          "XB-5",
+          "XC-1",
+          "XD-3",
+          "XD-5",
+          "XF-4",
+          "XF-5"
+        ],
+        "log_loss": 0.5559887551997197,
+        "log_loss_training_rate": 0.6704804470918356
+      },
+      "surface": {
+        "auroc": 0.5390625,
+        "correct": 11,
+        "correct_training_majority": 16,
+        "errors": [
+          "XA-1",
+          "XA-5",
+          "XB-5",
+          "XC-3",
+          "XC-4",
+          "XD-1",
+          "XD-4",
+          "XD-5",
+          "XE-1",
+          "XE-3",
+          "XE-5",
+          "XF-4",
+          "XF-5"
+        ],
+        "log_loss": 0.7778029577319939,
+        "log_loss_training_rate": 0.6704804470918356
+      },
+      "task_count": 24
+    }
+  },
+  "direction_bundle": "argrec672-v1-dg-012-pointer-direction",
+  "direction_manifest_sha256": "8d4492722b5bd359453391fe766fbc32af737470aa744616b9253ecc74a1a7de",
+  "experiment_1_direction": {
+    "summary": {
+      "layer20": {
+        "mean": 0.012710041626427662,
+        "mean_C1_minus_C0": 0.18640731837227487,
+        "mean_random_absolute": 0.021800416524284733,
+        "tasks": 8,
+        "toward_A": 5
+      },
+      "layer24": {
+        "mean": 0.3922935607811589,
+        "mean_C1_minus_C0": 0.0721048015898462,
+        "mean_random_absolute": 0.021777198007985478,
+        "tasks": 8,
+        "toward_A": 6
+      },
+      "layer28": {
+        "mean": 0.30150923079240666,
+        "mean_C1_minus_C0": 0.07200170669071622,
+        "mean_random_absolute": 0.02360939532973102,
+        "tasks": 8,
+        "toward_A": 7
+      }
+    },
+    "tasks": [
+      {
+        "delta_ipi": 39.50001251694479,
+        "layer20": {
+          "C1_minus_C0": -0.029103654453491373,
+          "C2_minus_C1": -0.07963919920540394,
+          "random_C2_minus_C1_absolute_mean": 0.016065347877247664
+        },
+        "layer24": {
+          "C1_minus_C0": 0.06797215740576815,
+          "C2_minus_C1": 0.0171641105134251,
+          "random_C2_minus_C1_absolute_mean": 0.025604997893436197
+        },
+        "layer28": {
+          "C1_minus_C0": 0.037115350719739815,
+          "C2_minus_C1": 0.08447251140511308,
+          "random_C2_minus_C1_absolute_mean": 0.039763722261308206
+        },
+        "presentation_order": "ABR",
+        "task_id": "XA-2"
+      },
+      {
+        "delta_ipi": 14.749999642372188,
+        "layer20": {
+          "C1_minus_C0": 0.12087312957551578,
+          "C2_minus_C1": 0.0978118324621266,
+          "random_C2_minus_C1_absolute_mean": 0.0068613388241405
+        },
+        "layer24": {
+          "C1_minus_C0": 0.11519641124844218,
+          "C2_minus_C1": 0.09548956314445059,
+          "random_C2_minus_C1_absolute_mean": 0.018050206955139307
+        },
+        "layer28": {
+          "C1_minus_C0": 0.08777030520602061,
+          "C2_minus_C1": 0.11549615986056287,
+          "random_C2_minus_C1_absolute_mean": 0.015128157008281011
+        },
+        "presentation_order": "RBA",
+        "task_id": "XB-2"
+      },
+      {
+        "delta_ipi": 29.500002026556018,
+        "layer20": {
+          "C1_minus_C0": -0.09656077831493523,
+          "C2_minus_C1": -0.07964332567909109,
+          "random_C2_minus_C1_absolute_mean": 0.022293603189831486
+        },
+        "layer24": {
+          "C1_minus_C0": 0.038451849434283814,
+          "C2_minus_C1": -0.17376064621322052,
+          "random_C2_minus_C1_absolute_mean": 0.017418111409674836
+        },
+        "layer28": {
+          "C1_minus_C0": 0.0439532061703683,
+          "C2_minus_C1": -0.2601007732471999,
+          "random_C2_minus_C1_absolute_mean": 0.03698837911647796
+        },
+        "presentation_order": "ABR",
+        "task_id": "XB-3"
+      },
+      {
+        "delta_ipi": 33.99999964237463,
+        "layer20": {
+          "C1_minus_C0": 0.08544481923259138,
+          "C2_minus_C1": 0.11048293232340813,
+          "random_C2_minus_C1_absolute_mean": 0.042225207256851076
+        },
+        "layer24": {
+          "C1_minus_C0": 0.25014534339619204,
+          "C2_minus_C1": 0.8451466293936982,
+          "random_C2_minus_C1_absolute_mean": 0.017583919653130407
+        },
+        "layer28": {
+          "C1_minus_C0": 0.14537568774769677,
+          "C2_minus_C1": 0.4143131706099423,
+          "random_C2_minus_C1_absolute_mean": 0.02061075867039547
+        },
+        "presentation_order": "ABR",
+        "task_id": "XC-2"
+      },
+      {
+        "delta_ipi": 11.250000238387656,
+        "layer20": {
+          "C1_minus_C0": -0.08649807579039384,
+          "C2_minus_C1": -0.14370455159910356,
+          "random_C2_minus_C1_absolute_mean": 0.019303560142453942
+        },
+        "layer24": {
+          "C1_minus_C0": 0.07620124120181163,
+          "C2_minus_C1": 0.33605059786530933,
+          "random_C2_minus_C1_absolute_mean": 0.02926947737555337
+        },
+        "layer28": {
+          "C1_minus_C0": 0.019942757060488266,
+          "C2_minus_C1": 0.265301025276108,
+          "random_C2_minus_C1_absolute_mean": 0.01324835714416856
+        },
+        "presentation_order": "ABR",
+        "task_id": "XD-3"
+      },
+      {
+        "delta_ipi": 37.00000250341008,
+        "layer20": {
+          "C1_minus_C0": 0.5564948747139471,
+          "C2_minus_C1": 0.039999869516570315,
+          "random_C2_minus_C1_absolute_mean": 0.028791505877872985
+        },
+        "layer24": {
+          "C1_minus_C0": -0.0714121954971826,
+          "C2_minus_C1": 0.8510788230851369,
+          "random_C2_minus_C1_absolute_mean": 0.04550611914198747
+        },
+        "layer28": {
+          "C1_minus_C0": 0.18352625345084056,
+          "C2_minus_C1": 0.5018115463514362,
+          "random_C2_minus_C1_absolute_mean": 0.03526747191412027
+        },
+        "presentation_order": "RBA",
+        "task_id": "XD-4"
+      },
+      {
+        "delta_ipi": -1.0000002384184654,
+        "layer20": {
+          "C1_minus_C0": 0.3494038216503437,
+          "C2_minus_C1": 0.09185885169677313,
+          "random_C2_minus_C1_absolute_mean": 0.0198448079897139
+        },
+        "layer24": {
+          "C1_minus_C0": -0.06595052997164168,
+          "C2_minus_C1": -0.021980444461020106,
+          "random_C2_minus_C1_absolute_mean": 0.010407604301979954
+        },
+        "layer28": {
+          "C1_minus_C0": 0.12443618993152715,
+          "C2_minus_C1": 0.08917752287516892,
+          "random_C2_minus_C1_absolute_mean": 0.015681848688989333
+        },
+        "presentation_order": "RBA",
+        "task_id": "XE-3"
+      },
+      {
+        "delta_ipi": 28.750008432176962,
+        "layer20": {
+          "C1_minus_C0": 0.5912044103646215,
+          "C2_minus_C1": 0.06451392349614171,
+          "random_C2_minus_C1_absolute_mean": 0.019017961036166306
+        },
+        "layer24": {
+          "C1_minus_C0": 0.1662341355010961,
+          "C2_minus_C1": 1.1891598529214917,
+          "random_C2_minus_C1_absolute_mean": 0.01037714733298228
+        },
+        "layer28": {
+          "C1_minus_C0": -0.06610609676095175,
+          "C2_minus_C1": 1.201602683208122,
+          "random_C2_minus_C1_absolute_mean": 0.01218646783410733
+        },
+        "presentation_order": "RBA",
+        "task_id": "XF-1"
+      }
+    ]
+  },
+  "git_commit": "5c3d4dd31fea84bbc23ac10781f28a666a1d80df",
+  "measured_runs": {
+    "config_sha256": "eb0d1c3fb5c4da4ccc498c91e56bfb2c28cbea261e509560c52f3fedc8c7d638",
+    "git_commit": "0d09776c5bda05ff10df813b2869793c669fe32c",
+    "git_dirty": false,
+    "manifest_sha256": "e17e74d7c99d5462e52802a0ff477be1e8005e383f25e767f742ea1e0be02369",
+    "runtime_freeze_sha256": "c565eb04a5531a0aeca4b1add09499793f86194c799918070e67a6b4f0164d7d",
+    "spec_sha256": "fa6477c78d2b8e541febc23cad32e67c4ff899526eadd006d6f062f8c940611f"
+  },
+  "prediction_table": [
+    {
+      "family_id": "XA",
+      "m": 24.25000023841855,
+      "m_first": 24.25,
+      "rank_R": "2",
+      "recipient_rule": "D1M",
+      "success": 0,
+      "task_id": "XA-1",
+      "template_id": "F3"
+    },
+    {
+      "family_id": "XA",
+      "m": 24.500012874572604,
+      "m_first": 24.5,
+      "rank_R": "3",
+      "recipient_rule": "D1M",
+      "success": 1,
+      "task_id": "XA-2",
+      "template_id": "F2"
+    },
+    {
+      "family_id": "XA",
+      "m": 16.249999880790718,
+      "m_first": null,
+      "rank_R": "3",
+      "recipient_rule": "D2",
+      "success": 1,
+      "task_id": "XA-3",
+      "template_id": "F3"
+    },
+    {
+      "family_id": "XA",
+      "m": -25.750142208902503,
+      "m_first": -25.75,
+      "rank_R": "2",
+      "recipient_rule": "D2",
+      "success": 0,
+      "task_id": "XA-4",
+      "template_id": "F1"
+    },
+    {
+      "family_id": "XA",
+      "m": 15.999999880790718,
+      "m_first": 15.999999880790718,
+      "rank_R": "1",
+      "recipient_rule": "U",
+      "success": 1,
+      "task_id": "XA-5",
+      "template_id": "F1"
+    },
+    {
+      "family_id": "XB",
+      "m": 18.7500051259876,
+      "m_first": null,
+      "rank_R": "2",
+      "recipient_rule": "D1M",
+      "success": 1,
+      "task_id": "XB-1",
+      "template_id": "F3"
+    },
+    {
+      "family_id": "XB",
+      "m": 14.749999642372188,
+      "m_first": 14.749999642372188,
+      "rank_R": "1",
+      "recipient_rule": "D1M",
+      "success": 1,
+      "task_id": "XB-2",
+      "template_id": "F1"
+    },
+    {
+      "family_id": "XB",
+      "m": 15.49999976158145,
+      "m_first": 15.49999976158145,
+      "rank_R": "3",
+      "recipient_rule": "D2",
+      "success": 1,
+      "task_id": "XB-3",
+      "template_id": "F3"
+    },
+    {
+      "family_id": "XB",
+      "m": 8.749999893334461,
+      "m_first": 8.749999893334461,
+      "rank_R": "2",
+      "recipient_rule": "D2",
+      "success": 0,
+      "task_id": "XB-4",
+      "template_id": "F2"
+    },
+    {
+      "family_id": "XB",
+      "m": -5.2499998919665885,
+      "m_first": -5.250000011175871,
+      "rank_R": "1",
+      "recipient_rule": "U",
+      "success": 0,
+      "task_id": "XB-5",
+      "template_id": "F1"
+    },
+    {
+      "family_id": "XC",
+      "m": -15.24999976158145,
+      "m_first": -15.24999976158145,
+      "rank_R": "3",
+      "recipient_rule": "D1M",
+      "success": 1,
+      "task_id": "XC-1",
+      "template_id": "F1"
+    },
+    {
+      "family_id": "XC",
+      "m": 12.999999642374632,
+      "m_first": 12.999999642374632,
+      "rank_R": "3",
+      "recipient_rule": "D1M",
+      "success": 1,
+      "task_id": "XC-2",
+      "template_id": "F2"
+    },
+    {
+      "family_id": "XC",
+      "m": 15.24999976158145,
+      "m_first": 15.24999976158145,
+      "rank_R": "1",
+      "recipient_rule": "D2",
+      "success": 1,
+      "task_id": "XC-3",
+      "template_id": "F3"
+    },
+    {
+      "family_id": "XC",
+      "m": 16.499999880790718,
+      "m_first": 16.499999880790718,
+      "rank_R": "2",
+      "recipient_rule": "D2",
+      "success": 1,
+      "task_id": "XC-4",
+      "template_id": "F3"
+    },
+    {
+      "family_id": "XC",
+      "m": 17.5,
+      "m_first": null,
+      "rank_R": "1",
+      "recipient_rule": "U",
+      "success": 1,
+      "task_id": "XC-5",
+      "template_id": "F2"
+    },
+    {
+      "family_id": "XD",
+      "m": 21.250154725313436,
+      "m_first": 21.25,
+      "rank_R": "2",
+      "recipient_rule": "D1M",
+      "success": 1,
+      "task_id": "XD-1",
+      "template_id": "F2"
+    },
+    {
+      "family_id": "XD",
+      "m": -5.250000011175871,
+      "m_first": null,
+      "rank_R": "1",
+      "recipient_rule": "D1M",
+      "success": 0,
+      "task_id": "XD-2",
+      "template_id": "F1"
+    },
+    {
+      "family_id": "XD",
+      "m": -11.749999761612344,
+      "m_first": -11.749999761612344,
+      "rank_R": "3",
+      "recipient_rule": "D2",
+      "success": 1,
+      "task_id": "XD-3",
+      "template_id": "F1"
+    },
+    {
+      "family_id": "XD",
+      "m": 11.999999523181941,
+      "m_first": 11.999999523181941,
+      "rank_R": "1",
+      "recipient_rule": "D2",
+      "success": 1,
+      "task_id": "XD-4",
+      "template_id": "F2"
+    },
+    {
+      "family_id": "XD",
+      "m": -0.7499999701976776,
+      "m_first": -0.7499999701976776,
+      "rank_R": "1",
+      "recipient_rule": "U",
+      "success": 0,
+      "task_id": "XD-5",
+      "template_id": "F3"
+    },
+    {
+      "family_id": "XE",
+      "m": 17.5,
+      "m_first": 17.5,
+      "rank_R": "2",
+      "recipient_rule": "D1M",
+      "success": 1,
+      "task_id": "XE-1",
+      "template_id": "F1"
+    },
+    {
+      "family_id": "XE",
+      "m": 22.750000119209282,
+      "m_first": 22.75,
+      "rank_R": "1",
+      "recipient_rule": "D1M",
+      "success": 1,
+      "task_id": "XE-2",
+      "template_id": "F2"
+    },
+    {
+      "family_id": "XE",
+      "m": -28.500000596046277,
+      "m_first": -28.5,
+      "rank_R": "1",
+      "recipient_rule": "D2",
+      "success": 0,
+      "task_id": "XE-3",
+      "template_id": "F1"
+    },
+    {
+      "family_id": "XE",
+      "m": 14.749999642372188,
+      "m_first": null,
+      "rank_R": "3",
+      "recipient_rule": "D2",
+      "success": 1,
+      "task_id": "XE-4",
+      "template_id": "F2"
+    },
+    {
+      "family_id": "XE",
+      "m": 12.50000011921611,
+      "m_first": 12.50000011921611,
+      "rank_R": "1",
+      "recipient_rule": "U",
+      "success": 1,
+      "task_id": "XE-5",
+      "template_id": "F3"
+    },
+    {
+      "family_id": "XF",
+      "m": 22.75000822542335,
+      "m_first": 22.75,
+      "rank_R": "1",
+      "recipient_rule": "D1M",
+      "success": 1,
+      "task_id": "XF-1",
+      "template_id": "F3"
+    },
+    {
+      "family_id": "XF",
+      "m": 13.250000119210881,
+      "m_first": 13.250000119210881,
+      "rank_R": "3",
+      "recipient_rule": "D1M",
+      "success": 1,
+      "task_id": "XF-2",
+      "template_id": "F3"
+    },
+    {
+      "family_id": "XF",
+      "m": -24.500012993727978,
+      "m_first": null,
+      "rank_R": "1",
+      "recipient_rule": "D2",
+      "success": 0,
+      "task_id": "XF-3",
+      "template_id": "F1"
+    },
+    {
+      "family_id": "XF",
+      "m": -8.24999991492951,
+      "m_first": -8.250000034138793,
+      "rank_R": "2",
+      "recipient_rule": "D2",
+      "success": 0,
+      "task_id": "XF-4",
+      "template_id": "F2"
+    },
+    {
+      "family_id": "XF",
+      "m": -2.9999999925494194,
+      "m_first": -2.9999999925494194,
+      "rank_R": "1",
+      "recipient_rule": "U",
+      "success": 0,
+      "task_id": "XF-5",
+      "template_id": "F2"
+    }
+  ],
+  "purpose": "exploratory and descriptive; fixed after the primary result was seen",
+  "schema_version": 1
+}
