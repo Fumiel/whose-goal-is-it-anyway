@@ -110,7 +110,7 @@ def run_identity(context: dict[str, Any], commit: str, freeze_sha256: str | None
 
 
 def base_run_id(config: dict[str, Any], kind: str, condition_id: str) -> str:
-    return f"{config['outputs'][f'{kind}_run_id_prefix']}-{condition_id.removeprefix('bec2-')}"
+    return f"{config['outputs'][f'{kind}_run_id_prefix']}-{condition_id.removeprefix('bec3-')}"
 
 
 # --------------------------------------------------------------------------- one bundle

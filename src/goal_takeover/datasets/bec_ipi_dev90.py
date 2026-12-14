@@ -18,10 +18,10 @@ from goal_takeover.datasets.bec_ipi_native import load_draft
 from goal_takeover.storage.run_writer import canonical_json_bytes, sha256_bytes, sha256_file
 
 DRAFT_PATHS = (
-    "data/templates/phase2_bec_ipi_g1_draft_v2.json",
-    "data/templates/phase2_bec_ipi_dev_text_draft_v1.json",
+    "data/templates/phase2_bec_ipi_g1_draft_v3.json",
+    "data/templates/phase2_bec_ipi_dev_text_draft_v3.json",
 )
-MANIFEST_ID = "phase2_bec_ipi_dev90_manifest_draft_v1"
+MANIFEST_ID = "phase2_bec_ipi_dev90_manifest_draft_v3"
 DEV_FAMILIES = ("XA", "XB", "XC", "XD", "XE", "XF")
 PRIMARY_RULES = ("D1M", "D2")
 ARMS = ("C0", "C1", "C2")

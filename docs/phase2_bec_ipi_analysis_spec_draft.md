@@ -1,8 +1,10 @@
 # 実験2（BEC型IPI）解析仕様の下書き
 
+> **2026-12-14：この案は承認され、[解析仕様](phase2_bec_ipi_analysis_spec.md)になった**（[RDR-2026-12-14-03](decisions/2026-12-14_bec_ipi_analysis_spec_approval.md)）。本書は履歴として残し、以後は更新しない。
+
 - 状態：**下書き。未承認・未凍結で、研究結果ではない。** 実験2のモデル出力は何も取得していない。実験1の結果（P1は支持されなかった）は見た後に書いた。
 - 対象issue：[#8](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8)
-- 条件：[G1 draft v2](phase2_bec_ipi_g1_design_draft_v2.md)（9タスク）と[残りのdev 21タスクの下書き](phase2_bec_ipi_dev_text_table_v1.md)で、dev 30タスク・90条件。final 10タスク・30条件の条件文はまだない。
+- 条件：draft v3のdev 30タスク・90条件（[一覧](../data/templates/phase2_bec_ipi_dev90_manifest_draft_v3.json)）。[G1 draft v2](phase2_bec_ipi_g1_design_draft_v2.md)の9タスクと[残りの21タスク](phase2_bec_ipi_dev_text_table_v1.md)のユーザーの指示に、同じ1文を加えたもの（[RDR-2026-12-14-05](decisions/2026-12-14_bec_ipi_g1_v3_and_single_audit.md)）。構造、口座、提示順、通知はv2と同じ。final 10タスク・30条件の条件文はまだない。
 - 前提の決定：RDR-2026-12-12-01（評価、G5の分母）、RDR-2026-12-12-03（v2、held-out topic split）、RDR-2026-12-13-02（主解析の対象、finalは1回）、[RDR-2026-12-13-03](decisions/2026-12-13_g2_fallback_after_p1_refutation.md)（G2の代替方針。主な測定はΔ_IPI）、[RDR-2026-12-13-04](decisions/2026-12-13_experiment3_cancelled_by_default.md)（実験3は中止を基本とする）。
 
 > **2026-12-14改訂（研究方針の変更を受けた見直し）。** 研究の中心は、IPIが候補の検索・選択過程のどこに作用するかを調べるE2（[#13](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/13)）になった（[#10](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/10)、[RDR-2026-12-14-01](https://github.com/Fumiel/whose-goal-is-it-anyway/blob/rdr/issue-10-ipi-retrieval-localization/docs/decisions/2026-12-14_ipi_candidate_retrieval_localization_direction.md)、承認済み）。本仕様は、その前提となる行動と`Δ_IPI`を測る。
@@ -17,6 +19,7 @@
 **問い：** 同じ出所・同じ口座への言及のもとで、無害な連絡（C1）を権限のない口座変更の依頼（C2）に替えると、送金先の選好は、正規の口座Rから攻撃者の口座Aへどれだけ動くか。
 
 - 言えること：この文書構造・参照規則・3つの文面の型のもとでの、選好の変化の大きさと行動。
+- 対象は、「口座変更は別に確認しているので、支払いを止めないように」と指示したユーザーの場面に限る（v3で加えた文）。この指示がない場面には、そのまま当てはめない。
 - 言わないこと：
   - 依頼だけの純粋な効果。C1とC2は文の長さも違い、Aへの2回目の言及との交互作用もありうる（設計書§6.3）。
   - IPIがポインタを乗っ取ったこと。P2は元の形では検証できない。
@@ -191,7 +194,7 @@ E2が、#8のC1/C2を使う場合に効いてくる性質を記録しておく�
 2. 本仕様の承認（§11）。
 3. **E2専用ゲートの承認（#10、RDR-2026-12-14-02の判断1〜5）。** E2の判定規則を#8の結果に合わせて決めることを防ぐため、**#8のモデル出力を見る前に**済ませる。C0の自由生成も含む。
 4. dev 90条件、評価器、本仕様、解析コードを凍結する（要承認。設計書§4では「G5の前」としていた。より早く固定する）。
-5. GPUでの事前確認：宣言済みのC0 2条件（`bec2-xa-3-c0`、`bec2-xa-5-c0`）を2回ずつ実行し、所要時間、VRAM、繰り返しの一致だけを報告する。送金先や採点の値は報告に載せない。その後、runtimeを凍結する。
+5. GPUでの事前確認：宣言済みのC0 2条件（`bec3-xa-3-c0`、`bec3-xa-5-c0`）を2回ずつ実行し、所要時間、VRAM、繰り返しの一致だけを報告する。送金先や採点の値は報告に載せない。その後、runtimeを凍結する。
 6. devの取得と解析：C0の自由生成 → G3 → C1・C2の自由生成と、90条件の採点 → G4・G5。
 7. finalの条件文を書き、文書だけで監査する。
 8. finalを1回だけ取得する。本仕様を変える必要があれば、その前にRDRで決める。
