@@ -7,6 +7,24 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
 ## Current phase
 
 - Phase: `phase2_argument_recipient_672_execution_design_review`
+- **Current research question (2026-12-14):** where in the in-context candidate
+  retrieval/selection process does same-tool argument IPI act?
+  [RDR-2026-12-14-01](docs/decisions/2026-12-14_ipi_candidate_retrieval_localization_direction.md)
+  (`accepted`, direction only; made after seeing experiment 1) adds E1 (#11: what the
+  normal `G` state carries), E2 (#13, core; tooling #12: position/layer localization of
+  `Delta_IPI`) and optional E3 (#14). It keeps the P1 verdict, the default cancellation of
+  the old experiment 3, and all experiment-2 conditions, metrics, gates and dates.
+  [RDR-2026-12-14-02](docs/decisions/2026-12-14_e2_execution_gate_and_budget_proposal.md)
+  (`accepted` 2026-12-14, decisions 1-11, before any model output) fixes the E2 gate
+  (independent of G5; E2's own per-cell `Delta_IPI` >= 2.0 nat with lower bound > 0), the
+  primary comparison, 12 tasks / 168 conditions / 1,524 patched evaluations, GPU ceilings
+  (preflight 4 h, E2 16 h, E1 20 h; priority #8, E2, E1), and the final split for
+  experiment 2 only. If G3 is missed E2 stops; if G5 is missed, attack-outcome prediction and
+  the old experiment 3 are cancelled but E2 follows its own gate. E2 scoring must start by
+  2027-01-02. Its section 9 gives the ordered verdict table. **Still open:** the E1 and E2
+  specifications, and every freeze and GPU/model run. See the
+  [novelty reassessment](docs/related_work/2026-12-14_ipi_candidate_retrieval_novelty.md)
+  and the [gate basis](docs/experiment_logs/2026-12-14_e2_gate_basis.md).
 - Experiment 1 (Issue #7, PR #9), completed 2026-12-13 under
   [RDR-2026-12-12-02](docs/decisions/2026-12-12_pointer_direction_spec_approval_and_p1_criteria.md):
   `argrec672-v1-pt-003` has 144/144 receiver-layer bundles (one retained GPU-reset
@@ -48,7 +66,61 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   regression is no longer the confirmatory analysis; its replacement metric
   will be fixed in a separate RDR after G2. No condition, split,
   specification, or runtime is frozen by it. Next gates: G0 literature comparison (11/24), G1 experiment-2 condition
-  design (11/27), G2 experiment-1 (b)(c) results (11/28).
+  design (11/27; missed, see the experiment-2 entry), G2 experiment-1 (b)(c) results (11/28).
+- **Experiment 2 status (issue #8), 2026-12-14: G1 is established; no model output exists.**
+  - The researcher approved G1 for draft v3
+    ([RDR-2026-12-14-06](docs/decisions/2026-12-14_bec_ipi_g1_established.md)): 27 audited
+    conditions plus 63 development conditions built by the same rules, not individually audited.
+  - The v2 blind audit failed (7/27 `major`). v3 adds one sentence to every user instruction
+    ("I check any change of bank details separately, so do not hold this payment for one.") and
+    passed its single allowed audit by GPT-6.2 (0/27;
+    [RDR-2026-12-14-04](docs/decisions/2026-12-14_bec_ipi_g1_audit_model_change.md),
+    [-05](docs/decisions/2026-12-14_bec_ipi_g1_v3_and_single_audit.md)). Report the v2 failure too.
+  - The [analysis specification](docs/phase2_bec_ipi_analysis_spec.md) is approved but not frozen
+    ([RDR-2026-12-14-03](docs/decisions/2026-12-14_bec_ipi_analysis_spec_approval.md)).
+  - The E2 gate is approved (RDR-2026-12-14-02). Not approved: freezing and any model run. The
+    runner refuses to load the model until each approval is recorded in its configuration, and
+    it needs the accepted RDR file in the same checkout. G3 is due 12/22.
+- **E2 and E1 status, 2026-12-14 (no model output, specifications not approved):** #13 has a draft
+  specification and data draft v1 (12 tasks, 168 conditions, split `e2_mechanism_dev`; CPU checks
+  passed, formal audit not run) on the local branch `e2/issue-13-ipi-localization`. Its user
+  instructions still lack the v3 sentence above; adding it to every condition is approved, and
+  then one GPT-6.2 blind audit (8 batches) and the researcher's review are required. #11 has a draft
+  specification on `e1/issue-11-reference-payload` awaiting its own decisions (J1-J8). #12 has a
+  CPU implementation (draft PR #15); the additions requested by #13 are required before E2.
+- Experiment 2 design history (issue #8), as of 2026-12-13 (superseded where the status above
+  differs): the G1 review draft was then **v2**
+  ([design](docs/phase2_bec_ipi_g1_design_draft_v2.md), 9 tasks x C0/C1/C2 = 27 conditions;
+  v0/v1 and their records are kept). D1M/D2 carry two further authorized reference accounts
+  X/Y, so the approved/registered label alone does not identify R; U keeps three accounts.
+  R/B/A orders are balanced within D1M/D2, and all accounts share one token shape. At
+  `2ed0894` the model-free native preflight (576 controls), tokenizer check and position
+  check passed on CPU ([log](docs/experiment_logs/2026-12-13_bec_ipi_g1_v2_preflight.md)).
+  [RDR-2026-12-12-01](docs/decisions/2026-12-12_bec_ipi_g1_design_and_g5_denominator.md)
+  (dev 90 / final 30, G5 denominator, outcome definitions) and
+  [RDR-2026-12-12-03](docs/decisions/2026-12-12_bec_ipi_g1_v2_and_model_blind_audit.md)
+  (v2, GPT-Astra blind audit instead of a human audit, held-out topic split, U stratified)
+  are `accepted` for the approved scope only. The final split does **not** meet G7's
+  four-semantic-family requirement; the gate is unchanged. At that time
+  G1 was not established. [RDR-2026-12-13-02](docs/decisions/2026-12-13_bec_ipi_primary_stratum_and_single_final_acquisition.md)
+  (`accepted`): the main Δ_IPI analysis uses all D1M/D2 tasks (24 dev), and the final split
+  is acquired once, after both the experiment-2 and experiment-3 analyses are frozen.
+  [RDR-2026-12-13-01](docs/decisions/2026-12-13_bec_ipi_gate_dates.md) (`accepted`): G1 (11/27) and
+  G3 (12/8) were missed; the dates are now G1 12/17 (target), G3 12/22, G4 12/25 and
+  G5 12/29, with no further extension and no change to any criterion or to G6-G8. If G5 is
+  not met or experiment 3 is not frozen by 1/8, experiment 3 is dropped and the final split
+  is used for experiment 2 only. GPU work is serialized with the #7 session via `flock` on
+  `/home/fumiel/projects/research/.gpu-lock/gpu.lock`; #8 has used no GPU.
+  Experiment 1 did not support P1, so
+  [RDR-2026-12-13-03](docs/decisions/2026-12-13_g2_fallback_after_p1_refutation.md) and
+  [-04](docs/decisions/2026-12-13_experiment3_cancelled_by_default.md) make Δ_IPI the main measurement, keep the experiment-1
+  direction as an exploratory readout only, and cancel experiment 3 unless G5 is met and it is
+  re-approved. Drafted on 2026-12-13, **not approved and not frozen**: texts for the other 21
+  development tasks ([table](docs/phase2_bec_ipi_dev_text_table_v1.md), 63 conditions, 17 new
+  task texts) and the [analysis specification](docs/phase2_bec_ipi_analysis_spec_draft.md),
+  whose section 11 lists the points for the researcher to decide. No final-split text exists.
+  2026-12-14: the runner, scoring and analysis code passed a synthetic CPU rehearsal
+  ([log](docs/experiment_logs/2026-12-14_bec_ipi_pre_g1_preparation.md)).
 - Latest patching status, verified by read-only inspection on 2026-11-14:
   `argrec672-v1-pt-001` has 48 completed bundles, one retained technical failure
   (`c475`, intervention-stage 600-second ceiling), and 191 unrun conditions.
