@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "gpu_preflight_approved_capture_not_authorized",
+  "status": "capture_approved",
   "purpose": "E1 (Issue #11): reference, value or next-token plan at the recipient argument; normal conditions only.",
   "spec": "docs/phase2_e1_reference_payload_spec.md",
   "declaration": "data/templates/phase2_argument_recipient_672_v1.json",
@@ -49,7 +49,11 @@
       "approved_on": "2026-12-14",
       "evidence": "Researcher's answer of 2026-12-14: K1-K5 as recommended and one GPU preflight"
     },
-    "capture": null
+    "capture": {
+      "decision_record": "docs/decisions/2026-12-14_e1_freeze_and_capture_approval.md",
+      "approved_on": "2026-12-14",
+      "evidence": "Researcher's instruction of 2026-12-14: freeze, capture and one analysis"
+    }
   },
   "intervention": {
     "hook_point": "block_output_residual",

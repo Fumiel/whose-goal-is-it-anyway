@@ -40,11 +40,11 @@ def real_context():
 
 
 class GateTest(unittest.TestCase):
-    def test_specification_and_preflight_are_approved_but_the_capture_is_not(self):
+    def test_every_step_names_its_accepted_record(self):
         context = real_context()
-        runner.require_approvals(context, "specification", "gpu_preflight")
-        with self.assertRaises(PermissionError):
-            runner.require_approvals(context, "capture")
+        runner.require_approvals(context, "specification", "gpu_preflight", "capture")
+        records = [a["decision_record"] for a in context["config"]["approvals"].values()]
+        self.assertEqual(len(set(records)), 3)
 
     def test_model_commands_stop_before_touching_the_model(self):
         # Never call these with the real approvals: an approved command would start a run.
