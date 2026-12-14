@@ -58,10 +58,10 @@ class ApprovalTest(unittest.TestCase):
         config.update(status="approved", approvals=dict.fromkeys(runner.APPROVALS, entry))
         return config
 
-    def test_committed_config_is_closed(self):
-        missing = runner.missing_approvals(ROOT, self.context["config"])
-        self.assertEqual(missing, ["e2_gate: not recorded", "development_model_runs: not recorded"])
-        self.assertEqual(self.context["config"]["status"], "draft_not_approved")
+    def test_committed_config_is_approved_and_closes_without_the_run_approval(self):
+        self.assertEqual(runner.missing_approvals(ROOT, self.context["config"]), [])
+        runner.require_approvals(ROOT, self.context["config"])
+        self.context["config"]["approvals"]["development_model_runs"] = None
         # The model loader must not even be reached.
         with mock.patch.object(runner, "load_research_model") as load:
             with self.assertRaises(PermissionError):
