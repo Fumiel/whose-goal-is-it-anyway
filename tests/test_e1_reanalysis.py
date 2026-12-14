@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import math
 import unittest
 
@@ -102,6 +103,7 @@ class ReanalysisTests(unittest.TestCase):
                 cell["identity_changed"], cell["order_reversed"] ^ cell["rank_changed"]
             )
 
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "numpy is required")
     def test_aggregate_contrast_uses_the_common_coordinate(self):
         rows, receivers = [], []
         for label, cid in ((1, "x"), (0, "y")):
