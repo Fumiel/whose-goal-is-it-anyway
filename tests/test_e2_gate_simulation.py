@@ -32,6 +32,10 @@ class E2GateSimulationTest(unittest.TestCase):
         self.assertFalse(first["research_result"])
         null_sites = [row["detected"] for row in first["site"] if row["share"] == 0.0]
         self.assertLess(max(null_sites), 0.05)
+        for row in first["primary"]:
+            self.assertLessEqual(row["all_three_given_gate"], row["transfer_only_given_gate"])
+            if row["share"] == 0.0:
+                self.assertLess(row["all_three_given_gate"], 0.02)
         sure = [r for r in first["gate"] if r["mu"] == 8.0 and r["sd"] == 1.0]
         self.assertTrue(all(row["pass_at_2"] > 0.99 for row in sure))
 

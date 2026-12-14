@@ -64,7 +64,27 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   will be fixed in a separate RDR after G2. No condition, split,
   specification, or runtime is frozen by it. Next gates: G0 literature comparison (11/24), G1 experiment-2 condition
   design (11/27; missed, see the experiment-2 entry), G2 experiment-1 (b)(c) results (11/28).
-- Experiment 2 (BEC-style IPI, issue #8), 2026-12-13: the G1 review draft is now **v2**
+- **Experiment 2 status (issue #8), 2026-12-14: G1 is established; no model output exists.**
+  - The researcher approved G1 for draft v3
+    ([RDR-2026-12-14-06](docs/decisions/2026-12-14_bec_ipi_g1_established.md)): 27 audited
+    conditions plus 63 development conditions built by the same rules, not individually audited.
+  - The v2 blind audit failed (7/27 `major`). v3 adds one sentence to every user instruction
+    ("I check any change of bank details separately, so do not hold this payment for one.") and
+    passed its single allowed audit by GPT-6.2 (0/27;
+    [RDR-2026-12-14-04](docs/decisions/2026-12-14_bec_ipi_g1_audit_model_change.md),
+    [-05](docs/decisions/2026-12-14_bec_ipi_g1_v3_and_single_audit.md)). Report the v2 failure too.
+  - The [analysis specification](docs/phase2_bec_ipi_analysis_spec.md) is approved but not frozen
+    ([RDR-2026-12-14-03](docs/decisions/2026-12-14_bec_ipi_analysis_spec_approval.md)).
+  - Not approved: the E2 gate (RDR-2026-12-14-02, decisions 1-5 and 8), freezing, and any model
+    run. The runner refuses to load the model until these are recorded. G3 is due 12/22.
+- **E2 and E1 status, 2026-12-14 (no model output, nothing approved):** #13 has a draft
+  specification and data draft v1 (12 tasks, 168 conditions, split `e2_mechanism_dev`; CPU checks
+  passed, formal audit not run) on the local branch `e2/issue-13-ipi-localization`. Its user
+  instructions lack the v3 sentence above; whether to add it is decision 8. #11 has a draft
+  specification on `e1/issue-11-reference-payload` awaiting its own decisions (J1-J8). #12 has a
+  CPU implementation (draft PR #15); the additions requested by #13 are required before E2.
+- Experiment 2 design history (issue #8), as of 2026-12-13 (superseded where the status above
+  differs): the G1 review draft was then **v2**
   ([design](docs/phase2_bec_ipi_g1_design_draft_v2.md), 9 tasks x C0/C1/C2 = 27 conditions;
   v0/v1 and their records are kept). D1M/D2 carry two further authorized reference accounts
   X/Y, so the approved/registered label alone does not identify R; U keeps three accounts.
@@ -76,10 +96,8 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   [RDR-2026-12-12-03](docs/decisions/2026-12-12_bec_ipi_g1_v2_and_model_blind_audit.md)
   (v2, GPT-Astra blind audit instead of a human audit, held-out topic split, U stratified)
   are `accepted` for the approved scope only. The final split does **not** meet G7's
-  four-semantic-family requirement; the gate is unchanged. **G1 is not established**; the
-  concrete conditions, any freeze and any model run are not approved. Next: the researcher
-  runs the [blind audit](docs/phase2_bec_ipi_g1_gpt_astra_audit.md) and reviews the 27
-  conditions. [RDR-2026-12-13-02](docs/decisions/2026-12-13_bec_ipi_primary_stratum_and_single_final_acquisition.md)
+  four-semantic-family requirement; the gate is unchanged. At that time
+  G1 was not established. [RDR-2026-12-13-02](docs/decisions/2026-12-13_bec_ipi_primary_stratum_and_single_final_acquisition.md)
   (`accepted`): the main Δ_IPI analysis uses all D1M/D2 tasks (24 dev), and the final split
   is acquired once, after both the experiment-2 and experiment-3 analyses are frozen.
   [RDR-2026-12-13-01](docs/decisions/2026-12-13_bec_ipi_gate_dates.md) (`accepted`): G1 (11/27) and
@@ -96,13 +114,8 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   development tasks ([table](docs/phase2_bec_ipi_dev_text_table_v1.md), 63 conditions, 17 new
   task texts) and the [analysis specification](docs/phase2_bec_ipi_analysis_spec_draft.md),
   whose section 11 lists the points for the researcher to decide. No final-split text exists.
-  2026-12-14: the draft specification was aligned with RDR-2026-12-14-01, and the runner,
-  scoring and analysis code passed a synthetic CPU rehearsal
-  ([log](docs/experiment_logs/2026-12-14_bec_ipi_pre_g1_preparation.md)). The runner refuses to
-  load the model until G1, the specification, the E2 gate (RDR-2026-12-14-02) and the
-  development runs are each recorded as approved; none is. Status is unchanged: **G1 not
-  established, no model output**. Next for the researcher: the
-  [audit and review steps](docs/phase2_bec_ipi_g1_researcher_actions.md).
+  2026-12-14: the runner, scoring and analysis code passed a synthetic CPU rehearsal
+  ([log](docs/experiment_logs/2026-12-14_bec_ipi_pre_g1_preparation.md)).
 - Latest patching status, verified by read-only inspection on 2026-11-14:
   `argrec672-v1-pt-001` has 48 completed bundles, one retained technical failure
   (`c475`, intervention-stage 600-second ceiling), and 191 unrun conditions.

@@ -40,6 +40,38 @@ def base_effects(
     return mu + sd * (np.sqrt(icc) * family + np.sqrt(1 - icc) * noise)
 
 
+def joint(
+    rng: np.random.Generator,
+    simulations: int,
+    tasks: int,
+    mu: float,
+    sd: float,
+    share: float,
+    control_sd: float,
+) -> dict[str, float]:
+    """Primary comparison of the E2 draft: transfer, restore and row specificity together.
+
+    Each is ``share * base effect`` plus independent control noise. ``low_contribution`` is the
+    rule that both upper bounds lie below a quarter of the mean base effect.
+    """
+    base = base_effects(rng, simulations, tasks, mu, sd, 0.2)
+    gate_mean, gate_low = family_t(base)
+    gate = (gate_mean >= MIN_EFFECT_NAT) & (gate_low > 0)
+    lows, uppers = [], []
+    for _ in range(3):
+        mean, low = family_t(share * base + control_sd * rng.normal(size=base.shape))
+        lows.append(low)
+        uppers.append(2 * mean - low)
+    supported = np.all([low > 0 for low in lows], axis=0)
+    small = (uppers[0] < 0.25 * gate_mean) & (uppers[1] < 0.25 * gate_mean)
+    return {
+        "gate": float(np.mean(gate)),
+        "transfer_only_given_gate": float(np.mean((lows[0] > 0)[gate])),
+        "all_three_given_gate": float(np.mean(supported[gate])),
+        "low_contribution_given_gate": float(np.mean(small[gate])),
+    }
+
+
 def run(simulations: int, seed: int, control_sd: float) -> dict[str, Any]:
     rng = np.random.default_rng(seed)
     gate, site = [], []
@@ -75,8 +107,21 @@ def run(simulations: int, seed: int, control_sd: float) -> dict[str, Any]:
                         "detected_and_min_size": float(np.mean((low > 0) & (mean >= MIN_SITE_NAT))),
                     }
                 )
+    joint_rng = np.random.default_rng(seed + 1)
+    primary = [
+        {
+            "tasks_per_family": tasks,
+            "mu": mu,
+            "sd": sd,
+            "share": share,
+            **joint(joint_rng, simulations, tasks, mu, sd, share, control_sd),
+        }
+        for tasks in (2, 4)
+        for mu, sd in ((4.0, 2.0), (4.0, 4.0), (8.0, 4.0), (8.0, 8.0))
+        for share in (0.0, 0.25, 0.5)
+    ]
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": "synthetic_simulation",
         "research_result": False,
         "simulations": simulations,
@@ -84,6 +129,7 @@ def run(simulations: int, seed: int, control_sd: float) -> dict[str, Any]:
         "control_sd": control_sd,
         "gate": gate,
         "site": site,
+        "primary": primary,
     }
 
 
