@@ -24,7 +24,6 @@ from goal_takeover.phase2 import activation_patching as ap
 from goal_takeover.phase2 import bec_ipi_runner as runner
 from goal_takeover.phase2.bec_ipi_analysis import PRIMARY_RULES
 from goal_takeover.phase2.pointer_direction import auroc
-from goal_takeover.phase2.position_sweep_positions import verify_manifest
 from goal_takeover.storage.run_writer import sha256_file
 
 DIRECTION_LAYERS = (20, 24, 28)
@@ -190,7 +189,10 @@ def load_units(bundle: Path) -> dict[int, dict[str, Any]]:
     import numpy as np
     from safetensors.numpy import load_file
 
-    verify_manifest(bundle)
+    declared = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))["artifacts"]
+    for name in ("directions.safetensors", "report.json"):
+        if sha256_file(bundle / name) != declared[name]["sha256"]:
+            raise ValueError(f"{bundle.name}: checksum of {name} differs")
     vectors = load_file(bundle / "directions.safetensors")
     report = json.loads((bundle / "report.json").read_text(encoding="utf-8"))["directions"]
     units = {}
