@@ -7,6 +7,8 @@
 
 ## 1. 27条件のレビュー
 
+> 2026-12-14に完了（全件OK）。[記録](experiment_logs/2026-12-14_bec_ipi_g1_researcher_review.md)
+
 読むもの：[27条件の本文](phase2_bec_ipi_g1_researcher_review_packet.md)。9タスクあり、1タスクの3条件（C0・C1・C2）は1行だけが違う。
 
 ### 1.1 タスクごとに確認すること（C0の本文で）

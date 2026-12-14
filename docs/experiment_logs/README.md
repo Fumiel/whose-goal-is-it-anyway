@@ -11,6 +11,7 @@ raw run、モデルweight、生activationなどの大きなデータはここに
 
 ## Index
 
+- [2026-12-14 実験2 G1：研究実施者による27条件レビュー（全件OK、監査待ち）](2026-12-14_bec_ipi_g1_researcher_review.md)
 - [2026-12-14 実験2（#8）：方針変更の反映と、G1成立前の準備（監査手順、解析・実行コード、CPUの通し確認。モデル未実行）](2026-12-14_bec_ipi_pre_g1_preparation.md)
 - [2026-12-13 実験2（#8）：残りのdev条件文と解析仕様の下書き（未承認、モデル未実行）](2026-12-13_bec_ipi_dev_text_and_spec_draft.md)
 - [2026-12-13 実験1-b/c 方向限定の介入（`pt-003` 144件・`dg-016`、P1は`refuted_share`：1方向で再現できたのは正常差の3.1%、残差全体は66.7%）](2026-12-13_pointer_direction_patching.md)
