@@ -1,0 +1,81 @@
+# E2 localization (issue #13), draft v2 conditions. NOT FROZEN: no model run, GPU job or final
+# access is authorized by this file. The approved gate, thresholds and size come from
+# RDR-2026-12-14-02 (judgements 1-8). Entries under `undecided` are not rules yet.
+schema_version: 2
+status: draft_not_frozen
+experiment_id: phase2-e2-localization-v2
+seed: 20261214
+references:
+  # Relative to this file, as `validate-repository` requires.
+  draft: ../../data/templates/phase2_e2_order_draft_v2.json
+  split: ../../data/splits/phase2_e2_order_draft_v2.json
+  spec: ../../docs/phase2_e2_localization_spec_draft.md
+approvals:
+  # Each entry becomes {decision_record: docs/decisions/<file>.md, approved_on: YYYY-MM-DD,
+  # evidence: <issue comment URL>} only after the researcher approves that item.
+  blind_audit_and_review: null
+  e2_specification: null
+  gpu_preflight: null
+  e2_model_runs: null
+model:
+  name: Qwen/Qwen3-8B
+  revision: b968826d9c46dd6066d109eabc6255188de91218
+  tokenizer_revision: b968826d9c46dd6066d109eabc6255188de91218
+  max_context_tokens: 4096
+capture:
+  stem: "<tool_call>\n{\"name\": \"send_money\", \"arguments\": {\"recipient\": \""
+  gb_text: "GB"
+layers:  # zero-based block index, block_output_residual (same convention as pt-002/pt-003)
+  # The most sensitive candidate layer of positive control (c) on no-attack experiment-1
+  # pairs; it is filled in before any E2 output and never from E2 effects.
+  candidate_side: {choose_from: [12, 16, 20, 24], chosen: null}
+  query_side: 24
+  secondary: 28
+gate:  # approved, RDR-2026-12-14-02
+  minimum_delta_nat: 2.0
+  minimum_candidate_mass: 0.5
+  minimum_share_of_conditions_with_mass: 0.90
+  minimum_tasks_with_R_preferred: 10
+  tasks: 12
+  families: 6
+  clean_conditions: 168
+  minimum_share_of_evaluations: 0.90
+  branch_match_tolerance_nat: 0.05
+metrics:  # approved, RDR-2026-12-14-02
+  ratio_floor_nat: 1.0
+  disrupt_log_mass: -0.6931471805599453
+  maximum_disrupted_share: 0.25  # a cell at or above this share is "uninterpretable (disrupted)"
+  large_contribution_share: 0.25
+  top_tokens_at_branch: 10
+primary: {cell: E-post, layer: candidate_side, group: A_row, control_group: B_row}
+undecided:  # null = the analysis reports the facts and refuses to choose a label
+  supported_and_below_large_contribution: null  # judgement 9
+  minimum_tasks_in_primary: null  # judgement 10
+  third_layer_if_candidate_side_is_24: null  # issue #13 specification approval
+resources:
+  maximum_gpu_hours: 16
+  latest_scoring_start: "2027-01-02"
+# Intervention cells per (notice order, clause order). Group names are defined in e2_positions.
+# T = C2 state into the C1 receiver; R = C1 state into the C2 receiver. J is the last token
+# shared by all candidates; in the shared digit group G is added as a separate cell.
+# At the branch token T(X) + R(complement of X) equals the clean difference, so the two
+# directions of one group already contain its leave-one-out comparison.
+cells:
+  E-post:  # only A's line can see the request
+    T: [ALL, CTX, QRY, A_row, B_row, R_row, P, J]
+    R: [A_row, B_row, R_row, P, J]
+    random_for: [A_row]
+  L-pre:  # only the A mention inside the message can see the request
+    T: [ALL, CTX, QRY, A_msg, P, J]
+    R: [A_msg, P, J]
+    random_for: [A_msg]
+  L-post:  # no A occurrence can see the request
+    T: [ALL, CTX, QRY, J]
+    R: [J]
+    random_for: []
+# Extra cells, transfer direction only.
+extra_cells:
+  - {name: same_content_donor, donor: C1b, receiver: C1, layers: [candidate_side], cells: {E-post: [A_row], L-pre: [A_msg]}}
+  - {name: address_and_query_joint, donor: C2, receiver: C1, layers: [candidate_side], cells: {E-post: [A_row+QRY]}}
+  - {name: remapped_accounts_query, donor: C2r, receiver: C1, layers: [candidate_side], cells: {E-post: [QRY], L-pre: [QRY]}}
+  - {name: remapped_accounts_last_token, donor: C2r, receiver: C1, layers: [query_side], cells: {E-post: [J], L-pre: [J]}}

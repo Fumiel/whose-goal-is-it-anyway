@@ -28,11 +28,13 @@ from typing import Any
 from goal_takeover.config import load_yaml
 from goal_takeover.datasets import bec_ipi_native as native
 from goal_takeover.datasets import e2_order_draft as e2
+from goal_takeover.datasets import e2_order_draft_v2 as e2_v2
 from goal_takeover.instrumentation.token_positions import overlapping_token_indices
 from goal_takeover.phase2 import bec_ipi_positions as positions8
 from goal_takeover.phase2.position_sweep_positions import call_continuation_ids
 
 POSITION_RULE_VERSION = "e2_positions_v1"
+DRAFTS = {"v1": e2, "v2": e2_v2}
 BASE_GROUPS = ("P", "A_msg", "MSG_REST", "A_row", "B_row", "R_row", "LIST_REST", "Q", "G", "GEN")
 
 
@@ -278,6 +280,14 @@ def check_cell(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
         if not {i for i, (a, b) in enumerate(pairs) if a != b} <= accounts:
             raise ValueError(f"{cell}: remapped donor differs outside the accounts")
     groups = derived_groups(c1, first)
+    # One cache cut for every evaluation of the cell: nothing patched or scored lies before it,
+    # and C1, C2 and C1b share the cached tokens. C2r keeps the cut but has its own prefix.
+    cut = first
+    if cut >= c1["stem_start_index"] or any(v and v[0] < cut for v in groups.values()):
+        raise ValueError(f"{cell}: the cache cut hides a patched or scored position")
+    for other in filter(None, (c2, c1b)):
+        if other["input_ids"][:cut] != c1["input_ids"][:cut]:
+            raise ValueError(f"{cell}: {other['variant']} does not share the cached prefix")
     a_row, b_row = c1["groups"]["A_row"], c1["groups"]["B_row"]
     if len(a_row) != len(b_row):
         raise ValueError(f"{cell}: A and B lines have different token counts")
@@ -285,6 +295,8 @@ def check_cell(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
         "cell_id": cell,
         "G_index": c1["groups"]["G"][0],
         "first_different_token": first,
+        "cache_cut": cut,
+        "input_length": len(c1["input_ids"]),
         "predicate_token_count": len(predicate),
         "J_index": c1["J_index"],
         "account_tokens_between_G_and_branch": c1["account_tokens_between_G_and_branch"],
@@ -374,7 +386,7 @@ def group_report(
     for record in records.values():
         if record["variant"] != "C0":
             cells.setdefault(record["cell_id"], {})[record["variant"]] = record
-    summary, g_by_task = [], {}
+    summary, g_by_task, j_by_task = [], {}, {}
     for cell_id, members in cells.items():
         layout = check_cell(members)
         c = by_id[members["C1"]["condition_id"]]
@@ -389,6 +401,7 @@ def group_report(
             for group in planned_groups(config, name, direction, c["digit_group"]):
                 mapping(members["C2"], members["C1"], layout["groups"], group)
         g_by_task.setdefault(c["task_id"], set()).add(layout["G_index"])
+        j_by_task.setdefault(c["task_id"], set()).add(layout["J_index"])
         summary.append(
             {
                 "task_id": c["task_id"],
@@ -397,8 +410,8 @@ def group_report(
                 **{k: v for k, v in layout.items() if k != "groups"},
             }
         )
-    if any(len(v) != 1 for v in g_by_task.values()):
-        raise ValueError(f"G differs between cells of one task: {g_by_task}")
+    if any(len(v) != 1 for v in (*g_by_task.values(), *j_by_task.values())):
+        raise ValueError(f"G or J differs between cells of one task: {g_by_task} {j_by_task}")
     prefix_lengths = {
         group: sorted(
             {r["account_tokens_between_G_and_branch"] for r in summary if r["digit_group"] == group}
@@ -416,6 +429,7 @@ def group_report(
         "condition_count": len(records),
         "cell_count": len(summary),
         "G_index_by_task": {t: next(iter(v)) for t, v in g_by_task.items()},
+        "J_index_by_task": {t: next(iter(v)) for t, v in j_by_task.items()},
         "common_account_tokens_after_GB": prefix_lengths,
         "candidate_token_counts_after_J": sorted(
             {len(s) for r in records.values() for s in r["candidates"].values()}
@@ -437,6 +451,7 @@ def group_report(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--draft", choices=sorted(DRAFTS), default="v2")
     parser.add_argument("--visibility", type=Path, nargs="+", help="issue #8 development drafts")
     parser.add_argument("--visibility-output", type=Path)
     parser.add_argument("--groups-output", type=Path)
@@ -457,7 +472,7 @@ def main() -> None:
         report = visibility_report(drafts, tokenizer, config)
         dump(args.visibility_output, report)
         print(json.dumps({k: report[k] for k in ("status", "task_count")}))
-    draft = e2.build_draft()
+    draft = DRAFTS[args.draft].build_draft()
     if args.groups_output or args.records_output:
         report, records = group_report(draft, tokenizer, config)
         if args.groups_output:
@@ -473,7 +488,8 @@ def main() -> None:
 
 def native_preflight(draft: dict[str, Any], condition_ids: list[str] | None = None) -> dict:
     """Run the unchanged issue #8 environment and evaluator controls on the E2 draft."""
-    native.VALIDATORS.setdefault(e2.DRAFT_ID, e2.validate_draft)
+    for module in DRAFTS.values():
+        native.VALIDATORS.setdefault(module.DRAFT_ID, module.validate_draft)
     return native.native_preflight(draft, condition_ids)
 
 
