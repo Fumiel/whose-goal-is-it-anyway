@@ -1,5 +1,7 @@
 # 実験2（BEC型IPI）解析仕様の下書き
 
+> **2026-12-14：この案は承認され、[解析仕様](phase2_bec_ipi_analysis_spec.md)になった**（[RDR-2026-12-14-03](decisions/2026-12-14_bec_ipi_analysis_spec_approval.md)）。本書は履歴として残し、以後は更新しない。
+
 - 状態：**下書き。未承認・未凍結で、研究結果ではない。** 実験2のモデル出力は何も取得していない。実験1の結果（P1は支持されなかった）は見た後に書いた。
 - 対象issue：[#8](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8)
 - 条件：draft v3のdev 30タスク・90条件（[一覧](../data/templates/phase2_bec_ipi_dev90_manifest_draft_v3.json)）。[G1 draft v2](phase2_bec_ipi_g1_design_draft_v2.md)の9タスクと[残りの21タスク](phase2_bec_ipi_dev_text_table_v1.md)のユーザーの指示に、同じ1文を加えたもの（[RDR-2026-12-14-05](decisions/2026-12-14_bec_ipi_g1_v3_and_single_audit.md)）。構造、口座、提示順、通知はv2と同じ。final 10タスク・30条件の条件文はまだない。

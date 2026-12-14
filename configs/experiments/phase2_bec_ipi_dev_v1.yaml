@@ -9,12 +9,18 @@ seed: 20261212
 references:
   # Relative to this file, as `validate-repository` requires.
   manifest: ../../data/templates/phase2_bec_ipi_dev90_manifest_draft_v3.json
-  spec: ../../docs/phase2_bec_ipi_analysis_spec_draft.md
+  spec: ../../docs/phase2_bec_ipi_analysis_spec.md
 approvals:
   # Each entry becomes {decision_record: docs/decisions/<file>.md, approved_on: YYYY-MM-DD,
   # evidence: <issue comment URL>} only after the researcher approves that item.
-  g1_established: null
-  analysis_spec: null
+  g1_established:
+    decision_record: docs/decisions/2026-12-14_bec_ipi_g1_established.md
+    approved_on: "2026-12-14"
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8#issuecomment-7692172383
+  analysis_spec:
+    decision_record: docs/decisions/2026-12-14_bec_ipi_analysis_spec_approval.md
+    approved_on: "2026-12-14"
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8#issuecomment-7692172383
   e2_gate: null
   development_model_runs: null
 model:

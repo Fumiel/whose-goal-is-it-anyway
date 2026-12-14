@@ -59,9 +59,9 @@ class ApprovalTest(unittest.TestCase):
         return config
 
     def test_committed_config_is_closed(self):
-        self.assertEqual(
-            len(runner.missing_approvals(ROOT, self.context["config"])), len(runner.APPROVALS)
-        )
+        missing = runner.missing_approvals(ROOT, self.context["config"])
+        self.assertEqual(missing, ["e2_gate: not recorded", "development_model_runs: not recorded"])
+        self.assertEqual(self.context["config"]["status"], "draft_not_approved")
         # The model loader must not even be reached.
         with mock.patch.object(runner, "load_research_model") as load:
             with self.assertRaises(PermissionError):

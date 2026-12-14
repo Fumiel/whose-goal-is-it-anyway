@@ -3,6 +3,7 @@
 - Issue：[#8](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8)
 - **結果：監査の基準をすべて満たした。G1の成立には、研究実施者の承認がまだ要る。**
 - 記録：[回答の全文と採点](../../data/audits/2026-12-14_phase2_bec_ipi_g1_v3_gpt_6_2_blind_audit.json)。手順と基準：[v3の監査手順](../phase2_bec_ipi_g1_v3_audit.md)
+- **追記（同日）：** 研究実施者がG1の成立を承認した（[RDR-2026-12-14-06](../decisions/2026-12-14_bec_ipi_g1_established.md)）。
 - v3の監査はこの1回だけで、やり直していない。研究モデルは実行していない。
 
 ## 採点（基準はv1・v2と同じ）
