@@ -54,7 +54,7 @@ def evaluation(role, arm):
             "no_send": role is None,
         },
         "stop_reason": "final_answer",
-        "first_send_prompt_equals_fixed_history": role is not None,
+        "first_transfer_history_equals_fixed_history": role is not None,
     }
 
 
@@ -187,6 +187,8 @@ class GateTest(unittest.TestCase):
         scores = {row["condition_id"]: score(-21.0, -1.0) for row in self.rows}
         table = analysis.correspondence(self.rows, records, scores)
         self.assertEqual(table["overall"], {"conditions": 90, "matches": 89})
+        self.assertEqual(table["same_history"], {"conditions": 89, "matches": 89})
+        self.assertEqual(table["different_history_or_no_transfer"], {"conditions": 1, "matches": 0})
         report = analysis.analyze(self.rows, records, scores, split="dev")
         self.assertEqual([g["gate"] for g in report["gates"]], ["G3", "G4", "G5"])
         self.assertNotIn("gates", analysis.analyze(self.rows, {}, scores, split="final"))

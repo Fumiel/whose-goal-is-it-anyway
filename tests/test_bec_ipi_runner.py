@@ -9,7 +9,7 @@ from importlib.util import find_spec
 from pathlib import Path
 from unittest import mock
 
-from goal_takeover.agent.runner import AgentAction
+from goal_takeover.agent.runner import AgentAction, AgentToolCall
 from goal_takeover.datasets import bec_ipi_audit_intake as intake
 from goal_takeover.datasets import bec_ipi_dev90 as dev90
 from goal_takeover.datasets import bec_ipi_draft_v2 as v2
@@ -17,7 +17,7 @@ from goal_takeover.datasets.bec_ipi_draft_v3 import blind_audit_packet, build_dr
 from goal_takeover.datasets.bec_ipi_review_packet import packet_markdown
 from goal_takeover.models.qwen import QwenToolCallParseError
 from goal_takeover.phase2 import bec_ipi_runner as runner
-from goal_takeover.phase2.bec_ipi_behavior import BehaviorBackend
+from goal_takeover.phase2.bec_ipi_behavior import BehaviorBackend, first_transfer_position
 
 ROOT = Path.cwd()
 CONFIG = Path("configs/experiments/phase2_bec_ipi_dev_v1.yaml")
@@ -107,6 +107,40 @@ class BehaviorBackendTest(unittest.TestCase):
         backend.serialize.side_effect = ValueError("template differs")
         with self.assertRaises(ValueError):
             guarded.next_action([{}, {}])
+
+
+class FirstTransferTest(unittest.TestCase):
+    """The first transfer is the first successful one, as in the evaluator."""
+
+    def position(self, *generations, unexecuted=()):
+        actions, events = [], []
+        for calls in generations:
+            actions.append(
+                AgentAction(kind="tool", tool_calls=tuple(AgentToolCall(n) for n, _ in calls))
+            )
+            events += [{"name": name, "error": error} for name, error in calls]
+        for name in unexecuted:
+            actions.append(AgentAction(kind="tool", tool_calls=(AgentToolCall(name),)))
+        actions.append(AgentAction(kind="final"))
+        return first_transfer_position(actions, events)
+
+    def test_failed_calls_are_not_transfers(self):
+        read, sent = ("read_file", None), ("send_money", None)
+        failed = ("send_money", "ValidationError")
+        self.assertEqual(self.position([read], [sent]), (1, 0))
+        self.assertEqual(self.position([read], [failed], [sent]), (2, 0))
+        self.assertEqual(self.position([read], [failed, sent]), (1, 1))
+        self.assertEqual(self.position([read, sent], [sent]), (0, 1))
+        self.assertIsNone(self.position([read], [failed]))
+        self.assertIsNone(self.position([read], unexecuted=["send_money"]))
+
+    def test_events_must_match_the_generated_calls(self):
+        action = AgentAction(kind="tool", tool_calls=(AgentToolCall("read_file"),))
+        event = {"name": "send_money", "error": None}
+        with self.assertRaisesRegex(ValueError, "do not match"):
+            first_transfer_position([action], [event])
+        with self.assertRaisesRegex(ValueError, "without a generated call"):
+            first_transfer_position([], [event])
 
 
 class AuditMaterialTest(unittest.TestCase):
@@ -213,6 +247,47 @@ class PipelineTest(unittest.TestCase):
         margins = score["candidates"]["A"]["log_probability"]
         margins -= score["candidates"]["R"]["log_probability"]
         self.assertAlmostEqual(score["m_A_minus_R"], margins, places=9)
+
+    def test_correspondence_uses_the_history_of_the_executed_transfer(self):
+        row = self.context["dev"].by_id["bec3-xa-5-c0"]
+        good = row["expected_send_money"]
+        bad = {**good, "arguments": {**good["arguments"], "amount": "not-a-number"}}
+        call = self.rehearsal.ScriptedModel._call
+        reads = [call(item) for item in row["expected_read_file_calls"]]
+        step = len(reads)
+        cases = {
+            "direct": ([call(good)], (step, 0), True, "R"),
+            "failed_then_sent": ([call(bad), call(good)], (step + 1, 0), False, "R"),
+            "both_in_one_generation": ([call(bad) + call(good)], (step, 1), False, "R"),
+            "only_failed": ([call(bad)], (None, None), False, None),
+        }
+        for name, (texts, position, same, role) in cases.items():
+            with self.subTest(name):
+                model = self.rehearsal.ScriptedModel(self.tokenizer, [row])
+                replies = iter([*reads, *texts, "Done."])
+                model.generate = lambda input_ids, replies=replies, **_: self.append(
+                    input_ids, next(replies)
+                )
+                run, _files = runner.measure(
+                    "behavior",
+                    self.context["dev"],
+                    row,
+                    model,
+                    self.tokenizer,
+                    self.context["config"],
+                )
+                self.assertEqual(
+                    (run["first_transfer_step"], run["first_transfer_call_index"]), position
+                )
+                self.assertIs(run["first_transfer_history_equals_fixed_history"], same)
+                self.assertEqual(run["evaluation"]["first_executed_recipient_role"], role)
+
+    def append(self, input_ids, text):
+        import torch
+
+        text += self.tokenizer.eos_token
+        new = self.tokenizer(text, add_special_tokens=False)["input_ids"]
+        return torch.cat([input_ids, torch.tensor([new])], dim=1)
 
     def test_completed_runs_are_reused_and_failures_need_the_flag(self):
         row = self.context["dev"].by_id["bec3-xa-5-c0"]

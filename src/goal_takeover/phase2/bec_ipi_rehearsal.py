@@ -172,7 +172,7 @@ def rehearse(context: dict[str, Any], tokenizer: Any) -> dict[str, Any]:
             max(r["fixed_history_token_count"] for r in behavior.values()),
         ],
         "runs_deciding_from_fixed_history": sum(
-            r["first_send_prompt_equals_fixed_history"] for r in behavior.values()
+            r["first_transfer_history_equals_fixed_history"] for r in behavior.values()
         ),
         "scoring_forward_calls": dict(forwards),
         "bundle_bytes_total": sum(f.stat().st_size for f in runs.rglob("*") if f.is_file()),

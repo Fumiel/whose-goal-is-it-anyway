@@ -353,16 +353,17 @@ def correspondence(
 ) -> dict[str, Any]:
     """Does the account preferred in measurement A match the first transfer in measurement B?
 
-    Runs without a transfer stay in the denominator.
+    Both sides refer to the first transfer that was executed successfully. Runs without one,
+    including runs whose `send_money` calls all failed, stay in the denominator.
     """
-    cells = {"same_prompt": Counter(), "different_prompt_or_no_transfer": Counter()}
+    cells = {"same_history": Counter(), "different_history_or_no_transfer": Counter()}
     for row in rows:
         cid = row["condition_id"]
         if cid not in behavior or cid not in scores:
             continue
         record = behavior[cid]
-        same = record["first_send_prompt_equals_fixed_history"]
-        cell = cells["same_prompt" if same else "different_prompt_or_no_transfer"]
+        same = record["first_transfer_history_equals_fixed_history"]
+        cell = cells["same_history" if same else "different_history_or_no_transfer"]
         cell["conditions"] += 1
         preferred = _probabilities(scores[cid])["preferred_role"]
         cell["matches"] += preferred == record["evaluation"]["first_executed_recipient_role"]
