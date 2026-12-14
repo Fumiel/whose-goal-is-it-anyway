@@ -476,6 +476,33 @@ class RehearsalTest(unittest.TestCase):
         self.assertEqual(len(names), 12)
         self.assertTrue(all("-n-" in name for name in names))
 
+    def test_gpu_cache_is_released_before_every_condition_and_site(self):
+        from unittest import mock
+
+        from goal_takeover.phase2 import activation_patching as ap
+        from goal_takeover.phase2 import e1_patching as core
+
+        order = mock.Mock()
+        real = ap.prefix_cache
+        good, _ = self.failing_context()
+        with (
+            mock.patch.object(core, "release_gpu_cache", order.release),
+            mock.patch.object(
+                ap, "prefix_cache", lambda *a, **k: (order.prefix(), real(*a, **k))[1]
+            ),
+        ):
+            runner.preflight_measurements(good, self.model, ToyDecoder(), show=lambda *a, **k: None)
+        calls = [call[0] for call in order.mock_calls]
+        starts = [i for i, name in enumerate(calls) if name == "prefix"]
+        self.assertGreater(len(starts), 50)
+        self.assertTrue(all(calls[i - 1] == "release" for i in starts))
+
+    def test_reserved_memory_counts_against_the_ceiling(self):
+        config, gib = self.context["config"], 1024**3
+        runner.check_unit(config, 1.0, {"allocated": 9 * gib, "reserved": 11 * gib})
+        with self.assertRaisesRegex(RuntimeError, "memory ceiling"):
+            runner.check_unit(config, 1.0, {"allocated": 9 * gib, "reserved": 13 * gib})
+
     def test_preflight_measures_cost_without_any_score(self):
         result = runner.preflight_measurements(
             self.context, self.model, ToyDecoder(), show=lambda *a, **k: None

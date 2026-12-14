@@ -405,6 +405,7 @@ def load_model(context: dict) -> tuple[Any, Any]:
 def reset_peak() -> None:
     import torch
 
+    core.release_gpu_cache()
     if torch.cuda.is_available() and torch.cuda.is_initialized():
         torch.cuda.reset_peak_memory_stats()
 
@@ -418,6 +419,11 @@ def peak_memory() -> dict[str, int]:
             "reserved": int(torch.cuda.max_memory_reserved()),
         }
     return {"allocated": 0, "reserved": 0}
+
+
+def check_unit(config: dict, seconds: float, peak: dict[str, int]) -> None:
+    """Ceilings apply to reserved memory, which is what the GPU really has to provide."""
+    ap.check_resources(resource_limits(config), seconds, max(peak.values()))
 
 
 def resource_limits(config: dict) -> dict:
@@ -513,7 +519,7 @@ def collect(
                 loaded_task = job["task_id"]
             result = execute(context, model, tokenizer, job, normals)
             seconds, peak = time.monotonic() - started, peak_memory()
-            ap.check_resources(resource_limits(config), seconds, peak["allocated"])
+            check_unit(config, seconds, peak)
             host = ap.host_resources()
             record.update(
                 status="completed",
@@ -542,6 +548,7 @@ def collect(
                 failure_message=str(exc),
                 elapsed_seconds=time.monotonic() - started,
                 peak_gpu_memory_bytes=peak_memory()["allocated"],
+                peak_gpu_reserved_bytes=peak_memory()["reserved"],
                 host_resources_end=ap.host_resources(),
             )
             write_bundle(root / "artifacts", run_id, {"run.json": canonical_json_bytes(record)})
@@ -617,7 +624,7 @@ def reference_reproduction(context: dict, model: Any, tokenizer: Any, bundle_roo
     module = old["module_name"]
     core.check_site_alignment(item, donor_item)
     vector = core.normal_run(model, donor_item, [module])["vectors"][module]
-    cache = ap.prefix_cache(model, item["input_ids"], item["t_index"])
+    cache = core.new_prefix_cache(model, item)
     outputs = {
         "normal": (core.evaluate(model, cache, item), saved["clean"]),
         "patched": (core.evaluate(model, cache, item, patch=(module, vector)), old["result"]),
@@ -653,7 +660,7 @@ def path_checks(context: dict, model: Any, job: dict, normals: dict) -> dict[str
         own = normal_view(normals, context, receiver["receiver"], site, modules)
         donor = normal_view(normals, context, receiver["donors"][cell["donors"][0]], site, modules)
         item = own["item"]
-        cache = ap.prefix_cache(model, item["input_ids"], item["t_index"])
+        cache = core.new_prefix_cache(model, item)
         label = f"{prefix}/{site}"
         reversed_item = {**item, "scored": item["scored"][::-1]}
         checks[f"{label}: candidate order"] = ap.records_exact(
@@ -668,12 +675,13 @@ def path_checks(context: dict, model: Any, job: dict, normals: dict) -> dict[str
         )
         patch = (modules[0], donor["vectors"][modules[0]])
         first = core.evaluate(model, cache, item, patch=patch)
-        fresh = ap.prefix_cache(model, item["input_ids"], item["t_index"])
+        fresh = core.new_prefix_cache(model, item)
         second = core.evaluate(model, fresh, item, patch=patch)
         checks[f"{label}: patch repeated on a fresh cache"] = (
             ap.records_exact(first["scores"], second["scores"])
             and first["site_distribution"] == second["site_distribution"]
         )
+        del cache, fresh  # otherwise they stay allocated while the next site starts
     return checks
 
 
@@ -716,7 +724,7 @@ def preflight_measurements(
             record = run_patch(context, model, job, normals[job["task_id"]])
             content = [canonical_json_bytes(record["cells"])]
         seconds, peak = time.monotonic() - started, peak_memory()
-        ap.check_resources(resource_limits(config), seconds, peak["allocated"])
+        check_unit(config, seconds, peak)
         measured.append(
             {
                 **job,
@@ -731,14 +739,18 @@ def preflight_measurements(
         )
         show(f"preflight {job} {seconds:.1f}s", flush=True)
     first = next(job for job in preflight_jobs(context) if job["kind"] == "patch")
+    reset_peak()
     checks.update(path_checks(context, model, first, normals[first["task_id"]]))
+    path_peak = peak_memory()
+    check_unit(config, 0.0, path_peak)
     reset_peak()
     started = time.monotonic()
     generation_job = {**first, "layer": config["generation"]["layer"]}
     generated = run_generation(
         context, model, tokenizer, generation_job, normals[first["task_id"]], ["normal"]
     )
-    one_arm = time.monotonic() - started
+    one_arm, peak = time.monotonic() - started, peak_memory()
+    check_unit(config, one_arm, peak)
     count = len(generated["arms"]["normal"]["token_ids"])
     full = one_arm * config["generation"]["maximum_new_tokens"] / count
     measured.append(
@@ -748,10 +760,12 @@ def preflight_measurements(
             "elapsed_seconds": one_arm,
             "generated_tokens": count,
             "timing": generated["timing"],
+            "peak_gpu_memory_bytes": peak["allocated"],
+            "peak_gpu_reserved_bytes": peak["reserved"],
             "seconds_for_all_arms_at_token_limit": full * len(config["generation"]["arms"]),
         }
     )
-    return {"units": measured, "checks": checks}
+    return {"units": measured, "checks": checks, "path_checks_peak_bytes": path_peak}
 
 
 def unit_seconds_from(report: dict) -> dict[str, float]:

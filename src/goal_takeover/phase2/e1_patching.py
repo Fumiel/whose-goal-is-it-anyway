@@ -150,9 +150,23 @@ def evaluate(
     return record
 
 
+def release_gpu_cache() -> None:
+    """Return freed blocks to the driver; without it, reserved memory grows per condition."""
+    import torch
+
+    if torch.cuda.is_available() and torch.cuda.is_initialized():
+        torch.cuda.empty_cache()
+
+
+def new_prefix_cache(model: Any, item: dict, *, stats: Any = None) -> Any:
+    """The only place where E1 starts a condition or site: release first, then compute."""
+    release_gpu_cache()
+    return ap.prefix_cache(model, item["input_ids"], item["t_index"], stats=stats)
+
+
 def normal_run(model: Any, item: dict, capture_names: list[str], *, stats: Any = None) -> dict:
     stats = stats or ap.ForwardStats()
-    cache = ap.prefix_cache(model, item["input_ids"], item["t_index"], stats=stats)
+    cache = new_prefix_cache(model, item, stats=stats)
     return evaluate(model, cache, item, capture_names=capture_names, stats=stats)
 
 
@@ -203,9 +217,7 @@ def intervene(
     stats = stats or ap.ForwardStats()
     for run in donor_runs.values():
         check_site_alignment(receiver_item, run["item"])
-    cache = ap.prefix_cache(
-        model, receiver_item["input_ids"], receiver_item["t_index"], stats=stats
-    )
+    cache = new_prefix_cache(model, receiver_item, stats=stats)
 
     def check_normal(stage: str) -> None:
         now = evaluate(model, cache, receiver_item, score=False, stats=stats)
@@ -258,7 +270,7 @@ def continue_greedily(
 
     stats = stats or ap.ForwardStats()
     started = time.monotonic()
-    cache = ap.prefix_cache(model, item["input_ids"], item["t_index"], stats=stats)
+    cache = new_prefix_cache(model, item, stats=stats)
     full_patch = None if patch is None else (patch[0], "G", patch[1])
     result = ap.run_suffix(
         model,
