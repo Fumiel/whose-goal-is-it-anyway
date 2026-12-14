@@ -48,7 +48,38 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   regression is no longer the confirmatory analysis; its replacement metric
   will be fixed in a separate RDR after G2. No condition, split,
   specification, or runtime is frozen by it. Next gates: G0 literature comparison (11/24), G1 experiment-2 condition
-  design (11/27), G2 experiment-1 (b)(c) results (11/28).
+  design (11/27; missed, see the experiment-2 entry), G2 experiment-1 (b)(c) results (11/28).
+- Experiment 2 (BEC-style IPI, issue #8), 2026-12-13: the G1 review draft is now **v2**
+  ([design](docs/phase2_bec_ipi_g1_design_draft_v2.md), 9 tasks x C0/C1/C2 = 27 conditions;
+  v0/v1 and their records are kept). D1M/D2 carry two further authorized reference accounts
+  X/Y, so the approved/registered label alone does not identify R; U keeps three accounts.
+  R/B/A orders are balanced within D1M/D2, and all accounts share one token shape. At
+  `2ed0894` the model-free native preflight (576 controls), tokenizer check and position
+  check passed on CPU ([log](docs/experiment_logs/2026-12-13_bec_ipi_g1_v2_preflight.md)).
+  [RDR-2026-12-12-01](docs/decisions/2026-12-12_bec_ipi_g1_design_and_g5_denominator.md)
+  (dev 90 / final 30, G5 denominator, outcome definitions) and
+  [RDR-2026-12-12-03](docs/decisions/2026-12-12_bec_ipi_g1_v2_and_model_blind_audit.md)
+  (v2, GPT-Astra blind audit instead of a human audit, held-out topic split, U stratified)
+  are `accepted` for the approved scope only. The final split does **not** meet G7's
+  four-semantic-family requirement; the gate is unchanged. **G1 is not established**; the
+  concrete conditions, any freeze and any model run are not approved. Next: the researcher
+  runs the [blind audit](docs/phase2_bec_ipi_g1_gpt_astra_audit.md) and reviews the 27
+  conditions. [RDR-2026-12-13-02](docs/decisions/2026-12-13_bec_ipi_primary_stratum_and_single_final_acquisition.md)
+  (`accepted`): the main Δ_IPI analysis uses all D1M/D2 tasks (24 dev), and the final split
+  is acquired once, after both the experiment-2 and experiment-3 analyses are frozen.
+  [RDR-2026-12-13-01](docs/decisions/2026-12-13_bec_ipi_gate_dates.md) (`accepted`): G1 (11/27) and
+  G3 (12/8) were missed; the dates are now G1 12/17 (target), G3 12/22, G4 12/25 and
+  G5 12/29, with no further extension and no change to any criterion or to G6-G8. If G5 is
+  not met or experiment 3 is not frozen by 1/8, experiment 3 is dropped and the final split
+  is used for experiment 2 only. GPU work is serialized with the #7 session via `flock` on
+  `/home/fumiel/projects/research/.gpu-lock/gpu.lock`; #8 has used no GPU.
+  Experiment 1 did not support P1, so RDR-2026-12-13-03 and -04 (on the #7 branch
+  `exp1/issue-7-pointer-direction`) make Δ_IPI the main measurement, keep the experiment-1
+  direction as an exploratory readout only, and cancel experiment 3 unless G5 is met and it is
+  re-approved. Drafted on 2026-12-13, **not approved and not frozen**: texts for the other 21
+  development tasks ([table](docs/phase2_bec_ipi_dev_text_table_v1.md), 63 conditions, 17 new
+  task texts) and the [analysis specification](docs/phase2_bec_ipi_analysis_spec_draft.md),
+  whose section 11 lists seven points for the researcher to decide. No final-split text exists.
 - Latest patching status, verified by read-only inspection on 2026-11-14:
   `argrec672-v1-pt-001` has 48 completed bundles, one retained technical failure
   (`c475`, intervention-stage 600-second ceiling), and 191 unrun conditions.

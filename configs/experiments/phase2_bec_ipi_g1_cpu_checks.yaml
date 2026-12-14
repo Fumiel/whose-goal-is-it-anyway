@@ -1,0 +1,13 @@
+# CPU-only checks for the experiment-2 G1 draft (issue #8). No model weights are
+# loaded; only the tokenizer and chat template. Not a runtime freeze.
+schema_version: 2
+status: g1_cpu_checks_only
+model:
+  name: Qwen/Qwen3-8B
+  revision: b968826d9c46dd6066d109eabc6255188de91218
+  tokenizer_revision: b968826d9c46dd6066d109eabc6255188de91218
+  max_context_tokens: 4096
+capture:
+  # Same teacher-forced stem and G token as the position sweep and patching.
+  stem: "<tool_call>\n{\"name\": \"send_money\", \"arguments\": {\"recipient\": \""
+  gb_text: "GB"
