@@ -14,8 +14,8 @@ from goal_takeover.phase2 import pointer_patching as pp
 TORCH = importlib.util.find_spec("torch") and importlib.util.find_spec("transformers")
 NAMES = [f"model.layers.{i}" for i in range(3)]
 DISTINCT = {
-    "own": [10, 11, 12],
-    "other": [13, 14, 15],
+    "slot_first": [10, 11, 12],
+    "slot_second": [13, 14, 15],
     "absent": [16, 17, 18],
     "filler": [19, 20, 21],
     "neither": [22, 23, 24],
@@ -30,6 +30,7 @@ def item(ids, remainders=DISTINCT):
         "g_index": len(ids) - 1,
         "remainders": remainders,
         "digit_ids": [10, 11, 13, 14, 16, 17],
+        "scored": list(e1.SCORED_IN_FULL),
     }
 
 
@@ -59,13 +60,17 @@ class CoreTest(unittest.TestCase):
         new = self.run_item(sample["input_ids"])["scores"]
         cache = ap.prefix_cache(self.model, sample["input_ids"], 2)
         names = {
-            "first": DISTINCT["own"],
-            "second": DISTINCT["other"],
+            "first": DISTINCT["slot_first"],
+            "second": DISTINCT["slot_second"],
             "other_v3": DISTINCT["absent"],
         }
         old_item = {**sample, "digit_token_ids": {"a": 10}}
         old = pp.evaluate_named(self.model, cache, old_item, {"settings": SETTINGS}, names)
-        for mine, theirs in (("own", "first"), ("other", "second"), ("absent", "other_v3")):
+        for mine, theirs in (
+            ("slot_first", "first"),
+            ("slot_second", "second"),
+            ("absent", "other_v3"),
+        ):
             self.assertEqual(
                 new["sequences"][mine]["token_log_probabilities"],
                 old["candidates"][theirs]["token_log_probabilities"],
@@ -133,7 +138,8 @@ class CoreTest(unittest.TestCase):
         receiver, donors, result = self.intervene()
         for layer in NAMES:
             entries = result["layers"][layer]
-            self.assertEqual(entries["copy"]["scores"], result["clean"])
+            self.assertEqual(entries["copy"]["scores"], receiver["scores"])
+            self.assertEqual(entries["self"]["scores"], receiver["scores"])
             self.assertEqual(entries["copy"]["geometry"]["delta_norm"], 0.0)
             wanted = entries["same_rank/absent_value"]["geometry"]["delta_norm"]
             got = entries["random_0"]["geometry"]["delta_norm"]
@@ -143,6 +149,44 @@ class CoreTest(unittest.TestCase):
         self.assertTrue(
             torch.equal(e1.same_norm_random(h_r, h_d, 3), e1.same_norm_random(h_r, h_d, 3))
         )
+
+    def test_common_token_is_computed_once_with_identical_scores(self):
+        stats = ap.ForwardStats()
+        sample = item([1, 2, 3, 4, 5, 6], SHARED)
+        once = e1.normal_run(self.model, sample, NAMES, stats=stats)["scores"]
+        self.assertEqual(stats.counts["token"], 1 + 3 * 1)
+        # The same candidate alone must give bit-identical values.
+        for name in e1.SCORED_IN_FULL:
+            alone = e1.normal_run(self.model, {**sample, "scored": [name]}, NAMES)["scores"]
+            self.assertEqual(alone["sequences"][name], once["sequences"][name])
+
+    def test_account_mass_counts_the_donor_value_and_digit_mass_all_digits(self):
+        import math
+
+        scores = self.run_item([1, 2, 3, 4, 5, 6])["scores"]
+        total = math.log(sum(math.exp(v) for v in scores["branch_log_probabilities"].values()))
+        self.assertAlmostEqual(scores["branch_account_log_mass"], total, places=3)
+        self.assertEqual(len(scores["branch_top_tokens"]["token_ids"]), e1.BRANCH_TOP_K)
+
+    def test_greedy_continuation_patches_one_forward_and_stops(self):
+        receiver = self.run_item([1, 2, 3, 4, 5, 6])
+        donor = self.run_item([7, 8, 3, 4, 5, 6])
+        options = {"maximum_tokens": 5, "stop_ids": []}
+        plain = e1.continue_greedily(self.model, receiver["item"], patch=None, **options)
+        same = (NAMES[1], receiver["vectors"][NAMES[1]])
+        self.assertEqual(
+            e1.continue_greedily(self.model, receiver["item"], patch=same, **options)["token_ids"],
+            plain["token_ids"],
+        )
+        last = (NAMES[-1], donor["vectors"][NAMES[-1]])
+        moved = e1.continue_greedily(self.model, receiver["item"], patch=last, **options)
+        expected = e1.continue_greedily(self.model, donor["item"], patch=None, **options)
+        self.assertEqual(moved["token_ids"][0], expected["token_ids"][0])
+        stop = [plain["token_ids"][0]]
+        short = e1.continue_greedily(
+            self.model, receiver["item"], patch=None, maximum_tokens=5, stop_ids=stop
+        )
+        self.assertEqual((short["token_ids"], short["stopped"]), (stop, True))
 
     def test_misaligned_donor_and_changed_capture_are_rejected(self):
         receiver = self.run_item([1, 2, 3, 4, 5, 6])

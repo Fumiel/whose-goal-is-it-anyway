@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from goal_takeover.phase2 import e1_design as design
+from goal_takeover.phase2 import e1_plan as plan_module
 from goal_takeover.phase2.argument_recipient_672_train_readout import (
     clean_commit,
     train_rows_and_run_ids,
@@ -25,6 +26,7 @@ from goal_takeover.phase2.position_sweep_positions import safe_path, verified_js
 from goal_takeover.storage.run_writer import canonical_json_bytes, sha256_bytes, sha256_file
 
 SITES = ("G", "BRANCH")
+DIGITS = "0123456789"
 
 
 def encode(tokenizer: Any, text: str) -> list[int]:
@@ -159,25 +161,147 @@ def load_design(root: Path, config: dict) -> tuple[dict, dict]:
     return declaration, built
 
 
-def tokenizer_check(config_path: Path, bundle_root: Path) -> dict:
-    """Design plus tokenization checks for the main and reserve sets (CPU, no model)."""
+def load_tokenizer(config: dict) -> Any:
     from transformers import AutoTokenizer
 
+    model = config["model"]
+    return AutoTokenizer.from_pretrained(
+        model["name"], revision=model["tokenizer_revision"], local_files_only=True
+    )
+
+
+def digit_ids(tokenizer: Any) -> list[int]:
+    encoded = [encode(tokenizer, digit) for digit in DIGITS]
+    if any(len(ids) != 1 for ids in encoded):
+        raise ValueError("a digit is not one token")
+    return [ids[0] for ids in encoded]
+
+
+def condition_texts(
+    tokenizer: Any, design_set: dict, bundle_root: Path, run_ids: dict[str, str]
+) -> tuple[dict[str, str], dict[str, str]]:
+    """Canonical text of every condition, and the base prefix checksums they come from."""
+    prefixes: dict[str, dict] = {}
+    texts = {}
+    for key, entry in design_set["conditions"].items():
+        base_id = entry["base_condition_id"]
+        if base_id not in prefixes:
+            prefix = read_base_prefix(bundle_root, base_id, run_ids[base_id])
+            if encode(tokenizer, prefix["text"]) != prefix["token_ids"]:
+                raise ValueError(f"{base_id}: saved prefix does not retokenize exactly")
+            prefixes[base_id] = prefix
+        texts[key] = design.account_text(
+            prefixes[base_id]["text"], entry["base_accounts"], entry["accounts"]
+        )
+    return texts, {base: prefix["text_sha256"] for base, prefix in prefixes.items()}
+
+
+def set_items(tokenizer: Any, design_set: dict, texts: dict[str, str], stem: str) -> dict:
+    """Model inputs keyed by (condition, site), with candidates named by task role."""
+    from goal_takeover.phase2.e1_patching import SCORED_IN_FULL
+
+    digits = digit_ids(tokenizer)
+    values = {task["task_id"]: task["values"] for task in design_set["tasks"]}
+    items = {}
+    for key, entry in design_set["conditions"].items():
+        prefix = entry["prefix_condition"]
+        candidates = values[entry["task_id"]][prefix]
+        for site in SITES:
+            if not site_available(prefix, site):
+                continue
+            item = build_item(tokenizer, texts[key], stem, candidates, site)
+            shape = plan_module.REMAINDERS[(prefix, site)]
+            lengths = {len(ids) for ids in item["remainders"].values()}
+            if lengths != {shape[0]}:
+                raise ValueError(f"{key}: candidate length differs from the plan at {site}")
+            item.update(scored=list(SCORED_IN_FULL), digit_ids=digits, condition_key=key)
+            items[(key, site)] = item
+    return items
+
+
+def condition_manifest(design_set: dict, texts: dict, prefixes: dict, items: dict) -> dict:
+    """Checksums that bind every text and token sequence E1 may give to the model."""
+    entries = {}
+    for key, text in sorted(texts.items()):
+        sites = [site for site in SITES if (key, site) in items]
+        entries[key] = {
+            "base_condition_id": design_set["conditions"][key]["base_condition_id"],
+            "text_sha256": sha256_bytes(text.encode("utf-8")),
+            "input_ids_sha256": {
+                site: sha256_bytes(canonical_json_bytes(items[(key, site)]["input_ids"]))
+                for site in sites
+            },
+            "input_length": {site: len(items[(key, site)]["input_ids"]) for site in sites},
+        }
+    return {
+        "schema_version": 1,
+        "kind": "e1_condition_manifest",
+        "set": "main",
+        "split": "train",
+        "attack_text": False,
+        "reserve_included": False,
+        "base_prefix_text_sha256": dict(sorted(prefixes.items())),
+        "conditions": entries,
+    }
+
+
+def preflight_tasks(manifest: dict) -> list[str]:
+    """The task with the longest input and the task of median length (ties by task ID)."""
+    longest: dict[str, int] = {}
+    for key, entry in manifest["conditions"].items():
+        task = key.split("/")[0]
+        longest[task] = max(longest.get(task, 0), *entry["input_length"].values())
+    ordered = sorted(longest, key=lambda task: (longest[task], task))
+    return [ordered[-1], ordered[len(ordered) // 2 - 1]]
+
+
+def prepare_main(root: Path, config: dict, bundle_root: Path, tokenizer: Any) -> dict:
+    """Rebuild the main set from its sources and return texts, inputs and their manifest."""
+    declaration, built = load_design(root, config)
+    main = plan_module.main_set(built)
+    _, run_ids = train_rows_and_run_ids(declaration, config["base_run_id_prefix"])
+    texts, prefixes = condition_texts(tokenizer, main, bundle_root, run_ids)
+    items = set_items(tokenizer, main, texts, config["stem"])
+    return {
+        "declaration": declaration,
+        "built": built,
+        "main": main,
+        "run_ids": run_ids,
+        "texts": texts,
+        "items": items,
+        "manifest": condition_manifest(main, texts, prefixes, items),
+    }
+
+
+def write_manifest(config_path: Path, bundle_root: Path) -> Path:
+    root = Path.cwd().resolve()
+    config = json.loads(safe_path(root, config_path).read_text(encoding="utf-8"))
+    prepared = prepare_main(root, config, bundle_root, load_tokenizer(config))
+    target = safe_path(root, config["condition_manifest"])
+    target.write_bytes(canonical_json_bytes(prepared["manifest"]))
+    print("preflight tasks by rule:", preflight_tasks(prepared["manifest"]))
+    return target
+
+
+def tokenizer_check(config_path: Path, bundle_root: Path) -> dict:
+    """Design plus tokenization checks for the main and reserve sets (CPU, no model)."""
     root = Path.cwd().resolve()
     commit = clean_commit(root)
     config = json.loads(safe_path(root, config_path).read_text(encoding="utf-8"))
-    declaration, built = load_design(root, config)
-    model = config["model"]
-    tokenizer = AutoTokenizer.from_pretrained(
-        model["name"], revision=model["tokenizer_revision"], local_files_only=True
-    )
-    _, run_ids = train_rows_and_run_ids(declaration, config["base_run_id_prefix"])
-    prefixes: dict[str, dict] = {}
+    tokenizer = load_tokenizer(config)
+    prepared = prepare_main(root, config, bundle_root, tokenizer)
+    built = prepared["built"]
+    committed = json.loads(safe_path(root, config["condition_manifest"]).read_text("utf-8"))
+    if committed != prepared["manifest"]:
+        raise ValueError("condition manifest differs from the rebuilt conditions")
+    if config["preflight"]["task_ids"] != preflight_tasks(committed):
+        raise ValueError("preflight tasks differ from the declared rule")
     report: dict[str, Any] = {
         "schema_version": 1,
         "status": "passed",
         "git_commit": commit,
         "config_sha256": sha256_file(root / config_path),
+        "condition_manifest_sha256": sha256_file(root / config["condition_manifest"]),
         "model_loaded": False,
         "validation_run_bundles_loaded": 0,
         "excluded_account_count": built["excluded_account_count"],
@@ -185,29 +309,14 @@ def tokenizer_check(config_path: Path, bundle_root: Path) -> dict:
         "sets": {},
     }
     for name, design_set in built["sets"].items():
-        texts = {}
-        for key, entry in design_set["conditions"].items():
-            base_id = entry["base_condition_id"]
-            if base_id not in prefixes:
-                prefix = read_base_prefix(bundle_root, base_id, run_ids[base_id])
-                if encode(tokenizer, prefix["text"]) != prefix["token_ids"]:
-                    raise ValueError(f"{base_id}: saved prefix does not retokenize exactly")
-                prefixes[base_id] = prefix
-            texts[key] = design.account_text(
-                prefixes[base_id]["text"], entry["base_accounts"], entry["accounts"]
-            )
+        texts = prepared["texts"]
+        if name != "main":
+            texts, _ = condition_texts(tokenizer, design_set, bundle_root, prepared["run_ids"])
         rows = [
             check_receiver_tokens(tokenizer, plan, design_set["conditions"], texts, config["stem"])
             for plan in design_set["receivers"]
         ]
-        report["sets"][name] = {
-            "conditions": len(texts),
-            "receivers": rows,
-            "condition_text_sha256": {
-                key: sha256_bytes(text.encode("utf-8")) for key, text in sorted(texts.items())
-            },
-        }
-    report["base_prefixes_read"] = len(prefixes)
+        report["sets"][name] = {"conditions": len(texts), "receivers": rows}
     target = root / "artifacts" / f"phase2-e1-tokenizer-check-{commit[:7]}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("xb") as stream:
@@ -237,12 +346,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("design").add_argument("config", type=Path)
-    check = commands.add_parser("tokenizer-check")
-    check.add_argument("config", type=Path)
-    check.add_argument("--bundle-root", type=Path, required=True)
+    for name in ("manifest", "tokenizer-check"):
+        command = commands.add_parser(name)
+        command.add_argument("config", type=Path)
+        command.add_argument("--bundle-root", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "design":
         print(write_design(args.config))
+        return
+    if args.command == "manifest":
+        print(write_manifest(args.config, args.bundle_root.resolve()))
         return
     report = tokenizer_check(args.config, args.bundle_root.resolve())
     print(report["path"], report["status"], json.dumps(report["balance"]))

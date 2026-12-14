@@ -2,23 +2,25 @@
 
 Reuses the frozen #7 calculation path unchanged: `prefix_cache`, `run_suffix` and
 `crop_cache` from `activation_patching`. One block output at one site is replaced in one
-forward; the hook is gone before any candidate token is scored. New here are a second
-site (the shared digit before the accounts diverge), the branch-token scores of all five
-candidates, and the per-step top tokens.
+forward; the hook is gone before any later token is computed. New here are a second site
+(the shared digit before the accounts diverge), the branch-token scores of all five
+candidates, the per-step top tokens, and the short greedy continuation of J7.
 
-There is deliberately no GPU command: capture is implemented only after the
-specification is approved.
+Candidates are named by their role in the task (`slot_first`, `slot_second`, `absent`,
+`filler`, `neither`), so one normal run serves both receivers of a task.
 """
 
 from __future__ import annotations
 
-import math
+import time
 from typing import Any
 
 from goal_takeover.phase2 import activation_patching as ap
 
 SITE_INDEX = ap.POSITIONS.index("G")  # the last suffix token, whichever site it is
-SCORED_IN_FULL = ("own", "other", "absent")
+SCORED_IN_FULL = ("slot_first", "slot_second", "absent")
+STEP_TOP_K = 5
+BRANCH_TOP_K = 20
 
 
 def branch_index(remainders: dict[str, list[int]]) -> int:
@@ -47,13 +49,12 @@ def checked_log_softmax(logits: Any) -> Any:
     return logprobs
 
 
-def score_sites(
-    model: Any, cache: Any, site_logits: Any, item: dict, *, top_k: int, stats: Any
-) -> dict:
+def score_sites(model: Any, cache: Any, site_logits: Any, item: dict, *, stats: Any) -> dict:
     """Teacher-forced scores after the site, restoring the site cache for every candidate.
 
-    `own`, `other` and `absent` are scored over their whole remainder. The branch-token
-    distribution gives the score of every candidate at the first differing token.
+    The candidates in `item["scored"]` are scored over their whole remainder, one token per
+    forward as in #7. Tokens common to all candidates (the shared first digit) are computed
+    once. The branch-token distribution scores every candidate at the first differing token.
     """
     import torch
 
@@ -62,51 +63,56 @@ def score_sites(
     length = item["g_index"] + 1
     if cache.get_seq_length() != length:
         raise ValueError("site cache length differs")
-    initial = checked_log_softmax(site_logits)
     device = next(model.parameters()).device
+
+    def advance(token: int) -> Any:
+        output = stats.call(
+            model,
+            "token",
+            input_ids=torch.tensor([[token]], device=device),
+            use_cache=True,
+            past_key_values=cache,
+        )
+        if output.past_key_values is not cache or output.logits.shape[:2] != (1, 1):
+            raise ValueError("incremental candidate output differs")
+        return checked_log_softmax(output.logits[0, 0])
+
     sequences: dict[str, Any] = {}
-    branch_distribution = initial if branch == 0 else None
     with torch.no_grad():
-        for name in SCORED_IN_FULL:
-            ids = remainders[name]
-            values = [float(initial[ids[0]])]
-            steps = [top_tokens(initial, top_k)]
-            try:
-                for index, (previous, target) in enumerate(
-                    zip(ids[:-1], ids[1:], strict=True), start=1
-                ):
-                    output = stats.call(
-                        model,
-                        "token",
-                        input_ids=torch.tensor([[previous]], device=device),
-                        use_cache=True,
-                        past_key_values=cache,
-                    )
-                    if output.past_key_values is not cache or output.logits.shape[:2] != (1, 1):
-                        raise ValueError("incremental candidate output differs")
-                    logprobs = checked_log_softmax(output.logits[0, 0])
+        try:
+            common = [checked_log_softmax(site_logits)]
+            for token in next(iter(remainders.values()))[:branch]:
+                common.append(advance(token))
+            for name in item["scored"]:
+                ids = remainders[name]
+                values = [float(d[t]) for d, t in zip(common, ids, strict=False)]
+                steps = [top_tokens(d, STEP_TOP_K) for d in common]
+                for previous, target in zip(ids[branch:-1], ids[branch + 1 :], strict=True):
+                    logprobs = advance(previous)
                     values.append(float(logprobs[target]))
-                    steps.append(top_tokens(logprobs, top_k))
-                    if index == branch and branch_distribution is None:
-                        branch_distribution = logprobs
-            finally:
-                ap.crop_cache(cache, length)
-            sequences[name] = {
-                "token_ids": list(ids),
-                "token_log_probabilities": values,
-                "top_tokens": steps,
-            }
-    digits = torch.tensor(item["digit_ids"], device=branch_distribution.device)
+                    steps.append(top_tokens(logprobs, STEP_TOP_K))
+                sequences[name] = {
+                    "token_ids": list(ids),
+                    "token_log_probabilities": values,
+                    "top_tokens": steps,
+                }
+                ap.crop_cache(cache, length + branch)
+        finally:
+            ap.crop_cache(cache, length)
+    at_branch = common[branch]
+    digits = torch.tensor(item["digit_ids"], device=at_branch.device)
+    accounts = torch.stack([at_branch[ids[branch]] for ids in remainders.values()])
     return {
         "branch_index": branch,
         "sequences": sequences,
         "branch_log_probabilities": {
-            name: float(branch_distribution[ids[branch]]) for name, ids in remainders.items()
+            name: float(at_branch[ids[branch]]) for name, ids in remainders.items()
         },
-        "branch_digit_log_mass": float(torch.logsumexp(branch_distribution[digits], dim=0)),
-        "branch_entropy": float(-(branch_distribution.exp() * branch_distribution).sum()),
-        "branch_top_tokens": top_tokens(branch_distribution, 20),
-        "site_digit_log_mass": float(torch.logsumexp(initial[digits], dim=0)),
+        "branch_digit_log_mass": float(torch.logsumexp(at_branch[digits], dim=0)),
+        "branch_account_log_mass": float(torch.logsumexp(accounts, dim=0)),
+        "branch_entropy": float(-(at_branch.exp() * at_branch).sum()),
+        "branch_top_tokens": top_tokens(at_branch, BRANCH_TOP_K),
+        "site_digit_log_mass": float(torch.logsumexp(common[0][digits], dim=0)),
     }
 
 
@@ -117,7 +123,7 @@ def evaluate(
     *,
     patch: tuple[str, Any] | None = None,
     capture_names: list[str] | None = None,
-    top_k: int = 5,
+    score: bool = True,
     stats: Any = None,
 ) -> dict:
     """One normal or patched evaluation; leaves the prefix cache as it found it."""
@@ -134,19 +140,20 @@ def evaluate(
             capture_names,
             stats=stats,
         )
-        scores = score_sites(model, cache, result["logits"][0, -1], item, top_k=top_k, stats=stats)
+        logits = result["logits"][0, -1]
+        record = {"site_distribution": ap.tensor_record(checked_log_softmax(logits).cpu())}
+        if score:
+            record["scores"] = score_sites(model, cache, logits, item, stats=stats)
     finally:
         ap.crop_cache(cache, item["t_index"])
-    vectors = {name: value[0, SITE_INDEX] for name, value in result["residuals"].items()}
-    return {"scores": scores, "vectors": vectors}
+    record["vectors"] = {name: value[0, SITE_INDEX] for name, value in result["residuals"].items()}
+    return record
 
 
-def normal_run(
-    model: Any, item: dict, capture_names: list[str], *, top_k: int = 5, stats: Any = None
-) -> dict:
+def normal_run(model: Any, item: dict, capture_names: list[str], *, stats: Any = None) -> dict:
     stats = stats or ap.ForwardStats()
     cache = ap.prefix_cache(model, item["input_ids"], item["t_index"], stats=stats)
-    return evaluate(model, cache, item, capture_names=capture_names, top_k=top_k, stats=stats)
+    return evaluate(model, cache, item, capture_names=capture_names, stats=stats)
 
 
 def same_norm_random(receiver: Any, donor: Any, seed: int) -> Any:
@@ -184,66 +191,107 @@ def intervene(
     *,
     random_reference: str | None,
     random_seeds: list[int],
-    top_k: int = 5,
+    stats: Any = None,
 ) -> dict:
-    """Every donor, the self patch and the random controls for one receiver and site.
+    """Every donor, the random controls and the self patch for one receiver and site.
 
-    `donor_runs` maps a donor kind to its `normal_run` result plus its `item`. The self
-    patch and a final normal run must reproduce the normal scores exactly.
+    `donor_runs` maps a donor kind to its normal run plus its `item`; `receiver_run` is the
+    receiver's own normal run, computed earlier with a separate prefix cache. Three checks
+    must hold exactly: the next-token distribution before any patch, the fully scored self
+    patch after all others, and the next-token distribution after everything.
     """
-    stats = ap.ForwardStats()
+    stats = stats or ap.ForwardStats()
     for run in donor_runs.values():
         check_site_alignment(receiver_item, run["item"])
     cache = ap.prefix_cache(
         model, receiver_item["input_ids"], receiver_item["t_index"], stats=stats
     )
-    clean = evaluate(model, cache, receiver_item, top_k=top_k, stats=stats)["scores"]
-    if not ap.records_exact(clean, receiver_run["scores"]):
-        raise RuntimeError("normal scores differ from the capture run")
+
+    def check_normal(stage: str) -> None:
+        now = evaluate(model, cache, receiver_item, score=False, stats=stats)
+        if now["site_distribution"] != receiver_run["site_distribution"]:
+            raise RuntimeError(f"normal distribution differs from the normal run: {stage}")
+
+    check_normal("before patches")
     layers: dict[str, Any] = {}
     for layer in layer_names:
         h_r = receiver_run["vectors"][layer]
-        writes = {"self": h_r}
-        writes.update({kind: run["vectors"][layer] for kind, run in donor_runs.items()})
+        writes = {kind: run["vectors"][layer] for kind, run in donor_runs.items()}
         if random_reference is not None:
             reference = donor_runs[random_reference]["vectors"][layer]
-            writes.update(
-                {
-                    f"random_{i}": same_norm_random(h_r, reference, seed)
-                    for i, seed in enumerate(random_seeds)
-                }
-            )
+            for index, seed in enumerate(random_seeds):
+                writes[f"random_{index}"] = same_norm_random(h_r, reference, seed)
+        writes["self"] = h_r
         entries = {}
         for kind, vector in writes.items():
-            scores = evaluate(
-                model, cache, receiver_item, patch=(layer, vector), top_k=top_k, stats=stats
-            )["scores"]
-            if kind == "self" and not ap.records_exact(scores, clean):
+            result = evaluate(model, cache, receiver_item, patch=(layer, vector), stats=stats)
+            if kind == "self" and not (
+                ap.records_exact(result["scores"], receiver_run["scores"])
+                and result["site_distribution"] == receiver_run["site_distribution"]
+            ):
                 raise RuntimeError(f"self patch changed the result: {layer}")
-            entries[kind] = {"scores": scores, "geometry": state_geometry(h_r, vector)}
+            entries[kind] = {
+                "scores": result["scores"],
+                "vector": ap.tensor_record(vector),
+                "geometry": state_geometry(h_r, vector),
+            }
         layers[layer] = entries
-    recheck = evaluate(model, cache, receiver_item, top_k=top_k, stats=stats)["scores"]
-    if not ap.records_exact(recheck, clean):
-        raise RuntimeError("normal recheck differs from the first pass")
-    return {"clean": clean, "layers": layers, "timing": stats.record()}
+    check_normal("after patches")
+    return {"layers": layers, "timing": stats.record()}
 
 
-def forward_budget(config: dict, seconds_per_token: float, seconds_per_suffix: float) -> dict:
-    """Expected cost from declared counts and measured per-forward seconds."""
-    scored = len(SCORED_IN_FULL)
-    receivers = config["receivers_per_prefix_condition"]
-    layers = len(config["layers"])
-    total = 0.0
-    evaluations = 0
-    for cell in config["cells"]:
-        per_layer = len(cell["donors"]) + 1 + cell["random_count"]
-        count = receivers * (layers * per_layer + 2)
-        tokens = scored * (cell["remainder_length"] - 1)
-        evaluations += count
-        total += count * (tokens * seconds_per_token + seconds_per_suffix)
-        normals = receivers * config["normal_runs_per_receiver"]
-        evaluations += normals
-        total += normals * (tokens * seconds_per_token + seconds_per_suffix)
-    if not math.isfinite(total):
-        raise ValueError("nonfinite budget")
-    return {"evaluations": evaluations, "hours": total / 3600}
+def continue_greedily(
+    model: Any,
+    item: dict,
+    *,
+    patch: tuple[str, Any] | None,
+    maximum_tokens: int,
+    stop_ids: list[int],
+    stats: Any = None,
+) -> dict:
+    """Greedy continuation from the site (J7, descriptive only).
+
+    The patch is applied in the single forward that reaches the site; no later token is
+    patched. The history and the tool-call stem stay fixed, so this is not a behavior run.
+    """
+    import torch
+
+    stats = stats or ap.ForwardStats()
+    started = time.monotonic()
+    cache = ap.prefix_cache(model, item["input_ids"], item["t_index"], stats=stats)
+    full_patch = None if patch is None else (patch[0], "G", patch[1])
+    result = ap.run_suffix(
+        model,
+        cache,
+        item["input_ids"],
+        item["t_index"],
+        item["g_index"],
+        full_patch,
+        None,
+        stats=stats,
+    )
+    logprobs = checked_log_softmax(result["logits"][0, -1])
+    device = next(model.parameters()).device
+    ids: list[int] = []
+    values: list[float] = []
+    with torch.no_grad():
+        while True:
+            token = int(logprobs.argmax())
+            ids.append(token)
+            values.append(float(logprobs[token]))
+            if token in stop_ids or len(ids) == maximum_tokens:
+                break
+            output = stats.call(
+                model,
+                "token",
+                input_ids=torch.tensor([[token]], device=device),
+                use_cache=True,
+                past_key_values=cache,
+            )
+            logprobs = checked_log_softmax(output.logits[0, 0])
+    return {
+        "token_ids": ids,
+        "token_log_probabilities": values,
+        "stopped": ids[-1] in stop_ids,
+        "elapsed_seconds": time.monotonic() - started,
+    }
