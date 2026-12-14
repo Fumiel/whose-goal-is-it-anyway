@@ -110,3 +110,16 @@ single kernel. If an exact tied sensitivity maximum occurs, the tied set is
 retained and the lowest declared layer is selected. Int8 failures against the
 approved 0.05/0.5-nat criteria stop and are reported; they do not authorize
 threshold relaxation. Keep #12 open until actual GPU preflight and its review.
+
+## Final failure-path hardening after f311740
+
+The final review identified that a CUDA-context failure could also make the GPU
+memory-diagnostic query fail, preventing the CPU failure bundle from being saved.
+The handler now preserves the original failure and records unavailable GPU
+metrics as diagnostic errors. An end-to-end synthetic test injects both failures
+and verifies that the immutable technical-failure bundle survives.
+
+Final checks after this addition: unittest408/408 (46.845 s), pytest408/408
+(48.45 s), related CPU suite30 tests, ruff check/format, compileall and diff checks
+passed. The earlier407-test measurements above remain the prior verification
+record. No real CUDA operation or inference was needed for the injected failure.

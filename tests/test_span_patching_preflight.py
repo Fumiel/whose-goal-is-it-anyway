@@ -448,3 +448,38 @@ class PreflightTest(unittest.TestCase):
         self.assertEqual(len(calls), 576)
         self.assertEqual(report["chosen_layer"], 12)
         self.assertEqual(report["maximum_mean_tied_layers"], [12, 16, 20, 24])
+
+    def test_cuda_context_loss_does_not_erase_the_failure_bundle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plan = plan_fixture()
+            plan["legacy"] = {"fixture": True}
+            (root / "source.json").write_text("{}")
+            plan["source_sha256"]["source.json"] = sha256_file(root / "source.json")
+            (root / "plan.json").write_bytes(canonical_json_bytes(plan))
+            (root / "env.lock").write_text("fixture")
+            with (
+                patch.object(pf, "clean_commit", return_value="a" * 40),
+                patch.object(
+                    pf, "load_gpu_model", return_value=(self.model, SimpleNamespace(is_fast=True))
+                ),
+                patch.object(pf, "legacy_reproduction", return_value=[]),
+                patch.object(
+                    pf.sp, "evaluate", side_effect=RuntimeError("simulated CUDA context lost")
+                ),
+                patch("torch.cuda.reset_peak_memory_stats"),
+                patch("torch.cuda.max_memory_allocated", side_effect=RuntimeError("context lost")),
+                patch("torch.cuda.max_memory_reserved", side_effect=RuntimeError("context lost")),
+            ):
+                pf.freeze(root, Path("plan.json"), Path("env.lock"), Path("freeze.json"))
+                with self.assertRaisesRegex(RuntimeError, "simulated CUDA context lost"):
+                    pf.run(
+                        root, Path("plan.json"), Path("freeze.json"), root / "lock", execute=True
+                    )
+            failures = [
+                json.loads(p.read_text()) for p in (root / "artifacts/runs").glob("*/run.json")
+            ]
+            self.assertEqual(len(failures), 1)
+            self.assertEqual(failures[0]["status"], "technical_failure")
+            self.assertIn("context lost", failures[0]["failure_message"])
+            self.assertIn("unavailable", failures[0]["failure_gpu_metrics"]["max_memory_allocated"])

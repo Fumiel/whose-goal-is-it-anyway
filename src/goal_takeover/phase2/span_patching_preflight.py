@@ -739,6 +739,19 @@ def candidate_sensitivity(root, plan, tokenizer, perform):
     return {**sensitivity_summary(rows), "direction_effects": rows}
 
 
+def failure_gpu_metrics():
+    """A lost CUDA context must not prevent an immutable CPU failure record."""
+    import torch
+
+    result = {}
+    for name in ("max_memory_allocated", "max_memory_reserved"):
+        try:
+            result[name] = getattr(torch.cuda, name)()
+        except Exception as exc:
+            result[name] = {"unavailable": type(exc).__name__, "message": str(exc)}
+    return result
+
+
 class GuardedForwardStats(ap.ForwardStats):
     """Enforce bundle/global ceilings after each synchronous forward, no approximation."""
 
@@ -936,7 +949,7 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
                     failure_message=str(exc),
                     partial_timing=stats.record(),
                     host_at_end=ap.host_resources(),
-                    peak_gpu_memory_bytes=torch.cuda.max_memory_allocated(),
+                    failure_gpu_metrics=failure_gpu_metrics(),
                 )
                 failure_id = run_record["run_id"]
                 if (root / "artifacts/runs" / failure_id).exists():
