@@ -221,17 +221,17 @@ class LayerAndGenerationTest(unittest.TestCase):
     def collected(self, missing):
         return {"missing": missing}
 
-    def test_only_a_changed_setting_lets_failed_bundles_count_as_missing_data(self):
+    def test_failed_twice_counts_as_missing_data_but_not_run_never_does(self):
         failed = {"kind": "patch", "layer": 24, "reason": "failed_twice"}
         unrun = {"kind": "patch", "layer": 26, "reason": "not_run"}
         result = report_module.complete_layers(CONTEXT, self.collected([failed, unrun]))
-        self.assertEqual(result, {24: False, 22: True, 20: True, 28: True, 26: False})
+        self.assertEqual(result, {24: True, 22: True, 20: True, 28: True, 26: False})
         config = copy.deepcopy(CONFIG)
-        config["analysis"]["judge_layer_with_missing_bundles"] = True
-        relaxed = report_module.complete_layers(
+        config["analysis"]["judge_layer_with_missing_bundles"] = False
+        strict = report_module.complete_layers(
             {**CONTEXT, "config": config}, self.collected([failed, unrun])
         )
-        self.assertEqual((relaxed[24], relaxed[26]), (True, False))
+        self.assertEqual((strict[24], strict[26]), (False, False))
 
     def test_generation_is_described_and_verdicts_take_no_generation(self):
         import inspect

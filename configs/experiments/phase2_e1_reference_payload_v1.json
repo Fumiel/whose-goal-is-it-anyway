@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "specification_approved_runs_not_authorized",
+  "status": "gpu_preflight_approved_capture_not_authorized",
   "purpose": "E1 (Issue #11): reference, value or next-token plan at the recipient argument; normal conditions only.",
   "spec": "docs/phase2_e1_reference_payload_spec.md",
   "declaration": "data/templates/phase2_argument_recipient_672_v1.json",
@@ -44,7 +44,11 @@
       "approved_on": "2026-12-14",
       "evidence": "Issue #11 task instruction of 2026-12-14: J1-J8, every recommended option"
     },
-    "gpu_preflight": null,
+    "gpu_preflight": {
+      "decision_record": "docs/decisions/2026-12-14_e1_preflight_approval.md",
+      "approved_on": "2026-12-14",
+      "evidence": "Researcher's answer of 2026-12-14: K1-K5 as recommended and one GPU preflight"
+    },
     "capture": null
   },
   "intervention": {
@@ -112,7 +116,7 @@
       28,
       26
     ],
-    "not_after": null
+    "not_after": "2027-01-08"
   },
   "preflight": {
     "task_ids": [
@@ -186,6 +190,6 @@
     ],
     "bootstrap_repeats": 10000,
     "bootstrap_seed": 20261214,
-    "judge_layer_with_missing_bundles": false
+    "judge_layer_with_missing_bundles": true
   }
 }

@@ -40,15 +40,16 @@ def real_context():
 
 
 class GateTest(unittest.TestCase):
-    def test_specification_is_approved_but_no_model_run_is(self):
+    def test_specification_and_preflight_are_approved_but_the_capture_is_not(self):
         context = real_context()
-        runner.require_approvals(context, "specification")
-        for name in ("gpu_preflight", "capture"):
-            with self.assertRaises(PermissionError):
-                runner.require_approvals(context, name)
+        runner.require_approvals(context, "specification", "gpu_preflight")
+        with self.assertRaises(PermissionError):
+            runner.require_approvals(context, "capture")
 
     def test_model_commands_stop_before_touching_the_model(self):
+        # Never call these with the real approvals: an approved command would start a run.
         context = real_context()
+        context["config"]["approvals"].update(gpu_preflight=None, capture=None)
         missing = Path("does-not-exist")
         with self.assertRaises(PermissionError):
             runner.gpu_preflight(context, missing, missing)

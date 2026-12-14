@@ -25,6 +25,7 @@ affected_files:
 - 2026-12-14に、研究実施者がE1（[Issue #11](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/11)）の判断J1〜J8を、すべて推奨案で承認した。
 - 承認の言葉：「J1〜J8について、すべて推奨案を承認します。」「今回の承認はE1の実験仕様を対象とするものであり、GPU preflightや本取得の実行許可とは区別してください。」（Claude Codeへの指示）
 - 承認の対象になった案は、commit `a57cac5`の仕様案と、[#11のコメント](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/11#issuecomment-7680251532)である。
+- 下の「確認」が必要だった点は、同日に[RDR-2026-12-14-09](2026-12-14_e1_preflight_approval.md)で決まった。
 - この時点で、E1のモデル出力は0件、finalの条件文は0件である。
 - **E1の仮説は、実験1の結果（`dg-016`）と、その再解析（`dg-017`）を見た後に立てた。** 実験1のP1の判定（`refuted_share`）は変えない。
 
