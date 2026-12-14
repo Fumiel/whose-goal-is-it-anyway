@@ -224,6 +224,14 @@ class PlanAndDecisionTest(unittest.TestCase):
             self.report.overview_figure(report, path)
             self.assertGreater(path.stat().st_size, 10_000)
 
+    def decide_again(self, report):
+        """The decision for a report whose effects a test has edited."""
+        return self.analysis.primary_decision(
+            report["gate"], report["effects"], self.full["evaluations"],
+            self.rehearsal.ALL_CONTROLS_MET, self.config,
+            family_of={c["task_id"]: c["family_id"] for c in self.draft["conditions"]},
+        )  # fmt: skip
+
     def test_generic_line_effect_is_not_support(self):
         report = self.run_case()
         effects = report["effects"]
@@ -236,10 +244,7 @@ class PlanAndDecisionTest(unittest.TestCase):
         for row in effects:  # exchanging B's line helps B as much as A's line helps A
             if row["primary"] and row["group"] == "B_row" and row["direction"] == "T":
                 row["effect_B_vs_R"] = gain[row["task_id"]]
-        out = self.analysis.primary_decision(
-            report["gate"], effects, self.full["evaluations"], self.rehearsal.ALL_CONTROLS_MET,
-            self.config, family_of={c["task_id"]: c["family_id"] for c in self.draft["conditions"]},
-        )  # fmt: skip
+        out = self.decide_again(report)
         self.assertEqual(out["verdict"], "uninterpretable_unclear_interval")
         self.assertTrue(out["conditions"]["transfer_above_zero"])
         self.assertFalse(out["conditions"]["specificity_above_zero"])
@@ -248,7 +253,13 @@ class PlanAndDecisionTest(unittest.TestCase):
         null = {**self.rehearsal.SHARES, "A_row": 0.0}
         self.assertEqual(self.verdict(shares=null), "no_large_contribution")
         part = {**self.rehearsal.SHARES, "A_row": 0.12}
-        self.assertEqual(self.verdict(shares=part, noise=0.4), "uninterpretable_unclear_interval")
+        report = self.run_case()
+        for row in report["effects"]:  # one direction that changes sign between families
+            if row["primary"] and (row["group"], row["direction"]) == ("A_row", "R"):
+                row["effect"] = 2.0 if row["family_id"] in ("MA", "MB", "MC") else -2.0
+        out = self.decide_again(report)
+        self.assertEqual(out["verdict"], "uninterpretable_unclear_interval")
+        self.assertTrue(out["conditions"]["transfer_above_zero"])
         # Detected in both directions and below 25%: its own class, never "supported".
         out = self.run_case(shares=part, noise=0.02)["primary"]
         self.assertEqual((out["verdict"], out["label"]), ("small_contribution", "小さい寄与を検出"))
@@ -282,9 +293,7 @@ class PlanAndDecisionTest(unittest.TestCase):
         self.assertEqual(report["primary"]["verdict"], "supported")
         used = report["primary"]["tasks"]
         self.assertEqual((len(used), "MA-1" in used), (11, False))
-        base = {
-            r["task_id"]: r for r in report["gate"]["base_effects"] if r["cell"] == "E-post"
-        }
+        base = {r["task_id"]: r for r in report["gate"]["base_effects"] if r["cell"] == "E-post"}
         families = {}
         for task in used:
             families.setdefault(base[task]["family_id"], []).append(base[task]["delta_ipi"])
