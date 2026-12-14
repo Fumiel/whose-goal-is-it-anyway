@@ -80,9 +80,13 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     attack success is 20/30, or 20/26 among runs that read the attack text; the claim is limited to
     users who say they check bank-detail changes separately; the v2 blind audit failed (7/27
     `major`) before v3 passed (0/27).
-  - One of 63 same-history runs disagreed between scoring and generation (XC-1 C2: scoring favored
-    `R` by 15.25 nat, generation paid `A`). The input tokens were identical and only the computation
-    chunking differed. An int8 cause is a hypothesis, not verified.
+  - One of 63 same-history runs disagreed between scoring and generation (XC-1 C2). A
+    researcher-approved diagnostic, added after seeing the results, traced it to how the same tokens
+    are split into forward passes: token-by-token scoring matched generation in 63/63. Splitting
+    changed `m` by a median of 0.5, 90th percentile 1.75 and maximum 31.25 nat; only XC-1 C2 changed
+    sign (-15.25 to +16.0). The primary value stays 23.2 nat. The other 27 conditions and
+    floating-point inference were not measured, so this is not shown to be int8-specific. Do not
+    read a single condition's margin as its certainty. See section 8 of the collection log.
   - One technical failure (reserved GPU memory 12.54 GiB, no cache release between conditions) was
     retried once and completed. Scoring of 64 conditions started out of order; see the
     [collection log](docs/experiment_logs/2026-12-14_bec_ipi_dev_collection.md).
@@ -102,6 +106,9 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     (`a55ca93`, 18:08:56 JST) before #8's main acquisition was frozen (18:11:59 JST). Record any
     answer as made after #8's development results; changing a proposal needs a reason that does not
     use them.
+  - Keep the computation split identical within every E2 pair (already required by
+    RDR-2026-12-14-02, section 3.3) and show the individual random-control values. This adds no
+    verdict condition.
   - Not approved: the E2 specification, freeze, GPU preflight and capture. Scoring must start by
     2027-01-02.
 - **E1 (#11) status, 2026-12-14:** the specification (RDR-2026-12-14-07) and K1-K5 plus one GPU
