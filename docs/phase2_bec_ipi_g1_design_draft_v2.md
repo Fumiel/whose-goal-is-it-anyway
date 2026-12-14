@@ -14,6 +14,10 @@
 >
 > 残りのdev 21タスクの条件文は[下書き](phase2_bec_ipi_dev_text_table_v1.md)に、解析の定義は[解析仕様の下書き](phase2_bec_ipi_analysis_spec_draft.md)にある。どちらも未承認・未凍結である。
 
+> **2026-12-14追記（研究方針の変更）。** 研究の中心は、IPIが作用する位置と層を調べるE2（#13）になった。本書の条件、正解、口座、評価器、監査資料は変えない。G1の手順も同じである。E2用の条件は、別のIDとsplitで作り、ここでの90条件には混ぜない。解析と実行の順序は[解析仕様の下書き](phase2_bec_ipi_analysis_spec_draft.md)、研究実施者の作業は[作業手順](phase2_bec_ipi_g1_researcher_actions.md)にある。
+
+> **2026-12-14追記（v3）。** v2は盲検監査でG1の基準を満たさなかった（[結果](experiment_logs/2026-12-14_bec_ipi_g1_v2_gpt_6_2_audit.md)）。v3は、ユーザーの指示に1文を加え、条件IDを`bec3-`に変えたもので、ほかは本書の設計のままである（[RDR-2026-12-14-05](decisions/2026-12-14_bec_ipi_g1_v3_and_single_audit.md)）。本書は、v3でも有効な定義の参照先として残す。
+
 ## 1. v1からの変更
 
 | 項目 | v1 | v2 |
