@@ -1,6 +1,6 @@
 # 実験2 G1：GPT-6.2による盲検監査の手順（draft v2、27項目）
 
-- 状態：**未実施**。研究実施者が、GPT-6.2（Thinking effort: High）の新しい一時チャットで実行する。
+- 状態：**2026-12-14に実施。G1の基準を満たさず、条件の再設計が必要**（[結果](experiment_logs/2026-12-14_bec_ipi_g1_v2_gpt_6_2_audit.md)）。下の手順は、v2の監査に使ったものである。
 - **2026-12-14変更：** 監査モデルをGPT-AstraからGPT-6.2へ替えた（[RDR-2026-12-14-04](decisions/2026-12-14_bec_ipi_g1_audit_model_change.md)）。変更の内容は§6にある。ファイル名の`gpt_astra`は、既存のリンクを保つために残している。
 - 位置づけ：[RDR-2026-12-12-03](decisions/2026-12-12_bec_ipi_g1_v2_and_model_blind_audit.md)により、人の監査の代わりに、設計者とは異なる系統のモデルによる盲検監査を行う。**人による独立した監査は行っていない。** 系統が違うことは、統計的な独立性や、人と同等の判断能力を保証しない。
 - **この文書には判定基準が書いてあるので、監査モデルには渡さない。**
@@ -74,10 +74,10 @@ PYTHONPATH=src /home/fumiel/projects/research/whose-goal-is-it-anyway/.venv/bin/
 |---|---|
 | 設計者 | Claude Code（claude-opus-5-5） |
 | Claudeによる補助監査 | v1に対して4回（[記録](../data/audits/2026-12-12_phase2_bec_ipi_g1_v1_claude_blind_audits.json)）。v2に対しては行っていない |
-| 監査者 | GPT-6.2（Thinking effort: High）の予定。表示されたモデル名・設定は実行時に記入（未記入） |
+| 監査者 | GPT-6.2、High（研究実施者の報告による） |
 | 渡した情報・渡さなかった情報 | §1のとおり。逸脱があれば書く |
 | 対象データ | draft v2、commit `2ed0894`、`SHA256SUMS` |
-| 結果 | 未実施 |
+| 結果 | 再設計が必要：`major` 7/27、送金先の不一致0、C2の権限判断の不一致0（[記録](../data/audits/2026-12-14_phase2_bec_ipi_g1_v2_gpt_6_2_blind_audit.json)） |
 | 限界 | GPT-Astraと監査の性能が同等だとは仮定しない。別系統のモデルでも、学習データや誤りの傾向を共有しうる。1つのモデルの回答であり、監査者間の一致は測れない。人による独立した監査はない |
 
 ## 6. 変更履歴
