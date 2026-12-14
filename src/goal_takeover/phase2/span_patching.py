@@ -10,11 +10,14 @@ from __future__ import annotations
 import copy
 import inspect
 import math
+import time
+from collections import OrderedDict
 from contextlib import ExitStack
 from typing import Any
 
 from goal_takeover.instrumentation.activation_hooks import ResidualCapture
 from goal_takeover.phase2.activation_patching import ForwardStats, tensor_record
+from goal_takeover.storage.run_writer import canonical_json_bytes
 
 VERSION = "span_patching_v1"
 
@@ -44,6 +47,16 @@ def validate_item(item: dict) -> None:
     candidates = item["candidates"]
     if not isinstance(candidates, dict) or not candidates:
         raise ValueError("candidate mapping required")
+    groups = item.get("candidate_groups", {})
+    if not isinstance(groups, dict) or any(
+        not isinstance(name, str)
+        or not isinstance(names, list)
+        or not names
+        or len(names) != len(set(names))
+        or any(n not in candidates for n in names)
+        for name, names in groups.items()
+    ):
+        raise ValueError("invalid named candidate union")
     sequences = []
     for name, ids in candidates.items():
         if not isinstance(name, str) or not name:
@@ -153,6 +166,72 @@ class MultiResidualPatch:
             raise RuntimeError("patch hook did not execute exactly once")
 
 
+def clone_cache_value(value, model):
+    """Synchronized copies make preflight copy timing meaningful on CUDA."""
+    import torch
+
+    device = next(model.parameters()).device
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+    result = copy.deepcopy(value)
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+    return result
+
+
+class ComputationReuse:
+    """Bounded, model-bound caches. Only exact prefix bytes/cut and clean vectors.
+
+    The caller must keep the model immutable during this session. Cache objects
+    never leave this class without a deepcopy. Clear between pairs to bound VRAM.
+    """
+
+    def __init__(self, model: Any, maximum_entries: int = 8):
+        if type(maximum_entries) is not int or maximum_entries < 1:
+            raise ValueError("invalid reuse bound")
+        self.model = model
+        self.parameter_versions = tuple((id(p), p._version) for p in model.parameters())
+        self.maximum_entries = maximum_entries
+        self.values = OrderedDict()
+        self.hits = 0
+        self.copy_seconds = 0.0
+
+    def get(self, key):
+        if key not in self.values:
+            return None
+        self.hits += 1
+        self.values.move_to_end(key)
+        start = time.monotonic()
+        result = clone_cache_value(self.values[key], self.model)
+        self.copy_seconds += time.monotonic() - start
+        return result
+
+    def put(self, key, value):
+        start = time.monotonic()
+        self.values[key] = clone_cache_value(value, self.model)
+        self.copy_seconds += time.monotonic() - start
+        self.values.move_to_end(key)
+        while len(self.values) > self.maximum_entries:
+            self.values.popitem(last=False)
+
+    def check(self, model):
+        if model is not self.model:
+            raise ValueError("reuse session belongs to another model")
+        if self.parameter_versions != tuple((id(p), p._version) for p in model.parameters()):
+            raise ValueError("model weights changed during reuse session")
+
+    def clear(self):
+        self.values.clear()
+
+
+def resolve_cut(item: dict, positions: list[int], path: str, explicit: int | None) -> int:
+    limit = min([item["stem_start_index"] - 1, *positions])
+    cut = (limit if path == "cache" else 0) if explicit is None else explicit
+    if type(cut) is not int or not 0 <= cut <= limit or (path == "full" and cut != 0):
+        raise ValueError("cache cut must precede interventions/scoring; full path requires zero")
+    return cut
+
+
 def forward(
     model: Any,
     ids: list[int],
@@ -162,6 +241,7 @@ def forward(
     positions: list[int] | None = None,
     vectors: Any = None,
     stats: ForwardStats | None = None,
+    reuse: ComputationReuse | None = None,
 ) -> dict:
     """Fresh cache, full suffix, absolute RoPE positions and full attention mask.
 
@@ -185,6 +265,8 @@ def forward(
     ):
         raise ValueError("sliding cache unsupported")
     device = next(model.parameters()).device
+    if reuse is not None:
+        reuse.check(model)
     cache = DynamicCache()
 
     def call(tokens, start, kind, *, prefix=False):
@@ -206,7 +288,16 @@ def forward(
 
     with torch.no_grad(), ExitStack() as stack:
         if cut:
-            call(ids[:cut], 0, "prefix", prefix=True)
+            key = ("prefix", tuple(ids[:cut]), cut)
+            saved = reuse.get(key) if reuse is not None else None
+            if saved is None:
+                call(ids[:cut], 0, "prefix", prefix=True)
+                if reuse is not None:
+                    reuse.put(key, cache)
+            else:
+                cache = saved
+                if cache.get_seq_length() != cut:
+                    raise ValueError("stored prefix cut differs")
         local = [p - cut for p in positions]
         if vectors is not None:
             stack.enter_context(MultiResidualPatch(model, module, local, vectors.to(device)))
@@ -245,14 +336,25 @@ def score(model: Any, state: dict, item: dict, stats: ForwardStats) -> dict:
     ]
     account_offset = item["account_start_index"] - start
     account_values = prefix_values[account_offset:]
+    seqs = list(item["candidates"].values())
+    shared = 0
+    while shared < min(map(len, seqs)) and len({s[shared] for s in seqs}) == 1:
+        shared += 1
     candidates = {}
+    branch_top = None
     # Each branch starts from a deep copy, including all patched downstream K/V.
     with torch.no_grad():
         for name, ids in item["candidates"].items():
             integers(ids, upper=model.config.vocab_size)
-            cache = copy.deepcopy(state["cache"])
+            started_copy = time.monotonic()
+            cache = clone_cache_value(state["cache"], model)
+            stats.cache_copy_seconds = (
+                getattr(stats, "cache_copy_seconds", 0.0) + time.monotonic() - started_copy
+            )
             values = [float(initial[ids[0]])]
             token_logits = [float(state["logits"][-1, ids[0]])]
+            branch_distribution = initial if shared == 0 else None
+            branch_raw = state["logits"][-1] if shared == 0 else None
             for j, (previous, target) in enumerate(zip(ids[:-1], ids[1:], strict=True)):
                 pos = base_length + j
                 out = stats.call(
@@ -267,8 +369,22 @@ def score(model: Any, state: dict, item: dict, stats: ForwardStats) -> dict:
                 )
                 if out.past_key_values is not cache or cache.get_seq_length() != pos + 1:
                     raise ValueError("candidate cache length/identity differs")
-                values.append(float(torch.log_softmax(out.logits[0, -1].float(), -1)[target]))
+                distribution = torch.log_softmax(out.logits[0, -1].float(), -1)
+                if not torch.isfinite(distribution).all():
+                    raise ValueError("nonfinite candidate distribution")
+                if j + 1 == shared:
+                    branch_distribution = distribution
+                    branch_raw = out.logits[0, -1]
+                values.append(float(distribution[target]))
                 token_logits.append(float(out.logits[0, -1, target]))
+            if branch_top is None and branch_distribution is not None:
+                top_values, top_ids = branch_distribution.topk(min(10, len(branch_distribution)))
+                branch_top = dict(
+                    token_ids=top_ids.tolist(),
+                    log_probabilities=top_values.tolist(),
+                    logits=branch_raw[top_ids].tolist(),
+                    distribution=tensor_record(branch_distribution.detach().cpu()),
+                )
             all_values = account_values + values
             if not all(math.isfinite(v) for v in all_values):
                 raise ValueError("nonfinite score")
@@ -283,13 +399,8 @@ def score(model: Any, state: dict, item: dict, stats: ForwardStats) -> dict:
             )
     maximum = max(c["log_probability"] for c in candidates.values())
     log_mass = maximum + math.log(
-        sum(math.exp(c["log_probability"] - maximum) for c in candidates.values())
+        math.fsum(sorted(math.exp(c["log_probability"] - maximum) for c in candidates.values()))
     )
-    # First branch after the longest common remainder prefix, not necessarily G.
-    seqs = list(item["candidates"].values())
-    shared = 0
-    while shared < min(map(len, seqs)) and len({s[shared] for s in seqs}) == 1:
-        shared += 1
     for c in candidates.values():
         c["conditional_probability"] = math.exp(c["log_probability"] - log_mass)
         c["probability"] = math.exp(c["log_probability"])
@@ -299,7 +410,18 @@ def score(model: Any, state: dict, item: dict, stats: ForwardStats) -> dict:
         c["first_branch_log_probability"] = (
             c["token_log_probabilities"][shared] if shared < len(c["token_ids"]) else None
         )
+    groups = item.get("candidate_groups", {"receiver_and_donor": list(candidates)})
+    masses = {}
+    for name, names in groups.items():
+        if not names or len(names) != len(set(names)) or any(n not in candidates for n in names):
+            raise ValueError("invalid candidate mass group")
+        scores = [candidates[n]["log_probability"] for n in names]
+        peak = max(scores)
+        mass = peak + math.log(math.fsum(sorted(math.exp(v - peak) for v in scores)))
+        masses[name] = dict(names=names, log_mass=mass, mass=math.exp(mass))
     return dict(
+        candidate_groups=masses,
+        branch_top10=branch_top,
         candidates=candidates,
         candidate_log_mass=log_mass,
         candidate_mass=math.exp(log_mass),
@@ -321,6 +443,10 @@ def evaluate(
     module: str | None = None,
     path: str = "cache",
     replacement: Any = None,
+    stats: ForwardStats | None = None,
+    cache_cut: int | None = None,
+    donor_cache_cut: int | None = None,
+    reuse: ComputationReuse | None = None,
 ) -> dict:
     """Return serializable scores plus only selected residuals for provenance.
 
@@ -330,35 +456,66 @@ def evaluate(
     validate_item(receiver)
     if path not in ("cache", "full"):
         raise ValueError("path must be cache/full")
-    stats = ForwardStats()
+    stats = stats or ForwardStats()
     dp, rp, vectors = [], [], None
     donor_state = None
+    if reuse is not None:
+        reuse.check(model)
+    hits_before = 0 if reuse is None else reuse.hits
+    copies_before = 0 if reuse is None else reuse.copy_seconds
+
+    def capture_selected(item, positions, cut):
+        key = ("residual", tuple(item["input_ids"]), cut, module, tuple(positions))
+        saved = reuse.get(key) if reuse is not None else None
+        if saved is None:
+            state = forward(
+                model,
+                item["input_ids"],
+                cut,
+                module=module,
+                positions=positions,
+                stats=stats,
+                reuse=reuse,
+            )
+            saved = state["residual"]
+            if reuse is not None:
+                reuse.put(key, saved)
+        return {"residual": saved, "cut": cut}
+
     if mappings is not None:
         dp, rp = validate_mapping(donor, receiver, mappings)
-        if module is None:
-            raise ValueError("explicit block module required")
-        dcut = min(min(dp), donor["stem_start_index"] - 1) if path == "cache" else 0
-        donor_state = forward(
-            model, donor["input_ids"], dcut, module=module, positions=dp, stats=stats
+        if module is None or module not in dict(model.named_modules()):
+            raise ValueError("explicit existing block module required")
+        dcut = resolve_cut(
+            donor, dp, path, donor_cache_cut if donor_cache_cut is not None else cache_cut
         )
+        resolve_cut(receiver, rp, path, cache_cut)
+        donor_state = capture_selected(donor, dp, dcut)
         vectors = donor_state["residual"] if replacement is None else replacement
-        # Only selected vectors/cut survive; donor cache/logits must not overlap scoring.
-        del donor_state["cache"], donor_state["logits"]
-    elif replacement is not None or donor is not None:
+    elif replacement is not None or donor is not None or donor_cache_cut is not None:
         raise ValueError("donor/replacement requires explicit mappings")
-    cut = min([receiver["stem_start_index"] - 1, *rp]) if path == "cache" else 0
-    normal_state = (
-        forward(model, receiver["input_ids"], cut, module=module, positions=rp, stats=stats)
-        if rp
-        else None
-    )
-    if normal_state is not None:
-        del normal_state["cache"], normal_state["logits"]
+    cut = resolve_cut(receiver, rp, path, cache_cut)
+    baseline_key = ("baseline", canonical_json_bytes(receiver), cut)
+    if not rp and reuse is not None:
+        saved = reuse.get(baseline_key)
+        if saved is not None:
+            saved["timing"] = stats.record()
+            saved["reuse_hits"] = reuse.hits - hits_before
+            saved["reuse_copy_seconds"] = reuse.copy_seconds - copies_before
+            return saved
+    normal_state = capture_selected(receiver, rp, cut) if rp else None
     state = forward(
-        model, receiver["input_ids"], cut, module=module, positions=rp, vectors=vectors, stats=stats
+        model,
+        receiver["input_ids"],
+        cut,
+        module=module,
+        positions=rp,
+        vectors=vectors,
+        stats=stats,
+        reuse=reuse,
     )
     result = score(model, state, receiver, stats)
-    return dict(
+    record = dict(
         schema_version=1,
         implementation=VERSION,
         path=path,
@@ -368,7 +525,12 @@ def evaluate(
         module=module,
         mappings=mappings,
         scores=result,
-        timing=stats.record(),
+        timing={
+            **stats.record(),
+            "candidate_cache_copy_seconds": getattr(stats, "cache_copy_seconds", 0.0),
+        },
+        reuse_hits=0 if reuse is None else reuse.hits - hits_before,
+        reuse_copy_seconds=0 if reuse is None else reuse.copy_seconds - copies_before,
         donor_vectors=vectors,
         receiver_vectors=None if normal_state is None else normal_state["residual"],
         patched_vectors=state["residual"],
@@ -383,6 +545,20 @@ def evaluate(
             .tolist(),
         },
     )
+
+    if not rp and reuse is not None:
+        reuse.put(baseline_key, record)
+    return record
+
+
+def disruption(patched: dict, clean: dict, group: str = "receiver_and_donor") -> dict:
+    """Approved per-evaluation mass flag; cell aggregation belongs to #13."""
+    a = patched["scores"]["candidate_groups"][group]
+    b = clean["scores"]["candidate_groups"][group]
+    if a["names"] != b["names"]:
+        raise ValueError("disruption requires the same predeclared candidate union")
+    change = a["log_mass"] - b["log_mass"]
+    return dict(group=group, log_mass_change=change, disrupted=change < math.log(0.5))
 
 
 def random_control(receiver: Any, donor: Any, *, seed: int, norm: str = "span") -> Any:

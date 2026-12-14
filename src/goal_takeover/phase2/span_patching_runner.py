@@ -70,7 +70,11 @@ def load_plan(root: Path, config: Path) -> dict:
         raise ValueError("separate e2 experiment ID required")
     donor = read_json(root, cfg["donor"])
     receiver = read_json(root, cfg["receiver"])
-    sp.validate_mapping(donor, receiver, cfg["mappings"])
+    dp, rp = sp.validate_mapping(donor, receiver, cfg["mappings"])
+    if cfg["path"] not in ("cache", "full"):
+        raise ValueError("unknown calculation path")
+    sp.resolve_cut(receiver, rp, cfg["path"], cfg.get("cache_cut"))
+    sp.resolve_cut(donor, dp, cfg["path"], cfg.get("donor_cache_cut", cfg.get("cache_cut")))
     layer = cfg["layer"]
     if type(layer) is not int or layer < 0 or cfg["module"] != f"{cfg['block_path']}.{layer}":
         raise ValueError("zero-based block layer/module differs")
@@ -215,6 +219,8 @@ def capture(
                 mappings=cfg["mappings"],
                 module=cfg["module"],
                 path=cfg["path"],
+                cache_cut=cfg.get("cache_cut"),
+                donor_cache_cut=cfg.get("donor_cache_cut"),
             )
             vectors = {
                 k: result.pop(k) for k in ("donor_vectors", "receiver_vectors", "patched_vectors")

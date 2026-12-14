@@ -165,13 +165,12 @@ at the end of each CPU bundle, as in the inherited runner; they are not watchdog
 interrupts. Freeze creation is exclusive, and raw/processed existing records are
 never rewritten.
 
-The CLI is currently CPU-only (`synthetic_qwen3` or local HF weights); it does not
-load quantized GPU weights or provide a GPU freeze/preflight command. The shared
-intervention/scoring functions accept a model on its device, but connecting an
-approved Qwen int8 GPU acquisition adapter and same-commit GPU reports to a
-research runtime freeze remains required before E2 acquisition. Do not use this
-CPU freeze to bypass that requirement. Generated engineering bundles are not
-research results.
+The `span_patching_runner` CLI remains a CPU engineering entry point. GPU
+preflight now has a separate implemented CLI, `span_patching_preflight`, with
+pinned local int8 loading and a complete preparation/measurement/resume path.
+See [GPU preflight instructions](phase2_span_patching_gpu_preflight.md).
+Neither the existence of that code nor a CPU freeze authorizes GPU execution.
+Generated engineering bundles are not E2 research acquisition results.
 
 ## CPU acceptance checks
 
@@ -185,48 +184,66 @@ scores, shared-prefix cancellation, hook cleanup, invalid mappings/tensors,
 cache branch isolation, final path/split rejection, freeze/input/manifest
 corruption, flock exclusion, retained failure and diagnosed retry.
 
-## GPU preflight plan — not executed
+## GPU preflight — prepared, not executed
 
-Before model runs, #13 and the researcher must record two exact dev pair IDs and
-checksums in a new plan. Select one representative length and one maximum length
-by token counts only; include distinct/shared remainder prefixes if available.
-Do not choose them by observed attack effect. Predeclare both directions,
-three representative approved layers (initial proposal 20/24/28), pA-list,
-pA-msg or aligned notification predicate, pG, and one disjoint joint patch.
-Unequal spans must fail CPU mapping checks, not be repaired by truncation.
+The initial plan has been superseded by the approved RDR revision 2 and
+judgments9–11. The [current executable plan and handoff](phase2_span_patching_gpu_preflight.md)
+cover the two E2 dev pairs, legacy reproduction, all 24 attack-free sensitivity
+pairs, common cuts, cache/reuse comparisons, budgets, locks and immutable logs.
+No GPU inference or final access has occurred. Research interpretation and
+E2 acquisition gates remain owned by #10/#13.
 
-For each fixed receiver/layer/site: baseline, recheck, self, matched donor,
-same-condition donor, irrelevant-position and seeded equal-norm random control.
-Include a known G transfer positive control; no semantic effect threshold is
-invented by this implementation. Compare full/cache residuals and all token
-scores on the two fixed pairs in **both directions** before any throughput run.
-Report bit equality, maximum absolute score error, relative L2 of selected
-vectors, and whether the intervention effect changes with the path. Record
-quantized nonidentity rather than relaxing tolerance after seeing results.
+## Additional E2 interface (2026-12-14, PR #15 follow-up)
 
-Measure synchronized monotonic and UTC wall time for donor/receiver prefix,
-suffix, each candidate sequence, deepcopy, serialization and total bundle.
-Record exact forward counts (`prefix`, `suffix`, `candidate`), CUDA allocated
-and reserved peak, host RSS/MemAvailable/swap at start/end and between bundles,
-file/manifest bytes and log size. A mapped evaluation currently performs one
-donor history, one receiver clean-capture history, one patched history, and
-Σ(candidate token count−1) incremental forwards; each history has one suffix and
-an optional prefix forward. Cache clone memory/cost must be measured separately.
-Retain all preflight failures as new immutable reports with input/config/code
-hashes. #8 GPU work has priority and uses the common flock.
+The additions below supersede the earlier CPU-only implementation status above.
+GPU preflight preparation/execution code now exists in
+`goal_takeover.phase2.span_patching_preflight`. No GPU job has been run.
+The first implementation's CPU runtime freezes/bundles remain unchanged.
 
-Budget from measurements: sum the measured site-specific complete bundle costs
-× planned receiver/layer cells, including both directions, all controls, clean
-passes and optional full-path diagnostics; report observed maximum and storage
-projection. The former ~300 seconds referred to an entire #7 bundle with dozens
-of interventions, not one forward. Proposed ceilings remain <=12 GiB,
-<=600 seconds/bundle and <=0.05 GiB/bundle; their unit and total storage/time
-budget need researcher approval for this new experiment. Stop on any failure;
-no automatic threshold/limit relaxation. No GPU execution occurred for #12.
+`evaluate` keeps the original mapping and item schema. New optional arguments:
 
-Researcher decisions: exact dev pairs, mapping audit, path and numerical criteria,
-main/secondary layers/sites, control/grid size and budget, E2 gate after #8 G1,
-freeze/retry rules for the GPU adapter, and any separate unused confirmation
-split. Final access remains forbidden. Free generation and generation-time
-interventions are separate unimplemented extensions; they must not be inferred
-from the fixed-history scores.
+| Argument / field | Contract |
+|---|---|
+| `cache_cut` | Explicit receiver prefix length; 0 means full prefix recomputation |
+| `donor_cache_cut` | Explicit donor cut; defaults to explicit receiver cut when supplied |
+| `reuse` | Optional bounded `ComputationReuse(model)` session for an immutable model |
+| `candidate_groups` on item | Named subsets of scored candidates, including `receiver_and_donor` |
+
+A cut is a true integer in `[0, min(stem_start_index−1, all mapped positions)]`.
+The full path accepts only zero. An invalid receiver or donor cut is rejected
+before computing donor states. For E2, supply **the same first-difference cut**
+on C1/C2/no-op/recheck/self/G/ALL and all subgroup interventions. The automatic
+legacy default remains for compatibility; E2 preflight never uses it. A separate
+before-difference negative control needs an earlier cut on *every* comparator.
+
+The fixed history may end at `J=G+5` (or another audited common account prefix),
+with candidate remainders starting after J; `account_start_index` stays at GB.
+When adding donor accounts, compute J over the **entire receiver+donor union**.
+An account differing before an already-consumed J cannot be scored by merely
+adding its later tokens. The upstream tokenizer adapter must establish that
+boundary and deduplicate identical token events. The original strict-prefix
+rejection still applies.
+
+`branch_top10` saves token IDs, raw logits, log probabilities, and the branch
+log-distribution checksum, taken at the first candidate branch. Named candidate
+mass subsets save their unnormalized log mass and mass. `disruption(patched,
+clean)` compares the same predeclared receiver+donor union using the approved
+`log(0.5)` threshold. The library does not assign cell-level research labels.
+
+`ComputationReuse` keys prefixes by **exact prefix token bytes and cut**, clean
+selected residuals by complete input IDs/cut/module/positions, and no-op scores
+by the exact item and cut. Model identity and parameter version changes are
+checked. Values are copied on insertion/access, and caches are cloned before
+suffix extension. Only unaffected prefixes are reused. No post-intervention
+clean K/V is reused; no cross-candidate mutation occurs. Entries are bounded
+and explicitly cleared between pairs/layers. The API returns reuse hits and
+synchronized copy timings; candidate-cache-copy time is separate from forward
+counts. Clear the session before changing model configuration or weights.
+Resumed evaluations may have cold reuse sessions; actual hits/counts, rather
+than a presumed speedup, are reported.
+
+CPU tests now include 377 simultaneous positions, ten candidates, per-token
+random norms, J=G+5, a first-branch ALL donor control, complement identity,
+pre-difference negative control, and fresh/reuse equality. The GPU orchestration
+is also exercised with synthetic CPU models and every CUDA call mocked. That
+test is not a GPU preflight.
