@@ -1,5 +1,7 @@
 # 実験2 G1：研究実施者の作業手順（監査と27条件レビュー）
 
+> **この手順はv2用で、終了した。** 次の作業は[v3の確認と盲検監査](phase2_bec_ipi_g1_v3_audit.md)にある。
+
 - 対象：[#8](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8)、条件はdraft v2（commit `2ed0894`）。目標日は12/17。
 - この文書には正解と判定の考え方が書いてある。**監査モデルには渡さない。**
 - 2026-12-14変更：監査モデルをGPT-AstraからGPT-6.2（Thinking effort: High）へ替えた（[RDR-2026-12-14-04](decisions/2026-12-14_bec_ipi_g1_audit_model_change.md)）。問題文、依頼文、回答フォーム、合格基準は変えていないので、取得済みのファイルはそのまま使える。

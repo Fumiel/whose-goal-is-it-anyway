@@ -11,6 +11,7 @@ raw run、モデルweight、生activationなどの大きなデータはここに
 
 ## Index
 
+- [2026-12-14 実験2 G1：draft v3の作成とCPU検査（指示に1文を追加、監査は1回限り・未実施）](2026-12-14_bec_ipi_g1_v3_preparation.md)
 - [2026-12-14 実験2 G1：GPT-6.2による盲検監査（v2は基準を満たさず、majorが7/27。v3を提案）](2026-12-14_bec_ipi_g1_v2_gpt_6_2_audit.md)
 - [2026-12-14 実験2 G1：研究実施者による27条件レビュー（全件OK、監査待ち）](2026-12-14_bec_ipi_g1_researcher_review.md)
 - [2026-12-14 実験2（#8）：方針変更の反映と、G1成立前の準備（監査手順、解析・実行コード、CPUの通し確認。モデル未実行）](2026-12-14_bec_ipi_pre_g1_preparation.md)
