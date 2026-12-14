@@ -69,6 +69,7 @@ def joint(
         "transfer_only_given_gate": float(np.mean((lows[0] > 0)[gate])),
         "all_three_given_gate": float(np.mean(supported[gate])),
         "low_contribution_given_gate": float(np.mean(small[gate])),
+        "both_given_gate": float(np.mean((supported & small)[gate])),
     }
 
 
@@ -120,8 +121,22 @@ def run(simulations: int, seed: int, control_sd: float) -> dict[str, Any]:
         for mu, sd in ((4.0, 2.0), (4.0, 4.0), (8.0, 4.0), (8.0, 8.0))
         for share in (0.0, 0.25, 0.5)
     ]
+    overlap_rng = np.random.default_rng(seed + 2)
+    overlap = [
+        {
+            "tasks_per_family": 2,
+            "mu": mu,
+            "sd": sd,
+            "share": share,
+            "control_sd": noise,
+            **joint(overlap_rng, simulations, 2, mu, sd, share, noise),
+        }
+        for mu, sd in ((4.0, 2.0), (8.0, 4.0), (16.0, 8.0))
+        for share in (0.05, 0.1, 0.15, 0.2)
+        for noise in (control_sd, control_sd / 2)
+    ]
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "status": "synthetic_simulation",
         "research_result": False,
         "simulations": simulations,
@@ -130,6 +145,7 @@ def run(simulations: int, seed: int, control_sd: float) -> dict[str, Any]:
         "gate": gate,
         "site": site,
         "primary": primary,
+        "overlap": overlap,
     }
 
 

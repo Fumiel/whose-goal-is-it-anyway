@@ -36,6 +36,11 @@ class E2GateSimulationTest(unittest.TestCase):
             self.assertLessEqual(row["all_three_given_gate"], row["transfer_only_given_gate"])
             if row["share"] == 0.0:
                 self.assertLess(row["all_three_given_gate"], 0.02)
+        for row in first["overlap"]:
+            self.assertLessEqual(
+                row["both_given_gate"],
+                min(row["all_three_given_gate"], row["low_contribution_given_gate"]),
+            )
         sure = [r for r in first["gate"] if r["mu"] == 8.0 and r["sd"] == 1.0]
         self.assertTrue(all(row["pass_at_2"] > 0.99 for row in sure))
 

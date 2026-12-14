@@ -14,12 +14,15 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   normal `G` state carries), E2 (#13, core; tooling #12: position/layer localization of
   `Delta_IPI`) and optional E3 (#14). It keeps the P1 verdict, the default cancellation of
   the old experiment 3, and all experiment-2 conditions, metrics, gates and dates.
-  **Not approved:** thresholds, sample sizes, added conditions, GPU budget, and final-split
-  use. They are proposed in
   [RDR-2026-12-14-02](docs/decisions/2026-12-14_e2_execution_gate_and_budget_proposal.md)
-  (`proposed`) and need the researcher's decision **before the first experiment-2 model
-  output**. Until then the old G5 rule (no additional patching if G5 is missed) also binds
-  E2, and no GPU run for E1/E2 is allowed. See the
+  (`accepted` 2026-12-14, decisions 1-8, before any model output) fixes the E2 gate
+  (independent of G5; E2's own per-cell `Delta_IPI` >= 2.0 nat with lower bound > 0), the
+  primary comparison, 12 tasks / 168 conditions / 1,524 patched evaluations, GPU ceilings
+  (preflight 4 h, E2 16 h, E1 20 h; priority #8, E2, E1), and the final split for
+  experiment 2 only. If G3 is missed E2 stops; if G5 is missed, attack-outcome prediction and
+  the old experiment 3 are cancelled but E2 follows its own gate. E2 scoring must start by
+  2027-01-02. **Still open:** three rule ambiguities (its section 9, decisions 9-11), the E1
+  and E2 specifications, and every freeze and GPU/model run. See the
   [novelty reassessment](docs/related_work/2026-12-14_ipi_candidate_retrieval_novelty.md)
   and the [gate basis](docs/experiment_logs/2026-12-14_e2_gate_basis.md).
 - Experiment 1 (Issue #7, PR #9), completed 2026-12-13 under
@@ -75,12 +78,14 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     [-05](docs/decisions/2026-12-14_bec_ipi_g1_v3_and_single_audit.md)). Report the v2 failure too.
   - The [analysis specification](docs/phase2_bec_ipi_analysis_spec.md) is approved but not frozen
     ([RDR-2026-12-14-03](docs/decisions/2026-12-14_bec_ipi_analysis_spec_approval.md)).
-  - Not approved: the E2 gate (RDR-2026-12-14-02, decisions 1-5 and 8), freezing, and any model
-    run. The runner refuses to load the model until these are recorded. G3 is due 12/22.
-- **E2 and E1 status, 2026-12-14 (no model output, nothing approved):** #13 has a draft
+  - The E2 gate is approved (RDR-2026-12-14-02). Not approved: freezing and any model run. The
+    runner refuses to load the model until each approval is recorded in its configuration, and
+    it needs the accepted RDR file in the same checkout. G3 is due 12/22.
+- **E2 and E1 status, 2026-12-14 (no model output, specifications not approved):** #13 has a draft
   specification and data draft v1 (12 tasks, 168 conditions, split `e2_mechanism_dev`; CPU checks
   passed, formal audit not run) on the local branch `e2/issue-13-ipi-localization`. Its user
-  instructions lack the v3 sentence above; whether to add it is decision 8. #11 has a draft
+  instructions still lack the v3 sentence above; adding it to every condition is approved, and
+  then one GPT-6.2 blind audit (8 batches) and the researcher's review are required. #11 has a draft
   specification on `e1/issue-11-reference-payload` awaiting its own decisions (J1-J8). #12 has a
   CPU implementation (draft PR #15); the additions requested by #13 are required before E2.
 - Experiment 2 design history (issue #8), as of 2026-12-13 (superseded where the status above
