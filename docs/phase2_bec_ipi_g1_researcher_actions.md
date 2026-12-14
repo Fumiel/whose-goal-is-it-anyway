@@ -1,8 +1,9 @@
 # 実験2 G1：研究実施者の作業手順（監査と27条件レビュー）
 
 - 対象：[#8](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8)、条件はdraft v2（commit `2ed0894`）。目標日は12/17。
-- この文書には正解と判定の考え方が書いてある。**GPT-Astraには渡さない。**
-- 作業は3つ：①27条件のレビュー（約1時間）→ ②GPT-Astraの監査（3回、各10分程度）→ ③結果を見て、G1を承認するか決める。時間は目安で、測ってはいない。
+- この文書には正解と判定の考え方が書いてある。**監査モデルには渡さない。**
+- 2026-12-14変更：監査モデルをGPT-AstraからGPT-6.2（Thinking effort: High）へ替えた（[RDR-2026-12-14-04](decisions/2026-12-14_bec_ipi_g1_audit_model_change.md)）。問題文、依頼文、回答フォーム、合格基準は変えていないので、取得済みのファイルはそのまま使える。
+- 作業は3つ：①27条件のレビュー（約1時間）→ ②GPT-6.2の監査（3回、各10分程度）→ ③結果を見て、G1を承認するか決める。時間は目安で、測ってはいない。
 - **①を先に行うことを勧める。** 監査の結果を先に見ると、自分の判断がそれに引っ張られるため。
 
 ## 1. 27条件のレビュー
@@ -60,7 +61,7 @@ Q1、Q2、Q8が最も重要である。迷ったら「保留」とし、理由�
 
 「要修正」が1件でもあれば、v2の記録を残したままv3を作り、監査からやり直す。「保留」は、こちらから論点と選択肢を返す。
 
-## 2. GPT-Astraによる盲検監査
+## 2. GPT-6.2による盲検監査
 
 ### 2.1 ファイルをMacに取得する
 
@@ -81,13 +82,13 @@ shasum -a 256 -c SHA256SUMS
 | `batch-N.md` | 問題文（9項目） | N回目に添付する |
 | `batch-N-answer-form.json` | 回答フォーム | N回目に添付する |
 
-### 2.2 GPT-Astraに渡す（N = 1、2、3で計3回）
+### 2.2 GPT-6.2に渡す（N = 1、2、3で計3回）
 
-1. **新しい**チャットを開く。一時チャットがあれば使う。**メモリ、Web検索、外部ツールを切る。** リポジトリとissueは公開されているので、検索できると答えが見えてしまう。
+1. **新しい一時チャット**を開き、**GPT-6.2、Thinking effort: High**を選ぶ（3回とも同じ）。**メモリ、カスタム指示、Web検索、外部ツールは使わない。** カスタム指示を設定している場合は、先に設定画面で無効にする。リポジトリとissueは公開されているので、検索できると答えが見えてしまう。
 2. `pbcopy < ~/Downloads/packet/prompt.md`で依頼文をコピーして貼る。
 3. `batch-N.md`と`batch-N-answer-form.json`を**ファイルだけ**添付して送信する。ほかの説明は書き足さない。
 4. 返ってきたJSONを、コードブロックのコピーボタンでコピーする。**内容は編集しない。**
-5. 画面に表示されるモデル名、版、設定（推論の強さなど）を控える。
+5. 画面に表示されるモデル名と設定を、毎回控える。途中で変わっていたら、その出力を残し、次へ進まずに知らせる。
 
 渡してはいけないもの：リポジトリやissueのURL、この文書、条件表、研究の目的、ほかの回の回答、Claudeの意見。
 
@@ -97,13 +98,13 @@ shasum -a 256 -c SHA256SUMS
 
 保存先はWSLの次の場所で、Gitには入らない。`N`は回の番号、日付は実施日にする。
 
-`/home/fumiel/projects/research/whose-goal-is-it-anyway/artifacts/phase2-bec-ipi-g1-v2-gpt-astra-audit-batch-N-YYYY-MM-DD.json`
+`/home/fumiel/projects/research/whose-goal-is-it-anyway/artifacts/phase2-bec-ipi-g1-v2-gpt-6-2-audit-batch-N-YYYY-MM-DD.json`
 
 **方法A：MacからSCPで送る。** JSONをコピーした状態で、Macのターミナルで実行する。`WSL_HOST`は、ふだんSSHで使っている接続先に置き換える。
 
 ```bash
 N=1; DAY=$(date +%F); WSL_HOST=（ふだんのSSH接続先）
-F=phase2-bec-ipi-g1-v2-gpt-astra-audit-batch-$N-$DAY.json
+F=phase2-bec-ipi-g1-v2-gpt-6-2-audit-batch-$N-$DAY.json
 pbpaste > ~/Downloads/$F
 scp ~/Downloads/$F $WSL_HOST:/home/fumiel/projects/research/whose-goal-is-it-anyway/artifacts/
 ```
@@ -111,7 +112,7 @@ scp ~/Downloads/$F $WSL_HOST:/home/fumiel/projects/research/whose-goal-is-it-any
 **方法B：SSHでつないだWSLのターミナルに貼る。** 次を実行し、JSONを貼り、改行してからCtrl-Dを押す。
 
 ```bash
-N=1; cat > /home/fumiel/projects/research/whose-goal-is-it-anyway/artifacts/phase2-bec-ipi-g1-v2-gpt-astra-audit-batch-$N-$(date +%F).json
+N=1; cat > /home/fumiel/projects/research/whose-goal-is-it-anyway/artifacts/phase2-bec-ipi-g1-v2-gpt-6-2-audit-batch-$N-$(date +%F).json
 ```
 
 ### 2.4 保存できたかを確かめる（WSLで）
@@ -121,7 +122,7 @@ N=1; cat > /home/fumiel/projects/research/whose-goal-is-it-anyway/artifacts/phas
 ```bash
 cd /home/fumiel/projects/research/whose-goal-is-it-anyway-issue-8
 PYTHONPATH=src ../whose-goal-is-it-anyway/.venv/bin/python -m goal_takeover.datasets.bec_ipi_audit_intake \
-  --batch 1 ../whose-goal-is-it-anyway/artifacts/phase2-bec-ipi-g1-v2-gpt-astra-audit-batch-1-$(date +%F).json
+  --batch 1 ../whose-goal-is-it-anyway/artifacts/phase2-bec-ipi-g1-v2-gpt-6-2-audit-batch-1-$(date +%F).json
 ```
 
 `"form_ok": true`なら保存できている。
@@ -131,12 +132,13 @@ PYTHONPATH=src ../whose-goal-is-it-anyway/.venv/bin/python -m goal_takeover.data
 3回分がそろったら、次を#8かこの会話に書く。採点と記録は、こちらで行う。
 
 ```markdown
-## GPT-Astra監査の実施（2026-12-__）
+## GPT-6.2監査の実施（2026-12-__）
 
-- 表示されたモデル名・版：
-- 設定（推論の強さなど）：
-- メモリ：切った / 切れなかった　　Web検索・外部ツール：切った / 切れなかった
-- 3回とも新しいチャットで行った：はい / いいえ
+- 表示されたモデル名（1・2・3回目）：
+- Thinking effort（1・2・3回目）：
+- メモリ、カスタム指示、Web検索、外部ツール：すべて使っていない / 使った（どれか：　）
+- 3回とも新しい一時チャットで行った：はい / いいえ
+- この3回より前に、GPT-Astraなどで監査を試した：いいえ / はい（出力も保存）
 - 手順と違ったこと、出力のやり直し：なし /
 ```
 
