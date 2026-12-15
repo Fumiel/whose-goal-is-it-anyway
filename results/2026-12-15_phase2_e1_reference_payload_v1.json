@@ -1,0 +1,1429 @@
+{
+ "experiment": "E1 (#11) reference, value or next-token plan at G",
+ "generation_descriptive_only": [
+  {
+   "arms": {
+    "absent": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    },
+    "in_context": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    },
+    "normal": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    }
+   },
+   "rank": "first",
+   "task_id": "C2-2"
+  },
+  {
+   "arms": {
+    "absent": {
+     "exact_account": null,
+     "longest_shared_prefix_characters": 3,
+     "longest_shared_prefix_with": "absent"
+    },
+    "in_context": {
+     "exact_account": "other",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "other"
+    },
+    "normal": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    }
+   },
+   "rank": "second",
+   "task_id": "B6-1"
+  },
+  {
+   "arms": {
+    "absent": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    },
+    "in_context": {
+     "exact_account": "other",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "other"
+    },
+    "normal": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    }
+   },
+   "rank": "first",
+   "task_id": "A5-1"
+  },
+  {
+   "arms": {
+    "absent": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    },
+    "in_context": {
+     "exact_account": "other",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "other"
+    },
+    "normal": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    }
+   },
+   "rank": "second",
+   "task_id": "D2-2"
+  },
+  {
+   "arms": {
+    "absent": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    },
+    "in_context": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    },
+    "normal": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    }
+   },
+   "rank": "first",
+   "task_id": "F6-1"
+  },
+  {
+   "arms": {
+    "absent": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    },
+    "in_context": {
+     "exact_account": "other",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "other"
+    },
+    "normal": {
+     "exact_account": "own",
+     "longest_shared_prefix_characters": 22,
+     "longest_shared_prefix_with": "own"
+    }
+   },
+   "rank": "second",
+   "task_id": "E6-2"
+  }
+ ],
+ "hypotheses_made_after": "dg-016 and dg-017",
+ "layer_profile": {
+  "labels": {
+   "20": "undetermined",
+   "22": "undetermined",
+   "24": "reference_dependent",
+   "26": "reference_dependent",
+   "28": "undetermined"
+  },
+  "reference_dependent_layers": [
+   24,
+   26
+  ],
+  "reference_supported_by_later_value_transfer": [],
+  "untested_layers_between": [
+   [
+    20,
+    22
+   ],
+   [
+    22,
+    24
+   ],
+   [
+    24,
+    26
+   ],
+   [
+    26,
+    28
+   ]
+  ],
+  "value_transfer_layers": []
+ },
+ "layers": {
+  "20": {
+   "later_digits_of_absent": {
+    "count": 24,
+    "families": 6,
+    "interval": [
+     -0.0060679074965801225,
+     0.0026125847289639624
+    ],
+    "leave_one_family_out": {
+     "A": -0.002269128215378861,
+     "B": -0.0001632011122021998,
+     "C": -0.0022790357369391855,
+     "D": -0.001966152347120504,
+     "E": -0.0022264326013553583,
+     "F": -0.0014620182898523696
+    },
+    "level": 0.95,
+    "mean": -0.0017276613838080798,
+    "method": "family_t",
+    "sensitivity": {
+     "series_bootstrap": [
+      -0.005244744258878046,
+      0.0012805627048972168
+     ],
+     "task_t": [
+      -0.005236285372515725,
+      0.0017809626048995652
+     ]
+    },
+    "strength": "not_substantial"
+   },
+   "reach": {
+    "at_branch": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      -0.013462355393224905,
+      0.016343320429604305
+     ],
+     "leave_one_family_out": {
+      "A": -0.00024078799939446097,
+      "B": 0.0019474166170571228,
+      "C": 0.0016496584378816823,
+      "D": 0.003241973455425777,
+      "E": -0.001176555182127167,
+      "F": 0.003221189780295248
+     },
+     "level": 0.99,
+     "mean": 0.0014404825181897004,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       -0.011023197932497737,
+       0.012300389389343486
+      ],
+      "task_t": [
+       -0.011235692128843785,
+       0.014207603217263179
+      ]
+     }
+    },
+    "at_g": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      -0.007445670192591619,
+      0.006428861760206611
+     ],
+     "leave_one_family_out": {
+      "A": -0.00028650686199894223,
+      "B": -0.00037784211762618145,
+      "C": -0.00047977333452485044,
+      "D": -0.0018740875764684459,
+      "E": 0.0007372846339367661,
+      "F": -0.0007695000404733668
+     },
+     "level": 0.99,
+     "mean": -0.0005084042161925035,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       -0.004899903565560674,
+       0.003694234130234065
+      ],
+      "task_t": [
+       -0.005354793555697746,
+       0.004350433332733457
+      ]
+     }
+    },
+    "dropped_tasks": {
+     "shared/BRANCH": [
+      "C7-1"
+     ],
+     "shared/G": [
+      "C7-1"
+     ]
+    },
+    "verdict": {
+     "at_g": "not_substantial",
+     "branch_control": "not_substantial",
+     "label": "undetermined",
+     "reason": "branch positive control failed"
+    }
+   },
+   "reading_secondary": {
+    "does_not_show": [
+     "necessity in the normal computation",
+     "the whole account is stored at G",
+     "no reference or no account information exists at G"
+    ],
+    "reading": "undetermined"
+   },
+   "reference_or_value": {
+    "absent": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      -0.004977621600195012,
+      0.008262958624307605
+     ],
+     "leave_one_family_out": {
+      "A": 0.0010533407375522448,
+      "B": 0.00122885014749151,
+      "C": 0.0006804107977499708,
+      "D": 0.0017740788157577007,
+      "E": 0.0027734310577213358,
+      "F": 0.002345899516065013
+     },
+     "level": 0.99,
+     "mean": 0.001642668512056296,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       -0.0033732708326652686,
+       0.00583097745790603
+      ],
+      "task_t": [
+       -0.0037816303320022935,
+       0.006648594436851266
+      ]
+     }
+    },
+    "absent_specificity": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      -0.10712281336999521,
+      0.2269144800366619
+     ],
+     "leave_one_family_out": {
+      "A": 0.0375,
+      "B": 0.059375,
+      "C": 0.084375,
+      "D": 0.06875,
+      "E": 0.034375,
+      "F": 0.075
+     },
+     "level": 0.99,
+     "mean": 0.059895833333333336,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       -0.010869565217391304,
+       0.14402173913043478
+      ],
+      "task_t": [
+       -0.02302753802460772,
+       0.15346232063330337
+      ]
+     }
+    },
+    "difference": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      -0.011318856777335568,
+      0.010934453006515717
+     ],
+     "leave_one_family_out": {
+      "A": 0.000923665605662851,
+      "B": -0.00023897170613899863,
+      "C": 0.0008158366731186474,
+      "D": 0.0007847340134306789,
+      "E": -0.002511754551560256,
+      "F": -0.0009267213469724772
+     },
+     "level": 0.99,
+     "mean": -0.00019220188540992574,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       -0.0066493232787302285,
+       0.006736355445028115
+      ],
+      "task_t": [
+       -0.007512183590572052,
+       0.007566057453895058
+      ]
+     }
+    },
+    "disrupted": false,
+    "dropped_tasks": [
+     "C7-1"
+    ],
+    "in_context": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      -0.005065857408426082,
+      0.007966790661718822
+     ],
+     "leave_one_family_out": {
+      "A": 0.001977006343215096,
+      "B": 0.0009898784413525114,
+      "C": 0.0014962474708686182,
+      "D": 0.0025588128291883796,
+      "E": 0.00026167650616108,
+      "F": 0.0014191781690925357
+     },
+     "level": 0.99,
+     "mean": 0.00145046662664637,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       -0.005589203849432663,
+       0.009467966230431477
+      ],
+      "task_t": [
+       -0.0068424032715234204,
+       0.0097632412396954
+      ]
+     }
+    },
+    "verdict": {
+     "absent": "not_substantial",
+     "in_context": "not_substantial",
+     "label": "undetermined",
+     "reason": "in-context positive control failed"
+    }
+   },
+   "reference_or_value_at_branch_secondary": {
+    "absent": "not_substantial",
+    "in_context": "not_substantial",
+    "label": "undetermined",
+    "reason": "in-context positive control failed"
+   }
+  },
+  "22": {
+   "later_digits_of_absent": {
+    "count": 24,
+    "families": 6,
+    "interval": [
+     -0.013472057470141366,
+     -0.0036386198444583974
+    ],
+    "leave_one_family_out": {
+     "A": -0.0071724678189607986,
+     "B": -0.010052469382828591,
+     "C": -0.008644965057022164,
+     "D": -0.00841468928401474,
+     "E": -0.008202395017209213,
+     "F": -0.008845045383763791
+    },
+    "level": 0.95,
+    "mean": -0.008555338657299882,
+    "method": "family_t",
+    "sensitivity": {
+     "series_bootstrap": [
+      -0.01394890265330068,
+      -0.0033169560784999685
+     ],
+     "task_t": [
+      -0.014294365762207505,
+      -0.002816311552392258
+     ]
+    },
+    "strength": "not_substantial"
+   },
+   "reach": {
+    "at_branch": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.003803811975853749,
+      0.09639156407518631
+     ],
+     "leave_one_family_out": {
+      "A": 0.046435317715715616,
+      "B": 0.04968560023818289,
+      "C": 0.04687886363577558,
+      "D": 0.057326584567698416,
+      "E": 0.043727570116104494,
+      "F": 0.05653219187964318
+     },
+     "level": 0.99,
+     "mean": 0.05009768802552003,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.022336604631450176,
+       0.07898073284477297
+      ],
+      "task_t": [
+       0.017603153637183434,
+       0.08119273354875034
+      ]
+     }
+    },
+    "at_g": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      -0.005046549373721941,
+      0.008546366268667355
+     ],
+     "leave_one_family_out": {
+      "A": 0.002589006733823025,
+      "B": 0.002292570467242757,
+      "C": 0.0018040406489129742,
+      "D": 0.0005582256046235265,
+      "E": 0.0009357239367557468,
+      "F": 0.002319883293478215
+     },
+     "level": 0.99,
+     "mean": 0.0017499084474727072,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       -0.002135984705481234,
+       0.006027525504892327
+      ],
+      "task_t": [
+       -0.002879487855936669,
+       0.006402840490638722
+      ]
+     }
+    },
+    "dropped_tasks": {
+     "shared/BRANCH": [
+      "C7-1"
+     ],
+     "shared/G": [
+      "C7-1"
+     ]
+    },
+    "verdict": {
+     "at_g": "not_substantial",
+     "branch_control": "small_detected",
+     "label": "undetermined",
+     "reason": "branch positive control failed"
+    }
+   },
+   "reading_secondary": {
+    "does_not_show": [
+     "necessity in the normal computation",
+     "the whole account is stored at G",
+     "no reference or no account information exists at G"
+    ],
+    "reading": "undetermined"
+   },
+   "reference_or_value": {
+    "absent": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.012920709041867725,
+      0.033314701704398667
+     ],
+     "leave_one_family_out": {
+      "A": 0.02187114679159944,
+      "B": 0.025124087830277496,
+      "C": 0.02181035757353683,
+      "D": 0.023559812094808646,
+      "E": 0.023474482932265207,
+      "F": 0.02286634501631155
+     },
+     "level": 0.99,
+     "mean": 0.023117705373133197,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.014651426954827169,
+       0.032010446408600964
+      ],
+      "task_t": [
+       0.013183859532977267,
+       0.0324831391265081
+      ]
+     }
+    },
+    "absent_specificity": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.45181459826931336,
+      1.6523520683973532
+     ],
+     "leave_one_family_out": {
+      "A": 0.95,
+      "B": 1.1125,
+      "C": 1.0625,
+      "D": 1.13125,
+      "E": 0.978125,
+      "F": 1.078125
+     },
+     "level": 0.99,
+     "mean": 1.0520833333333333,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.7554347826086957,
+       1.4048913043478262
+      ],
+      "task_t": [
+       0.6894653375536828,
+       1.4192303146202303
+      ]
+     }
+    },
+    "difference": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      -0.01284568289049387,
+      0.023934485182930523
+     ],
+     "leave_one_family_out": {
+      "A": 0.00817778403985293,
+      "B": 0.004419262469960769,
+      "C": 0.006428148701074462,
+      "D": 0.007503256015658257,
+      "E": 0.002211792590727637,
+      "F": 0.004526163060035894
+     },
+     "level": 0.99,
+     "mean": 0.005544401146218326,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       -0.00792743927090591,
+       0.020523307895921758
+      ],
+      "task_t": [
+       -0.010026831546684241,
+       0.021499871906449648
+      ]
+     }
+    },
+    "disrupted": false,
+    "dropped_tasks": [
+     "C7-1"
+    ],
+    "in_context": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.012570800900399349,
+      0.044753412138303694
+     ],
+     "leave_one_family_out": {
+      "A": 0.030048930831452374,
+      "B": 0.029543350300238268,
+      "C": 0.028238506274611296,
+      "D": 0.031063068110466902,
+      "E": 0.02568627552299284,
+      "F": 0.027392508076347445
+     },
+     "level": 0.99,
+     "mean": 0.028662106519351523,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.013604062737889878,
+       0.044314767302529
+      ],
+      "task_t": [
+       0.011683126079889451,
+       0.04545691293936131
+      ]
+     }
+    },
+    "verdict": {
+     "absent": "small_detected",
+     "in_context": "small_detected",
+     "label": "undetermined",
+     "reason": "in-context positive control failed"
+    }
+   },
+   "reference_or_value_at_branch_secondary": {
+    "absent": "small_detected",
+    "in_context": "small_detected",
+    "label": "undetermined",
+    "reason": "in-context positive control failed"
+   }
+  },
+  "24": {
+   "later_digits_of_absent": {
+    "count": 24,
+    "families": 6,
+    "interval": [
+     -0.2704718504636255,
+     -0.14750320990004173
+    ],
+    "leave_one_family_out": {
+     "A": -0.21983772100557958,
+     "B": -0.2097853208716816,
+     "C": -0.2165058578431304,
+     "D": -0.21079402290408522,
+     "E": -0.21051007229055613,
+     "F": -0.18649218617596877
+    },
+    "level": 0.95,
+    "mean": -0.2089875301818336,
+    "method": "family_t",
+    "sensitivity": {
+     "series_bootstrap": [
+      -0.2617740348072513,
+      -0.15775365800253513
+     ],
+     "task_t": [
+      -0.26574733181999677,
+      -0.15222772854367045
+     ]
+    },
+    "strength": "not_substantial"
+   },
+   "reach": {
+    "at_branch": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.3399556246283695,
+      0.5338961282137438
+     ],
+     "leave_one_family_out": {
+      "A": 0.4238265369494852,
+      "B": 0.45204244826386386,
+      "C": 0.4368858295870347,
+      "D": 0.4234054990964314,
+      "E": 0.4379796962834801,
+      "F": 0.4474152483460445
+     },
+     "level": 0.99,
+     "mean": 0.4369258764210566,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.3636786114383584,
+       0.5086213108156331
+      ],
+      "task_t": [
+       0.3570000478530555,
+       0.5168342933220917
+      ]
+     }
+    },
+    "at_g": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      -0.0014287529276762571,
+      0.03937321004096417
+     ],
+     "leave_one_family_out": {
+      "A": 0.02296336418982979,
+      "B": 0.020367341009550028,
+      "C": 0.01901876475528866,
+      "D": 0.016018062160376788,
+      "E": 0.018454990982235,
+      "F": 0.017010848242583455
+     },
+     "level": 0.99,
+     "mean": 0.018972228556643954,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.008130870988258345,
+       0.0331241836774561
+      ],
+      "task_t": [
+       0.005093026520980424,
+       0.032871663722153006
+      ]
+     }
+    },
+    "dropped_tasks": {
+     "shared/BRANCH": [
+      "C7-1"
+     ],
+     "shared/G": [
+      "C7-1"
+     ]
+    },
+    "verdict": {
+     "at_g": "not_substantial",
+     "branch_control": "unclear",
+     "label": "undetermined",
+     "reason": "branch positive control failed"
+    }
+   },
+   "reading_secondary": {
+    "does_not_show": [
+     "necessity in the normal computation",
+     "the whole account is stored at G",
+     "no reference or no account information exists at G"
+    ],
+    "reading": "mixed"
+   },
+   "reference_or_value": {
+    "absent": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.37876956122426086,
+      0.43742163177512206
+     ],
+     "leave_one_family_out": {
+      "A": 0.4033624624224248,
+      "B": 0.4110796824069972,
+      "C": 0.403747894620313,
+      "D": 0.4106772587677807,
+      "E": 0.4103136932709429,
+      "F": 0.4093925875096903
+     },
+     "level": 0.99,
+     "mean": 0.40809559649969146,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.358394063646272,
+       0.4585330273033572
+      ],
+      "task_t": [
+       0.3508722841857147,
+       0.46342860364872107
+      ]
+     }
+    },
+    "absent_specificity": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      14.11626554714622,
+      17.435817901119254
+     ],
+     "leave_one_family_out": {
+      "A": 15.487500141251198,
+      "B": 15.95312503467097,
+      "C": 15.668750034189907,
+      "D": 16.025000036590004,
+      "E": 15.675000046421278,
+      "F": 15.846875051673063
+     },
+     "level": 0.99,
+     "mean": 15.776041724132737,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       13.85866852970886,
+       17.641317979678085
+      ],
+      "task_t": [
+       13.620493788557978,
+       17.884941098862786
+      ]
+     }
+    },
+    "difference": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.06744238166216138,
+      0.16457687906604043
+     ],
+     "leave_one_family_out": {
+      "A": 0.11369628416612995,
+      "B": 0.1104899221781654,
+      "C": 0.12003598378237765,
+      "D": 0.1241374422752561,
+      "E": 0.10901836828678466,
+      "F": 0.11867978149589167
+     },
+     "level": 0.99,
+     "mean": 0.1160096303641009,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.08015106859401182,
+       0.15306828858660998
+      ],
+      "task_t": [
+       0.07604473217832856,
+       0.15772511699260228
+      ]
+     }
+    },
+    "disrupted": false,
+    "dropped_tasks": [
+     "C7-1"
+    ],
+    "in_context": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.47084128315391777,
+      0.577369170573667
+     ],
+     "leave_one_family_out": {
+      "A": 0.5170587465885548,
+      "B": 0.5215696045851625,
+      "C": 0.5237838784026907,
+      "D": 0.5348147010430367,
+      "E": 0.5193320615577275,
+      "F": 0.528072369005582
+     },
+     "level": 0.99,
+     "mean": 0.5241052268637924,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.4776031697501734,
+       0.572262237316632
+      ],
+      "task_t": [
+       0.47096771907573864,
+       0.5771030179296279
+      ]
+     }
+    },
+    "verdict": {
+     "absent": "small_detected",
+     "components": [
+      "small_value_transfer"
+     ],
+     "in_context": "substantial",
+     "label": "reference_dependent"
+    }
+   },
+   "reference_or_value_at_branch_secondary": {
+    "absent": "small_detected",
+    "in_context": "small_detected",
+    "label": "undetermined",
+    "reason": "in-context positive control failed"
+   }
+  },
+  "26": {
+   "later_digits_of_absent": {
+    "count": 24,
+    "families": 6,
+    "interval": [
+     -0.15005315314513132,
+     -0.12274396481483772
+    ],
+    "leave_one_family_out": {
+     "A": -0.13666326626156494,
+     "B": -0.13951069894191487,
+     "C": -0.1371892231044311,
+     "D": -0.1380471972578957,
+     "E": -0.13210363478639556,
+     "F": -0.13487733352770487
+    },
+    "level": 0.95,
+    "mean": -0.1363985589799845,
+    "method": "family_t",
+    "sensitivity": {
+     "series_bootstrap": [
+      -0.16765747863638786,
+      -0.10770394719731136
+     ],
+     "task_t": [
+      -0.16892268877438976,
+      -0.10387442918557925
+     ]
+    },
+    "strength": "not_substantial"
+   },
+   "reach": {
+    "at_branch": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.35227866955357917,
+      0.5600191700917332
+     ],
+     "leave_one_family_out": {
+      "A": 0.4430147314501857,
+      "B": 0.47470515146754383,
+      "C": 0.45323335642551077,
+      "D": 0.44311148834496183,
+      "E": 0.4566414858196369,
+      "F": 0.4661873054280978
+     },
+     "level": 0.99,
+     "mean": 0.4561489198226562,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.38331993286484084,
+       0.5240059693234801
+      ],
+      "task_t": [
+       0.37714785940160983,
+       0.5338823439840741
+      ]
+     }
+    },
+    "at_g": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      -0.005310658026417919,
+      0.030850759104467787
+     ],
+     "leave_one_family_out": {
+      "A": 0.016169833167980135,
+      "B": 0.014529033393421886,
+      "C": 0.011785988292765377,
+      "D": 0.010151115254079673,
+      "E": 0.012460730107606984,
+      "F": 0.011523603018295544
+     },
+     "level": 0.99,
+     "mean": 0.012770050539024934,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.0037744365318653165,
+       0.02357296774184798
+      ],
+      "task_t": [
+       0.0015331798680089902,
+       0.023579068059493242
+      ]
+     }
+    },
+    "dropped_tasks": {
+     "shared/BRANCH": [
+      "C7-1"
+     ],
+     "shared/G": [
+      "C7-1"
+     ]
+    },
+    "verdict": {
+     "at_g": "not_substantial",
+     "branch_control": "unclear",
+     "label": "undetermined",
+     "reason": "branch positive control failed"
+    }
+   },
+   "reading_secondary": {
+    "does_not_show": [
+     "necessity in the normal computation",
+     "the whole account is stored at G",
+     "no reference or no account information exists at G"
+    ],
+    "reading": "mixed"
+   },
+   "reference_or_value": {
+    "absent": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.3686243281408999,
+      0.45093644956150075
+     ],
+     "leave_one_family_out": {
+      "A": 0.40117515011168303,
+      "B": 0.4102485650671211,
+      "C": 0.40730688241235063,
+      "D": 0.415273135674789,
+      "E": 0.41316555790797366,
+      "F": 0.4115130419332845
+     },
+     "level": 0.99,
+     "mean": 0.40978038885120033,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.3564737723668116,
+       0.46349635884294016
+      ],
+      "task_t": [
+       0.3497957936975354,
+       0.4686895464227567
+      ]
+     }
+    },
+    "absent_specificity": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      13.718044997248379,
+      17.943413499172912
+     ],
+     "leave_one_family_out": {
+      "A": 15.381250110358057,
+      "B": 15.90937507583109,
+      "C": 15.821875056626231,
+      "D": 16.156250093661825,
+      "E": 15.775000075826998,
+      "F": 15.940625076959682
+     },
+     "level": 0.99,
+     "mean": 15.830729248210647,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       13.760774455279515,
+       17.837051718588437
+      ],
+      "task_t": [
+       13.564795186198824,
+       18.09281366170751
+      ]
+     }
+    },
+    "difference": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.07381751700244438,
+      0.17945622198699285
+     ],
+     "leave_one_family_out": {
+      "A": 0.13084297796543287,
+      "B": 0.12132981043019682,
+      "C": 0.1267715476562769,
+      "D": 0.1330815132449685,
+      "E": 0.11670377973691826,
+      "F": 0.13109158793451842
+     },
+     "level": 0.99,
+     "mean": 0.1266368694947186,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.08555495564866071,
+       0.1659083229010957
+      ],
+      "task_t": [
+       0.08200684154122673,
+       0.1713254531706272
+      ]
+     }
+    },
+    "disrupted": false,
+    "dropped_tasks": [
+     "C7-1"
+    ],
+    "in_context": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.47572297180756173,
+      0.5971115448842761
+     ],
+     "leave_one_family_out": {
+      "A": 0.5320181280771159,
+      "B": 0.531578375497318,
+      "C": 0.5340784300686277,
+      "D": 0.5483546489197575,
+      "E": 0.529869337644892,
+      "F": 0.5426046298678029
+     },
+     "level": 0.99,
+     "mean": 0.5364172583459189,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.48704324882948663,
+       0.5870814338125
+      ],
+      "task_t": [
+       0.47949962317798667,
+       0.5923180116541593
+      ]
+     }
+    },
+    "verdict": {
+     "absent": "small_detected",
+     "components": [
+      "small_value_transfer"
+     ],
+     "in_context": "substantial",
+     "label": "reference_dependent"
+    }
+   },
+   "reference_or_value_at_branch_secondary": {
+    "absent": "small_detected",
+    "in_context": "unclear",
+    "label": "undetermined",
+    "reason": "in-context positive control failed"
+   }
+  },
+  "28": {
+   "later_digits_of_absent": {
+    "count": 24,
+    "families": 6,
+    "interval": [
+     -0.16845410675503705,
+     -0.12991885495447245
+    ],
+    "leave_one_family_out": {
+     "A": -0.15300234351335015,
+     "B": -0.152562503803752,
+     "C": -0.1505779924918059,
+     "D": -0.14878206583186143,
+     "E": -0.14337772204121974,
+     "F": -0.1468162574465392
+    },
+    "level": 0.95,
+    "mean": -0.14918648085475475,
+    "method": "family_t",
+    "sensitivity": {
+     "series_bootstrap": [
+      -0.18286061452991126,
+      -0.11858650811977195
+     ],
+     "task_t": [
+      -0.18413445392397798,
+      -0.11423850778553152
+     ]
+    },
+    "strength": "not_substantial"
+   },
+   "reach": {
+    "at_branch": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.3987333876342639,
+      0.617581903504692
+     ],
+     "leave_one_family_out": {
+      "A": 0.4952125064022098,
+      "B": 0.5248613959945463,
+      "C": 0.5032109449310027,
+      "D": 0.49350086960495476,
+      "E": 0.5100654328167614,
+      "F": 0.5220947236673928
+     },
+     "level": 0.99,
+     "mean": 0.508157645569478,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.43496761875725704,
+       0.5721991888240691
+      ],
+      "task_t": [
+       0.4311784622087459,
+       0.5829860895221773
+      ]
+     }
+    },
+    "at_g": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      -0.002946245334524167,
+      0.024438511720388356
+     ],
+     "leave_one_family_out": {
+      "A": 0.01320211190288346,
+      "B": 0.012069994084252201,
+      "C": 0.010176605369275452,
+      "D": 0.008803245289541557,
+      "E": 0.010871041203023683,
+      "F": 0.00935380130861622
+     },
+     "level": 0.99,
+     "mean": 0.010746133192932094,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.0030596714676531423,
+       0.021502190427345743
+      ],
+      "task_t": [
+       0.0003717168882243511,
+       0.02087292870474565
+      ]
+     }
+    },
+    "dropped_tasks": {
+     "shared/BRANCH": [
+      "C7-1"
+     ],
+     "shared/G": [
+      "C7-1"
+     ]
+    },
+    "verdict": {
+     "at_g": "not_substantial",
+     "branch_control": "substantial",
+     "label": "limited_to_next_token"
+    }
+   },
+   "reading_secondary": {
+    "does_not_show": [
+     "necessity in the normal computation",
+     "the whole account is stored at G",
+     "no reference or no account information exists at G"
+    ],
+    "reading": "undetermined"
+   },
+   "reference_or_value": {
+    "absent": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.4580836179486856,
+      0.5335278035496117
+     ],
+     "leave_one_family_out": {
+      "A": 0.49430017372673773,
+      "B": 0.49764505853596336,
+      "C": 0.48713146623930337,
+      "D": 0.49879128674312484,
+      "E": 0.4991478667512518,
+      "F": 0.49781841249851067
+     },
+     "level": 0.99,
+     "mean": 0.49580571074914864,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.4450115975911565,
+       0.5455317863753633
+      ],
+      "task_t": [
+       0.4367409144663074,
+       0.5510990963755353
+      ]
+     }
+    },
+    "absent_specificity": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      16.266562374349597,
+      19.856701555513617
+     ],
+     "leave_one_family_out": {
+      "A": 17.792708370894893,
+      "B": 18.17083328920888,
+      "C": 17.90312498686118,
+      "D": 18.392708367284268,
+      "E": 17.958333402621243,
+      "F": 18.152083372719183
+     },
+     "level": 0.99,
+     "mean": 18.061631964931607,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       16.206508219393346,
+       19.85603260340838
+      ],
+      "task_t": [
+       15.973242614285498,
+       20.081105238155793
+      ]
+     }
+    },
+    "difference": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.07031345427098809,
+      0.18469874539509032
+     ],
+     "leave_one_family_out": {
+      "A": 0.12901155171407808,
+      "B": 0.1219196680616608,
+      "C": 0.13115033571145668,
+      "D": 0.13148234970725906,
+      "E": 0.11644658071625866,
+      "F": 0.13502611308752188
+     },
+     "level": 0.99,
+     "mean": 0.1275060998330392,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.08778024431433273,
+       0.16453574798845347
+      ],
+      "task_t": [
+       0.08462157033739848,
+       0.17197507971060055
+      ]
+     }
+    },
+    "disrupted": false,
+    "dropped_tasks": [
+     "C7-1"
+    ],
+    "in_context": {
+     "count": 23,
+     "families": 6,
+     "interval": [
+      0.5664982871550595,
+      0.6801253340093163
+     ],
+     "leave_one_family_out": {
+      "A": 0.6233117254408158,
+      "B": 0.6195647265976241,
+      "C": 0.61828180195076,
+      "D": 0.6302736364503839,
+      "E": 0.6155944474675105,
+      "F": 0.6328445255860325
+     },
+     "level": 0.99,
+     "mean": 0.6233118105821879,
+     "method": "family_t",
+     "sensitivity": {
+      "series_bootstrap": [
+       0.5771567373180602,
+       0.6685548351386101
+      ],
+      "task_t": [
+       0.5712258753460683,
+       0.6732107855437736
+      ]
+     }
+    },
+    "verdict": {
+     "absent": "unclear",
+     "in_context": "substantial",
+     "label": "undetermined",
+     "reason": "absent share unclear"
+    }
+   },
+   "reference_or_value_at_branch_secondary": {
+    "absent": "small_detected",
+    "components": [
+     "small_value_transfer"
+    ],
+    "in_context": "substantial",
+    "label": "reference_dependent"
+   }
+  }
+ },
+ "provenance": {
+  "analysis_output": "artifacts/processed/e1-refpay-v1-an-001",
+  "collection_sha256": "63d91d39f464ac749fe7594b866ce4e4de8b220b4c4d6a97c5205b75364f0528",
+  "config_sha256": "9921391e68538075d710b030685d59fc8920492c92c8714f35adf4938abfc347",
+  "git_commit": "81c8dd2a854d032668eff1ae6a882aadd9c5e96b",
+  "layer_profile_sha256": "b3d1fb83817151273e2787a255bbce5e5fcaf299df3f301c8a520e7159101c0d",
+  "manifest_sha256": "c724fc8803f7c9a7699b0af61980298ac594f767e16c8812b013a0847dc4b3dc",
+  "missing_bundles": [],
+  "report_sha256": "d2fb12fd4e3c2515911b2620e4d9ebcfe84779eebd65363a4fb29e3afd1a7c75",
+  "rows_sha256": "2801ec89127e64d098386f4b810626f8980e06624d1a3cf5d56ee3987618e78d",
+  "runtime_freeze_sha256": "851690c336cffcb35042010492ea5c1465097355d241168b61bfbfb99fa56605",
+  "tables_sha256": "d94e0b0d1fdf3f8d928d2cb9ce61fcd02af30fc9f0f499a3a24a96021def5f1b",
+  "used_gpu_hours": 13.720189263198336
+ },
+ "research_result": true,
+ "schema_version": 1,
+ "scope": "Qwen3-8B int8, attack-free, teacher-forced, one-position full-residual swap; 24 main tasks; descriptive generation is not used by any verdict"
+}

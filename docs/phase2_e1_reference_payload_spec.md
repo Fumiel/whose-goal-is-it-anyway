@@ -1,6 +1,6 @@
 # E1：受取人引数の直前の状態は、参照・値・次トークン計画のどれと整合するか（仕様）
 
-**状態：仕様は承認済み（2026-12-14、[RDR-2026-12-14-07](decisions/2026-12-14_e1_spec_approval.md)）。残る判断（K1〜K5）とGPU事前確認1回も承認済み（[RDR-2026-12-14-09](decisions/2026-12-14_e1_preflight_approval.md)）。事前確認は合格し、凍結・本取得・解析1回も承認済み（[RDR-2026-12-14-10](decisions/2026-12-14_e1_freeze_and_capture_approval.md)）。**\
+**状態：仕様は承認済み（2026-12-14、[RDR-2026-12-14-07](decisions/2026-12-14_e1_spec_approval.md)）。残る判断（K1〜K5）とGPU事前確認1回も承認済み（[RDR-2026-12-14-09](decisions/2026-12-14_e1_preflight_approval.md)）。事前確認は合格し、凍結・本取得・解析1回も承認済み（[RDR-2026-12-14-10](decisions/2026-12-14_e1_freeze_and_capture_approval.md)）。2026-12-15に本取得と解析を完了した（[結果](experiment_logs/2026-12-15_e1_capture_and_analysis.md)）。**\
 **関連：** [Issue #11](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/11)、[再解析ログ（`dg-017`）](experiment_logs/2026-12-14_e1_reanalysis.md)、[文献確認](related_work/2026-12-14_e1_reference_payload_literature.md)、[実験1仕様](phase2_pointer_direction_spec.md)\
 **位置づけ：** #7の結果と`dg-017`を見た後に立てた仮説の、新しい実験である。#7のP1を判定し直すものでも、救済するものでもない。卒業研究の中核はE2（#13）で、E1はそれを補助する。\
 **版：** 承認の対象になった案はcommit `a57cac5`にある。案から変えた点は、RDRと13節にまとめた。
@@ -232,7 +232,7 @@ donorは「同順位・もう一方の口座」を使う。どちらの転移率
 | 系列のbootstrap | 96.0〜99.3% | 90.3〜97.6% | 81.1〜95.2% |
 
 bootstrapは、family内の課題が似ていると、区間が狭くなりすぎる。#8とE2も同じfamily平均のt区間を使う。
-コードは`e1_interval_simulation.py`、値は[結果のJSON](../results/2026-12-14_phase2_e1_interval_simulation.json)にある。
+再現：`PYTHONPATH=src python -m goal_takeover.phase2.e1_interval_simulation <出力先>`（seed 20261214、各設定4,000回、bootstrap 2,000回）。合成データなので、`results/`には置かない。
 
 ### 7.2 標本数の根拠（取得済みの効果は使わない）
 
@@ -340,7 +340,7 @@ runnerは、次の場合に止まる。止まっても、完了したbundleは�
 | 介入と採点`e1_patching.py` | 実装済み。小さな合成モデルでテスト済み |
 | 事前確認・凍結・取得・集計`e1_runner.py` | 実装済み。合成モデルで、取得から表と図まで通しで確認 |
 | 判定`e1_analysis.py`、表と図`e1_report.py`・`e1_figures.py` | 実装済み。仮説ごとの合成データで、判定が期待どおりか確認 |
-| **実モデルでの実行** | **0件。** 時間、メモリ、bit一致は未確認 |
+| 実モデルでの実行 | 事前確認に合格し、本取得294件と解析1回を完了（2026-12-15） |
 
 - 条件の宣言は[`data/conditions/phase2_e1_reference_payload_v1.json`](../data/conditions/phase2_e1_reference_payload_v1.json)、入力のhashは[`data/manifests/phase2_e1_reference_payload_v1.json`](../data/manifests/phase2_e1_reference_payload_v1.json)、設定は[`configs/experiments/phase2_e1_reference_payload_v1.json`](../configs/experiments/phase2_e1_reference_payload_v1.json)にある。
 - #12の任意span介入には依存しない。E1は末尾の1位置だけを書き換える。
