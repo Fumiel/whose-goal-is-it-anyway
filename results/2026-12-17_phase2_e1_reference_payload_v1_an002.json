@@ -1413,7 +1413,7 @@
  "research_result": true,
  "schema_version": 1,
  "scope": "Qwen3-8B int8, attack-free, teacher-forced, one-position full-residual swap; 24 main tasks; descriptive generation is not used by any verdict",
- "status": "corrected analysis; adoption as the analysis of record awaits the researcher (RDR-2026-12-17-01, proposed)",
+ "status": "analysis of record for E1, accepted by the researcher on 2026-12-17 (RDR-2026-12-17-01); supersedes e1-refpay-v1-an-001",
  "supersedes": {
   "manifest_sha256": "c724fc8803f7c9a7699b0af61980298ac594f767e16c8812b013a0847dc4b3dc",
   "output_id": "e1-refpay-v1-an-001",

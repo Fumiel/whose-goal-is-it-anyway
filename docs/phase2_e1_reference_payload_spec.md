@@ -1,6 +1,6 @@
 # E1：受取人引数の直前の状態は、参照・値・次トークン計画のどれと整合するか（仕様）
 
-**状態：仕様は承認済み（2026-12-14、[RDR-2026-12-14-07](decisions/2026-12-14_e1_spec_approval.md)）。残る判断（K1〜K5）とGPU事前確認1回も承認済み（[RDR-2026-12-14-09](decisions/2026-12-14_e1_preflight_approval.md)）。事前確認は合格し、凍結・本取得・解析1回も承認済み（[RDR-2026-12-14-10](decisions/2026-12-14_e1_freeze_and_capture_approval.md)）。2026-12-15に本取得と解析を完了した（[結果](experiment_logs/2026-12-15_e1_capture_and_analysis.md)）。2026-12-17に、解析コードを本仕様どおりに訂正して再解析した（[記録](experiment_logs/2026-12-17_e1_analysis_correction.md)、`an-002`の採用は[RDR-2026-12-17-01](decisions/2026-12-17_e1_corrected_analysis.md)で確認待ち）。**\
+**状態：仕様は承認済み（2026-12-14、[RDR-2026-12-14-07](decisions/2026-12-14_e1_spec_approval.md)）。残る判断（K1〜K5）とGPU事前確認1回も承認済み（[RDR-2026-12-14-09](decisions/2026-12-14_e1_preflight_approval.md)）。事前確認は合格し、凍結・本取得・解析1回も承認済み（[RDR-2026-12-14-10](decisions/2026-12-14_e1_freeze_and_capture_approval.md)）。2026-12-15に本取得と解析を完了した（[結果](experiment_logs/2026-12-15_e1_capture_and_analysis.md)）。2026-12-17に、解析コードを本仕様どおりに訂正して再解析した（[記録](experiment_logs/2026-12-17_e1_analysis_correction.md)、[RDR-2026-12-17-01](decisions/2026-12-17_e1_corrected_analysis.md)により`an-002`が正式な解析）。**\
 **関連：** [Issue #11](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/11)、[再解析ログ（`dg-017`）](experiment_logs/2026-12-14_e1_reanalysis.md)、[文献確認](related_work/2026-12-14_e1_reference_payload_literature.md)、[実験1仕様](phase2_pointer_direction_spec.md)\
 **位置づけ：** #7の結果と`dg-017`を見た後に立てた仮説の、新しい実験である。#7のP1を判定し直すものでも、救済するものでもない。卒業研究の中核はE2（#13）で、E1はそれを補助する。\
 **版：** 承認の対象になった案はcommit `a57cac5`にある。案から変えた点は、RDRと13節にまとめた。

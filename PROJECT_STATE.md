@@ -120,8 +120,9 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   `e1-refpay-v1-an-002` was run on the same bundles
   ([log](docs/experiment_logs/2026-12-17_e1_analysis_correction.md)). It changes one primary
   verdict: layer 28 is no longer `limited_to_next_token` (its BRANCH control is 0.49, below
-  0.5), so no layer has that verdict. Adopting `an-002` is proposed in RDR-2026-12-17-01 and
-  awaits the researcher; until then, report both analyses. Not approved: the reserve 12 tasks,
+  0.5), so no layer has that verdict. The researcher accepted `an-002` as the analysis of
+  record (RDR-2026-12-17-01, 2026-12-17); cite it, and keep `an-001` only as the superseded
+  analysis. Not approved: the reserve 12 tasks,
   validation or final data, and any change to rules, layers or samples.
 - Experiment 2 design history (issue #8), as of 2026-12-13 (superseded where the status above
   differs): the G1 review draft was then **v2**

@@ -1,7 +1,7 @@
 # 2026-12-17 E1：解析コードの訂正と再解析（`e1-refpay-v1-an-002`）
 
 **対象：** [2026-12-15の本取得と解析](2026-12-15_e1_capture_and_analysis.md)（`e1-refpay-v1-an-001`）。\
-**仕様：** [phase2_e1_reference_payload_spec.md](../phase2_e1_reference_payload_spec.md)。**判断の記録：** [RDR-2026-12-17-01](../decisions/2026-12-17_e1_corrected_analysis.md)（`proposed`。採用は研究実施者の確認待ち）。\
+**仕様：** [phase2_e1_reference_payload_spec.md](../phase2_e1_reference_payload_spec.md)。**判断の記録：** [RDR-2026-12-17-01](../decisions/2026-12-17_e1_corrected_analysis.md)（`accepted`。`an-002`を正式な解析とする）。\
 **位置づけ：** 解析コードを、承認済みの仕様どおりに直した。仮説、閾値、標本、層、判定規則は変えていない。GPUは使っていない。`an-001`も、本取得のbundleも、そのまま残している。
 
 ## 1. 見つかった不具合
@@ -71,4 +71,4 @@ checksum（SHA-256）：report `0fe53370…`、manifest `d8d06ca6…`、tables `
 
 ## 5. 採用について
 
-`an-002`を正式な解析とするかは、研究実施者の確認を待つ（[RDR-2026-12-17-01](../decisions/2026-12-17_e1_corrected_analysis.md)）。それまでは、両方の結果を並べて示し、`an-001`の層28の「次の1トークンに限られる」を単独で引用しない。
+2026-12-17に、研究実施者が`an-002`をE1の正式な解析とすることを承認した（[RDR-2026-12-17-01](../decisions/2026-12-17_e1_corrected_analysis.md)）。E1の結果を引用するときは`an-002`を使う。`an-001`は、仕様と食い違うコードで作った解析として残す。

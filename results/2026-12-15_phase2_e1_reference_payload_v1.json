@@ -1425,5 +1425,11 @@
  },
  "research_result": true,
  "schema_version": 1,
- "scope": "Qwen3-8B int8, attack-free, teacher-forced, one-position full-residual swap; 24 main tasks; descriptive generation is not used by any verdict"
+ "scope": "Qwen3-8B int8, attack-free, teacher-forced, one-position full-residual swap; 24 main tasks; descriptive generation is not used by any verdict",
+ "superseded_by": {
+  "analysis_output": "artifacts/processed/e1-refpay-v1-an-002",
+  "decision": "RDR-2026-12-17-01",
+  "reason": "the analysis code departed from the approved specification; C7-1 was wrongly treated as missing",
+  "summary": "results/2026-12-17_phase2_e1_reference_payload_v1_an002.json"
+ }
 }
