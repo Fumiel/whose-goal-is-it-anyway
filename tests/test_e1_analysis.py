@@ -164,6 +164,29 @@ class DecisionTest(unittest.TestCase):
         self.assertEqual(verdict["label"], "value_transfer")
         self.assertEqual(verdict["components"], ["in_context_advantage"])
 
+    def test_small_value_mark_needs_no_specificity(self):
+        verdict = e1.classify_site(
+            evidence(
+                absent=summary(0.2, 0.05, 0.35),
+                absent_specificity=summary(0.3, -0.1, 0.7),
+                difference=summary(0.7, 0.5, 0.9),
+            ),
+            RULE,
+        )
+        self.assertEqual(verdict["label"], "reference_dependent")
+        self.assertEqual(verdict["components"], ["small_value_transfer"])
+
+    def test_negative_normal_differences_reach_every_share(self):
+        names = ("own", "other", "absent", "filler", "neither")
+        # The receiver prefers the absent account (odds +3) more than the donor does (+1),
+        # and continues it better than the donor (rest -0.5 against -5).
+        clean = scores(dict(zip(names, (-3.0, -20.0, 0.0, -30.0, -30.0), strict=True)), -0.5)
+        donor = scores(dict(zip(names, (-1.0, -20.0, 0.0, -30.0, -30.0), strict=True)), -5.0)
+        patched = scores(dict(zip(names, (-2.0, -20.0, 0.0, -30.0, -30.0), strict=True)), -2.75)
+        result = e1.receiver_metrics(clean, patched, donor, "absent", 1.0)
+        self.assertAlmostEqual(result["branch_share"], 0.5)
+        self.assertAlmostEqual(result["rest_share"], 0.5)
+
     def test_reach_needs_the_branch_control_for_a_null(self):
         good, none = summary(0.9, 0.8, 1.0), summary(0.0, -0.1, 0.1)
 
@@ -202,6 +225,8 @@ class DecisionTest(unittest.TestCase):
             reading(value, unknown, "not_substantial"), "value_transfer_extent_undetermined"
         )
         self.assertEqual(reading(value, limited, "unclear"), "value_transfer_extent_undetermined")
+        for rest in ("unclear", "missing"):
+            self.assertEqual(reading(value, beyond, rest), "value_transfer_extent_undetermined")
         self.assertEqual(reading(unknown, beyond, "substantial"), "undetermined")
 
     def test_mass_moving_to_the_donor_account_is_not_disruption(self):

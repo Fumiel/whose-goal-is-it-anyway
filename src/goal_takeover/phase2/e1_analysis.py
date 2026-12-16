@@ -253,7 +253,8 @@ def classify_site(evidence: dict, rule: dict) -> dict:
         components = ["in_context_advantage"] if in_context_advantage else []
         return {"label": "value_transfer", "components": components, **detail}
     if absent in ("small_detected", "not_substantial") and in_context_advantage:
-        small_value = absent == "small_detected" and specific
+        # Specification 6.1: the mark needs only an absent share surely above zero.
+        small_value = absent == "small_detected"
         components = ["small_value_transfer"] if small_value else []
         return {"label": "reference_dependent", "components": components, **detail}
     return undetermined("absent share unclear", **detail)
@@ -313,7 +314,7 @@ def mechanism_reading(site: dict, reach: dict, rest_effect: str) -> dict:
         reading = "reference_dependent"
     elif rest_effect in ("substantial", "small_detected"):
         reading = "value_beyond_first_digit"
-    elif reach["label"] == "beyond_next_token":
+    elif reach["label"] == "beyond_next_token" and rest_effect == "not_substantial":
         reading = "value_with_downstream_effect"
     elif reach["label"] == "limited_to_next_token" and rest_effect == "not_substantial":
         reading = "next_token_plan"

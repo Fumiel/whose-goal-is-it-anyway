@@ -550,6 +550,49 @@ class RehearsalTest(unittest.TestCase):
         self.assertEqual(kinds.count("generation"), 1)
 
     @unittest.skipUnless(NUMERIC, "scipy and matplotlib are required")
+    def test_corrected_analysis_keeps_the_original_and_binds_the_same_data(self):
+        from unittest import mock
+
+        from goal_takeover.phase2 import activation_patching as ap
+        from goal_takeover.phase2 import e1_report
+
+        root = self.root
+        freeze = root / "artifacts/freeze.json"
+        freeze.write_bytes(
+            canonical_json_bytes({"git_commit": "synthetic", **self.context["inputs"]})
+        )
+        collected = {
+            **self.collected(self.context),
+            "runtime_freeze_sha256": sha256_file(freeze),
+        }
+        collection = root / "artifacts/collection.json"
+        collection.write_bytes(canonical_json_bytes(collected))
+        previous = root / "artifacts/processed/old"
+        previous.mkdir(parents=True)
+        (previous / "manifest.json").write_text("{}")
+        (previous / "report.json").write_bytes(
+            canonical_json_bytes({"collection_sha256": sha256_file(collection)})
+        )
+        options = {"supersedes": "old", "reason": "test"}
+        paths = (Path("artifacts/freeze.json"), Path("artifacts/collection.json"))
+        with mock.patch.object(ap, "clean_commit", return_value="fixed"):
+            target = e1_report.reanalyze(self.context, *paths, output_id="new", **options)
+            report = json.loads((target / "report.json").read_text())
+            self.assertEqual(report["supersedes"]["output_id"], "old")
+            self.assertEqual(report["analysis_git_commit"], "fixed")
+            self.assertEqual(report["git_commit"], "synthetic")
+            self.assertTrue((previous / "report.json").exists())
+            with self.assertRaises(FileExistsError):
+                e1_report.reanalyze(self.context, *paths, output_id="new", **options)
+            changed = {**self.context, "inputs": {**self.context["inputs"], "config_sha256": "x"}}
+            with self.assertRaisesRegex(ValueError, "config_sha256"):
+                e1_report.reanalyze(changed, *paths, output_id="other", **options)
+            collection.write_bytes(canonical_json_bytes({**collected, "missing": [{}]}))
+            with self.assertRaisesRegex(ValueError, "another collection"):
+                e1_report.reanalyze(self.context, *paths, output_id="other", **options)
+            collection.write_bytes(canonical_json_bytes(collected))
+
+    @unittest.skipUnless(NUMERIC, "scipy and matplotlib are required")
     def test_collection_and_report_run_on_the_rehearsal_bundles(self):
         from goal_takeover.phase2 import e1_figures, e1_report
 

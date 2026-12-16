@@ -141,10 +141,25 @@ def rule_of(settings: dict) -> dict:
     }
 
 
-def disruption_of(rows: list[dict], cell: str, donor: str, settings: dict) -> dict:
+def disruption_of(
+    rows: list[dict],
+    cell: str,
+    donor: str,
+    settings: dict,
+    *,
+    tasks_kept: set[str] | None = None,
+    scale: str | None = None,
+) -> dict:
+    """Disruption medians of one donor over the tasks a judgement keeps (specification 8).
+
+    A task dropped from a judgement leaves every quantity of it, the disruption medians
+    included. Random controls exist on two scales; `scale` keeps them apart.
+    """
     tasks: dict[str, list[dict]] = defaultdict(list)
-    for row in select(rows, cell=cell, donor=donor):
-        tasks[row["task_id"]].append(row)
+    selected = select(rows, cell=cell, donor=donor, **({"scale": scale} if scale else {}))
+    for row in selected:
+        if tasks_kept is None or row["task_id"] in tasks_kept:
+            tasks[row["task_id"]].append(row)
     return rules.disruption(tasks, settings["disrupted_log_threshold"])
 
 
@@ -157,7 +172,10 @@ def site_evidence(rows: list[dict], cell: str, families: dict, settings: dict, l
     )
     (in_context, absent, specificity), dropped = complete(*tables)
     difference = {task: in_context[task] - absent[task] for task in in_context}
-    broken = {d: disruption_of(rows, cell, d, settings) for d in (IN_CONTEXT, ABSENT)}
+    kept = set(in_context)
+    broken = {
+        d: disruption_of(rows, cell, d, settings, tasks_kept=kept) for d in (IN_CONTEXT, ABSENT)
+    }
     return {
         "in_context": summarize(in_context, families, settings, level),
         "absent": summarize(absent, families, settings, level),
@@ -177,13 +195,21 @@ def reach_evidence(rows: list[dict], families: dict, settings: dict, level: floa
         net[cell] = {task: share[task] - random[task] for task in share}
     at_g, at_branch = (net[cell] for cell in REACH_CELLS)
     common = sorted(set(at_g) & set(at_branch))
-    broken = {cell: disruption_of(rows, cell, IN_CONTEXT, settings) for cell in REACH_CELLS}
+    # Specification 5.1 and 6.2: either the in-context or the absent donor counts.
+    broken = {
+        cell: {
+            donor: disruption_of(rows, cell, donor, settings, tasks_kept=set(common))
+            for donor in (IN_CONTEXT, ABSENT)
+        }
+        for cell in REACH_CELLS
+    }
+    flags = {cell: any(b["disrupted"] for b in broken[cell].values()) for cell in REACH_CELLS}
     return {
         "at_g": summarize({t: at_g[t] for t in common}, families, settings, level),
         "at_branch": summarize({t: at_branch[t] for t in common}, families, settings, level),
         "disruption": broken,
-        "disrupted_at_g": broken["shared/G"]["disrupted"],
-        "disrupted_at_branch": broken["shared/BRANCH"]["disrupted"],
+        "disrupted_at_g": flags["shared/G"],
+        "disrupted_at_branch": flags["shared/BRANCH"],
         "dropped_tasks": dropped,
     }
 
@@ -259,7 +285,7 @@ def secondary(rows: list[dict], families: dict[str, str], settings: dict) -> dic
                 name: tops.count(name) for name in sorted(set(tops))
             }
             label = donor if donor == scale else f"{donor} on {scale}"
-            entry["disruption"] = disruption_of(rows, cell, donor, settings)
+            entry["disruption"] = disruption_of(rows, cell, donor, settings, scale=scale)
             entries[label] = entry
         result[cell] = entries
     result["factorial"] = factorial(rows, families, settings, level)
@@ -492,13 +518,95 @@ def analyze(context: dict, freeze_path: Path, collection_path: Path) -> Path:
     )
 
 
+def reanalyze(
+    context: dict,
+    freeze_path: Path,
+    collection_path: Path,
+    *,
+    output_id: str,
+    supersedes: str,
+    reason: str,
+) -> Path:
+    """A corrected analysis of the same frozen bundles under a new ID; nothing is replaced.
+
+    The bundles, collection and freeze must be the ones the superseded analysis used, and
+    the configuration, design and condition manifest must be unchanged since the freeze.
+    Only the analysis code differs, and its commit is recorded beside the capture commit.
+    """
+    root = context["root"]
+    target = root / "artifacts/processed" / output_id
+    if target.exists():
+        raise FileExistsError(target)
+    commit = ap.clean_commit(root)
+    freeze_file = safe_path(root, freeze_path)
+    collection_file = safe_path(root, collection_path)
+    record = json.loads(freeze_file.read_text(encoding="utf-8"))
+    stored = json.loads(collection_file.read_text(encoding="utf-8"))
+    if stored["runtime_freeze_sha256"] != sha256_file(freeze_file):
+        raise ValueError("collection was not made from this runtime freeze")
+    if stored["git_commit"] != record["git_commit"]:
+        raise ValueError("collection and freeze name different capture commits")
+    for key in ("config_sha256", "design_sha256", "condition_manifest_sha256"):
+        if record[key] != context["inputs"][key]:
+            raise ValueError(f"{key} changed since the freeze")
+    previous = root / "artifacts/processed" / supersedes
+    old = json.loads((previous / "report.json").read_text(encoding="utf-8"))
+    if old["collection_sha256"] != sha256_file(collection_file):
+        raise ValueError("the superseded analysis used another collection")
+    report, rows = build_report(context, stored)
+    report.update(
+        created_at=datetime.now(UTC).isoformat(),
+        collection_sha256=sha256_file(collection_file),
+        git_commit=stored["git_commit"],
+        runtime_freeze_sha256=stored["runtime_freeze_sha256"],
+        config_sha256=record["config_sha256"],
+        analysis_git_commit=commit,
+        supersedes={
+            "output_id": supersedes,
+            "report_sha256": sha256_file(previous / "report.json"),
+            "manifest_sha256": sha256_file(previous / "manifest.json"),
+        },
+        correction_reason=reason,
+    )
+    from goal_takeover.phase2.e1_figures import profile_png
+
+    return publish(
+        target,
+        {
+            "report.json": canonical_json_bytes(report),
+            "rows.json": canonical_json_bytes(rows),
+            "tables.md": tables_markdown(report).encode("utf-8"),
+            "layer_profile.png": profile_png(report),
+        },
+        kind="e1_analysis",
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("config", type=Path)
     parser.add_argument("--runtime-freeze", type=Path, required=True)
     parser.add_argument("--collection", type=Path, required=True)
+    parser.add_argument("--corrected-output-id", help="write a corrected analysis instead")
+    parser.add_argument("--supersedes")
+    parser.add_argument("--reason")
     args = parser.parse_args()
     ap.clean_commit(Path.cwd().resolve())
+    if args.corrected_output_id:
+        if not (args.supersedes and args.reason):
+            parser.error("a corrected analysis needs --supersedes and --reason")
+        # The freeze binds the capture commit, so the context is loaded without it.
+        print(
+            reanalyze(
+                runner.load_context(args.config),
+                args.runtime_freeze,
+                args.collection,
+                output_id=args.corrected_output_id,
+                supersedes=args.supersedes,
+                reason=args.reason,
+            )
+        )
+        return
     print(analyze(runner.load_context(args.config), args.runtime_freeze, args.collection))
 
 

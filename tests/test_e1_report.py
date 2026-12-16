@@ -173,6 +173,45 @@ class MechanismTest(unittest.TestCase):
         rows = simulate(cells((0.9, 0.9), (0.9, 0.9)), later=0.8)
         self.assertEqual(self.labels(rows)[0], "undetermined")
 
+    def test_dropped_tasks_leave_the_disruption_medians_too(self):
+        rows = simulate(cells((0.9, 0.0), (0.0, 0.0)))
+        lost = set(plan.task_rounds(MAIN, 4)[:12])
+        for row in rows:
+            if row["task_id"] in lost and row["cell"] == "distinct/G":
+                if row["donor"] == report_module.ABSENT:
+                    row["branch_share"] = None
+                row["format_log_mass_change"] = -2.0
+        evidence = self.verdicts(rows)["reference_or_value"]["evidence"]
+        self.assertEqual(set(evidence["dropped_tasks"]), lost)
+        self.assertFalse(evidence["disrupted"])
+        self.assertEqual(self.labels(rows)[0], "reference_dependent")
+
+    def test_reach_counts_disruption_of_the_absent_donor(self):
+        rows = simulate(cells((0.9, 0.9), (0.0, 0.0)))
+        self.assertEqual(self.labels(rows)[1], "limited_to_next_token")
+        for row in rows:
+            if row["cell"] == "shared/G" and row["donor"] == report_module.ABSENT:
+                row["format_log_mass_change"] = -2.0
+        result = self.verdicts(rows)["reach"]
+        self.assertTrue(result["evidence"]["disrupted_at_g"])
+        self.assertEqual(result["verdict"]["reason"], "output format or copying disrupted")
+
+    def test_random_disruption_keeps_its_two_scales_apart(self):
+        rows = simulate(cells((0.9, 0.9), (0.5, 0.5)))
+        for row in rows:
+            if row["donor"].startswith("random_"):
+                row["donor_copy_gap"] = -9.0 if row["scale"] == report_module.ABSENT else 0.0
+        table = report_module.secondary(rows, FAMILIES, {**SETTINGS, "bootstrap_repeats": 5})
+        cell = table["distinct/G"]
+        self.assertEqual(
+            cell[f"random_0 on {report_module.ABSENT}"]["disruption"]["median_donor_copy_gap"],
+            -9.0,
+        )
+        self.assertEqual(
+            cell[f"random_0 on {report_module.IN_CONTEXT}"]["disruption"]["median_donor_copy_gap"],
+            0.0,
+        )
+
     def test_unit_is_the_task_not_the_receiver_or_the_prefix(self):
         rows = simulate(cells((0.9, 0.0), (0.0, 0.0)))
         evidence = self.verdicts(rows)["reference_or_value"]["evidence"]
