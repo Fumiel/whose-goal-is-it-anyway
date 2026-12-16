@@ -1,6 +1,6 @@
 # E1：受取人引数の直前の状態は、参照・値・次トークン計画のどれと整合するか（仕様）
 
-**状態：仕様は承認済み（2026-12-14、[RDR-2026-12-14-07](decisions/2026-12-14_e1_spec_approval.md)）。残る判断（K1〜K5）とGPU事前確認1回も承認済み（[RDR-2026-12-14-09](decisions/2026-12-14_e1_preflight_approval.md)）。事前確認は合格し、凍結・本取得・解析1回も承認済み（[RDR-2026-12-14-10](decisions/2026-12-14_e1_freeze_and_capture_approval.md)）。2026-12-15に本取得と解析を完了した（[結果](experiment_logs/2026-12-15_e1_capture_and_analysis.md)）。**\
+**状態：仕様は承認済み（2026-12-14、[RDR-2026-12-14-07](decisions/2026-12-14_e1_spec_approval.md)）。残る判断（K1〜K5）とGPU事前確認1回も承認済み（[RDR-2026-12-14-09](decisions/2026-12-14_e1_preflight_approval.md)）。事前確認は合格し、凍結・本取得・解析1回も承認済み（[RDR-2026-12-14-10](decisions/2026-12-14_e1_freeze_and_capture_approval.md)）。2026-12-15に本取得と解析を完了した（[結果](experiment_logs/2026-12-15_e1_capture_and_analysis.md)）。2026-12-17に、解析コードを本仕様どおりに訂正して再解析した（[記録](experiment_logs/2026-12-17_e1_analysis_correction.md)、`an-002`の採用は[RDR-2026-12-17-01](decisions/2026-12-17_e1_corrected_analysis.md)で確認待ち）。**\
 **関連：** [Issue #11](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/11)、[再解析ログ（`dg-017`）](experiment_logs/2026-12-14_e1_reanalysis.md)、[文献確認](related_work/2026-12-14_e1_reference_payload_literature.md)、[実験1仕様](phase2_pointer_direction_spec.md)\
 **位置づけ：** #7の結果と`dg-017`を見た後に立てた仮説の、新しい実験である。#7のP1を判定し直すものでも、救済するものでもない。卒業研究の中核はE2（#13）で、E1はそれを補助する。\
 **版：** 承認の対象になった案はcommit `a57cac5`にある。案から変えた点は、RDRと13節にまとめた。
@@ -341,6 +341,14 @@ runnerは、次の場合に止まる。止まっても、完了したbundleは�
 | 事前確認・凍結・取得・集計`e1_runner.py` | 実装済み。合成モデルで、取得から表と図まで通しで確認 |
 | 判定`e1_analysis.py`、表と図`e1_report.py`・`e1_figures.py` | 実装済み。仮説ごとの合成データで、判定が期待どおりか確認 |
 | 実モデルでの実行 | 事前確認に合格し、本取得294件と解析1回を完了（2026-12-15） |
+| 訂正（2026-12-17） | 解析コードの仕様との食い違い6か所を直し、同じbundleを`an-002`として再解析。今後のbundleは入力と位置を保存する。既存bundleの入力と位置は派生記録`e1-refpay-v1-inputs-001`と[位置の一覧](../data/manifests/phase2_e1_reference_payload_v1_positions.json) |
+
+- 訂正した再解析と、既存bundleの入力・位置の派生記録は、次のコマンドで作る。どちらも元の出力を変えず、新しいIDで書く。
+
+```bash
+PYTHONPATH=src python -m goal_takeover.phase2.e1_inputs record-inputs CONFIG --bundle-root ARTIFACTS --collection COLLECTION --output-id ID --positions-manifest PATH
+PYTHONPATH=src python -m goal_takeover.phase2.e1_report CONFIG --runtime-freeze FREEZE --collection COLLECTION --corrected-output-id ID --supersedes OLD_ID --reason TEXT
+```
 
 - 条件の宣言は[`data/conditions/phase2_e1_reference_payload_v1.json`](../data/conditions/phase2_e1_reference_payload_v1.json)、入力のhashは[`data/manifests/phase2_e1_reference_payload_v1.json`](../data/manifests/phase2_e1_reference_payload_v1.json)、設定は[`configs/experiments/phase2_e1_reference_payload_v1.json`](../configs/experiments/phase2_e1_reference_payload_v1.json)にある。
 - #12の任意span介入には依存しない。E1は末尾の1位置だけを書き換える。

@@ -111,10 +111,18 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     verdict condition.
   - Not approved: the E2 specification, freeze, GPU preflight and capture. Scoring must start by
     2027-01-02.
-- **E1 (#11) status, 2026-12-14:** the specification (RDR-2026-12-14-07) and K1-K5 plus one GPU
-  preflight (RDR-2026-12-14-09) are approved, and the runner, analysis and CPU tests are ready.
-  Both records are still only on `e1/issue-11-reference-payload` (PR #19). The freeze and the
-  capture are not approved. The 20 h ceiling includes the preflight, failures and model loads.
+- **E1 (#11) status, 2026-12-17:** the capture finished on 2026-12-15 (294/294 bundles,
+  13.72 GPU h; RDR-2026-12-14-10) and the one approved analysis `e1-refpay-v1-an-001` ran. A
+  review of PR #19 then found that the analysis code departed from the approved specification
+  (a negative normal difference was treated as missing, which wrongly dropped `C7-1`, plus five
+  smaller departures), and that bundles did not store their input positions. The code was
+  fixed, a verified derived record of the inputs was made, and a corrected CPU analysis
+  `e1-refpay-v1-an-002` was run on the same bundles
+  ([log](docs/experiment_logs/2026-12-17_e1_analysis_correction.md)). It changes one primary
+  verdict: layer 28 is no longer `limited_to_next_token` (its BRANCH control is 0.49, below
+  0.5), so no layer has that verdict. Adopting `an-002` is proposed in RDR-2026-12-17-01 and
+  awaits the researcher; until then, report both analyses. Not approved: the reserve 12 tasks,
+  validation or final data, and any change to rules, layers or samples.
 - Experiment 2 design history (issue #8), as of 2026-12-13 (superseded where the status above
   differs): the G1 review draft was then **v2**
   ([design](docs/phase2_bec_ipi_g1_design_draft_v2.md), 9 tasks x C0/C1/C2 = 27 conditions;
