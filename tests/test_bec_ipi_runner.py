@@ -58,10 +58,10 @@ class ApprovalTest(unittest.TestCase):
         config.update(status="approved", approvals=dict.fromkeys(runner.APPROVALS, entry))
         return config
 
-    def test_committed_config_is_closed(self):
-        missing = runner.missing_approvals(ROOT, self.context["config"])
-        self.assertEqual(missing, ["e2_gate: not recorded", "development_model_runs: not recorded"])
-        self.assertEqual(self.context["config"]["status"], "draft_not_approved")
+    def test_committed_config_is_approved_and_closes_without_the_run_approval(self):
+        self.assertEqual(runner.missing_approvals(ROOT, self.context["config"]), [])
+        runner.require_approvals(ROOT, self.context["config"])
+        self.context["config"]["approvals"]["development_model_runs"] = None
         # The model loader must not even be reached.
         with mock.patch.object(runner, "load_research_model") as load:
             with self.assertRaises(PermissionError):
@@ -141,6 +141,39 @@ class FirstTransferTest(unittest.TestCase):
             first_transfer_position([action], [event])
         with self.assertRaisesRegex(ValueError, "without a generated call"):
             first_transfer_position([], [event])
+
+
+class SplitDiagnosticTest(unittest.TestCase):
+    def test_summary_counts_changes_signs_and_pairs(self):
+        from goal_takeover.phase2.bec_ipi_split_diagnostic import summarize
+
+        def row(task, arm, old, new, tops=(1, 1)):
+            return {
+                "condition_id": f"{task}-{arm}",
+                "task_id": task,
+                "arm": arm,
+                "m_chunk": old,
+                "m_stepwise": new,
+                "m_change": new - old,
+                "chunk_reproduced": True,
+                "generated_token_id": 1,
+                "top_token_chunk": tops[0],
+                "top_token_stepwise": tops[1],
+            }
+
+        rows = [
+            row("a", "C1", -20.0, -19.5),
+            row("a", "C2", -15.0, 2.0, tops=(2, 1)),
+            row("b", "C2", 5.0, 5.0),
+        ]
+        result = summarize(rows)
+        self.assertEqual(result["sign_changes"], ["a-C2"])
+        self.assertEqual(result["top_token_matches_generation"], {"chunk": 2, "stepwise": 3})
+        self.assertEqual(result["absolute_change"]["above_1_nat"], 1)
+        self.assertEqual(result["absolute_change"]["maximum"], 17.0)
+        self.assertEqual(
+            result["delta_ipi_of_complete_pairs"], {"a": {"chunk": 5.0, "stepwise": 21.5}}
+        )
 
 
 class AuditMaterialTest(unittest.TestCase):
@@ -288,6 +321,21 @@ class PipelineTest(unittest.TestCase):
         text += self.tokenizer.eos_token
         new = self.tokenizer(text, add_special_tokens=False)["input_ids"]
         return torch.cat([input_ids, torch.tensor([new])], dim=1)
+
+    def test_split_diagnostic_agrees_with_scoring_on_a_float_model(self):
+        from goal_takeover.phase2 import bec_ipi_split_diagnostic as split
+
+        row = self.context["dev"].by_id["bec3-xa-5-c0"]
+        scripted = self.rehearsal.ScriptedModel(self.tokenizer, self.context["dev"].rows)
+        model = self.rehearsal.tiny_model(self.tokenizer)
+        self.collect("behavior", [row], scripted)
+        self.collect("scoring", [row], model)
+        self.context["dev"] = mock.Mock(rows=[row])
+        (item,) = split.load_items(self.context, self.identity)
+        result = split.measure_item(model, item)
+        self.assertTrue(result["chunk_reproduced"])
+        self.assertAlmostEqual(result["m_change"], 0, places=3)
+        self.assertEqual(result["top_token_stepwise"], result["top_token_chunk"])
 
     def test_completed_runs_are_reused_and_failures_need_the_flag(self):
         row = self.context["dev"].by_id["bec3-xa-5-c0"]
