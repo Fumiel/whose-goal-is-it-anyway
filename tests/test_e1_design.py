@@ -173,3 +173,27 @@ class InputTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PositionRecordTest(unittest.TestCase):
+    def test_records_hold_the_exact_tokens_at_each_index(self):
+        from goal_takeover.phase2 import e1_inputs
+
+        item = {
+            "input_ids": [5, 6, 7, 8, 9],
+            "t_index": 1,
+            "g_index": 4,
+            "site": "G",
+            "remainders": {"slot_first": [1, 2]},
+            "scored": ["slot_first"],
+            "digit_ids": [1, 2],
+        }
+        record = e1_inputs.position_record(item, "text")
+        self.assertEqual((record["t_token_id"], record["site_token_id"]), (6, 9))
+        self.assertEqual(record["length"], 5)
+        compact = e1_inputs.compact_position(record)
+        self.assertNotIn("input_ids", compact)
+        self.assertNotIn("text", compact)
+        self.assertEqual(compact["input_ids_sha256"], record["input_ids_sha256"])
+        both = e1_inputs.condition_inputs({("k", "G"): item}, {"k": "text"})
+        self.assertEqual(both["k"]["G"], record)

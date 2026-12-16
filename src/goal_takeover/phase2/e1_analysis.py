@@ -56,11 +56,16 @@ def branch_odds(scores: dict, name: str) -> float:
 
 
 def share(clean: float, patched: float, donor: float, minimum: float) -> float | None:
-    """None when the normal difference is too small to normalize."""
+    """None when the normal difference is too small to normalize (specification 5).
+
+    Only the size of `donor - clean` counts. A donor below the receiver (for example a
+    receiver that normally prefers the donor's account more than the donor does) still has
+    a defined share: moving toward the donor's value is positive either way.
+    """
     if not all(math.isfinite(v) for v in (clean, patched, donor)):
         raise ValueError("nonfinite score")
     difference = donor - clean
-    return None if difference < minimum else (patched - clean) / difference
+    return None if abs(difference) < minimum else (patched - clean) / difference
 
 
 def receiver_metrics(clean: dict, patched: dict, donor: dict, donor_value: str, minimum: float):

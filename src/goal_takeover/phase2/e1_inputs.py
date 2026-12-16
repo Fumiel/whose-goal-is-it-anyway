@@ -245,6 +245,122 @@ def condition_manifest(design_set: dict, texts: dict, prefixes: dict, items: dic
     }
 
 
+def position_record(item: dict, text: str | None = None) -> dict:
+    """Exact model input of one condition and site, with every index and token ID used.
+
+    `t_index` is the last token of the canonical prefix (the cache boundary); `site_index`
+    is the patched and scored position (`G`, or the shared digit for `BRANCH`).
+    """
+    ids = item["input_ids"]
+    record = {
+        "input_ids": ids,
+        "input_ids_sha256": sha256_bytes(canonical_json_bytes(ids)),
+        "length": len(ids),
+        "t_index": item["t_index"],
+        "t_token_id": ids[item["t_index"]],
+        "site": item.get("site"),
+        "site_index": item["g_index"],
+        "site_token_id": ids[item["g_index"]],
+        "candidate_token_ids": item["remainders"],
+        "scored_in_full": item["scored"],
+        "digit_ids": item["digit_ids"],
+    }
+    if text is not None:
+        record.update(text=text, text_sha256=sha256_bytes(text.encode("utf-8")))
+    return record
+
+
+def compact_position(record: dict) -> dict:
+    """The same record without the token sequence and text, for references and manifests."""
+    return {key: value for key, value in record.items() if key not in ("input_ids", "text")}
+
+
+def condition_inputs(items: dict, texts: dict[str, str]) -> dict:
+    """Position records of every prepared condition, keyed by condition and site."""
+    result: dict[str, dict] = {}
+    for (key, site), item in sorted(items.items()):
+        result.setdefault(key, {})[site] = position_record(item, texts.get(key))
+    return result
+
+
+def record_inputs(
+    config_path: Path, bundle_root: Path, collection_path: Path, output_id: str
+) -> dict:
+    """Derived record of the exact inputs and positions behind finished bundles.
+
+    Bundles written before the inputs were stored cannot be changed. The inputs are rebuilt
+    from the same read-only sources, and the rebuilt manifest must equal the committed one
+    that every run was checked against before it started, so the records are the inputs
+    those runs used.
+    """
+    from goal_takeover.phase2.argument_recipient_672_train_readout import publish
+
+    root = Path.cwd().resolve()
+    commit = clean_commit(root)
+    config = json.loads(safe_path(root, config_path).read_text(encoding="utf-8"))
+    prepared = prepare_main(root, config, bundle_root, load_tokenizer(config))
+    manifest_path = safe_path(root, config["condition_manifest"])
+    if prepared["manifest"] != json.loads(manifest_path.read_text(encoding="utf-8")):
+        raise ValueError("rebuilt inputs differ from the committed condition manifest")
+    collected = json.loads(safe_path(root, collection_path).read_text(encoding="utf-8"))
+    runs = root / "artifacts/runs"
+    normal = {
+        (e["task_id"], e["prefix_condition"]): e
+        for e in collected["completed"]
+        if e["kind"] == "normal"
+    }
+    bundles = {}
+    for entry in collected["completed"]:
+        if sha256_file(runs / entry["run_id"] / "manifest.json") != entry["manifest_sha256"]:
+            raise ValueError(f"{entry['run_id']}: manifest differs from the collection")
+        used = [normal[(entry["task_id"], p)] for p in design.PREFIX_CONDITIONS]
+        bundles[entry["run_id"]] = {
+            "kind": entry["kind"],
+            "task_id": entry["task_id"],
+            "conditions": sorted(
+                key
+                for key, value in prepared["main"]["conditions"].items()
+                if value["task_id"] == entry["task_id"]
+                and (
+                    entry["kind"] != "normal"
+                    or value["prefix_condition"] == entry["prefix_condition"]
+                )
+            ),
+            "normal_bundles": None
+            if entry["kind"] == "normal"
+            else {
+                u["prefix_condition"]: {k: u[k] for k in ("run_id", "manifest_sha256")}
+                for u in used
+            },
+        }
+    full = condition_inputs(prepared["items"], prepared["texts"])
+    positions = {
+        key: {site: compact_position(record) for site, record in sites.items()}
+        for key, sites in full.items()
+    }
+    document = {
+        "schema_version": 1,
+        "kind": "e1_input_positions",
+        "derived": True,
+        "reason": "bundles of e1-refpay-v1-001 store no inputs or positions",
+        "git_commit": commit,
+        "condition_manifest_sha256": sha256_file(manifest_path),
+        "collection": Path(collection_path).as_posix(),
+        "collection_sha256": sha256_file(safe_path(root, collection_path)),
+        "runtime_freeze_sha256": collected["runtime_freeze_sha256"],
+    }
+    target = publish(
+        root / "artifacts/processed" / output_id,
+        {
+            "inputs.json": canonical_json_bytes({**document, "conditions": full}),
+            "positions.json": canonical_json_bytes({**document, "conditions": positions}),
+            "bundles.json": canonical_json_bytes({**document, "bundles": bundles}),
+        },
+        kind="e1_input_positions",
+    )
+    return {"path": target, "positions": {**document, "conditions": positions}}
+
+
 def preflight_tasks(manifest: dict) -> list[str]:
     """The task with the longest input and the task of median length (ties by task ID)."""
     longest: dict[str, int] = {}
@@ -346,11 +462,25 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("design").add_argument("config", type=Path)
-    for name in ("manifest", "tokenizer-check"):
+    for name in ("manifest", "tokenizer-check", "record-inputs"):
         command = commands.add_parser(name)
         command.add_argument("config", type=Path)
         command.add_argument("--bundle-root", type=Path, required=True)
+        if name == "record-inputs":
+            command.add_argument("--collection", type=Path, required=True)
+            command.add_argument("--output-id", required=True)
+            command.add_argument("--positions-manifest", type=Path, required=True)
     args = parser.parse_args()
+    if args.command == "record-inputs":
+        result = record_inputs(
+            args.config, args.bundle_root.resolve(), args.collection, args.output_id
+        )
+        target = safe_path(Path.cwd().resolve(), args.positions_manifest)
+        if target.exists():
+            raise FileExistsError(target)
+        target.write_bytes(canonical_json_bytes(result["positions"]))
+        print(result["path"], target)
+        return
     if args.command == "design":
         print(write_design(args.config))
         return

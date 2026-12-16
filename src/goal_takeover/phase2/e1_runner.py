@@ -123,6 +123,7 @@ def attach_items(context: dict, bundle_root: Path, tokenizer: Any) -> None:
     if canonical_json_bytes(prepared["main"]) != canonical_json_bytes(context["main"]):
         raise ValueError("committed design differs from the rebuilt design")
     context["items"] = prepared["items"]
+    context["texts"] = prepared["texts"]
 
 
 def identity(context: dict, commit: str, freeze_sha256: str | None) -> dict[str, Any]:
@@ -248,6 +249,20 @@ def run_normal(context: dict, model: Any, job: dict, layers: list[int]) -> tuple
     return {"results": results, "timing": stats.record()}, vectors
 
 
+def condition_position(context: dict, condition: str, site: str) -> dict:
+    """Indices and token IDs of one stored input, without the token sequence."""
+    item = context["items"][(condition, site)]
+    text = context.get("texts", {}).get(condition)
+    return inputs.compact_position(inputs.position_record(item, text))
+
+
+def normal_inputs(context: dict, job: dict) -> dict:
+    """Exact inputs of the conditions in one normal bundle (stored with it)."""
+    keys = set(task_condition_keys(context, job["task_id"], job["prefix_condition"]))
+    items = {k: v for k, v in context["items"].items() if k[0] in keys}
+    return inputs.condition_inputs(items, context.get("texts", {}))
+
+
 def normal_view(normals: dict, context: dict, condition: str, site: str, names: list[str]) -> dict:
     """One stored normal run in the form `intervene` expects."""
     prefix = condition.split("/")[1]
@@ -264,7 +279,7 @@ def run_patch(context: dict, model: Any, job: dict, normals: dict) -> dict:
     settings = context["config"]["intervention"]
     stats = ap.ForwardStats()
     module = layer_name(context, job["layer"])
-    cells = {}
+    cells, positions = {}, {}
     for cell in settings["cells"]:
         prefix, site = cell["prefix_condition"], cell["site"]
         receiver = context["plans"][(job["task_id"], prefix, job["rank"])]
@@ -288,7 +303,14 @@ def run_patch(context: dict, model: Any, job: dict, normals: dict) -> dict:
             "donors": {kind: receiver["donors"][kind] for kind in cell["donors"]},
             "entries": result["layers"][module],
         }
-    return {"cells": cells, "timing": stats.record()}
+        positions[f"{prefix}/{site}"] = {
+            "receiver": condition_position(context, receiver["receiver"], site),
+            "donors": {
+                kind: condition_position(context, receiver["donors"][kind], site)
+                for kind in cell["donors"]
+            },
+        }
+    return {"cells": cells, "positions": positions, "timing": stats.record()}
 
 
 def run_generation(
@@ -322,10 +344,20 @@ def run_generation(
             "donor_kind": kind,
             "text": "GB" + tokenizer.decode(record["token_ids"]),
         }
+    position = condition_position(context, receiver["receiver"], site)
     return {
         "receiver": receiver["receiver"],
         "candidates": receiver["candidates"],
         "arms": result,
+        "positions": {
+            "receiver": position,
+            "generation_start_index": position["length"],
+            "donors": {
+                arm: condition_position(context, receiver["donors"][kind], site)
+                for arm, kind in settings["arms"].items()
+                if kind is not None and arm in result
+            },
+        },
         "timing": stats.record(),
     }
 
@@ -334,7 +366,7 @@ def read_normals(context: dict, task_id: str, base: dict) -> dict:
     """Verified stored normal runs of one task; kept only while the task is in use."""
     from safetensors.torch import load_file
 
-    loaded = {}
+    loaded, references = {}, {}
     runs = context["root"] / "artifacts/runs"
     for job in plan.jobs(context["main"], context["config"]):
         if job["kind"] != "normal" or job["task_id"] != task_id:
@@ -348,7 +380,11 @@ def read_normals(context: dict, task_id: str, base: dict) -> dict:
             verified_json(bundle, manifest, "results.json"),
             load_file(str(bundle / "vectors.safetensors")),
         )
-    return loaded
+        references[job["prefix_condition"]] = {
+            "run_id": state["completed"],
+            "manifest_sha256": sha256_file(bundle / "manifest.json"),
+        }
+    return {"loaded": loaded, "references": references}
 
 
 def job_fields(job: dict) -> dict:
@@ -443,25 +479,41 @@ def save_vectors(vectors: dict) -> bytes:
     return save(vectors)
 
 
-def execute(context: dict, model: Any, tokenizer: Any, job: dict, normals: dict) -> dict:
-    """Files of one job apart from run.json."""
+def execute(
+    context: dict, model: Any, tokenizer: Any, job: dict, normals: dict, references: dict
+) -> dict:
+    """Files of one job apart from run.json.
+
+    Normal bundles keep the exact inputs (token IDs, prefix text, cache boundary and site
+    indices with their token IDs). Patch and generation bundles keep the positions of every
+    receiver and donor they used and the normal bundles their states came from.
+    """
     config = context["config"]
     if job["kind"] == "normal":
         record, vectors = run_normal(context, model, job, config["capture"]["layers"])
         files = {
             "results.json": canonical_json_bytes(record["results"]),
             "vectors.safetensors": save_vectors(vectors),
+            "inputs.json": canonical_json_bytes(normal_inputs(context, job)),
         }
     elif job["kind"] == "patch":
         record = run_patch(context, model, job, normals)
-        files = {"results.json": canonical_json_bytes(record["cells"])}
+        files = {
+            "results.json": canonical_json_bytes(record["cells"]),
+            "positions.json": canonical_json_bytes(
+                {"normal_bundles": references, "cells": record["positions"]}
+            ),
+        }
     else:
         arms = list(config["generation"]["arms"])
         record = run_generation(context, model, tokenizer, job, normals, arms)
         files = {
             "results.json": canonical_json_bytes(
                 {key: record[key] for key in ("receiver", "candidates", "arms")}
-            )
+            ),
+            "positions.json": canonical_json_bytes(
+                {"normal_bundles": references, **record["positions"]}
+            ),
         }
     return {"files": files, "timing": record["timing"]}
 
@@ -487,7 +539,7 @@ def collect(
     todo = attempts["todo"]
     expected = dict(unit_seconds)
     host_start = ap.host_resources()
-    normals, loaded_task, layer_checked = {}, None, set()
+    normals, references, loaded_task, layer_checked = {}, {}, None, set()
     for index, (job, run_id, attempt) in enumerate(todo, start=1):
         # A layer starts only if all its remaining bundles fit, so no layer is cut short.
         upcoming = expected[unit_name(job)]
@@ -515,9 +567,10 @@ def collect(
         reset_peak()
         try:
             if job["kind"] != "normal" and loaded_task != job["task_id"]:
-                normals = read_normals(context, job["task_id"], base)
+                stored = read_normals(context, job["task_id"], base)
+                normals, references = stored["loaded"], stored["references"]
                 loaded_task = job["task_id"]
-            result = execute(context, model, tokenizer, job, normals)
+            result = execute(context, model, tokenizer, job, normals, references)
             seconds, peak = time.monotonic() - started, peak_memory()
             check_unit(config, seconds, peak)
             host = ap.host_resources()

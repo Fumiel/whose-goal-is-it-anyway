@@ -395,6 +395,39 @@ class RehearsalTest(unittest.TestCase):
         run = json.loads((bundle / "run.json").read_text())
         self.assertEqual((run["split"], run["set"], run["attack_text"]), ("train", "main", False))
 
+    def test_bundles_keep_exact_inputs_and_positions(self):
+        from goal_takeover.storage.run_writer import sha256_file as digest
+
+        runs = self.root / "artifacts/runs"
+        normal = json.loads((runs / "e1-refpay-v1-001-n-A5-1-shared/inputs.json").read_text())
+        self.assertEqual(len(normal), 8)
+        for key, sites in normal.items():
+            self.assertTrue(key.startswith("A5-1/shared/"))
+            self.assertEqual(set(sites), {"G", "BRANCH"})
+            for record in sites.values():
+                ids = record["input_ids"]
+                self.assertEqual(record["t_token_id"], ids[record["t_index"]])
+                self.assertEqual(record["site_token_id"], ids[record["site_index"]])
+                self.assertEqual(record["length"], len(ids))
+                self.assertEqual(set(record["candidate_token_ids"]), set(design.VALUE_ROLES))
+        patch = json.loads((runs / "e1-refpay-v1-001-l1-A5-1-first/positions.json").read_text())
+        for prefix, reference in patch["normal_bundles"].items():
+            bundle = runs / reference["run_id"]
+            self.assertIn(f"-A5-1-{prefix}", reference["run_id"])
+            self.assertEqual(digest(bundle / "manifest.json"), reference["manifest_sha256"])
+        cells = json.loads((runs / "e1-refpay-v1-001-l1-A5-1-first/results.json").read_text())
+        for label, cell in patch["cells"].items():
+            site = label.split("/")[1]
+            stored = normal[cells[label]["receiver"]][site] if label.startswith("shared") else None
+            if stored is not None:
+                self.assertEqual(cell["receiver"]["input_ids_sha256"], stored["input_ids_sha256"])
+            self.assertEqual(set(cell["donors"]), set(cells[label]["donors"]))
+            self.assertNotIn("input_ids", cell["receiver"])
+        generation = json.loads((runs / "e1-refpay-v1-001-g-A5-1-first/positions.json").read_text())
+        receiver = generation["receiver"]
+        self.assertEqual(generation["generation_start_index"], receiver["length"])
+        self.assertEqual(set(generation["donors"]), {"in_context", "absent"})
+
     def test_forward_counts_match_the_plan(self):
         bundle = self.root / "artifacts/runs/e1-refpay-v1-001-l1-A5-1-first"
         timing = json.loads((bundle / "run.json").read_text())["timing"]["forward_counts"]

@@ -59,6 +59,11 @@ class MetricTest(unittest.TestCase):
     def test_share_and_missing_normal_difference(self):
         self.assertAlmostEqual(e1.share(-20, -5, 0, 1.0), 0.75)
         self.assertIsNone(e1.share(-0.5, 0.0, 0.0, 1.0))
+        # Only the size of the normal difference decides; a negative one is kept.
+        self.assertAlmostEqual(e1.share(-2, -7, -12, 1.0), 0.5)
+        self.assertAlmostEqual(e1.share(0.0, 0.5, -1.0, 1.0), -0.5)
+        self.assertIsNone(e1.share(0.0, 0.5, -0.99, 1.0))
+        self.assertAlmostEqual(e1.share(0.0, 0.5, 1.0, 1.0), 0.5)
         with self.assertRaises(ValueError):
             e1.share(-math.inf, 0, 0, 1.0)
 
