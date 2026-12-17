@@ -1,7 +1,8 @@
 # 実験2 final（held-out topic split）の実行計画
 
 - 状態：2026-12-18、Claude Code（claude-opus-5-5）が研究実施者の依頼で作成した。**§13のF-1〜F-5は同日に推奨案のとおり承認された（[RDR-2026-12-18-02](decisions/2026-12-18_bec_ipi_final_plan_approval.md)）。** D-1は未決定。F-6（凍結・事前確認・取得・解析）は未承認。
-- finalの条件文は存在しない。finalのモデル出力・内部状態・スコアは取得も閲覧もしていない。今回の作業でGPUも研究用モデルも使っていない。
+- 2026-12-18：F-2に従ってfinalの条件文の下書き（30条件、`4c4863c`）を作り、CPUの検査に合格した。runnerにfinal経路を加えた（`8a33adb`、W-1〜W-4、W-6）。記録は[下書きとrunnerの記録](experiment_logs/2026-12-18_bec_ipi_final_text_draft_and_runner.md)。**下書きは未承認・未凍結で、どのモデルにも入力していない。** finalのモデル出力・内部状態・スコアは取得も閲覧もしていない。GPUも研究用モデルも使っていない。
+- 金額の順位は、D2の登録簿に金額がないため、9タスクで3/3/3にはできない（D1Mの4タスクで1/2/1）。記録の§4で確認をお願いしている。
 - 対象issue：[#8](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8)。共有：[#10](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/10)
 - dev側の点検結果は[点検記録](experiment_logs/2026-12-18_bec_ipi_dev_review_and_final_readiness.md)にある。
 
@@ -209,14 +210,14 @@ devと同じ規則（仕様§8、RDR-2026-11-15-01）。
 
 ## 14. 取得前のチェックリスト
 
-- [ ] F-1〜F-5の回答をRDRに記録
-- [ ] finalの文（30条件）を生成し、§3の制約を検査（固有名、長さ、Rの行の見た目、差分）
-- [ ] native model-free preflight、tokenizer検査、位置の検査に合格
+- [x] F-1〜F-5の回答をRDRに記録
+- [x] finalの文（30条件）を生成し、§3の制約を検査（固有名、長さ、Rの行の見た目、差分）
+- [x] native model-free preflight、tokenizer検査、位置の検査に合格
 - [ ] 研究実施者のレビュー（30条件、監査の回答の前）
 - [ ] GPT-6.2の盲検監査（1回）と採点、記録
-- [ ] W-1〜W-6の実装、全テスト（`unittest`、`pytest`、`ruff`）に合格。devの経路の結果が変わらないこと
+- [x] W-1〜W-6の実装、全テスト（`unittest`、`pytest`、`ruff`）に合格。devの経路の結果が変わらないこと
 - [ ] F-6の承認をRDRに記録。凍結commit、条件一覧のSHA-256、run IDの接頭辞を#8に書く
-- [ ] 解析コードが`0d09776`とバイト単位で同一
+- [x] 解析コードが`0d09776`とバイト単位で同一
 - [ ] GPUロック、`owner.txt`、#13（E2）への連絡
 - [ ] 事前確認：2回一致、上限内、devの凍結bundleとbit一致
 - [ ] runtimeの凍結

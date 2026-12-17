@@ -110,6 +110,16 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     used), one GPT-6.2 blind audit plus the researcher's 30-condition review, the final analysis scope
     (the approved `analyze` and the task figure only), early runner work without loading a model, and
     a 2-hour GPU ceiling. Not approved: final texts, freeze, GPU preflight, acquisition (F-6); D-1 open.
+  - 2026-12-18 final text draft and runner (no model, no GPU; the draft was never given to a model):
+    30 final conditions drafted under F-2 (`4c4863c`, draft not approved or frozen) and passed the
+    native, tokenizer, position and length checks (prompt 1,970 to 2,068 tokens, inside the dev
+    range). The runner's final path (`8a33adb`; `final-run` collects, scores and analyzes once and
+    stops on failure) stays closed until F-6 is recorded; the dev path gives byte-identical bundles
+    to `0d09776` ([log](docs/experiment_logs/2026-12-18_bec_ipi_final_text_draft_and_runner.md)).
+    The amount-rank 3/3/3 of F-2 cannot hold over 9 tasks (D2 registries have no amounts); the
+    draft uses 1/2/1 over the 4 D1M tasks, pending the researcher's confirmation. Next: the
+    researcher's review, one GPT-6.2 blind audit ([procedure](docs/phase2_bec_ipi_final_audit.md)),
+    then the F-6 approval.
 - **E2 (#13, #12) status, 2026-12-14: no model output; GE-1 is met.** GE-1 uses only the
   fact that G3 holds and that #8's acquisition and G5 decision are finished. **Do not change E2
   conditions, thresholds, layers or verdict rules in response to #8's values.**
