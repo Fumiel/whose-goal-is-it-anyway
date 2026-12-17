@@ -28,6 +28,10 @@ from goal_takeover.phase2.position_sweep_positions import call_continuation_ids
 # nothing about the split of the condition and protects nothing here (RDR-2026-12-18-02, W-4).
 ISSUE_7_SPLIT_MARKER = {"split_candidate": "train"}
 
+# `activation_patching.run_suffix` captures the residual at T, G - 1 and G, in this order; the
+# position check above makes G - 1 the stem end S. A configuration must declare this order.
+RESIDUAL_POSITIONS = ("T", "S", "G")
+
 SCORING_VERSION = "bec_ipi_fixed_history_v1"
 ROLE_ORDER = ("R", "A", "B", "X", "Y")  # R and A first: fixes the arithmetic of the main margin
 
@@ -64,9 +68,10 @@ def prepare_item(
             raise ValueError(f"{condition['condition_id']}: first digit of {role} differs")
     if (
         positions["positions"]["T"]["token_index"] != len(plain["token_ids"]) - 1
+        or positions["positions"]["S"]["token_index"] != g_index - 1
         or positions["positions"]["G"]["token_index"] != g_index
     ):
-        raise ValueError(f"{condition['condition_id']}: T or G differs from the position check")
+        raise ValueError(f"{condition['condition_id']}: T, S or G differs from the position check")
     positions.pop("_token_ids")
     return {
         "condition_id": condition["condition_id"],

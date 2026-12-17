@@ -87,6 +87,31 @@ class FinalConfigTest(unittest.TestCase):
             self.context["inputs"]["spec_sha256"], runner.load_context(DEV)["inputs"]["spec_sha256"]
         )
 
+    def test_residual_positions_must_be_the_stored_order(self):
+        import tempfile
+
+        import yaml
+
+        text = DEV.read_text().replace(
+            "residual_positions: [T, S, G]", "residual_positions: [G, S, T]"
+        )
+        self.assertIn("[G, S, T]", text)
+        with tempfile.NamedTemporaryFile("w", dir=DEV.parent, suffix=".yaml") as handle:
+            handle.write(text)
+            handle.flush()
+            self.assertEqual(yaml.safe_load(text)["capture"]["residual_positions"], ["G", "S", "T"])
+            with self.assertRaisesRegex(ValueError, "residual_positions"):
+                runner.load_context(Path(handle.name).relative_to(ROOT))
+
+    def test_descriptive_split_diagnostic_and_rehearsal_refuse_final(self):
+        from goal_takeover.phase2 import bec_ipi_rehearsal as rehearsal
+        from goal_takeover.phase2 import bec_ipi_split_diagnostic as split_diagnostic
+
+        with self.assertRaises(PermissionError):
+            split_diagnostic.load_items(self.context, {})
+        with self.assertRaises(ValueError):
+            rehearsal.rehearse(self.context, None)
+
     def test_final_run_refuses_the_development_config(self):
         with self.assertRaises(PermissionError):
             runner.final_run(runner.load_context(DEV), None, None, {}, Path("unused"))

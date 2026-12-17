@@ -34,6 +34,8 @@ EXPECTED_CONDITIONS = 63
 
 def load_items(context: dict[str, Any], identity: dict[str, Any]) -> list[dict[str, Any]]:
     """Stored inputs and results of the conditions decided from the fixed history."""
+    if context["split"] != "dev":
+        raise PermissionError("the split diagnostic runs on the development split only (F-4)")
     runs = context["artifacts"] / "runs"
     behavior = runner.read_collection(context, "behavior", identity)
     scoring = runner.read_collection(context, "scoring", identity)

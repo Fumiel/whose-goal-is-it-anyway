@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "purpose": "Exploratory and descriptive CPU analyses of the experiment-2 development runs (Issue #8; analysis specification sections 5, 7 and 9.2). Fixed after the primary result was seen; changes no verdict. Development split only: the final split runs no descriptive analysis (RDR-2026-12-18-02, F-4).",
+  "split": "dev",
+  "experiment_1_projection": {
+    "layers": [20, 24, 28],
+    "position": "G",
+    "excluded_families": ["A", "B", "C", "D", "E", "F"],
+    "random_directions_per_unit": 3
+  }
+}

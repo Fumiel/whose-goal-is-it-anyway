@@ -37,7 +37,7 @@ from goal_takeover.datasets.bec_ipi_dev90 import DevConditions, build_manifest, 
 from goal_takeover.phase2 import activation_patching as ap
 from goal_takeover.phase2 import bec_ipi_analysis as analysis
 from goal_takeover.phase2.bec_ipi_behavior import run_behavior
-from goal_takeover.phase2.bec_ipi_scoring import prepare_item, score_item
+from goal_takeover.phase2.bec_ipi_scoring import RESIDUAL_POSITIONS, prepare_item, score_item
 from goal_takeover.phase2.pointer_patching import RETRY_FLAG, gpu_lock, resolve_attempt
 from goal_takeover.phase2.position_sweep_capture import write_bundle
 from goal_takeover.phase2.position_sweep_positions import safe_path, verify_manifest
@@ -104,6 +104,11 @@ def load_context(config_path: Path, artifact_root: Path | None = None) -> dict[s
     manifest_path = references["manifest"]
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     split = split_of(config)
+    if tuple(config["capture"]["residual_positions"]) != RESIDUAL_POSITIONS:
+        raise ValueError(
+            f"residual_positions must be {list(RESIDUAL_POSITIONS)}: scoring stores exactly "
+            "those positions in that order"
+        )
     builder = bec_ipi_final30.build_manifest if split == "final" else build_manifest
     if manifest != builder(root):
         raise ValueError("condition manifest differs from the committed drafts")
