@@ -38,16 +38,13 @@ def resolve_layers(config: dict[str, Any], candidate_layer: int | None = None) -
     chosen = spec["candidate_side"]["chosen"] if candidate_layer is None else candidate_layer
     if chosen is None:
         raise ValueError("the candidate-side layer is not chosen yet (positive control c)")
-    if chosen == "none":  # control (c) failed at every layer: the other positions go on
+    if chosen == "none":  # control (c) failed at every layer (RDR-2026-12-18-01, decision 4)
         return {"query_side": spec["query_side"], "secondary": spec["secondary"]}
     if chosen not in spec["candidate_side"]["choose_from"]:
         raise ValueError(f"layer {chosen} is not an approved candidate-side layer")
     layers = {"candidate_side": chosen, "query_side": spec["query_side"]}
     if chosen == spec["query_side"]:
-        third = config["undecided"]["third_layer_if_candidate_side_is_24"]
-        if third is None:
-            raise ValueError("the third layer is undecided when the candidate side uses layer 24")
-        layers["additional"] = third
+        layers["additional"] = spec["additional_if_candidate_side_is_24"]
     layers["secondary"] = spec["secondary"]
     if len(set(layers.values())) != 3:
         raise ValueError(f"the approved size has three layers: {layers}")
@@ -182,6 +179,8 @@ def evaluations(
         c1, c2 = cell["members"]["C1"], cell["members"]["C2"]
         skipped = () if "candidate_side" in layers else CANDIDATE_GROUPS
         for role, layer in layers.items():
+            if role == "query_side" and layer == layers.get("candidate_side"):
+                continue  # one layer serving both roles is run once, as the candidate side
             for direction, donor, receiver in (("T", c2, c1), ("R", c1, c2)):
                 common = {"direction": direction, "receiver": receiver}
                 names = positions.planned_groups(
@@ -387,7 +386,6 @@ def freeze_inputs(config_path: Path, plan: dict[str, Any]) -> dict[str, Any]:
     """Checksums that a runtime freeze must bind; refuses a preview or unapproved state."""
     config = load_yaml(config_path)
     problems = [f"approval missing: {k}" for k, v in config["approvals"].items() if not v]
-    problems += [f"undecided: {k}" for k, v in config["undecided"].items() if v is None]
     if plan["preview"]:
         problems.append("the candidate-side layer is a preview")
     if problems:

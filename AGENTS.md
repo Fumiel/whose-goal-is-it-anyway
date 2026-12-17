@@ -39,6 +39,53 @@ treat every historical RDR as a currently applicable instruction.
 Do not present placeholder configurations, synthetic fixtures, or
 engineering-only runs as research results.
 
+## Issue-based progress tracking
+
+- GitHub Issues are the shared task and progress tracker for all coding agents.
+  For every substantive research or development task (design, implementation,
+  experiment preparation, execution, analysis, or investigation), review
+  existing Issues and their latest comments before starting. Reuse the
+  relevant Issue or create one with the objective, scope, and acceptance
+  criteria if none exists. Avoid duplicate Issues.
+- Before starting work, post a brief comment describing the intended work,
+  current status, and any dependencies or approvals still needed. Keep the
+  Issue updated as work progresses; do not wait until the entire task is done.
+- Post a progress comment at each meaningful milestone, including completion
+  of implementation or preflight checks, experiment launch, completion or
+  failure, analysis results, and handoff or interruption. For long-running
+  work, also report meaningful intermediate status and blockers. Record
+  negative, inconclusive, and failed results as well as successful ones.
+  Routine log lines and unchanged status need not become separate comments.
+- State what was actually done and verified, what remains, and the next
+  action. For experiments, include applicable run IDs, configuration/version,
+  execution status, key results with relevant limitations, and the evidence
+  supporting them. Link related commits, PRs, experiment logs, result files,
+  and RDRs when available; distinguish planned or proposed work from
+  completed work and engineering checks from research observations.
+- Update the Issue's checklist as acceptance criteria are met. Clearly flag
+  blockers, failed checks, unperformed work, and decisions requiring researcher
+  approval. Coordinate with other agents through the existing Issue thread;
+  do not overwrite their records or mark their work complete without evidence.
+- Before ending or handing off a substantive task, leave an up-to-date
+  summary on its Issue even when it is incomplete or blocked. Do not mark an
+  Issue complete or close it while required criteria, reviews, or approvals
+  remain outstanding.
+- Issues and comments are for coordination and summaries, not replacements
+  for the canonical research plan or protocol. Record research decisions and
+  deviations in `docs/decisions/`, detailed experiment records in
+  `docs/experiment_logs/`, and changes to the operational research state
+  in `PROJECT_STATE.md` as appropriate; link them from the Issue. An Issue,
+  checklist, or comment does not by itself approve a research decision,
+  specification freeze, model run, protocol change, or access to restricted
+  data. Follow the existing researcher-approval and safety requirements.
+- Do not post secrets, personal or confidential data, raw activations, model
+  weights, or large run outputs to Issues. Link suitable non-sensitive
+  summaries and provenance instead.
+- Respect an explicit read-only or no-publication instruction from the
+  researcher. If GitHub access is unavailable or Issue updates are prohibited,
+  do not claim to have posted them; include the pending update and reason
+  in the task handoff so it can be recorded when permitted.
+
 ## Research invariants
 
 - Start with one open-weight instruction model and one domain.

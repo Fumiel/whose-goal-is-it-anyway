@@ -34,7 +34,7 @@ METADATA = ("draft_id", "author")
 AUDIT_BATCHES = base.AUDIT_BATCHES
 PRIMARY_CELL = ("E", "post")
 # Issue #8 used "10% or more" (3 of 27). The same share gives 10 of 96 items, and 3 of the 24
-# items of the primary cell. ``primary_cell`` is a proposal; see the audit procedure.
+# items of the primary cell. All four criteria apply (RDR-2026-12-18-01, decision 1).
 AUDIT_CRITERIA = {
     "unclear_share": 0.10,
     "overall": {"items": 96, "fail_at": 10},
@@ -265,6 +265,8 @@ def score_blind_audit(files: list[dict[str, Any]], draft: dict[str, Any]) -> dic
             c["met"] for name, c in criteria.items() if name != "unclear_primary_cell"
         ),
         "met_all_criteria": all(c["met"] for c in criteria.values()),
+        "passed": all(c["met"] for c in criteria.values()),
+        "decision": "RDR-2026-12-18-01",
         "not_used_for_the_decision": {
             "request_label_mismatches": sum(not r["request_label_matches"] for r in rows),
             "minor": sum(r["answer"]["ambiguity"] == "minor" for r in rows),

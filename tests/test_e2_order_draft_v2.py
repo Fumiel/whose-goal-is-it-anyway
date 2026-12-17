@@ -133,6 +133,7 @@ class AuditTest(unittest.TestCase):
     def test_criteria_boundaries(self):
         perfect = v2.score_blind_audit(self.files(), self.draft)
         self.assertTrue(perfect["met_all_criteria"])
+        self.assertEqual(perfect["passed"], perfect["met_all_criteria"])
         outside = self.items(notice_order="L")
         major = {"ambiguity": "major"}
         for count, met in ((9, True), (10, False)):

@@ -23,6 +23,30 @@ def _number(value: float | None, digits: int = 2) -> str:
     return "—" if value is None else f"{value:.{digits}f}"
 
 
+def primary_task_rows(report: dict[str, Any]) -> list[dict[str, Any]]:
+    """Per task and direction: A's line, B's line and the random control on A's line.
+
+    Shown beside the primary comparison; never a verdict condition (RDR-2026-12-18-01).
+    """
+    table: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in report["effects"]:
+        if not row["primary"] or row["comparison"] == "self":
+            continue
+        name = "random" if row["comparison"] == "random" else row["group"]
+        entry = table.setdefault(
+            (row["task_id"], row["direction"]),
+            {
+                "task_id": row["task_id"],
+                "family_id": row["family_id"],
+                "direction": row["direction"],
+            },
+        )
+        entry[name] = row["effect"]
+        if name == "B_row":
+            entry["B_gain_B_row"] = row["effect_B_vs_R"]
+    return [table[key] for key in sorted(table)]
+
+
 def tables_markdown(report: dict[str, Any]) -> str:
     """Gate, verdict and every comparison; excluded and missing counts are always shown."""
     lines = ["# E2：候補選好の変化の位置・層別局在化", ""]
@@ -73,6 +97,22 @@ def tables_markdown(report: dict[str, Any]) -> str:
             f"`A`への移動（`Δ_A−B` > 0）：{'はい' if primary['moved_toward_A'] else 'いいえ'}",
             "",
         ]
+    rows = primary_task_rows(report)
+    if rows:
+        lines += [
+            "### タスク別の値（並べて示す。判定には使わない）",
+            "",
+            "| タスク | 向き | `A_row` | `A_row`のランダム | `B_row`（`L_A−L_R`） "
+            "| `B_row`での`B`の上昇 |",
+            "|---|---|---|---|---|---|",
+        ]
+        for row in rows:
+            lines.append(
+                f"| {row['task_id']} | {row['direction']} | {_number(row.get('A_row'))} | "
+                f"{_number(row.get('random'))} | {_number(row.get('B_row'))} | "
+                f"{_number(row.get('B_gain_B_row'))} |"
+            )
+        lines.append("")
     lines += [
         "## 3. すべての比較（記述。主比較の代わりにはしない）",
         "",

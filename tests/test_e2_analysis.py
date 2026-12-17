@@ -31,8 +31,10 @@ class RuleTest(unittest.TestCase):
             self.plan.resolve_layers(self.config)
         with self.assertRaisesRegex(ValueError, "not an approved"):
             self.plan.resolve_layers(self.config, 22)
-        with self.assertRaisesRegex(ValueError, "undecided"):
-            self.plan.resolve_layers(self.config, 24)
+        self.assertEqual(
+            self.plan.resolve_layers(self.config, 24),
+            {"candidate_side": 24, "query_side": 24, "additional": 20, "secondary": 28},
+        )
         self.assertEqual(
             self.plan.resolve_layers(self.config, 16),
             {"candidate_side": 16, "query_side": 24, "secondary": 28},
@@ -146,6 +148,13 @@ class PlanAndDecisionTest(unittest.TestCase):
         again = self.plan.build_plan(self.config, self.draft, self.records, 20)
         self.assertEqual(again, self.full)
 
+    def test_candidate_layer_24_adds_layer_20_and_keeps_the_size(self):
+        plan = self.plan.build_plan(self.config, self.draft, self.records, 24)
+        rows = plan["evaluations"]
+        self.assertEqual((len(rows), plan["primary_evaluation_count"]), (1524, 96))
+        self.assertEqual({r["layer"] for r in rows}, {20, 24, 28})
+        self.assertEqual({r["layer"] for r in rows if r["primary"]}, {24})
+
     def test_failed_candidate_control_leaves_the_other_positions(self):
         plan = self.plan.build_plan(self.config, self.draft, self.records, "none")
         self.assertEqual(plan["layers"], {"query_side": 24, "secondary": 28})
@@ -225,6 +234,10 @@ class PlanAndDecisionTest(unittest.TestCase):
         text = self.report.tables_markdown(report)
         self.assertIn("研究結果ではない", text)
         self.assertIn("候補側を支持", text)
+        self.assertIn("タスク別の値", text)
+        per_task = self.report.primary_task_rows(report)
+        self.assertEqual(len(per_task), 24)  # 12 tasks x 2 directions
+        self.assertTrue(all("random" in r and "A_row" in r for r in per_task))
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "figure.png"
             self.report.overview_figure(report, path)

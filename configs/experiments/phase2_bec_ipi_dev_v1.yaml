@@ -1,8 +1,9 @@
 # Experiment 2 (issue #8): development collection, 90 conditions.
-# DRAFT. Nothing here is frozen or approved. The runner refuses to load the model until all
-# four approvals below name an accepted decision record, and it never accepts final data.
+# APPROVED for development collection (RDR-2026-12-14-08). The runner refuses to load the model
+# unless all four approvals below name an accepted decision record, and it never accepts final
+# data. Do not edit after the freeze commit.
 schema_version: 2
-status: draft_not_approved
+status: approved
 experiment_id: phase2-bec-ipi-dev-v1
 issue: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8
 seed: 20261212
@@ -21,8 +22,14 @@ approvals:
     decision_record: docs/decisions/2026-12-14_bec_ipi_analysis_spec_approval.md
     approved_on: "2026-12-14"
     evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8#issuecomment-7692172383
-  e2_gate: null
-  development_model_runs: null
+  e2_gate:
+    decision_record: docs/decisions/2026-12-14_e2_execution_gate_and_budget_proposal.md
+    approved_on: "2026-12-14"
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/10#issuecomment-7692784856
+  development_model_runs:
+    decision_record: docs/decisions/2026-12-14_bec_ipi_dev_freeze_and_runs_approval.md
+    approved_on: "2026-12-14"
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8#issuecomment-7693131504
 model:
   name: Qwen/Qwen3-8B
   revision: b968826d9c46dd6066d109eabc6255188de91218

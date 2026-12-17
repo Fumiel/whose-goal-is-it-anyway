@@ -57,3 +57,12 @@ PYTHONPATH=src python -m goal_takeover.phase2.e2_plan --config configs/experimen
 | `data/audits/phase2_e2_order_v2_blind/SHA256SUMS` | `52c245a4b1d3a3a06c3f899dfe82e39d75c5cb1080785fd5827d98f4f2ff90d5` |
 | `data/audits/2026-12-14_e2_order_v2_group_report.json` | `04ae23596f57799bc895b09bd56f558d0bef8f6fa026cb6c09dfdd3a5bec55bc` |
 | `data/templates/phase2_e2_order_draft_v1.json`（変更なし） | `c625f899cc39ae5333d727177798d28db3a648835b60d507c5520bddd463d547` |
+
+## 5. 追記（2026-12-18）：未決定の4点の反映
+
+研究実施者が、仕様§14の4点を案のとおりに決めた（[RDR-2026-12-18-01](../decisions/2026-12-18_e2_specification_open_points.md)）。案は#8の本取得の凍結より前、回答は#8のdevの結果とE1の結果の後である。
+
+- 設定：3つ目の層（層20）を`layers.additional_if_candidate_side_is_24`に書き、`undecided`をなくした。候補側の主層が24でも、計画は1,524評価・3層（20・24・28）になることをテストで確かめた。層24は1回だけ実行する。
+- 監査の採点：合否を示す`passed`を加えた。基準と監査の資料（`3ee60b0`）は変えていない。
+- 表：主比較のタスク別・方向別に、`A_row`、そのランダム対照、`B_row`の値を並べる表を加えた（#10の依頼。判定には使わない）。
+- 監査とレビューは、まだ行っていない。GPU、研究用モデル、finalは使っていない。
