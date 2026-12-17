@@ -181,5 +181,5 @@ class E2Test(unittest.TestCase):
         )
         self.assertEqual(len(random_run["dose"]["per_token_l2"]), 377)
         bad = copy.deepcopy(normal)
-        bad["scores"]["candidate_groups"]["receiver_and_donor"]["log_mass"] -= 1
+        bad["scores"]["candidate_groups"]["receiver_and_donor"]["post_gb_log_mass"] -= 1
         self.assertTrue(sp.disruption(bad, normal)["disrupted"])

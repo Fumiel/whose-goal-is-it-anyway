@@ -314,7 +314,10 @@ def budget_session(root, prefix, limit, ledger_directory=None):
         end = directory / (start.name.replace("-start.json", "-end.json"))
         if not end.exists():
             raise ValueError("unclosed preflight invocation; diagnose budget before a new plan")
-        prior += json.loads(end.read_text())["elapsed_seconds"]
+        elapsed = json.loads(end.read_text())["elapsed_seconds"]
+        if type(elapsed) not in (int, float) or not math.isfinite(elapsed) or elapsed < 0:
+            raise ValueError("invalid budget usage; diagnose before resuming")
+        prior += elapsed
     if prior >= limit:
         raise RuntimeError("preflight cumulative budget exhausted")
     key = uuid4().hex
@@ -333,8 +336,20 @@ def budget_session(root, prefix, limit, ledger_directory=None):
     try:
         yield check
     finally:
+        import sys
+
+        failure = sys.exc_info()[1]
         with (directory / f"{key}-end.json").open("xb") as stream:
-            stream.write(canonical_json_bytes(dict(elapsed_seconds=time.monotonic() - started)))
+            stream.write(
+                canonical_json_bytes(
+                    dict(
+                        elapsed_seconds=time.monotonic() - started,
+                        status="failed" if failure is not None else "completed",
+                        exception_type=None if failure is None else type(failure).__name__,
+                        failure_message=None if failure is None else str(failure),
+                    )
+                )
+            )
 
 
 def load_gpu_model(spec: dict, seed: int):
@@ -954,12 +969,12 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
             }
             started = time.monotonic()
             utc_start = datetime.now(UTC)
-            # Release dead tensors between evaluations; retain bounded live pair reuse.
-            cleanup = span_memory.release(model)
-            torch.cuda.reset_peak_memory_stats()
             files = {"resolved_plan.json": canonical_json_bytes(plan)}
             stats = GuardedForwardStats(started, budget_check)
             try:
+                # CUDA cleanup/reset may itself fail; retain that technical attempt too.
+                cleanup = span_memory.release(model)
+                torch.cuda.reset_peak_memory_stats()
                 result = sp.evaluate(model, receiver, stats=stats, **kwargs)
                 torch.cuda.synchronize()
                 vectors = {
@@ -1056,7 +1071,7 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
             legacy_checks = legacy_reproduction(root, plan, tokenizer, perform)
             checks = benchmark(model, plan, perform)
             sensitivity = candidate_sensitivity(root, plan, tokenizer, perform)
-        except ControlFailure as exc:
+        except (ControlFailure, ValueError, KeyError) as exc:
             write_bundle(
                 root / "artifacts",
                 run_prefix + "-report",

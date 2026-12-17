@@ -478,6 +478,11 @@ class PreflightTest(unittest.TestCase):
         self.assertEqual(report["maximum_mean_tied_layers"], [12, 16, 20, 24])
 
     def test_cuda_context_loss_does_not_erase_the_failure_bundle(self):
+        for during_cleanup in (False, True):
+            with self.subTest(during_cleanup=during_cleanup):
+                self.assert_retained_cuda_failure(during_cleanup)
+
+    def assert_retained_cuda_failure(self, during_cleanup):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             plan = plan_fixture()
@@ -506,7 +511,9 @@ class PreflightTest(unittest.TestCase):
                 ),
                 patch.object(pf, "legacy_reproduction", return_value=[]),
                 patch.object(
-                    pf.sp, "evaluate", side_effect=RuntimeError("simulated CUDA context lost")
+                    pf.span_memory if during_cleanup else pf.sp,
+                    "release" if during_cleanup else "evaluate",
+                    side_effect=RuntimeError("simulated CUDA context lost"),
                 ),
                 patch("torch.cuda.reset_peak_memory_stats"),
                 patch("torch.cuda.max_memory_allocated", side_effect=RuntimeError("context lost")),

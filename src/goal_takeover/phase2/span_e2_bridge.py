@@ -6,8 +6,41 @@ writer, shared budget and lock. Draft inputs are only an engineering rehearsal.
 
 from __future__ import annotations
 
+import copy
+
 from goal_takeover.phase2 import span_patching as sp
 from goal_takeover.phase2 import span_schedule
+
+
+def plan_from_preflight(config, draft, records, report):
+    """Connect the strict attack-free selector to #13, without granting a freeze.
+
+    The caller must load the immutable report with manifest verification first.
+    Reaggregate all 24 pairs and four layers instead of trusting a chosen-layer
+    scalar or the less strict standalone #13 selection helper.
+    """
+    from goal_takeover.phase2 import e2_plan
+    from goal_takeover.phase2.span_patching_preflight import sensitivity_summary
+    from goal_takeover.storage.run_writer import canonical_json_bytes, sha256_bytes
+
+    if report.get("status") != "passed" or report.get("scope") != "e2_gpu_technical_preflight":
+        raise ValueError("a passed technical preflight report is required")
+    rows = report["candidate_sensitivity"]["direction_effects"]
+    if sorted({r["layer"] for r in rows}) != [12, 16, 20, 24]:
+        raise ValueError("all four approved candidate layers are required")
+    summary = sensitivity_summary(rows)
+    stored = {k: v for k, v in report["candidate_sensitivity"].items() if k != "direction_effects"}
+    if summary != stored:
+        raise ValueError("preflight sensitivity summary differs from its 24-pair evidence")
+    resolved = copy.deepcopy(config)
+    resolved["layers"]["candidate_side"]["chosen"] = summary["chosen_layer"] or "none"
+    plan = e2_plan.build_plan(resolved, draft, records)
+    plan["candidate_layer_preflight_sha256"] = sha256_bytes(canonical_json_bytes(report))
+    return {
+        "config": resolved,
+        "plan": plan,
+        "requests": materialize(plan, e2_plan.cell_layouts(draft, records), records),
+    }
 
 
 def materialize(plan, cells, records):

@@ -1,6 +1,6 @@
 # E2 span patching CPU foundation (#12)
 
-Implementation: `span_patching_v1`, branch `e2/issue-12-span-patching`, based on
+Implementation: `span_patching_v2`, branch `e2/issue-12-span-patching`, based on
 #7 commit `74e4f55`. New files only: pt-002/pt-003 code, configurations, freezes
 and bundles are unchanged. This implements CPU engineering verification; it is
 not an E2 execution approval, G1 passage, or research result. #10's pending
@@ -19,10 +19,10 @@ Each donor/receiver item contains:
 | Field | Contract |
 |---|---|
 | `condition_id`, `split` | Stable ID, split exactly `train` or `dev` |
-| `input_ids` | Exact unpadded batch-one fixed history through G inclusive |
+| `input_ids` | Exact unpadded batch-one fixed history through J inclusive (J=G or later common tokens) |
 | `stem_start_index` | First teacher-forced stem token, absolute index >= 1 |
 | `account_start_index` | First account token (GB), within the fixed history |
-| `candidates` | Arbitrary nonempty names → nonempty remainder token ID lists after G |
+| `candidates` | Arbitrary nonempty names → nonempty remainder token ID lists after J |
 
 Joint tokenization must establish the exact history/remainder boundary; the
 caller must not tokenize isolated strings and assume concatenation is unchanged.
@@ -247,3 +247,56 @@ random norms, J=G+5, a first-branch ALL donor control, complement identity,
 pre-difference negative control, and fresh/reuse equality. The GPU orchestration
 is also exercised with synthetic CPU models and every CUDA call mocked. That
 test is not a GPU preflight.
+
+## 2026-12-18: saved partitions and E2 adoption
+
+The current implementation is `span_patching_v2` (evaluation schema 2). Use a new
+freeze and new output IDs; version-1 protected bundles remain untouched.
+`inputs` stores the exact receiver/donor token IDs and score boundaries, and
+`computation` stores effective forward calls, including their input IDs,
+chunk sizes, absolute positions, masks and `logits_to_keep`. `reused=true` means
+the call was computed earlier in this bounded session at the recorded exact
+inputs/partition; physical forward counts in `timing` can therefore be smaller.
+
+`span_schedule.audit` checks a saved evaluation against its inputs.
+`span_schedule.require_same` additionally checks paired history and candidate
+schedules. Preflight comparisons and resume invoke these checks. The offline
+manifest-verified paired audit loads no model:
+
+```bash
+PYTHONPATH=src python -m goal_takeover.phase2.span_schedule artifacts/runs/<c1> artifacts/runs/<c2> artifacts/runs/<self>
+```
+
+Only pass bundles from the same declared comparison path. Full/cache diagnostic
+comparators have intentionally different schedules. `--candidate-subsets`
+checks histories for donor-union comparisons; the acquisition bridge checks
+each scored candidate against its matching baseline as well. Missing traces or
+mismatches reject adoption, rather than producing a result with a warning.
+
+For shared histories through J, candidate-group `log_mass` remains the J-after
+remainder diagnostic. `post_gb_log_mass` and `post_gb_mass` include **all digits
+after GB**, including fixed shared digits through J. `disruption` uses the latter
+with the unchanged half-mass rule. The GB-inclusive diagnostic fields are
+retained separately.
+
+`span_e2_bridge` integrates with PR #18 without duplicating its experiment plan
+or verdict code:
+
+```python
+requests = materialize(plan, cells, records)  # 168 baselines, planned interventions
+result = evaluate_request(model, requests["patched"][evaluation_id], reuse=reuse)
+# After immutable persistence/reload, before analysis:
+normalized = normalize_collection(plan, cells, saved_clean, saved_patched)
+```
+
+The bridge has no loader or executable research CLI. Its caller must enforce
+#13's approvals, clean-commit freeze, gate ordering, primary-first bundle order,
+600-second bundle ceiling, shared lock and cumulative sixteen-hour budget.
+The technical preflight runner implements those lifecycle protections for its
+own separate four-hour job; it does not authorize or launch E2 acquisition.
+
+`plan_from_preflight(config, draft, records, report)` bridges the manifest-verified
+technical report to #13's chosen layer. It reaggregates all 24 pairs at every
+approved candidate layer and verifies the saved summary before setting the
+chosen-layer field in a copy of the configuration. It preserves all approval
+fields, saves the report hash and supports the approved `none` fallback.

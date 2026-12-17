@@ -106,6 +106,21 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     (`a55ca93`, 18:08:56 JST) before #8's main acquisition was frozen (18:11:59 JST). Record any
     answer as made after #8's development results; changing a proposal needs a reason that does not
     use them.
+  - **#12 CPU follow-up, 2026-12-18 (PR #15):** common-cut implementation now saves
+    and audits every forward partition, including reused computations. CUDA monitoring
+    enforces the maximum of allocated/reserved at the unchanged 12 GiB ceiling and
+    releases dead tensors/free blocks between evaluations and pair caches between pairs.
+    PR #18 `fce1716` was combined in an isolated CPU checkout: all 168 baseline  / 1,524
+    intervention requests and random/self/ten-candidate handoff are supported. The
+    checked normalization bridge rejects schedule mismatch and incomplete-baseline
+    intervention adoption. The shared-digit mass helper was corrected to include every
+    digit after GB. See [implementation/spec audit](docs/experiment_logs/2026-12-18_span_patching_cpu_completion.md).
+    No research inference, GPU or final access occurred. GPU equality/resources remain
+    unmeasured; audited inputs, full-spec approval, execution-host freeze and explicit
+    GPU preflight approval are required. #13 must also settle the destruction aggregation
+    wording at full-spec approval and use the strict 24-pair preflight selector.
+    Its four former open choices were approved unchanged on 12/18 in PR #18
+    (RDR-2026-12-18-01); full specification and execution remain unapproved.
   - Keep the computation split identical within every E2 pair (already required by
     RDR-2026-12-14-02, section 3.3) and show the individual random-control values. This adds no
     verdict condition.

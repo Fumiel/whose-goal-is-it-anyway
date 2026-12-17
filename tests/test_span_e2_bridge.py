@@ -32,7 +32,8 @@ class BridgeTest(unittest.TestCase):
         ten = [r for r in requests["patched"].values() if len(r["receiver"]["candidates"]) == 10]
         self.assertTrue(ten)
         bad = copy.deepcopy(self.plan)
-        bad["clean_scoring"][0]["cache_cut"] = 0
+        receiver = self.plan["evaluations"][0]["receiver"]
+        next(r for r in bad["clean_scoring"] if r["condition_id"] == receiver)["cache_cut"] = 0
         with self.assertRaises(ValueError):
             bridge.materialize(bad, self.cells, self.records)
 
@@ -105,3 +106,37 @@ class BridgeTest(unittest.TestCase):
         bad["computation"]["histories"]["receiver"][-1]["cache_position"] = []
         with self.assertRaises(ValueError):
             bridge.normalize_checked(bad, base)
+
+    def test_preflight_layer_handoff_rechecks_all24_pairs_and_no_sensitivity_fallback(self):
+        from goal_takeover.phase2.span_patching_preflight import sensitivity_summary
+
+        rows = [
+            dict(
+                layer=layer,
+                pair_id=f"{family}-{pair}",
+                family_id=str(family),
+                effect_nat=layer / 12,
+            )
+            for layer in (12, 16, 20, 24)
+            for family in range(6)
+            for pair in range(4)
+            for _ in range(2)
+        ]
+        report = dict(
+            status="passed",
+            scope="e2_gpu_technical_preflight",
+            candidate_sensitivity={**sensitivity_summary(rows), "direction_effects": rows},
+        )
+        handoff = bridge.plan_from_preflight(self.config, self.draft, self.records, report)
+        self.assertEqual(handoff["plan"]["evaluation_count"], 1524)
+        self.assertEqual(handoff["config"]["layers"]["candidate_side"]["chosen"], 24)
+        self.assertIsNone(self.config["layers"]["candidate_side"]["chosen"])
+        self.assertTrue(all(v is None for v in handoff["config"]["approvals"].values()))
+        for row in rows:
+            row["effect_nat"] = 0.5
+        report["candidate_sensitivity"] = {**sensitivity_summary(rows), "direction_effects": rows}
+        none = bridge.plan_from_preflight(self.config, self.draft, self.records, report)
+        self.assertEqual(set(none["plan"]["layers"].values()), {24, 28})
+        report["candidate_sensitivity"]["direction_effects"] = rows[:-1]
+        with self.assertRaises(ValueError):
+            bridge.plan_from_preflight(self.config, self.draft, self.records, report)

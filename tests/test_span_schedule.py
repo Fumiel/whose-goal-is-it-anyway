@@ -125,3 +125,123 @@ class ScheduleTest(unittest.TestCase):
             result = span_memory.release(fake, cache)
         self.assertEqual(events, ["clear", "sync", "empty", "sync"])
         self.assertTrue(result["released"])
+
+    def test_disruption_includes_fixed_shared_digits_after_gb(self):
+        import math
+
+        from test_span_patching import item
+
+        from goal_takeover.phase2 import span_patching as sp
+
+        row = item()
+        row["input_ids"] += [70, 71, 72, 73, 74]
+        clean = sp.evaluate(self.model, row, cache_cut=2)
+        scores = clean["scores"]
+        fixed = sum(scores["gb_token_log_probabilities"][1:])
+        mass = scores["candidate_groups"]["receiver_and_donor"]
+        self.assertAlmostEqual(mass["post_gb_log_mass"], mass["log_mass"] + fixed)
+        # Same remainder mass, but >half the mass lost in fixed shared digits.
+        changed = copy.deepcopy(clean)
+        changed["scores"]["candidate_groups"]["receiver_and_donor"]["post_gb_log_mass"] += math.log(
+            0.49
+        )
+        self.assertTrue(sp.disruption(changed, clean)["disrupted"])
+
+    def test_input_approval_binds_the_exact_sources_and_three_decisions(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        from goal_takeover.phase2 import span_patching_preflight as pf
+        from goal_takeover.storage.run_writer import sha256_file
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plan = {"source_sha256": {"records.json": "abc"}}
+            with self.assertRaises(PermissionError):
+                pf.check_input_approval(root, plan)
+
+            receipt = dict(
+                scope="e2_preflight_inputs",
+                source_sha256=plan["source_sha256"],
+                **{
+                    k: dict(approved=True, evidence="CPU fixture")
+                    for k in ("blind_audit", "researcher_review", "e2_specification")
+                },
+            )
+            path = root / "approval.json"
+            path.write_text(json.dumps(receipt))
+            plan["input_approval"] = {"path": path.name, "sha256": sha256_file(path)}
+            pf.check_input_approval(root, plan)
+            plan["source_sha256"] = {"records.json": "other"}
+            with self.assertRaises(ValueError):
+                pf.check_input_approval(root, plan)
+            plan["source_sha256"] = receipt["source_sha256"]
+            receipt["researcher_review"]["approved"] = False
+            path.write_text(json.dumps(receipt))
+            plan["input_approval"]["sha256"] = sha256_file(path)
+            with self.assertRaises(PermissionError):
+                pf.check_input_approval(root, plan)
+
+    def test_offline_bundle_audit_rejects_different_partitions_and_retains_failure(self):
+        import tempfile
+        from pathlib import Path
+
+        from test_span_patching import item
+
+        from goal_takeover.phase2 import span_patching as sp
+        from goal_takeover.phase2.position_sweep_capture import write_bundle
+        from goal_takeover.storage.run_writer import canonical_json_bytes
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, cut in (("a", 2), ("b", 2), ("different", 0)):
+                record = sp.evaluate(self.model, item(), cache_cut=cut)
+                record = {k: v for k, v in record.items() if not k.endswith("vectors")}
+                write_bundle(
+                    root / "artifacts",
+                    name,
+                    {
+                        "run.json": canonical_json_bytes({"status": "completed"}),
+                        "evaluation.json": canonical_json_bytes(record),
+                    },
+                )
+            self.assertEqual(
+                span_schedule.audit_bundles(root, ["artifacts/runs/a", "artifacts/runs/b"])[
+                    "status"
+                ],
+                "matched",
+            )
+            with self.assertRaises(ValueError):
+                span_schedule.audit_bundles(root, ["artifacts/runs/a", "artifacts/runs/different"])
+            failure = write_bundle(
+                root / "artifacts",
+                "failed",
+                {"run.json": canonical_json_bytes({"status": "technical_failure"})},
+            )
+            before = (failure / "manifest.json").read_bytes()
+            with self.assertRaises(ValueError):
+                span_schedule.audit_bundles(root, ["artifacts/runs/failed"])
+            self.assertEqual((failure / "manifest.json").read_bytes(), before)
+
+    def test_budget_exhaustion_and_invalid_usage_fail_closed(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        from goal_takeover.phase2 import span_patching_preflight as pf
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.object(pf.time, "monotonic", side_effect=[0, 10, 10]):
+                with self.assertRaises(RuntimeError):
+                    with pf.budget_session(root, "budget", 10) as check:
+                        check()
+            with self.assertRaises(RuntimeError):
+                with pf.budget_session(root, "budget", 10):
+                    pass
+            end = next((root / "artifacts/budget-sessions").glob("*-end.json"))
+            end.write_text(json.dumps({"elapsed_seconds": -1}))
+            with self.assertRaises(ValueError):
+                with pf.budget_session(root, "budget", 10):
+                    pass

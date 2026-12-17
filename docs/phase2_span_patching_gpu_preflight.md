@@ -100,7 +100,7 @@ Per evaluation, retain synchronized prefix/suffix/candidate forward counts and
 times, candidate-cache clone time, reuse copy time/hits, total monotonic and UTC
 duration, CUDA allocated/reserved peak, `/proc` RSS/MemAvailable/swap snapshots,
 serialized selected tensors and scores, checksums and bundle bytes. The
-per-forward guard checks time/allocated VRAM/global budget after every forward;
+per-forward guard checks time/current and peak allocated **and reserved** VRAM/global budget after every forward;
 checks after serialization cover the rest of the evaluation. A single GPU kernel
 cannot be interrupted by this Python guard. A post-write overrun gets a separate
 failure record; its already-committed bundle remains immutable and is blocked
@@ -144,3 +144,46 @@ approval. Actual int8 equality, VRAM and throughput remain unmeasured. If a
 correct int8 implementation cannot reach 0.05 nat, stop and report technical
 errors only; never widen the threshold. Passing this preflight does not authorize
 E2 baseline acquisition or bypass GE-1, the full gate suite, or final prohibition.
+
+
+## 2026-12-18 execution readiness and allocator checks
+
+Prepare/validate may inspect tokenizer-only draft inputs for CPU engineering.
+To prepare an executable plan, also pass `--input-approval <new-receipt.json>`.
+Run rejects a plan without this source-bound receipt **before loading weights**.
+The receipt is an operator's record of actual approvals, not an approval itself:
+
+```json
+{
+  "scope": "e2_preflight_inputs",
+  "source_sha256": {"<every source path in the prepared plan>": "<its actual SHA-256>"},
+  "blind_audit": {"approved": true, "evidence": "<actual passed audit report and decision>"},
+  "researcher_review": {"approved": true, "evidence": "<actual completed review and decision>"},
+  "e2_specification": {"approved": true, "evidence": "<actual full-spec approval record>"}
+}
+```
+
+The source map must exactly match the plan (token records, position report, model
+configuration, legacy config and collection). First create a CPU preview to
+obtain these hashes, then create a new executable plan with the receipt. Do not
+edit the preview or an existing freeze in place. Evidence strings above are
+format examples, not completed approvals. The separate explicit GPU approval
+and `--execute-gpu-preflight` are still required. The existing successful
+position report does not establish audit passage.
+
+Every model forward records current/peak allocated and reserved bytes. The
+maximum enforces the unchanged 12 GiB ceiling. At evaluation boundaries collect
+dead references and return free CUDA allocator blocks; at pair/layer boundaries
+also clear bounded `ComputationReuse`. Candidate branches release their local
+cache before cloning the next. Persist cleanup before/after snapshots. The
+existing `recheck` evaluations explicitly follow both reuse clear and allocator
+release, then require bit equality and the same effective schedule. This
+prepares a real-GPU invariance check without adding research conditions or
+increasing the 680-evaluation/four-hour grid. Actual GPU cleanup invariance is
+unmeasured until execution is separately authorized.
+
+All saved evaluation/report resumes audit their effective forward partitions.
+Use the offline `span_schedule` command to independently check paired immutable
+bundles; see the runner documentation. The implementation/specification audit,
+CPU integration evidence, limitations and #13 handoff are recorded in
+[the 2026-12-18 log](experiment_logs/2026-12-18_span_patching_cpu_completion.md).

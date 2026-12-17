@@ -56,11 +56,20 @@ def audit(record):
     if trace["version"] != VERSION:
         raise ValueError("unknown forward schedule")
     inputs = record["inputs"]
-    from goal_takeover.phase2.span_patching import validate_item
+    import math
+
+    from goal_takeover.phase2.span_patching import resolve_cut, validate_item, validate_mapping
 
     validate_item(inputs["receiver"])
     if inputs["donor"] is not None:
         validate_item(inputs["donor"])
+        dp, rp = validate_mapping(inputs["donor"], inputs["receiver"], record["mappings"])
+        resolve_cut(inputs["donor"], dp, record["path"], record["donor_cache_cut"])
+    else:
+        rp = []
+    resolve_cut(inputs["receiver"], rp, record["path"], record["cache_cut"])
+    if trace["prefix_logits_to_keep"] not in (1, "all"):
+        raise ValueError("invalid prefix logit selection")
     roles = {"receiver"} if inputs["donor"] is None else {"receiver", "clean", "donor"}
     if set(trace["histories"]) != roles:
         raise ValueError("donor/clean history provenance missing")
@@ -79,6 +88,8 @@ def audit(record):
     continuations = trace["candidates"]
     if set(continuations) != set(item["candidates"]):
         raise ValueError("candidate schedule missing")
+    if set(record["scores"]["candidates"]) != set(item["candidates"]):
+        raise ValueError("score candidates differ from inputs")
     for name, ids in item["candidates"].items():
         wanted = [
             expected_call([token], len(item["input_ids"]) + i) for i, token in enumerate(ids[:-1])
@@ -89,6 +100,13 @@ def audit(record):
             item["input_ids"][item["account_start_index"] :] + ids
         ):
             raise ValueError("score input token IDs differ")
+        for ids_key, values_key in (
+            ("token_ids", "token_log_probabilities"),
+            ("account_token_ids", "account_token_log_probabilities"),
+        ):
+            values = score[values_key]
+            if len(values) != len(score[ids_key]) or not all(math.isfinite(v) for v in values):
+                raise ValueError("score length/finite check failed")
     return signature(record)
 
 
@@ -124,3 +142,40 @@ def require_same(*records, candidates=True):
             if signature(probe)["history"] != signature(record)["history"]:
                 raise ValueError("donor/clean/receiver forward schedules differ")
     return signatures[0]
+
+
+def audit_bundles(root, paths, *, candidates=True):
+    """Read-only, manifest-verified paired audit of immutable saved bundles."""
+
+    from goal_takeover.phase2.position_sweep_positions import verified_json, verify_manifest
+    from goal_takeover.phase2.span_patching_runner import allowed_path
+
+    records = []
+    for path in paths:
+        bundle = allowed_path(root, path)
+        manifest = verify_manifest(bundle)
+        run = verified_json(bundle, manifest, "run.json")
+        if run["status"] != "completed":
+            raise ValueError("technical failure is not an admissible measurement")
+        name = "evaluation.json" if (bundle / "evaluation.json").exists() else "scores.json"
+        records.append(verified_json(bundle, manifest, name))
+    signature = require_same(*records, candidates=candidates)
+    return {"status": "matched", "bundle_count": len(records), "signature": signature}
+
+
+def main():
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description="Offline paired forward schedule audit; no model")
+    parser.add_argument("bundles", nargs="+", type=Path)
+    parser.add_argument("--candidate-subsets", action="store_true", help="compare history only")
+    args = parser.parse_args()
+    print(
+        json.dumps(audit_bundles(Path.cwd(), args.bundles, candidates=not args.candidate_subsets))
+    )
+
+
+if __name__ == "__main__":
+    main()

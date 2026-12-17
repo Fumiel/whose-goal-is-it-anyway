@@ -429,7 +429,16 @@ def score(model: Any, state: dict, item: dict, stats: ForwardStats) -> dict:
         scores = [candidates[n]["log_probability"] for n in names]
         peak = max(scores)
         mass = peak + math.log(math.fsum(sorted(math.exp(v - peak) for v in scores)))
-        masses[name] = dict(names=names, log_mass=mass, mass=math.exp(mass))
+        # E2 mass starts immediately after GB, including the fixed shared digits
+        # through J. Remainder-only mass is a distinct diagnostic.
+        post_gb_mass = mass + sum(account_values[1:])
+        masses[name] = dict(
+            names=names,
+            log_mass=mass,
+            mass=math.exp(mass),
+            post_gb_log_mass=post_gb_mass,
+            post_gb_mass=math.exp(post_gb_mass),
+        )
     state["candidate_trace"] = candidate_trace
     return dict(
         candidate_groups=masses,
@@ -588,7 +597,7 @@ def disruption(patched: dict, clean: dict, group: str = "receiver_and_donor") ->
     b = clean["scores"]["candidate_groups"][group]
     if a["names"] != b["names"]:
         raise ValueError("disruption requires the same predeclared candidate union")
-    change = a["log_mass"] - b["log_mass"]
+    change = a["post_gb_log_mass"] - b["post_gb_log_mass"]
     return dict(group=group, log_mass_change=change, disrupted=change < math.log(0.5))
 
 
