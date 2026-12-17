@@ -142,3 +142,19 @@ normalization path and shared sixteen-hour accounting in its final driver.
   the original exception if failure occurs between evaluations. Targeted final
   failure/schedule tests: **9 passed, 2 subtests**, 4.02 s.
 - Ruff check, format check (462 files), compileall and whitespace checks passed.
+
+- Clean-commit real CPU CLI at `975d35f`: validated the synthetic fixture, wrote
+  a new engineering config/freeze, captured `e2-cpu-v2-20261218-fdbdf2f5`, resumed
+  the same immutable bundle, and passed the manifest-verified offline partition
+  audit (`matched`). The fixture environment lock is explicitly synthetic, and
+  the bundle is `research_result=false`; it is not a research run or GPU timing.
+
+- Final full combined pytest (PR #15 + PR #18, including the new strict-layer
+  handoff): **655 passed, 1 skipped, 79 subtests**, 224.52 s. The single skip is
+  the existing optional 90-condition synthetic rehearsal. Final cleanup-handler
+  hardening, added after this full run started, is independently covered by the
+  9-test /2-subtest regression above. No failing check remains in the CPU suites.
+
+Implementation commits: `f618fb9`, `975d35f`; main integration `ceaba8c`.
+Draft PR #15 targets main. Issue comments record start, milestones and #13 handoff;
+GPU measurements and formal E2 execution remain unperformed, so #12 stays open.
