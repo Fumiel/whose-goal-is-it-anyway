@@ -1,8 +1,9 @@
-# E2 localization (issue #13), draft v2 conditions. NOT FROZEN: no model run, GPU job or final
+# E2 localization (issue #13), draft v2 conditions (fixed). Specification approved, runtime
+# NOT FROZEN: no model run, GPU job or final
 # access is authorized by this file. The approved gate, thresholds and size come from
 # RDR-2026-12-14-02 (judgements 1-11) and RDR-2026-12-18-01 (the four open points).
 schema_version: 2
-status: draft_not_frozen
+status: specification_approved_not_frozen
 experiment_id: phase2-e2-localization-v2
 seed: 20261214
 references:
@@ -13,8 +14,14 @@ references:
 approvals:
   # Each entry becomes {decision_record: docs/decisions/<file>.md, approved_on: YYYY-MM-DD,
   # evidence: <issue comment URL>} only after the researcher approves that item.
-  blind_audit_and_review: null
-  e2_specification: null
+  blind_audit_and_review:
+    decision_record: docs/decisions/2026-12-18_e2_conditions_and_specification_approval.md
+    approved_on: 2026-12-18
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/13#issuecomment-7819617192
+  e2_specification:
+    decision_record: docs/decisions/2026-12-18_e2_conditions_and_specification_approval.md
+    approved_on: 2026-12-18
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/13#issuecomment-7819617192
   gpu_preflight: null
   e2_model_runs: null
 model:
@@ -48,7 +55,8 @@ gate:  # approved, RDR-2026-12-14-02
 metrics:  # approved, RDR-2026-12-14-02
   ratio_floor_nat: 1.0
   disrupt_log_mass: -0.6931471805599453
-  maximum_disrupted_share: 0.25  # a cell at or above this share is "uninterpretable (disrupted)"
+  # Counted per comparison (cell, layer, group, direction, kind); RDR-2026-12-18-03, decision 2.
+  maximum_disrupted_share: 0.25
   large_contribution_share: 0.25
   top_tokens_at_branch: 10
 primary:

@@ -213,8 +213,14 @@ class PlanAndDecisionTest(unittest.TestCase):
             decide(0)
 
     def test_freeze_is_refused_without_approvals_and_with_open_rules(self):
-        with self.assertRaisesRegex(PermissionError, "approval missing: blind_audit_and_review"):
+        # The conditions and specification are approved; GPU runs and the layer are not.
+        with self.assertRaises(PermissionError) as refused:
             self.plan.freeze_inputs(CONFIG, self.full)
+        message = str(refused.exception)
+        for missing in ("gpu_preflight", "e2_model_runs", "a preview"):
+            self.assertIn(missing, message)
+        self.assertNotIn("blind_audit_and_review", message)
+        self.assertNotIn("e2_specification", message)
 
     # --- gate and verdicts
 

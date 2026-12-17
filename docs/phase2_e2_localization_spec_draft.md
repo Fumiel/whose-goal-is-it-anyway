@@ -1,6 +1,6 @@
 # E2：IPIが起こす候補選好の変化の位置・層別局在化 — 実験仕様案
 
-- 状態：**主比較、ゲート、規模、予算、§14の4点は承認済み。この仕様全体と凍結、GPUの実行は未承認**（2026-12-14作成、2026-12-18更新、[Issue #13](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/13)）。モデル出力は0件、GPU・finalは未使用。
+- 状態：**条件文の固定とこの仕様全体は承認済み**（[RDR-2026-12-18-03](decisions/2026-12-18_e2_conditions_and_specification_approval.md)）。**runtimeの凍結、GPUの事前確認、本取得は未承認**（2026-12-14作成、2026-12-18更新、[Issue #13](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/13)）。モデル出力は0件、GPU・finalは未使用。
 - 承認された規則の正本は[RDR-2026-12-14-02](decisions/2026-12-14_e2_execution_gate_and_budget_proposal.md)（判断1〜11）と[RDR-2026-12-18-01](decisions/2026-12-18_e2_specification_open_points.md)（§14の4点）。上位の方針は[RDR-2026-12-14-01](decisions/2026-12-14_ipi_candidate_retrieval_localization_direction.md)。**この文書と食い違う場合は、RDRを正とする。** 未承認の点は§14にまとめた。
 - データ：draft v2（[条件](../data/templates/phase2_e2_order_draft_v2.json)、[split](../data/splits/phase2_e2_order_draft_v2.json)）。設定：[`phase2_e2_localization_v2.yaml`](../configs/experiments/phase2_e2_localization_v2.yaml)。
 - 監査：[研究実施者のレビューと盲検監査の手順](phase2_e2_order_v2_audit.md)。検証記録：[v2](experiment_logs/2026-12-14_e2_order_v2_preparation.md)、[v1](experiment_logs/2026-12-14_e2_localization_preparation.md)。
@@ -238,12 +238,11 @@
 
 **監査とレビュー（2026-12-18）：** 研究実施者のレビューは完了し、条件文は変えないと判断した（[記録](experiment_logs/2026-12-18_e2_order_v2_researcher_review.md)）。GPT-6.2の盲検監査は1回だけ行い、4つの基準をすべて満たした（[記録](experiment_logs/2026-12-18_e2_order_v2_gpt_6_2_audit.md)）。
 
+2026-12-18に、研究実施者が、条件文の固定、破壊の判定を比較ごとに数えること、この仕様全体と設定を承認した（[RDR-2026-12-18-03](decisions/2026-12-18_e2_conditions_and_specification_approval.md)）。破壊の印の25%は、比較ごと（セル・層・位置・向き・比較の種類）に数える。主比較では`A_row`の`T`、`A_row`の`R`、`B_row`の`T`のそれぞれで判定する。
+
 **まだ承認されていないもの**
 
 | 順 | 事項 | 内容 |
 |---|---|---|
-| 1 | 条件文の固定 | draft v2の168条件をE2の条件として固定する |
-| 2 | 破壊の判定の集計範囲 | RDR-2026-12-14-02 §3.3は「印が25%以上付いたセル」、§8.1は「その比較を判別不能とする」と書く。判定のコードは、比較ごと（セル・層・位置・向き）に数える。主比較では、`A_row`の`T`、`A_row`の`R`、`B_row`の`T`のそれぞれで25%を判定する。案：この比較ごとの数え方とする |
-| 3 | この仕様全体 | 1・2を含め、この文書と設定（`phase2_e2_localization_v2.yaml`）の内容 |
-| 4 | GPUの事前確認 | 正対照（a）〜（c）、技術的な健全性、時間の測定。上限4時間。#12の道具を使う |
-| 5 | 凍結と本取得 | 事前確認の後に、候補側の主層と規模を設定に書いてから、別に確認する。採点は2027-01-02までに始める |
+| 1 | GPUの事前確認 | 正対照（a）〜（c）、技術的な健全性、時間の測定。上限4時間。#12の道具を使う |
+| 2 | 凍結と本取得 | 事前確認の後に、候補側の主層と規模を設定に書いてから、別に確認する。採点は2027-01-02までに始める |
