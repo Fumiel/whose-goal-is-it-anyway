@@ -131,7 +131,7 @@ class BridgeTest(unittest.TestCase):
         self.assertEqual(handoff["plan"]["evaluation_count"], 1524)
         self.assertEqual(handoff["config"]["layers"]["candidate_side"]["chosen"], 24)
         self.assertIsNone(self.config["layers"]["candidate_side"]["chosen"])
-        self.assertTrue(all(v is None for v in handoff["config"]["approvals"].values()))
+        self.assertEqual(handoff["config"]["approvals"], self.config["approvals"])
         for row in rows:
             row["effect_nat"] = 0.5
         report["candidate_sensitivity"] = {**sensitivity_summary(rows), "direction_effects": rows}
