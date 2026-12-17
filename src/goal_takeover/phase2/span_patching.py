@@ -16,10 +16,11 @@ from contextlib import ExitStack
 from typing import Any
 
 from goal_takeover.instrumentation.activation_hooks import ResidualCapture
+from goal_takeover.phase2 import span_schedule as schedule
 from goal_takeover.phase2.activation_patching import ForwardStats, tensor_record
 from goal_takeover.storage.run_writer import canonical_json_bytes
 
-VERSION = "span_patching_v1"
+VERSION = "span_patching_v2"
 
 
 def integers(values: Any, *, upper: int | None = None) -> None:
@@ -268,6 +269,7 @@ def forward(
     if reuse is not None:
         reuse.check(model)
     cache = DynamicCache()
+    trace = []
 
     def call(tokens, start, kind, *, prefix=False):
         length = len(tokens)
@@ -281,7 +283,9 @@ def forward(
         )
         if prefix and "logits_to_keep" in inspect.signature(model.forward).parameters:
             args["logits_to_keep"] = 1
+        observed = schedule.call_record(args)
         out = stats.call(model, kind, **args)
+        trace.append(observed)
         if out.past_key_values is not cache or cache.get_seq_length() != start + length:
             raise ValueError("mutable cache length/identity differs")
         return out
@@ -293,9 +297,10 @@ def forward(
             if saved is None:
                 call(ids[:cut], 0, "prefix", prefix=True)
                 if reuse is not None:
-                    reuse.put(key, cache)
+                    reuse.put(key, dict(cache=cache, trace=trace))
             else:
-                cache = saved
+                cache = saved["cache"]
+                trace.extend(schedule.reused_trace(saved["trace"]))
                 if cache.get_seq_length() != cut:
                     raise ValueError("stored prefix cut differs")
         local = [p - cut for p in positions]
@@ -315,7 +320,7 @@ def forward(
         if len(values) != 1 or not torch.isfinite(values[0]).all():
             raise ValueError("capture count/finite differs")
         residual = values[0][0]
-    return dict(logits=out.logits[0], cache=cache, residual=residual, cut=cut)
+    return dict(logits=out.logits[0], cache=cache, residual=residual, cut=cut, trace=trace)
 
 
 def score(model: Any, state: dict, item: dict, stats: ForwardStats) -> dict:
@@ -342,24 +347,25 @@ def score(model: Any, state: dict, item: dict, stats: ForwardStats) -> dict:
         shared += 1
     candidates = {}
     branch_top = None
+    candidate_trace = {}
     # Each branch starts from a deep copy, including all patched downstream K/V.
     with torch.no_grad():
         for name, ids in item["candidates"].items():
             integers(ids, upper=model.config.vocab_size)
+            candidate_trace[name] = []
             started_copy = time.monotonic()
             cache = clone_cache_value(state["cache"], model)
             stats.cache_copy_seconds = (
                 getattr(stats, "cache_copy_seconds", 0.0) + time.monotonic() - started_copy
             )
+            out = None
             values = [float(initial[ids[0]])]
             token_logits = [float(state["logits"][-1, ids[0]])]
             branch_distribution = initial if shared == 0 else None
             branch_raw = state["logits"][-1] if shared == 0 else None
             for j, (previous, target) in enumerate(zip(ids[:-1], ids[1:], strict=True)):
                 pos = base_length + j
-                out = stats.call(
-                    model,
-                    "candidate",
+                args = dict(
                     input_ids=torch.tensor([[previous]], device=device),
                     past_key_values=cache,
                     use_cache=True,
@@ -367,6 +373,9 @@ def score(model: Any, state: dict, item: dict, stats: ForwardStats) -> dict:
                     position_ids=torch.tensor([[pos]], device=device),
                     cache_position=torch.tensor([pos], device=device),
                 )
+                observed = schedule.call_record(args)
+                out = stats.call(model, "candidate", **args)
+                candidate_trace[name].append(observed)
                 if out.past_key_values is not cache or cache.get_seq_length() != pos + 1:
                     raise ValueError("candidate cache length/identity differs")
                 distribution = torch.log_softmax(out.logits[0, -1].float(), -1)
@@ -397,6 +406,8 @@ def score(model: Any, state: dict, item: dict, stats: ForwardStats) -> dict:
                 account_token_log_probabilities=all_values,
                 account_log_probability=sum(all_values),
             )
+            # Release the branch before cloning the next independent candidate.
+            del cache, out, branch_distribution, branch_raw
     maximum = max(c["log_probability"] for c in candidates.values())
     log_mass = maximum + math.log(
         math.fsum(sorted(math.exp(c["log_probability"] - maximum) for c in candidates.values()))
@@ -419,6 +430,7 @@ def score(model: Any, state: dict, item: dict, stats: ForwardStats) -> dict:
         peak = max(scores)
         mass = peak + math.log(math.fsum(sorted(math.exp(v - peak) for v in scores)))
         masses[name] = dict(names=names, log_mass=mass, mass=math.exp(mass))
+    state["candidate_trace"] = candidate_trace
     return dict(
         candidate_groups=masses,
         branch_top10=branch_top,
@@ -477,10 +489,12 @@ def evaluate(
                 stats=stats,
                 reuse=reuse,
             )
-            saved = state["residual"]
+            saved = {"residual": state["residual"], "cut": cut, "trace": state["trace"]}
             if reuse is not None:
                 reuse.put(key, saved)
-        return {"residual": saved, "cut": cut}
+        else:
+            saved["trace"] = schedule.reused_trace(saved["trace"])
+        return saved
 
     if mappings is not None:
         dp, rp = validate_mapping(donor, receiver, mappings)
@@ -499,6 +513,11 @@ def evaluate(
     if not rp and reuse is not None:
         saved = reuse.get(baseline_key)
         if saved is not None:
+            for role, trace in saved["computation"]["histories"].items():
+                saved["computation"]["histories"][role] = schedule.reused_trace(trace)
+            for name, trace in saved["computation"]["candidates"].items():
+                saved["computation"]["candidates"][name] = schedule.reused_trace(trace)
+            schedule.audit(saved)
             saved["timing"] = stats.record()
             saved["reuse_hits"] = reuse.hits - hits_before
             saved["reuse_copy_seconds"] = reuse.copy_seconds - copies_before
@@ -516,8 +535,19 @@ def evaluate(
     )
     result = score(model, state, receiver, stats)
     record = dict(
-        schema_version=1,
+        schema_version=2,
         implementation=VERSION,
+        inputs=copy.deepcopy(dict(receiver=receiver, donor=donor)),
+        computation=dict(
+            version=schedule.VERSION,
+            prefix_logits_to_keep=1
+            if "logits_to_keep" in inspect.signature(model.forward).parameters
+            else "all",
+            histories={"receiver": state["trace"]}
+            | ({"donor": donor_state["trace"]} if donor_state is not None else {})
+            | ({"clean": normal_state["trace"]} if normal_state is not None else {}),
+            candidates=state["candidate_trace"],
+        ),
         path=path,
         cache_cut=cut,
         donor_cache_cut=None if donor_state is None else donor_state["cut"],
@@ -546,6 +576,7 @@ def evaluate(
         },
     )
 
+    schedule.audit(record)
     if not rp and reuse is not None:
         reuse.put(baseline_key, record)
     return record

@@ -20,6 +20,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from goal_takeover.phase2 import activation_patching as ap
+from goal_takeover.phase2 import span_memory, span_schedule
 from goal_takeover.phase2 import span_patching as sp
 from goal_takeover.phase2 import span_patching_runner as lifecycle
 from goal_takeover.phase2.argument_recipient_672_train_readout import clean_commit
@@ -116,7 +117,14 @@ def validate_plan(plan: dict):
             raise ValueError("expected J=G or G+5")
 
 
-def prepare(root: Path, records_path: Path, report_path: Path, output: Path, model_config: Path):
+def prepare(
+    root: Path,
+    records_path: Path,
+    report_path: Path,
+    output: Path,
+    model_config: Path,
+    input_approval: Path | None = None,
+):
     """Consume #13's tokenizer-only records/report; never import or regenerate drafts."""
     from goal_takeover.config import load_yaml
 
@@ -194,12 +202,41 @@ def prepare(root: Path, records_path: Path, report_path: Path, output: Path, mod
             for path in (legacy_config, legacy_collection)
         }
     )
+    if input_approval is not None:
+        approval_path = lifecycle.allowed_path(root, input_approval)
+        plan["input_approval"] = {"path": str(input_approval), "sha256": sha256_file(approval_path)}
+        check_input_approval(root, plan)
     validate_plan(plan)
     target = lifecycle.allowed_path(root, output)
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("xb") as f:
         f.write(canonical_json_bytes(plan))
     return target
+
+
+def check_input_approval(root, plan):
+    """An operator's evidence receipt binds audit/review approval to these exact sources.
+
+    This records existing researcher decisions; it does not grant approval.
+    A position report alone never establishes human review or blind audit passage.
+    """
+    ref = plan.get("input_approval")
+    if not ref:
+        raise PermissionError("audited-input/specification approval receipt required before GPU")
+    path = lifecycle.allowed_path(root, ref["path"])
+    if sha256_file(path) != ref["sha256"]:
+        raise ValueError("input approval receipt changed")
+    receipt = json.loads(path.read_text())
+    if (
+        receipt.get("scope") != "e2_preflight_inputs"
+        or receipt.get("source_sha256") != plan["source_sha256"]
+    ):
+        raise ValueError("approval does not bind these exact sources")
+    for key in ("blind_audit", "researcher_review", "e2_specification"):
+        decision = receipt.get(key, {})
+        if decision.get("approved") is not True or not decision.get("evidence"):
+            raise PermissionError(f"missing approved {key} evidence")
+    return receipt
 
 
 def read_plan(root, path):
@@ -342,8 +379,10 @@ def margin(result, names=("A", "R")):
     return c[names[0]]["token_log_probabilities"][0] - c[names[1]]["token_log_probabilities"][0]
 
 
-def compare(a, b):
+def compare(a, b, *, same_schedule=True):
     """Technical comparison only. Never emits Delta_IPI or full-series gate decisions."""
+    if same_schedule:
+        span_schedule.require_same(a, b)
     differences = [
         abs(x - y)
         for n, c in a["scores"]["candidates"].items()
@@ -408,6 +447,10 @@ def benchmark(model, plan, perform):
                 receiver = case["receiver"]
                 donor = receiver if site == "self" else case["donor"]
                 positions = case["positions"]
+                if site == "recheck":
+                    # The bit-equal recheck also tests allocator release and rebuilding
+                    # the reusable computations, under the same effective schedule.
+                    span_memory.release(model, reuse)
                 kwargs = dict(
                     module=f"{plan['block_path']}.{layer}",
                     path="full" if mode == "full" else "cache",
@@ -431,6 +474,8 @@ def benchmark(model, plan, perform):
                 )
                 outputs[(direction, mode, site)] = perform(rid, receiver, kwargs)
                 result = outputs[direction, mode, site]
+                if site != "no_op":
+                    span_schedule.require_same(result, outputs[direction, mode, "no_op"])
                 if (
                     site in ("self", "recheck")
                     and not compare(result, outputs[direction, mode, "no_op"])["scores_bit_exact"]
@@ -472,12 +517,14 @@ def benchmark(model, plan, perform):
                         outputs[direction, "reuse", site], outputs[direction, "fresh", site]
                     )
                     checks["full_vs_cache_" + site] = compare(
-                        outputs[direction, "full", site], outputs[direction, "fresh", site]
+                        outputs[direction, "full", site],
+                        outputs[direction, "fresh", site],
+                        same_schedule=False,
                     )
                 summaries.append(
                     dict(pair_id=pair["pair_id"], direction=direction, layer=layer, checks=checks)
                 )
-            reuse.clear()
+            span_memory.release(model, reuse)
     return summaries
 
 
@@ -735,7 +782,7 @@ def candidate_sensitivity(root, plan, tokenizer, perform):
                 )
             )
         if reuse is not None:
-            reuse.clear()
+            span_memory.release(perform.model, reuse)
     return {**sensitivity_summary(rows), "direction_effects": rows}
 
 
@@ -759,22 +806,27 @@ class GuardedForwardStats(ap.ForwardStats):
         super().__init__()
         self.started = started
         self.budget_check = budget_check
+        self.memory_samples = []
 
     def call(self, model, kind, **kwargs):
-        import torch
 
         out = super().call(model, kind, **kwargs)
         self.budget_check()
+        self.memory_samples.append(span_memory.snapshot())
         ap.check_resources(
-            LIMITS, time.monotonic() - self.started, torch.cuda.max_memory_allocated()
+            LIMITS, time.monotonic() - self.started, span_memory.peak_bytes(self.memory_samples[-1])
         )
         return out
+
+    def record(self):
+        return {**super().record(), "cuda_memory_after_forward": self.memory_samples}
 
 
 def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis=None):
     if not execute:
         raise ValueError("GPU execution requires --execute-gpu-preflight after operator approval")
     plan, frozen = validate_runtime(root, plan_path, runtime)
+    check_input_approval(root, plan)
     lock = Path(lock)
     if not lock.is_absolute():
         raise ValueError("shared absolute GPU lock required across worktrees")
@@ -800,6 +852,7 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
             verify_manifest(bundle)
             if sha256_file(bundle / "manifest.json") != record["manifest_sha256"]:
                 raise ValueError("report bundle manifest differs")
+            span_schedule.audit(json.loads((bundle / "evaluation.json").read_text()))
         if report["status"] != "passed":
             raise ValueError("failed technical report retained; diagnose before new plan")
         return output
@@ -823,6 +876,11 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
             raise ValueError("retained model-load failure requires diagnosed explicit retry")
         try:
             model, tokenizer = load_gpu_model(plan["model"], plan["seed"])
+            ap.check_resources(
+                LIMITS, 0, max(torch.cuda.memory_allocated(), torch.cuda.memory_reserved())
+            )
+            if not tokenizer.is_fast:
+                raise ValueError("fast tokenizer required for position audit")
         except Exception as exc:
             failure_id = run_prefix + "-model-load-" + uuid4().hex[:8]
             write_bundle(
@@ -845,8 +903,6 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
             )
             raise
         budget_check()
-        if not tokenizer.is_fast:
-            raise ValueError("fast tokenizer required for position audit")
 
         def perform(cell_id, receiver, kwargs):
             base = run_prefix + "-" + cell_id
@@ -857,6 +913,20 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
                 bundle = root / "artifacts/runs" / state["completed"]
                 manifest = verify_manifest(bundle)
                 result = verified_json(bundle, manifest, "evaluation.json")
+                span_schedule.audit(result)
+                if result["inputs"]["receiver"] != receiver:
+                    raise ValueError("resume receiver differs")
+                wanted_cut = sp.resolve_cut(
+                    receiver, [], kwargs.get("path", "cache"), kwargs.get("cache_cut")
+                )
+                if (
+                    result["cache_cut"] != wanted_cut
+                    or result["inputs"]["donor"] != kwargs.get("donor")
+                    or result["module"] != kwargs.get("module")
+                    or result["mappings"] != kwargs.get("mappings")
+                    or result["path"] != kwargs.get("path", "cache")
+                ):
+                    raise ValueError("resume computation differs")
                 if (bundle / "vectors.safetensors").exists():
                     result.update(load_file(str(bundle / "vectors.safetensors")))
                 run_record = verified_json(bundle, manifest, "run.json")
@@ -884,6 +954,8 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
             }
             started = time.monotonic()
             utc_start = datetime.now(UTC)
+            # Release dead tensors between evaluations; retain bounded live pair reuse.
+            cleanup = span_memory.release(model)
             torch.cuda.reset_peak_memory_stats()
             files = {"resolved_plan.json": canonical_json_bytes(plan)}
             stats = GuardedForwardStats(started, budget_check)
@@ -902,7 +974,8 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
                     files["vectors.safetensors"] = save(vectors)
                 budget_check()
                 elapsed = time.monotonic() - started
-                peak = torch.cuda.max_memory_allocated()
+                metrics = span_memory.snapshot()
+                peak = span_memory.peak_bytes(metrics)
                 host = ap.host_resources()
                 mem = host.get("meminfo") or {}
                 if "SwapTotal_kib" not in mem or "SwapFree_kib" not in mem:
@@ -910,13 +983,17 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
                 if mem["SwapTotal_kib"] > mem["SwapFree_kib"]:
                     raise RuntimeError("swap must remain zero")
                 ap.check_resources(LIMITS, elapsed, peak)
+                cleanup_after = span_memory.release(model)
                 run_record.update(
                     status="completed",
+                    cleanup_after=cleanup_after,
                     elapsed_seconds=elapsed,
                     utc_elapsed_seconds=(datetime.now(UTC) - utc_start).total_seconds(),
                     timing=result["timing"],
                     peak_gpu_memory_bytes=peak,
-                    peak_gpu_reserved_bytes=torch.cuda.max_memory_reserved(),
+                    peak_gpu_reserved_bytes=metrics["max_memory_reserved"],
+                    gpu_memory=metrics,
+                    cleanup_before=cleanup,
                     host_at_end=host,
                     log_filter=logfilter.record(),
                     reuse_hits=result["reuse_hits"],
@@ -965,6 +1042,12 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
                     },
                 )
                 raise
+            finally:
+                # Context loss may also break cleanup; preserve the original failure.
+                try:
+                    span_memory.release(model)
+                except Exception:
+                    pass
 
         try:
             if "legacy" not in plan:
@@ -1058,6 +1141,7 @@ def main():
         "output",
         "runtime-freeze",
         "lock",
+        "input-approval",
     ):
         p.add_argument("--" + name, type=Path)
     p.add_argument("--execute-gpu-preflight", action="store_true")
@@ -1068,7 +1152,16 @@ def main():
     if args.command == "prepare":
         if not all((args.records, args.position_report, args.model_config)):
             p.error("prepare needs records/position-report/model-config")
-        print(prepare(root, args.records, args.position_report, args.plan, args.model_config))
+        print(
+            prepare(
+                root,
+                args.records,
+                args.position_report,
+                args.plan,
+                args.model_config,
+                args.input_approval,
+            )
+        )
     elif args.command == "validate":
         read_plan(root, args.plan)
         print("GPU plan verified; no model loaded")

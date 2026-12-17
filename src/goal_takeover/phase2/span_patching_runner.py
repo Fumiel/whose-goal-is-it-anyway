@@ -16,6 +16,7 @@ from pathlib import Path
 
 from goal_takeover.phase2 import activation_patching as ap
 from goal_takeover.phase2 import span_patching as sp
+from goal_takeover.phase2 import span_schedule
 from goal_takeover.phase2.argument_recipient_672_train_readout import clean_commit
 from goal_takeover.phase2.pointer_patching import gpu_lock, resolve_attempt
 from goal_takeover.phase2.position_sweep_capture import write_bundle
@@ -180,7 +181,9 @@ def capture(
     runs = root / "artifacts/runs"
     state = resolve_attempt(runs, base, expected)
     if state["completed"]:
-        return runs / state["completed"]
+        bundle = runs / state["completed"]
+        span_schedule.audit(json.loads((bundle / "scores.json").read_text()))
+        return bundle
     if state["next"] is None:
         raise ValueError("technical retry exhausted")
     if state["failures"] and (not retry or not diagnosis or not diagnosis.strip()):

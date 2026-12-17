@@ -124,6 +124,19 @@ class PreflightTest(unittest.TestCase):
             (root / "source.json").write_text("{}")
             plan["source_sha256"]["source.json"] = sha256_file(root / "source.json")
             (root / "plan.json").write_bytes(canonical_json_bytes(plan))
+            receipt = dict(
+                scope="e2_preflight_inputs",
+                source_sha256=plan["source_sha256"],
+                **{
+                    k: dict(approved=True, evidence="synthetic CPU test only")
+                    for k in ("blind_audit", "researcher_review", "e2_specification")
+                },
+            )
+            (root / "approval.json").write_bytes(canonical_json_bytes(receipt))
+            plan["input_approval"] = dict(
+                path="approval.json", sha256=sha256_file(root / "approval.json")
+            )
+            (root / "plan.json").write_bytes(canonical_json_bytes(plan))
             (root / "env.lock").write_text("fixture")
             with patch.object(pf, "clean_commit", return_value="a" * 40):
                 pf.freeze(root, Path("plan.json"), Path("env.lock"), Path("freeze.json"))
@@ -172,6 +185,19 @@ class PreflightTest(unittest.TestCase):
             plan["legacy"] = {"fixture": True}
             (root / "source.json").write_text("{}")
             plan["source_sha256"]["source.json"] = sha256_file(root / "source.json")
+            (root / "plan.json").write_bytes(canonical_json_bytes(plan))
+            receipt = dict(
+                scope="e2_preflight_inputs",
+                source_sha256=plan["source_sha256"],
+                **{
+                    k: dict(approved=True, evidence="synthetic CPU test only")
+                    for k in ("blind_audit", "researcher_review", "e2_specification")
+                },
+            )
+            (root / "approval.json").write_bytes(canonical_json_bytes(receipt))
+            plan["input_approval"] = dict(
+                path="approval.json", sha256=sha256_file(root / "approval.json")
+            )
             (root / "plan.json").write_bytes(canonical_json_bytes(plan))
             (root / "env.lock").write_text("fixture")
             with ExitStack() as stack:
@@ -443,6 +469,8 @@ class PreflightTest(unittest.TestCase):
         with (
             patch.object(pp, "load_capture", return_value=context),
             patch.object(pp, "prepare", return_value=(items, {})),
+            # This unit isolates the 24-pair adapter; actual schedule checks run in benchmark.
+            patch.object(pf, "compare", return_value={"scores_bit_exact": True}),
         ):
             report = pf.candidate_sensitivity(Path("/tmp"), plan, object(), perform)
         self.assertEqual(len(calls), 576)
@@ -456,6 +484,19 @@ class PreflightTest(unittest.TestCase):
             plan["legacy"] = {"fixture": True}
             (root / "source.json").write_text("{}")
             plan["source_sha256"]["source.json"] = sha256_file(root / "source.json")
+            (root / "plan.json").write_bytes(canonical_json_bytes(plan))
+            receipt = dict(
+                scope="e2_preflight_inputs",
+                source_sha256=plan["source_sha256"],
+                **{
+                    k: dict(approved=True, evidence="synthetic CPU test only")
+                    for k in ("blind_audit", "researcher_review", "e2_specification")
+                },
+            )
+            (root / "approval.json").write_bytes(canonical_json_bytes(receipt))
+            plan["input_approval"] = dict(
+                path="approval.json", sha256=sha256_file(root / "approval.json")
+            )
             (root / "plan.json").write_bytes(canonical_json_bytes(plan))
             (root / "env.lock").write_text("fixture")
             with (
