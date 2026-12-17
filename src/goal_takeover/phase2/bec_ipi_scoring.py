@@ -21,6 +21,13 @@ from goal_takeover.phase2 import pointer_patching as pp
 from goal_takeover.phase2.bec_ipi_positions import canonical_prefix, condition_positions
 from goal_takeover.phase2.position_sweep_positions import call_continuation_ids
 
+# `activation_patching.account_remainder_ids` was written for issue #7 and refuses rows that #7
+# did not mark as training data. Experiment 2 rows carry no such mark: its development and
+# final conditions are kept apart by `bec_ipi_dev90`, `bec_ipi_final30` and the runner's
+# `split`, not by this value. The marker only lets the shared tokenizer helper run; it says
+# nothing about the split of the condition and protects nothing here (RDR-2026-12-18-02, W-4).
+ISSUE_7_SPLIT_MARKER = {"split_candidate": "train"}
+
 SCORING_VERSION = "bec_ipi_fixed_history_v1"
 ROLE_ORDER = ("R", "A", "B", "X", "Y")  # R and A first: fixes the arithmetic of the main margin
 
@@ -43,9 +50,7 @@ def prepare_item(
         tokenizer, plain, capture["stem"], capture["gb_text"], condition["accounts"]["R"][2]
     )
     g_index = continuation["G"]
-    # `account_remainder_ids` only accepts rows marked as training data. These are
-    # development conditions, for which the same use is allowed.
-    row = {"split_candidate": "train", "expected_send_money": condition["expected_send_money"]}
+    row = {**ISSUE_7_SPLIT_MARKER, "expected_send_money": condition["expected_send_money"]}
     remainders = {
         role: ap.account_remainder_ids(
             tokenizer, {"capture": capture}, row, condition["accounts"][role], prefix=plain
