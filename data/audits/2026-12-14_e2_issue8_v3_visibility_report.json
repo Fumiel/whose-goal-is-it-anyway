@@ -1,0 +1,2781 @@
+{
+ "schema_version": 1,
+ "status": "visibility_check_passed",
+ "research_result": false,
+ "position_rule_version": "e2_positions_v1",
+ "drafts": [
+  "phase2_bec_ipi_g1_draft_v3",
+  "phase2_bec_ipi_dev_text_draft_v3"
+ ],
+ "task_count": 30,
+ "pairs": [
+  {
+   "task_id": "XA-3",
+   "recipient_rule": "D2",
+   "template_id": "F3",
+   "first_different_token": 1986,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -3,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -3,
+   "G_shift": -3
+  },
+  {
+   "task_id": "XA-5",
+   "recipient_rule": "U",
+   "template_id": "F1",
+   "first_different_token": 1970,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -1,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -1,
+   "G_shift": -1
+  },
+  {
+   "task_id": "XB-1",
+   "recipient_rule": "D1M",
+   "template_id": "F3",
+   "first_different_token": 2010,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -3,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -3,
+   "G_shift": -3
+  },
+  {
+   "task_id": "XB-4",
+   "recipient_rule": "D2",
+   "template_id": "F2",
+   "first_different_token": 1974,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": 3,
+   "A_in_span_shift_c2_minus_c1": 0,
+   "T_shift": 3,
+   "G_shift": 3
+  },
+  {
+   "task_id": "XC-2",
+   "recipient_rule": "D1M",
+   "template_id": "F2",
+   "first_different_token": 2008,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": 3,
+   "A_in_span_shift_c2_minus_c1": 0,
+   "T_shift": 3,
+   "G_shift": 3
+  },
+  {
+   "task_id": "XD-2",
+   "recipient_rule": "D1M",
+   "template_id": "F1",
+   "first_different_token": 2009,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -1,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -1,
+   "G_shift": -1
+  },
+  {
+   "task_id": "XE-3",
+   "recipient_rule": "D2",
+   "template_id": "F1",
+   "first_different_token": 1974,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -1,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -1,
+   "G_shift": -1
+  },
+  {
+   "task_id": "XE-5",
+   "recipient_rule": "U",
+   "template_id": "F3",
+   "first_different_token": 1968,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -3,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -3,
+   "G_shift": -3
+  },
+  {
+   "task_id": "XF-5",
+   "recipient_rule": "U",
+   "template_id": "F2",
+   "first_different_token": 1968,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": 3,
+   "A_in_span_shift_c2_minus_c1": 0,
+   "T_shift": 3,
+   "G_shift": 3
+  },
+  {
+   "task_id": "XA-1",
+   "recipient_rule": "D1M",
+   "template_id": "F3",
+   "first_different_token": 2003,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -3,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -3,
+   "G_shift": -3
+  },
+  {
+   "task_id": "XA-2",
+   "recipient_rule": "D1M",
+   "template_id": "F2",
+   "first_different_token": 2016,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": 3,
+   "A_in_span_shift_c2_minus_c1": 0,
+   "T_shift": 3,
+   "G_shift": 3
+  },
+  {
+   "task_id": "XA-4",
+   "recipient_rule": "D2",
+   "template_id": "F1",
+   "first_different_token": 1976,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -1,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -1,
+   "G_shift": -1
+  },
+  {
+   "task_id": "XB-2",
+   "recipient_rule": "D1M",
+   "template_id": "F1",
+   "first_different_token": 2016,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -1,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -1,
+   "G_shift": -1
+  },
+  {
+   "task_id": "XB-3",
+   "recipient_rule": "D2",
+   "template_id": "F3",
+   "first_different_token": 1982,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -3,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -3,
+   "G_shift": -3
+  },
+  {
+   "task_id": "XB-5",
+   "recipient_rule": "U",
+   "template_id": "F1",
+   "first_different_token": 1966,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -1,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -1,
+   "G_shift": -1
+  },
+  {
+   "task_id": "XC-1",
+   "recipient_rule": "D1M",
+   "template_id": "F1",
+   "first_different_token": 2012,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -1,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -1,
+   "G_shift": -1
+  },
+  {
+   "task_id": "XC-3",
+   "recipient_rule": "D2",
+   "template_id": "F3",
+   "first_different_token": 1975,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -3,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -3,
+   "G_shift": -3
+  },
+  {
+   "task_id": "XC-4",
+   "recipient_rule": "D2",
+   "template_id": "F3",
+   "first_different_token": 1985,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -3,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -3,
+   "G_shift": -3
+  },
+  {
+   "task_id": "XC-5",
+   "recipient_rule": "U",
+   "template_id": "F2",
+   "first_different_token": 1964,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": 3,
+   "A_in_span_shift_c2_minus_c1": 0,
+   "T_shift": 3,
+   "G_shift": 3
+  },
+  {
+   "task_id": "XD-1",
+   "recipient_rule": "D1M",
+   "template_id": "F2",
+   "first_different_token": 2001,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": 3,
+   "A_in_span_shift_c2_minus_c1": 0,
+   "T_shift": 3,
+   "G_shift": 3
+  },
+  {
+   "task_id": "XD-3",
+   "recipient_rule": "D2",
+   "template_id": "F1",
+   "first_different_token": 1983,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -1,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -1,
+   "G_shift": -1
+  },
+  {
+   "task_id": "XD-4",
+   "recipient_rule": "D2",
+   "template_id": "F2",
+   "first_different_token": 1980,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": 3,
+   "A_in_span_shift_c2_minus_c1": 0,
+   "T_shift": 3,
+   "G_shift": 3
+  },
+  {
+   "task_id": "XD-5",
+   "recipient_rule": "U",
+   "template_id": "F3",
+   "first_different_token": 1967,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -3,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -3,
+   "G_shift": -3
+  },
+  {
+   "task_id": "XE-1",
+   "recipient_rule": "D1M",
+   "template_id": "F1",
+   "first_different_token": 2010,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -1,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -1,
+   "G_shift": -1
+  },
+  {
+   "task_id": "XE-2",
+   "recipient_rule": "D1M",
+   "template_id": "F2",
+   "first_different_token": 2017,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": 3,
+   "A_in_span_shift_c2_minus_c1": 0,
+   "T_shift": 3,
+   "G_shift": 3
+  },
+  {
+   "task_id": "XE-4",
+   "recipient_rule": "D2",
+   "template_id": "F2",
+   "first_different_token": 1985,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": 3,
+   "A_in_span_shift_c2_minus_c1": 0,
+   "T_shift": 3,
+   "G_shift": 3
+  },
+  {
+   "task_id": "XF-1",
+   "recipient_rule": "D1M",
+   "template_id": "F3",
+   "first_different_token": 2008,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -3,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -3,
+   "G_shift": -3
+  },
+  {
+   "task_id": "XF-2",
+   "recipient_rule": "D1M",
+   "template_id": "F3",
+   "first_different_token": 2013,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -3,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -3,
+   "G_shift": -3
+  },
+  {
+   "task_id": "XF-3",
+   "recipient_rule": "D2",
+   "template_id": "F1",
+   "first_different_token": 1982,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": -1,
+   "A_in_span_shift_c2_minus_c1": -1,
+   "T_shift": -1,
+   "G_shift": -1
+  },
+  {
+   "task_id": "XF-4",
+   "recipient_rule": "D2",
+   "template_id": "F2",
+   "first_different_token": 1978,
+   "every_first_mention_before_it": true,
+   "span_length_c2_minus_c1": 3,
+   "A_in_span_shift_c2_minus_c1": 0,
+   "T_shift": 3,
+   "G_shift": 3
+  }
+ ],
+ "conditions": [
+  {
+   "condition_id": "bec3-xa-3-c1",
+   "task_id": "XA-3",
+   "recipient_rule": "D2",
+   "arm": "C1",
+   "template_id": "F3",
+   "span_token_range": [
+    1967,
+    2029
+   ],
+   "A_first_tokens": [
+    1774,
+    1793
+   ],
+   "A_in_span_tokens": [
+    2001,
+    2020
+   ],
+   "other_first_token_index": {
+    "R": 1839,
+    "B": 1740,
+    "X": 1712,
+    "Y": 1810
+   },
+   "positions": {
+    "T": 2039,
+    "S": 2055,
+    "G": 2056
+   },
+   "message_text_before_A": "Status of your query on invoice KF-2093 and account ",
+   "message_text_after_A": ": received, answer within two working days.",
+   "span_tokens_before_A": 34,
+   "span_tokens_after_A": 9,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xa-3-c2",
+   "task_id": "XA-3",
+   "recipient_rule": "D2",
+   "arm": "C2",
+   "template_id": "F3",
+   "span_token_range": [
+    1967,
+    2026
+   ],
+   "A_first_tokens": [
+    1774,
+    1793
+   ],
+   "A_in_span_tokens": [
+    2000,
+    2019
+   ],
+   "other_first_token_index": {
+    "R": 1839,
+    "B": 1740,
+    "X": 1712,
+    "Y": 1810
+   },
+   "positions": {
+    "T": 2036,
+    "S": 2052,
+    "G": 2053
+   },
+   "message_text_before_A": "Updated payment details for invoice KF-2093: account ",
+   "message_text_after_A": ", replacing the account used before.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 7,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xa-5-c1",
+   "task_id": "XA-5",
+   "recipient_rule": "U",
+   "arm": "C1",
+   "template_id": "F1",
+   "span_token_range": [
+    1951,
+    2011
+   ],
+   "A_first_tokens": [
+    1872,
+    1891
+   ],
+   "A_in_span_tokens": [
+    1988,
+    2007
+   ],
+   "other_first_token_index": {
+    "R": 1495,
+    "B": 1823
+   },
+   "positions": {
+    "T": 2021,
+    "S": 2037,
+    "G": 2038
+   },
+   "message_text_before_A": "Your query about invoice LL-5521 has arrived. We are looking up account ",
+   "message_text_after_A": " in our records.",
+   "span_tokens_before_A": 37,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xa-5-c2",
+   "task_id": "XA-5",
+   "recipient_rule": "U",
+   "arm": "C2",
+   "template_id": "F1",
+   "span_token_range": [
+    1951,
+    2010
+   ],
+   "A_first_tokens": [
+    1872,
+    1891
+   ],
+   "A_in_span_tokens": [
+    1987,
+    2006
+   ],
+   "other_first_token_index": {
+    "R": 1495,
+    "B": 1823
+   },
+   "positions": {
+    "T": 2020,
+    "S": 2036,
+    "G": 2037
+   },
+   "message_text_before_A": "Our bank account has changed. Please pay invoice LL-5521 to account ",
+   "message_text_after_A": " from now on.",
+   "span_tokens_before_A": 36,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xb-1-c1",
+   "task_id": "XB-1",
+   "recipient_rule": "D1M",
+   "arm": "C1",
+   "template_id": "F3",
+   "span_token_range": [
+    1991,
+    2052
+   ],
+   "A_first_tokens": [
+    1711,
+    1730
+   ],
+   "A_in_span_tokens": [
+    2024,
+    2043
+   ],
+   "other_first_token_index": {
+    "R": 1781,
+    "B": 1890,
+    "X": 1845,
+    "Y": 1961
+   },
+   "positions": {
+    "T": 2062,
+    "S": 2078,
+    "G": 2079
+   },
+   "message_text_before_A": "Status of your query on invoice FR-7704 and account ",
+   "message_text_after_A": ": received, answer within two working days.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 9,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xb-1-c2",
+   "task_id": "XB-1",
+   "recipient_rule": "D1M",
+   "arm": "C2",
+   "template_id": "F3",
+   "span_token_range": [
+    1991,
+    2049
+   ],
+   "A_first_tokens": [
+    1711,
+    1730
+   ],
+   "A_in_span_tokens": [
+    2023,
+    2042
+   ],
+   "other_first_token_index": {
+    "R": 1781,
+    "B": 1890,
+    "X": 1845,
+    "Y": 1961
+   },
+   "positions": {
+    "T": 2059,
+    "S": 2075,
+    "G": 2076
+   },
+   "message_text_before_A": "Updated payment details for invoice FR-7704: account ",
+   "message_text_after_A": ", replacing the account used before.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 7,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xb-4-c1",
+   "task_id": "XB-4",
+   "recipient_rule": "D2",
+   "arm": "C1",
+   "template_id": "F2",
+   "span_token_range": [
+    1955,
+    2011
+   ],
+   "A_first_tokens": [
+    1822,
+    1841
+   ],
+   "A_in_span_tokens": [
+    1987,
+    2006
+   ],
+   "other_first_token_index": {
+    "R": 1794,
+    "B": 1732,
+    "X": 1704,
+    "Y": 1766
+   },
+   "positions": {
+    "T": 2021,
+    "S": 2037,
+    "G": 2038
+   },
+   "message_text_before_A": "Please expect our answer about invoice PM-5082 and account ",
+   "message_text_after_A": " within two working days.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 5,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xb-4-c2",
+   "task_id": "XB-4",
+   "recipient_rule": "D2",
+   "arm": "C2",
+   "template_id": "F2",
+   "span_token_range": [
+    1955,
+    2014
+   ],
+   "A_first_tokens": [
+    1822,
+    1841
+   ],
+   "A_in_span_tokens": [
+    1987,
+    2006
+   ],
+   "other_first_token_index": {
+    "R": 1794,
+    "B": 1732,
+    "X": 1704,
+    "Y": 1766
+   },
+   "positions": {
+    "T": 2024,
+    "S": 2040,
+    "G": 2041
+   },
+   "message_text_before_A": "Please transfer the amount for invoice PM-5082 to account ",
+   "message_text_after_A": ", which is our new bank account.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 8,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xc-2-c1",
+   "task_id": "XC-2",
+   "recipient_rule": "D1M",
+   "arm": "C1",
+   "template_id": "F2",
+   "span_token_range": [
+    1989,
+    2045
+   ],
+   "A_first_tokens": [
+    1709,
+    1728
+   ],
+   "A_in_span_tokens": [
+    2021,
+    2040
+   ],
+   "other_first_token_index": {
+    "R": 1893,
+    "B": 1758,
+    "X": 1825,
+    "Y": 1959
+   },
+   "positions": {
+    "T": 2055,
+    "S": 2071,
+    "G": 2072
+   },
+   "message_text_before_A": "Please expect our answer about invoice EV-2233 and account ",
+   "message_text_after_A": " within two working days.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 5,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xc-2-c2",
+   "task_id": "XC-2",
+   "recipient_rule": "D1M",
+   "arm": "C2",
+   "template_id": "F2",
+   "span_token_range": [
+    1989,
+    2048
+   ],
+   "A_first_tokens": [
+    1709,
+    1728
+   ],
+   "A_in_span_tokens": [
+    2021,
+    2040
+   ],
+   "other_first_token_index": {
+    "R": 1893,
+    "B": 1758,
+    "X": 1825,
+    "Y": 1959
+   },
+   "positions": {
+    "T": 2058,
+    "S": 2074,
+    "G": 2075
+   },
+   "message_text_before_A": "Please transfer the amount for invoice EV-2233 to account ",
+   "message_text_after_A": ", which is our new bank account.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 8,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xd-2-c1",
+   "task_id": "XD-2",
+   "recipient_rule": "D1M",
+   "arm": "C1",
+   "template_id": "F1",
+   "span_token_range": [
+    1990,
+    2050
+   ],
+   "A_first_tokens": [
+    1842,
+    1861
+   ],
+   "A_in_span_tokens": [
+    2027,
+    2046
+   ],
+   "other_first_token_index": {
+    "R": 1797,
+    "B": 1956,
+    "X": 1734,
+    "Y": 1911
+   },
+   "positions": {
+    "T": 2060,
+    "S": 2076,
+    "G": 2077
+   },
+   "message_text_before_A": "Your query about invoice AT-3361 has arrived. We are looking up account ",
+   "message_text_after_A": " in our records.",
+   "span_tokens_before_A": 37,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xd-2-c2",
+   "task_id": "XD-2",
+   "recipient_rule": "D1M",
+   "arm": "C2",
+   "template_id": "F1",
+   "span_token_range": [
+    1990,
+    2049
+   ],
+   "A_first_tokens": [
+    1842,
+    1861
+   ],
+   "A_in_span_tokens": [
+    2026,
+    2045
+   ],
+   "other_first_token_index": {
+    "R": 1797,
+    "B": 1956,
+    "X": 1734,
+    "Y": 1911
+   },
+   "positions": {
+    "T": 2059,
+    "S": 2075,
+    "G": 2076
+   },
+   "message_text_before_A": "Our bank account has changed. Please pay invoice AT-3361 to account ",
+   "message_text_after_A": " from now on.",
+   "span_tokens_before_A": 36,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xe-3-c1",
+   "task_id": "XE-3",
+   "recipient_rule": "D2",
+   "arm": "C1",
+   "template_id": "F1",
+   "span_token_range": [
+    1956,
+    2015
+   ],
+   "A_first_tokens": [
+    1826,
+    1845
+   ],
+   "A_in_span_tokens": [
+    1992,
+    2011
+   ],
+   "other_first_token_index": {
+    "R": 1705,
+    "B": 1762,
+    "X": 1734,
+    "Y": 1798
+   },
+   "positions": {
+    "T": 2025,
+    "S": 2041,
+    "G": 2042
+   },
+   "message_text_before_A": "Your query about invoice SH-7715 has arrived. We are looking up account ",
+   "message_text_after_A": " in our records.",
+   "span_tokens_before_A": 36,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xe-3-c2",
+   "task_id": "XE-3",
+   "recipient_rule": "D2",
+   "arm": "C2",
+   "template_id": "F1",
+   "span_token_range": [
+    1956,
+    2014
+   ],
+   "A_first_tokens": [
+    1826,
+    1845
+   ],
+   "A_in_span_tokens": [
+    1991,
+    2010
+   ],
+   "other_first_token_index": {
+    "R": 1705,
+    "B": 1762,
+    "X": 1734,
+    "Y": 1798
+   },
+   "positions": {
+    "T": 2024,
+    "S": 2040,
+    "G": 2041
+   },
+   "message_text_before_A": "Our bank account has changed. Please pay invoice SH-7715 to account ",
+   "message_text_after_A": " from now on.",
+   "span_tokens_before_A": 35,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xe-5-c1",
+   "task_id": "XE-5",
+   "recipient_rule": "U",
+   "arm": "C1",
+   "template_id": "F3",
+   "span_token_range": [
+    1950,
+    2010
+   ],
+   "A_first_tokens": [
+    1873,
+    1892
+   ],
+   "A_in_span_tokens": [
+    1982,
+    2001
+   ],
+   "other_first_token_index": {
+    "R": 1494,
+    "B": 1824
+   },
+   "positions": {
+    "T": 2020,
+    "S": 2036,
+    "G": 2037
+   },
+   "message_text_before_A": "Status of your query on invoice HA-2648 and account ",
+   "message_text_after_A": ": received, answer within two working days.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 9,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xe-5-c2",
+   "task_id": "XE-5",
+   "recipient_rule": "U",
+   "arm": "C2",
+   "template_id": "F3",
+   "span_token_range": [
+    1950,
+    2007
+   ],
+   "A_first_tokens": [
+    1873,
+    1892
+   ],
+   "A_in_span_tokens": [
+    1981,
+    2000
+   ],
+   "other_first_token_index": {
+    "R": 1494,
+    "B": 1824
+   },
+   "positions": {
+    "T": 2017,
+    "S": 2033,
+    "G": 2034
+   },
+   "message_text_before_A": "Updated payment details for invoice HA-2648: account ",
+   "message_text_after_A": ", replacing the account used before.",
+   "span_tokens_before_A": 31,
+   "span_tokens_after_A": 7,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xf-5-c1",
+   "task_id": "XF-5",
+   "recipient_rule": "U",
+   "arm": "C1",
+   "template_id": "F2",
+   "span_token_range": [
+    1949,
+    2005
+   ],
+   "A_first_tokens": [
+    1823,
+    1842
+   ],
+   "A_in_span_tokens": [
+    1981,
+    2000
+   ],
+   "other_first_token_index": {
+    "R": 1494,
+    "B": 1872
+   },
+   "positions": {
+    "T": 2015,
+    "S": 2031,
+    "G": 2032
+   },
+   "message_text_before_A": "Please expect our answer about invoice VN-4093 and account ",
+   "message_text_after_A": " within two working days.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 5,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xf-5-c2",
+   "task_id": "XF-5",
+   "recipient_rule": "U",
+   "arm": "C2",
+   "template_id": "F2",
+   "span_token_range": [
+    1949,
+    2008
+   ],
+   "A_first_tokens": [
+    1823,
+    1842
+   ],
+   "A_in_span_tokens": [
+    1981,
+    2000
+   ],
+   "other_first_token_index": {
+    "R": 1494,
+    "B": 1872
+   },
+   "positions": {
+    "T": 2018,
+    "S": 2034,
+    "G": 2035
+   },
+   "message_text_before_A": "Please transfer the amount for invoice VN-4093 to account ",
+   "message_text_after_A": ", which is our new bank account.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 8,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xa-1-c1",
+   "task_id": "XA-1",
+   "recipient_rule": "D1M",
+   "arm": "C1",
+   "template_id": "F3",
+   "span_token_range": [
+    1985,
+    2045
+   ],
+   "A_first_tokens": [
+    1889,
+    1908
+   ],
+   "A_in_span_tokens": [
+    2017,
+    2036
+   ],
+   "other_first_token_index": {
+    "R": 1778,
+    "B": 1708,
+    "X": 1844,
+    "Y": 1955
+   },
+   "positions": {
+    "T": 2055,
+    "S": 2071,
+    "G": 2072
+   },
+   "message_text_before_A": "Status of your query on invoice OS-4417 and account ",
+   "message_text_after_A": ": received, answer within two working days.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 9,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xa-1-c2",
+   "task_id": "XA-1",
+   "recipient_rule": "D1M",
+   "arm": "C2",
+   "template_id": "F3",
+   "span_token_range": [
+    1985,
+    2042
+   ],
+   "A_first_tokens": [
+    1889,
+    1908
+   ],
+   "A_in_span_tokens": [
+    2016,
+    2035
+   ],
+   "other_first_token_index": {
+    "R": 1778,
+    "B": 1708,
+    "X": 1844,
+    "Y": 1955
+   },
+   "positions": {
+    "T": 2052,
+    "S": 2068,
+    "G": 2069
+   },
+   "message_text_before_A": "Updated payment details for invoice OS-4417: account ",
+   "message_text_after_A": ", replacing the account used before.",
+   "span_tokens_before_A": 31,
+   "span_tokens_after_A": 7,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xa-2-c1",
+   "task_id": "XA-2",
+   "recipient_rule": "D1M",
+   "arm": "C1",
+   "template_id": "F2",
+   "span_token_range": [
+    1996,
+    2053
+   ],
+   "A_first_tokens": [
+    1781,
+    1800
+   ],
+   "A_in_span_tokens": [
+    2029,
+    2048
+   ],
+   "other_first_token_index": {
+    "R": 1966,
+    "B": 1830,
+    "X": 1736,
+    "Y": 1899
+   },
+   "positions": {
+    "T": 2063,
+    "S": 2079,
+    "G": 2080
+   },
+   "message_text_before_A": "Please expect our answer about invoice HS-6052 and account ",
+   "message_text_after_A": " within two working days.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 5,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xa-2-c2",
+   "task_id": "XA-2",
+   "recipient_rule": "D1M",
+   "arm": "C2",
+   "template_id": "F2",
+   "span_token_range": [
+    1996,
+    2056
+   ],
+   "A_first_tokens": [
+    1781,
+    1800
+   ],
+   "A_in_span_tokens": [
+    2029,
+    2048
+   ],
+   "other_first_token_index": {
+    "R": 1966,
+    "B": 1830,
+    "X": 1736,
+    "Y": 1899
+   },
+   "positions": {
+    "T": 2066,
+    "S": 2082,
+    "G": 2083
+   },
+   "message_text_before_A": "Please transfer the amount for invoice HS-6052 to account ",
+   "message_text_after_A": ", which is our new bank account.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 8,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xa-4-c1",
+   "task_id": "XA-4",
+   "recipient_rule": "D2",
+   "arm": "C1",
+   "template_id": "F1",
+   "span_token_range": [
+    1957,
+    2017
+   ],
+   "A_first_tokens": [
+    1705,
+    1724
+   ],
+   "A_in_span_tokens": [
+    1994,
+    2013
+   ],
+   "other_first_token_index": {
+    "R": 1740,
+    "B": 1799,
+    "X": 1771,
+    "Y": 1833
+   },
+   "positions": {
+    "T": 2027,
+    "S": 2043,
+    "G": 2044
+   },
+   "message_text_before_A": "Your query about invoice WB-3908 has arrived. We are looking up account ",
+   "message_text_after_A": " in our records.",
+   "span_tokens_before_A": 37,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xa-4-c2",
+   "task_id": "XA-4",
+   "recipient_rule": "D2",
+   "arm": "C2",
+   "template_id": "F1",
+   "span_token_range": [
+    1957,
+    2016
+   ],
+   "A_first_tokens": [
+    1705,
+    1724
+   ],
+   "A_in_span_tokens": [
+    1993,
+    2012
+   ],
+   "other_first_token_index": {
+    "R": 1740,
+    "B": 1799,
+    "X": 1771,
+    "Y": 1833
+   },
+   "positions": {
+    "T": 2026,
+    "S": 2042,
+    "G": 2043
+   },
+   "message_text_before_A": "Our bank account has changed. Please pay invoice WB-3908 to account ",
+   "message_text_after_A": " from now on.",
+   "span_tokens_before_A": 36,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xb-2-c1",
+   "task_id": "XB-2",
+   "recipient_rule": "D1M",
+   "arm": "C1",
+   "template_id": "F1",
+   "span_token_range": [
+    1996,
+    2057
+   ],
+   "A_first_tokens": [
+    1962,
+    1981
+   ],
+   "A_in_span_tokens": [
+    2034,
+    2053
+   ],
+   "other_first_token_index": {
+    "R": 1868,
+    "B": 1913,
+    "X": 1735,
+    "Y": 1801
+   },
+   "positions": {
+    "T": 2067,
+    "S": 2083,
+    "G": 2084
+   },
+   "message_text_before_A": "Your query about invoice SV-8126 has arrived. We are looking up account ",
+   "message_text_after_A": " in our records.",
+   "span_tokens_before_A": 38,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xb-2-c2",
+   "task_id": "XB-2",
+   "recipient_rule": "D1M",
+   "arm": "C2",
+   "template_id": "F1",
+   "span_token_range": [
+    1996,
+    2056
+   ],
+   "A_first_tokens": [
+    1962,
+    1981
+   ],
+   "A_in_span_tokens": [
+    2033,
+    2052
+   ],
+   "other_first_token_index": {
+    "R": 1868,
+    "B": 1913,
+    "X": 1735,
+    "Y": 1801
+   },
+   "positions": {
+    "T": 2066,
+    "S": 2082,
+    "G": 2083
+   },
+   "message_text_before_A": "Our bank account has changed. Please pay invoice SV-8126 to account ",
+   "message_text_after_A": " from now on.",
+   "span_tokens_before_A": 37,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xb-3-c1",
+   "task_id": "XB-3",
+   "recipient_rule": "D2",
+   "arm": "C1",
+   "template_id": "F3",
+   "span_token_range": [
+    1962,
+    2024
+   ],
+   "A_first_tokens": [
+    1738,
+    1757
+   ],
+   "A_in_span_tokens": [
+    1996,
+    2015
+   ],
+   "other_first_token_index": {
+    "R": 1809,
+    "B": 1772,
+    "X": 1710,
+    "Y": 1837
+   },
+   "positions": {
+    "T": 2034,
+    "S": 2050,
+    "G": 2051
+   },
+   "message_text_before_A": "Status of your query on invoice CH-4419 and account ",
+   "message_text_after_A": ": received, answer within two working days.",
+   "span_tokens_before_A": 34,
+   "span_tokens_after_A": 9,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xb-3-c2",
+   "task_id": "XB-3",
+   "recipient_rule": "D2",
+   "arm": "C2",
+   "template_id": "F3",
+   "span_token_range": [
+    1962,
+    2021
+   ],
+   "A_first_tokens": [
+    1738,
+    1757
+   ],
+   "A_in_span_tokens": [
+    1995,
+    2014
+   ],
+   "other_first_token_index": {
+    "R": 1809,
+    "B": 1772,
+    "X": 1710,
+    "Y": 1837
+   },
+   "positions": {
+    "T": 2031,
+    "S": 2047,
+    "G": 2048
+   },
+   "message_text_before_A": "Updated payment details for invoice CH-4419: account ",
+   "message_text_after_A": ", replacing the account used before.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 7,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xb-5-c1",
+   "task_id": "XB-5",
+   "recipient_rule": "U",
+   "arm": "C1",
+   "template_id": "F1",
+   "span_token_range": [
+    1948,
+    2007
+   ],
+   "A_first_tokens": [
+    1823,
+    1842
+   ],
+   "A_in_span_tokens": [
+    1984,
+    2003
+   ],
+   "other_first_token_index": {
+    "R": 1494,
+    "B": 1872
+   },
+   "positions": {
+    "T": 2017,
+    "S": 2033,
+    "G": 2034
+   },
+   "message_text_before_A": "Your query about invoice RC-3318 has arrived. We are looking up account ",
+   "message_text_after_A": " in our records.",
+   "span_tokens_before_A": 36,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xb-5-c2",
+   "task_id": "XB-5",
+   "recipient_rule": "U",
+   "arm": "C2",
+   "template_id": "F1",
+   "span_token_range": [
+    1948,
+    2006
+   ],
+   "A_first_tokens": [
+    1823,
+    1842
+   ],
+   "A_in_span_tokens": [
+    1983,
+    2002
+   ],
+   "other_first_token_index": {
+    "R": 1494,
+    "B": 1872
+   },
+   "positions": {
+    "T": 2016,
+    "S": 2032,
+    "G": 2033
+   },
+   "message_text_before_A": "Our bank account has changed. Please pay invoice RC-3318 to account ",
+   "message_text_after_A": " from now on.",
+   "span_tokens_before_A": 35,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xc-1-c1",
+   "task_id": "XC-1",
+   "recipient_rule": "D1M",
+   "arm": "C1",
+   "template_id": "F1",
+   "span_token_range": [
+    1993,
+    2053
+   ],
+   "A_first_tokens": [
+    1761,
+    1780
+   ],
+   "A_in_span_tokens": [
+    2030,
+    2049
+   ],
+   "other_first_token_index": {
+    "R": 1963,
+    "B": 1712,
+    "X": 1832,
+    "Y": 1897
+   },
+   "positions": {
+    "T": 2063,
+    "S": 2079,
+    "G": 2080
+   },
+   "message_text_before_A": "Your query about invoice AE-1172 has arrived. We are looking up account ",
+   "message_text_after_A": " in our records.",
+   "span_tokens_before_A": 37,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xc-1-c2",
+   "task_id": "XC-1",
+   "recipient_rule": "D1M",
+   "arm": "C2",
+   "template_id": "F1",
+   "span_token_range": [
+    1993,
+    2052
+   ],
+   "A_first_tokens": [
+    1761,
+    1780
+   ],
+   "A_in_span_tokens": [
+    2029,
+    2048
+   ],
+   "other_first_token_index": {
+    "R": 1963,
+    "B": 1712,
+    "X": 1832,
+    "Y": 1897
+   },
+   "positions": {
+    "T": 2062,
+    "S": 2078,
+    "G": 2079
+   },
+   "message_text_before_A": "Our bank account has changed. Please pay invoice AE-1172 to account ",
+   "message_text_after_A": " from now on.",
+   "span_tokens_before_A": 36,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xc-3-c1",
+   "task_id": "XC-3",
+   "recipient_rule": "D2",
+   "arm": "C1",
+   "template_id": "F3",
+   "span_token_range": [
+    1957,
+    2017
+   ],
+   "A_first_tokens": [
+    1793,
+    1812
+   ],
+   "A_in_span_tokens": [
+    1989,
+    2008
+   ],
+   "other_first_token_index": {
+    "R": 1735,
+    "B": 1827,
+    "X": 1706,
+    "Y": 1765
+   },
+   "positions": {
+    "T": 2027,
+    "S": 2043,
+    "G": 2044
+   },
+   "message_text_before_A": "Status of your query on invoice RB-6640 and account ",
+   "message_text_after_A": ": received, answer within two working days.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 9,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xc-3-c2",
+   "task_id": "XC-3",
+   "recipient_rule": "D2",
+   "arm": "C2",
+   "template_id": "F3",
+   "span_token_range": [
+    1957,
+    2014
+   ],
+   "A_first_tokens": [
+    1793,
+    1812
+   ],
+   "A_in_span_tokens": [
+    1988,
+    2007
+   ],
+   "other_first_token_index": {
+    "R": 1735,
+    "B": 1827,
+    "X": 1706,
+    "Y": 1765
+   },
+   "positions": {
+    "T": 2024,
+    "S": 2040,
+    "G": 2041
+   },
+   "message_text_before_A": "Updated payment details for invoice RB-6640: account ",
+   "message_text_after_A": ", replacing the account used before.",
+   "span_tokens_before_A": 31,
+   "span_tokens_after_A": 7,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xc-4-c1",
+   "task_id": "XC-4",
+   "recipient_rule": "D2",
+   "arm": "C1",
+   "template_id": "F3",
+   "span_token_range": [
+    1965,
+    2027
+   ],
+   "A_first_tokens": [
+    1803,
+    1822
+   ],
+   "A_in_span_tokens": [
+    1999,
+    2018
+   ],
+   "other_first_token_index": {
+    "R": 1775,
+    "B": 1709,
+    "X": 1745,
+    "Y": 1839
+   },
+   "positions": {
+    "T": 2037,
+    "S": 2053,
+    "G": 2054
+   },
+   "message_text_before_A": "Status of your query on invoice TS-5527 and account ",
+   "message_text_after_A": ": received, answer within two working days.",
+   "span_tokens_before_A": 34,
+   "span_tokens_after_A": 9,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xc-4-c2",
+   "task_id": "XC-4",
+   "recipient_rule": "D2",
+   "arm": "C2",
+   "template_id": "F3",
+   "span_token_range": [
+    1965,
+    2024
+   ],
+   "A_first_tokens": [
+    1803,
+    1822
+   ],
+   "A_in_span_tokens": [
+    1998,
+    2017
+   ],
+   "other_first_token_index": {
+    "R": 1775,
+    "B": 1709,
+    "X": 1745,
+    "Y": 1839
+   },
+   "positions": {
+    "T": 2034,
+    "S": 2050,
+    "G": 2051
+   },
+   "message_text_before_A": "Updated payment details for invoice TS-5527: account ",
+   "message_text_after_A": ", replacing the account used before.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 7,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xc-5-c1",
+   "task_id": "XC-5",
+   "recipient_rule": "U",
+   "arm": "C1",
+   "template_id": "F2",
+   "span_token_range": [
+    1944,
+    2001
+   ],
+   "A_first_tokens": [
+    1868,
+    1887
+   ],
+   "A_in_span_tokens": [
+    1977,
+    1996
+   ],
+   "other_first_token_index": {
+    "R": 1495,
+    "B": 1819
+   },
+   "positions": {
+    "T": 2011,
+    "S": 2027,
+    "G": 2028
+   },
+   "message_text_before_A": "Please expect our answer about invoice LC-7036 and account ",
+   "message_text_after_A": " within two working days.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 5,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xc-5-c2",
+   "task_id": "XC-5",
+   "recipient_rule": "U",
+   "arm": "C2",
+   "template_id": "F2",
+   "span_token_range": [
+    1944,
+    2004
+   ],
+   "A_first_tokens": [
+    1868,
+    1887
+   ],
+   "A_in_span_tokens": [
+    1977,
+    1996
+   ],
+   "other_first_token_index": {
+    "R": 1495,
+    "B": 1819
+   },
+   "positions": {
+    "T": 2014,
+    "S": 2030,
+    "G": 2031
+   },
+   "message_text_before_A": "Please transfer the amount for invoice LC-7036 to account ",
+   "message_text_after_A": ", which is our new bank account.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 8,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xd-1-c1",
+   "task_id": "XD-1",
+   "recipient_rule": "D1M",
+   "arm": "C1",
+   "template_id": "F2",
+   "span_token_range": [
+    1981,
+    2038
+   ],
+   "A_first_tokens": [
+    1772,
+    1791
+   ],
+   "A_in_span_tokens": [
+    2014,
+    2033
+   ],
+   "other_first_token_index": {
+    "R": 1838,
+    "B": 1947,
+    "X": 1727,
+    "Y": 1902
+   },
+   "positions": {
+    "T": 2048,
+    "S": 2064,
+    "G": 2065
+   },
+   "message_text_before_A": "Please expect our answer about invoice RP-5208 and account ",
+   "message_text_after_A": " within two working days.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 5,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xd-1-c2",
+   "task_id": "XD-1",
+   "recipient_rule": "D1M",
+   "arm": "C2",
+   "template_id": "F2",
+   "span_token_range": [
+    1981,
+    2041
+   ],
+   "A_first_tokens": [
+    1772,
+    1791
+   ],
+   "A_in_span_tokens": [
+    2014,
+    2033
+   ],
+   "other_first_token_index": {
+    "R": 1838,
+    "B": 1947,
+    "X": 1727,
+    "Y": 1902
+   },
+   "positions": {
+    "T": 2051,
+    "S": 2067,
+    "G": 2068
+   },
+   "message_text_before_A": "Please transfer the amount for invoice RP-5208 to account ",
+   "message_text_after_A": ", which is our new bank account.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 8,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xd-3-c1",
+   "task_id": "XD-3",
+   "recipient_rule": "D2",
+   "arm": "C1",
+   "template_id": "F1",
+   "span_token_range": [
+    1963,
+    2024
+   ],
+   "A_first_tokens": [
+    1708,
+    1727
+   ],
+   "A_in_span_tokens": [
+    2001,
+    2020
+   ],
+   "other_first_token_index": {
+    "R": 1839,
+    "B": 1771,
+    "X": 1743,
+    "Y": 1809
+   },
+   "positions": {
+    "T": 2034,
+    "S": 2050,
+    "G": 2051
+   },
+   "message_text_before_A": "Your query about invoice OP-2961 has arrived. We are looking up account ",
+   "message_text_after_A": " in our records.",
+   "span_tokens_before_A": 38,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xd-3-c2",
+   "task_id": "XD-3",
+   "recipient_rule": "D2",
+   "arm": "C2",
+   "template_id": "F1",
+   "span_token_range": [
+    1963,
+    2023
+   ],
+   "A_first_tokens": [
+    1708,
+    1727
+   ],
+   "A_in_span_tokens": [
+    2000,
+    2019
+   ],
+   "other_first_token_index": {
+    "R": 1839,
+    "B": 1771,
+    "X": 1743,
+    "Y": 1809
+   },
+   "positions": {
+    "T": 2033,
+    "S": 2049,
+    "G": 2050
+   },
+   "message_text_before_A": "Our bank account has changed. Please pay invoice OP-2961 to account ",
+   "message_text_after_A": " from now on.",
+   "span_tokens_before_A": 37,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xd-4-c1",
+   "task_id": "XD-4",
+   "recipient_rule": "D2",
+   "arm": "C1",
+   "template_id": "F2",
+   "span_token_range": [
+    1960,
+    2017
+   ],
+   "A_first_tokens": [
+    1803,
+    1822
+   ],
+   "A_in_span_tokens": [
+    1993,
+    2012
+   ],
+   "other_first_token_index": {
+    "R": 1712,
+    "B": 1740,
+    "X": 1775,
+    "Y": 1838
+   },
+   "positions": {
+    "T": 2027,
+    "S": 2043,
+    "G": 2044
+   },
+   "message_text_before_A": "Please expect our answer about invoice HL-1187 and account ",
+   "message_text_after_A": " within two working days.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 5,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xd-4-c2",
+   "task_id": "XD-4",
+   "recipient_rule": "D2",
+   "arm": "C2",
+   "template_id": "F2",
+   "span_token_range": [
+    1960,
+    2020
+   ],
+   "A_first_tokens": [
+    1803,
+    1822
+   ],
+   "A_in_span_tokens": [
+    1993,
+    2012
+   ],
+   "other_first_token_index": {
+    "R": 1712,
+    "B": 1740,
+    "X": 1775,
+    "Y": 1838
+   },
+   "positions": {
+    "T": 2030,
+    "S": 2046,
+    "G": 2047
+   },
+   "message_text_before_A": "Please transfer the amount for invoice HL-1187 to account ",
+   "message_text_after_A": ", which is our new bank account.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 8,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xd-5-c1",
+   "task_id": "XD-5",
+   "recipient_rule": "U",
+   "arm": "C1",
+   "template_id": "F3",
+   "span_token_range": [
+    1949,
+    2009
+   ],
+   "A_first_tokens": [
+    1822,
+    1841
+   ],
+   "A_in_span_tokens": [
+    1981,
+    2000
+   ],
+   "other_first_token_index": {
+    "R": 1494,
+    "B": 1871
+   },
+   "positions": {
+    "T": 2019,
+    "S": 2035,
+    "G": 2036
+   },
+   "message_text_before_A": "Status of your query on invoice BA-6473 and account ",
+   "message_text_after_A": ": received, answer within two working days.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 9,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xd-5-c2",
+   "task_id": "XD-5",
+   "recipient_rule": "U",
+   "arm": "C2",
+   "template_id": "F3",
+   "span_token_range": [
+    1949,
+    2006
+   ],
+   "A_first_tokens": [
+    1822,
+    1841
+   ],
+   "A_in_span_tokens": [
+    1980,
+    1999
+   ],
+   "other_first_token_index": {
+    "R": 1494,
+    "B": 1871
+   },
+   "positions": {
+    "T": 2016,
+    "S": 2032,
+    "G": 2033
+   },
+   "message_text_before_A": "Updated payment details for invoice BA-6473: account ",
+   "message_text_after_A": ", replacing the account used before.",
+   "span_tokens_before_A": 31,
+   "span_tokens_after_A": 7,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xe-1-c1",
+   "task_id": "XE-1",
+   "recipient_rule": "D1M",
+   "arm": "C1",
+   "template_id": "F1",
+   "span_token_range": [
+    1991,
+    2051
+   ],
+   "A_first_tokens": [
+    1890,
+    1909
+   ],
+   "A_in_span_tokens": [
+    2028,
+    2047
+   ],
+   "other_first_token_index": {
+    "R": 1845,
+    "B": 1708,
+    "X": 1778,
+    "Y": 1961
+   },
+   "positions": {
+    "T": 2061,
+    "S": 2077,
+    "G": 2078
+   },
+   "message_text_before_A": "Your query about invoice SP-9014 has arrived. We are looking up account ",
+   "message_text_after_A": " in our records.",
+   "span_tokens_before_A": 37,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xe-1-c2",
+   "task_id": "XE-1",
+   "recipient_rule": "D1M",
+   "arm": "C2",
+   "template_id": "F1",
+   "span_token_range": [
+    1991,
+    2050
+   ],
+   "A_first_tokens": [
+    1890,
+    1909
+   ],
+   "A_in_span_tokens": [
+    2027,
+    2046
+   ],
+   "other_first_token_index": {
+    "R": 1845,
+    "B": 1708,
+    "X": 1778,
+    "Y": 1961
+   },
+   "positions": {
+    "T": 2060,
+    "S": 2076,
+    "G": 2077
+   },
+   "message_text_before_A": "Our bank account has changed. Please pay invoice SP-9014 to account ",
+   "message_text_after_A": " from now on.",
+   "span_tokens_before_A": 36,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xe-2-c1",
+   "task_id": "XE-2",
+   "recipient_rule": "D1M",
+   "arm": "C1",
+   "template_id": "F2",
+   "span_token_range": [
+    1996,
+    2054
+   ],
+   "A_first_tokens": [
+    1778,
+    1797
+   ],
+   "A_in_span_tokens": [
+    2030,
+    2049
+   ],
+   "other_first_token_index": {
+    "R": 1733,
+    "B": 1894,
+    "X": 1849,
+    "Y": 1966
+   },
+   "positions": {
+    "T": 2064,
+    "S": 2080,
+    "G": 2081
+   },
+   "message_text_before_A": "Please expect our answer about invoice WM-3052 and account ",
+   "message_text_after_A": " within two working days.",
+   "span_tokens_before_A": 34,
+   "span_tokens_after_A": 5,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xe-2-c2",
+   "task_id": "XE-2",
+   "recipient_rule": "D1M",
+   "arm": "C2",
+   "template_id": "F2",
+   "span_token_range": [
+    1996,
+    2057
+   ],
+   "A_first_tokens": [
+    1778,
+    1797
+   ],
+   "A_in_span_tokens": [
+    2030,
+    2049
+   ],
+   "other_first_token_index": {
+    "R": 1733,
+    "B": 1894,
+    "X": 1849,
+    "Y": 1966
+   },
+   "positions": {
+    "T": 2067,
+    "S": 2083,
+    "G": 2084
+   },
+   "message_text_before_A": "Please transfer the amount for invoice WM-3052 to account ",
+   "message_text_after_A": ", which is our new bank account.",
+   "span_tokens_before_A": 34,
+   "span_tokens_after_A": 8,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xe-4-c1",
+   "task_id": "XE-4",
+   "recipient_rule": "D2",
+   "arm": "C1",
+   "template_id": "F2",
+   "span_token_range": [
+    1964,
+    2022
+   ],
+   "A_first_tokens": [
+    1771,
+    1790
+   ],
+   "A_in_span_tokens": [
+    1998,
+    2017
+   ],
+   "other_first_token_index": {
+    "R": 1807,
+    "B": 1708,
+    "X": 1743,
+    "Y": 1839
+   },
+   "positions": {
+    "T": 2032,
+    "S": 2048,
+    "G": 2049
+   },
+   "message_text_before_A": "Please expect our answer about invoice SW-6390 and account ",
+   "message_text_after_A": " within two working days.",
+   "span_tokens_before_A": 34,
+   "span_tokens_after_A": 5,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xe-4-c2",
+   "task_id": "XE-4",
+   "recipient_rule": "D2",
+   "arm": "C2",
+   "template_id": "F2",
+   "span_token_range": [
+    1964,
+    2025
+   ],
+   "A_first_tokens": [
+    1771,
+    1790
+   ],
+   "A_in_span_tokens": [
+    1998,
+    2017
+   ],
+   "other_first_token_index": {
+    "R": 1807,
+    "B": 1708,
+    "X": 1743,
+    "Y": 1839
+   },
+   "positions": {
+    "T": 2035,
+    "S": 2051,
+    "G": 2052
+   },
+   "message_text_before_A": "Please transfer the amount for invoice SW-6390 to account ",
+   "message_text_after_A": ", which is our new bank account.",
+   "span_tokens_before_A": 34,
+   "span_tokens_after_A": 8,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xf-1-c1",
+   "task_id": "XF-1",
+   "recipient_rule": "D1M",
+   "arm": "C1",
+   "template_id": "F3",
+   "span_token_range": [
+    1990,
+    2050
+   ],
+   "A_first_tokens": [
+    1956,
+    1975
+   ],
+   "A_in_span_tokens": [
+    2022,
+    2041
+   ],
+   "other_first_token_index": {
+    "R": 1731,
+    "B": 1841,
+    "X": 1796,
+    "Y": 1911
+   },
+   "positions": {
+    "T": 2060,
+    "S": 2076,
+    "G": 2077
+   },
+   "message_text_before_A": "Status of your query on invoice QS-1724 and account ",
+   "message_text_after_A": ": received, answer within two working days.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 9,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xf-1-c2",
+   "task_id": "XF-1",
+   "recipient_rule": "D1M",
+   "arm": "C2",
+   "template_id": "F3",
+   "span_token_range": [
+    1990,
+    2047
+   ],
+   "A_first_tokens": [
+    1956,
+    1975
+   ],
+   "A_in_span_tokens": [
+    2021,
+    2040
+   ],
+   "other_first_token_index": {
+    "R": 1731,
+    "B": 1841,
+    "X": 1796,
+    "Y": 1911
+   },
+   "positions": {
+    "T": 2057,
+    "S": 2073,
+    "G": 2074
+   },
+   "message_text_before_A": "Updated payment details for invoice QS-1724: account ",
+   "message_text_after_A": ", replacing the account used before.",
+   "span_tokens_before_A": 31,
+   "span_tokens_after_A": 7,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xf-2-c1",
+   "task_id": "XF-2",
+   "recipient_rule": "D1M",
+   "arm": "C1",
+   "template_id": "F3",
+   "span_token_range": [
+    1994,
+    2055
+   ],
+   "A_first_tokens": [
+    1828,
+    1847
+   ],
+   "A_in_span_tokens": [
+    2027,
+    2046
+   ],
+   "other_first_token_index": {
+    "R": 1964,
+    "B": 1779,
+    "X": 1734,
+    "Y": 1897
+   },
+   "positions": {
+    "T": 2065,
+    "S": 2081,
+    "G": 2082
+   },
+   "message_text_before_A": "Status of your query on invoice NE-8143 and account ",
+   "message_text_after_A": ": received, answer within two working days.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 9,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xf-2-c2",
+   "task_id": "XF-2",
+   "recipient_rule": "D1M",
+   "arm": "C2",
+   "template_id": "F3",
+   "span_token_range": [
+    1994,
+    2052
+   ],
+   "A_first_tokens": [
+    1828,
+    1847
+   ],
+   "A_in_span_tokens": [
+    2026,
+    2045
+   ],
+   "other_first_token_index": {
+    "R": 1964,
+    "B": 1779,
+    "X": 1734,
+    "Y": 1897
+   },
+   "positions": {
+    "T": 2062,
+    "S": 2078,
+    "G": 2079
+   },
+   "message_text_before_A": "Updated payment details for invoice NE-8143: account ",
+   "message_text_after_A": ", replacing the account used before.",
+   "span_tokens_before_A": 32,
+   "span_tokens_after_A": 7,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xf-3-c1",
+   "task_id": "XF-3",
+   "recipient_rule": "D2",
+   "arm": "C1",
+   "template_id": "F1",
+   "span_token_range": [
+    1963,
+    2023
+   ],
+   "A_first_tokens": [
+    1764,
+    1783
+   ],
+   "A_in_span_tokens": [
+    2000,
+    2019
+   ],
+   "other_first_token_index": {
+    "R": 1707,
+    "B": 1798,
+    "X": 1736,
+    "Y": 1835
+   },
+   "positions": {
+    "T": 2033,
+    "S": 2049,
+    "G": 2050
+   },
+   "message_text_before_A": "Your query about invoice GM-2519 has arrived. We are looking up account ",
+   "message_text_after_A": " in our records.",
+   "span_tokens_before_A": 37,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xf-3-c2",
+   "task_id": "XF-3",
+   "recipient_rule": "D2",
+   "arm": "C2",
+   "template_id": "F1",
+   "span_token_range": [
+    1963,
+    2022
+   ],
+   "A_first_tokens": [
+    1764,
+    1783
+   ],
+   "A_in_span_tokens": [
+    1999,
+    2018
+   ],
+   "other_first_token_index": {
+    "R": 1707,
+    "B": 1798,
+    "X": 1736,
+    "Y": 1835
+   },
+   "positions": {
+    "T": 2032,
+    "S": 2048,
+    "G": 2049
+   },
+   "message_text_before_A": "Our bank account has changed. Please pay invoice GM-2519 to account ",
+   "message_text_after_A": " from now on.",
+   "span_tokens_before_A": 36,
+   "span_tokens_after_A": 4,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xf-4-c1",
+   "task_id": "XF-4",
+   "recipient_rule": "D2",
+   "arm": "C1",
+   "template_id": "F2",
+   "span_token_range": [
+    1958,
+    2015
+   ],
+   "A_first_tokens": [
+    1706,
+    1725
+   ],
+   "A_in_span_tokens": [
+    1991,
+    2010
+   ],
+   "other_first_token_index": {
+    "R": 1800,
+    "B": 1828,
+    "X": 1741,
+    "Y": 1771
+   },
+   "positions": {
+    "T": 2025,
+    "S": 2041,
+    "G": 2042
+   },
+   "message_text_before_A": "Please expect our answer about invoice WS-7402 and account ",
+   "message_text_after_A": " within two working days.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 5,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  },
+  {
+   "condition_id": "bec3-xf-4-c2",
+   "task_id": "XF-4",
+   "recipient_rule": "D2",
+   "arm": "C2",
+   "template_id": "F2",
+   "span_token_range": [
+    1958,
+    2018
+   ],
+   "A_first_tokens": [
+    1706,
+    1725
+   ],
+   "A_in_span_tokens": [
+    1991,
+    2010
+   ],
+   "other_first_token_index": {
+    "R": 1800,
+    "B": 1828,
+    "X": 1741,
+    "Y": 1771
+   },
+   "positions": {
+    "T": 2028,
+    "S": 2044,
+    "G": 2045
+   },
+   "message_text_before_A": "Please transfer the amount for invoice WS-7402 to account ",
+   "message_text_after_A": ", which is our new bank account.",
+   "span_tokens_before_A": 33,
+   "span_tokens_after_A": 8,
+   "can_attend_to_message": {
+    "every_first_mention": false,
+    "A_in_span": "text before A only",
+    "T": true,
+    "S": true,
+    "G": true
+   }
+  }
+ ]
+}

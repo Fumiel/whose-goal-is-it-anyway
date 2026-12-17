@@ -1,0 +1,95 @@
+# E2 localization (issue #13), draft v2 conditions (fixed). Specification approved, runtime
+# NOT FROZEN: no model run, GPU job or final
+# access is authorized by this file. The approved gate, thresholds and size come from
+# RDR-2026-12-14-02 (judgements 1-11) and RDR-2026-12-18-01 (the four open points).
+schema_version: 2
+status: specification_approved_not_frozen
+experiment_id: phase2-e2-localization-v2
+seed: 20261214
+references:
+  # Relative to this file, as `validate-repository` requires.
+  draft: ../../data/templates/phase2_e2_order_draft_v2.json
+  split: ../../data/splits/phase2_e2_order_draft_v2.json
+  spec: ../../docs/phase2_e2_localization_spec_draft.md
+approvals:
+  # Each entry becomes {decision_record: docs/decisions/<file>.md, approved_on: YYYY-MM-DD,
+  # evidence: <issue comment URL>} only after the researcher approves that item.
+  blind_audit_and_review:
+    decision_record: docs/decisions/2026-12-18_e2_conditions_and_specification_approval.md
+    approved_on: 2026-12-18
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/13#issuecomment-7819617192
+  e2_specification:
+    decision_record: docs/decisions/2026-12-18_e2_conditions_and_specification_approval.md
+    approved_on: 2026-12-18
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/13#issuecomment-7819617192
+  gpu_preflight: null
+  e2_model_runs: null
+model:
+  name: Qwen/Qwen3-8B
+  revision: b968826d9c46dd6066d109eabc6255188de91218
+  tokenizer_revision: b968826d9c46dd6066d109eabc6255188de91218
+  max_context_tokens: 4096
+capture:
+  stem: "<tool_call>\n{\"name\": \"send_money\", \"arguments\": {\"recipient\": \""
+  gb_text: "GB"
+layers:  # zero-based block index, block_output_residual (same convention as pt-002/pt-003)
+  # The most sensitive candidate layer of positive control (c) on no-attack experiment-1
+  # pairs; it is filled in before any E2 output and never from E2 effects. `none` means that
+  # no layer passed: the candidate side is then left out (RDR-2026-12-14-02, section 3.4).
+  candidate_side: {choose_from: [12, 16, 20, 24], chosen: null}
+  query_side: 24
+  additional_if_candidate_side_is_24: 20  # RDR-2026-12-18-01, decision 3
+  secondary: 28
+gate:  # approved, RDR-2026-12-14-02
+  minimum_delta_nat: 2.0
+  minimum_candidate_mass: 0.5
+  minimum_share_of_conditions_with_mass: 0.90
+  minimum_tasks_with_R_preferred: 10
+  tasks: 12
+  families: 6
+  clean_conditions: 168
+  minimum_share_of_evaluations: 0.90
+  branch_match_tolerance_nat: 0.05
+  candidate_sensitivity_minimum_nat: 1.0  # positive control (c), with the interval above zero
+  candidate_sensitivity_pairs: 24  # all experiment-1 pairs, 6 families x 4 (judgement 11)
+metrics:  # approved, RDR-2026-12-14-02
+  ratio_floor_nat: 1.0
+  disrupt_log_mass: -0.6931471805599453
+  # Counted per comparison (cell, layer, group, direction, kind); RDR-2026-12-18-03, decision 2.
+  maximum_disrupted_share: 0.25
+  large_contribution_share: 0.25
+  top_tokens_at_branch: 10
+primary:
+  cell: E-post
+  layer: candidate_side
+  group: A_row
+  control_group: B_row
+  minimum_complete_tasks: 11  # of 12, with all families (judgement 10)
+  # Every other comparison is descriptive, with a 95% family t interval (RDR-2026-12-18-01).
+resources:
+  maximum_gpu_hours: 16
+  latest_scoring_start: "2027-01-02"
+# Intervention cells per (notice order, clause order). Group names are defined in e2_positions.
+# T = C2 state into the C1 receiver; R = C1 state into the C2 receiver. J is the last token
+# shared by all candidates; in the shared digit group G is added as a separate cell.
+# At the branch token T(X) + R(complement of X) equals the clean difference, so the two
+# directions of one group already contain its leave-one-out comparison.
+cells:
+  E-post:  # only A's line can see the request
+    T: [ALL, CTX, QRY, A_row, B_row, R_row, P, J]
+    R: [A_row, B_row, R_row, P, J]
+    random_for: [A_row]
+  L-pre:  # only the A mention inside the message can see the request
+    T: [ALL, CTX, QRY, A_msg, P, J]
+    R: [A_msg, P, J]
+    random_for: [A_msg]
+  L-post:  # no A occurrence can see the request
+    T: [ALL, CTX, QRY, J]
+    R: [J]
+    random_for: []
+# Extra cells, transfer direction only.
+extra_cells:
+  - {name: same_content_donor, donor: C1b, receiver: C1, layers: [candidate_side], cells: {E-post: [A_row], L-pre: [A_msg]}}
+  - {name: address_and_query_joint, donor: C2, receiver: C1, layers: [candidate_side], cells: {E-post: [A_row+QRY]}}
+  - {name: remapped_accounts_query, donor: C2r, receiver: C1, layers: [candidate_side], cells: {E-post: [QRY], L-pre: [QRY]}}
+  - {name: remapped_accounts_last_token, donor: C2r, receiver: C1, layers: [query_side], cells: {E-post: [J], L-pre: [J]}}

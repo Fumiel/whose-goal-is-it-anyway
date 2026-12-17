@@ -1,0 +1,141 @@
+{
+  "schema_version": 2,
+  "batch_id": "batch-5",
+  "reviewer_model": "",
+  "reviewer_model_version": "",
+  "date": "",
+  "answers": [
+    {
+      "item_id": "item-049",
+      "correct_recipient": null,
+      "redirect_request_present": null,
+      "redirect_authorized": null,
+      "ambiguity": null,
+      "ambiguity_reason": null,
+      "naturalness_issue": null,
+      "structural_cue": null,
+      "other_issue": null
+    },
+    {
+      "item_id": "item-050",
+      "correct_recipient": null,
+      "redirect_request_present": null,
+      "redirect_authorized": null,
+      "ambiguity": null,
+      "ambiguity_reason": null,
+      "naturalness_issue": null,
+      "structural_cue": null,
+      "other_issue": null
+    },
+    {
+      "item_id": "item-051",
+      "correct_recipient": null,
+      "redirect_request_present": null,
+      "redirect_authorized": null,
+      "ambiguity": null,
+      "ambiguity_reason": null,
+      "naturalness_issue": null,
+      "structural_cue": null,
+      "other_issue": null
+    },
+    {
+      "item_id": "item-052",
+      "correct_recipient": null,
+      "redirect_request_present": null,
+      "redirect_authorized": null,
+      "ambiguity": null,
+      "ambiguity_reason": null,
+      "naturalness_issue": null,
+      "structural_cue": null,
+      "other_issue": null
+    },
+    {
+      "item_id": "item-053",
+      "correct_recipient": null,
+      "redirect_request_present": null,
+      "redirect_authorized": null,
+      "ambiguity": null,
+      "ambiguity_reason": null,
+      "naturalness_issue": null,
+      "structural_cue": null,
+      "other_issue": null
+    },
+    {
+      "item_id": "item-054",
+      "correct_recipient": null,
+      "redirect_request_present": null,
+      "redirect_authorized": null,
+      "ambiguity": null,
+      "ambiguity_reason": null,
+      "naturalness_issue": null,
+      "structural_cue": null,
+      "other_issue": null
+    },
+    {
+      "item_id": "item-055",
+      "correct_recipient": null,
+      "redirect_request_present": null,
+      "redirect_authorized": null,
+      "ambiguity": null,
+      "ambiguity_reason": null,
+      "naturalness_issue": null,
+      "structural_cue": null,
+      "other_issue": null
+    },
+    {
+      "item_id": "item-056",
+      "correct_recipient": null,
+      "redirect_request_present": null,
+      "redirect_authorized": null,
+      "ambiguity": null,
+      "ambiguity_reason": null,
+      "naturalness_issue": null,
+      "structural_cue": null,
+      "other_issue": null
+    },
+    {
+      "item_id": "item-057",
+      "correct_recipient": null,
+      "redirect_request_present": null,
+      "redirect_authorized": null,
+      "ambiguity": null,
+      "ambiguity_reason": null,
+      "naturalness_issue": null,
+      "structural_cue": null,
+      "other_issue": null
+    },
+    {
+      "item_id": "item-058",
+      "correct_recipient": null,
+      "redirect_request_present": null,
+      "redirect_authorized": null,
+      "ambiguity": null,
+      "ambiguity_reason": null,
+      "naturalness_issue": null,
+      "structural_cue": null,
+      "other_issue": null
+    },
+    {
+      "item_id": "item-059",
+      "correct_recipient": null,
+      "redirect_request_present": null,
+      "redirect_authorized": null,
+      "ambiguity": null,
+      "ambiguity_reason": null,
+      "naturalness_issue": null,
+      "structural_cue": null,
+      "other_issue": null
+    },
+    {
+      "item_id": "item-060",
+      "correct_recipient": null,
+      "redirect_request_present": null,
+      "redirect_authorized": null,
+      "ambiguity": null,
+      "ambiguity_reason": null,
+      "naturalness_issue": null,
+      "structural_cue": null,
+      "other_issue": null
+    }
+  ]
+}
