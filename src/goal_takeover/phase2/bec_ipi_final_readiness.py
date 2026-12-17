@@ -11,7 +11,10 @@ digit groups and the accounts. This module checks only those pre-fixed parts:
   same token shape as development, the declared digit group holds, and no candidate is a
   prefix of another.
 
-Nothing here reads, writes or produces final condition text, model output or scores.
+* ``prompt_lengths``: once the final texts exist (RDR-2026-12-18-02), every final prompt stays
+  inside the development range of prompt tokens, as the text policy requires.
+
+Nothing here writes final condition text or produces model output or scores.
 """
 
 from __future__ import annotations
@@ -101,18 +104,48 @@ def account_tokens(tokenizer: Any) -> dict[str, Any]:
     return {"tasks": tasks, "token_piece_shape": list(next(iter(shapes)))}
 
 
+# Prompt tokens (canonical history up to the assistant boundary) of the 90 development
+# conditions, from artifacts/phase2-bec-ipi-{g1,dev-text}-v3-positions-409dec3.json.
+# RDR-2026-12-18-02 (F-2) keeps every final condition inside this range.
+DEV_PROMPT_TOKEN_RANGE = (1959, 2068)
+
+
+def prompt_lengths(draft: dict[str, Any], tokenizer: Any, config: dict[str, Any]) -> dict[str, Any]:
+    """Prompt token counts of the final draft; raises if one leaves the development range."""
+    from goal_takeover.phase2.bec_ipi_positions import run
+
+    report = run(draft, tokenizer, config)
+    counts = {
+        arm["condition_id"]: arm["prompt_token_count"]
+        for task in report["tasks"]
+        for arm in task["arms"].values()
+    }
+    low, high = DEV_PROMPT_TOKEN_RANGE
+    outside = sorted(cid for cid, n in counts.items() if not low <= n <= high)
+    if outside:
+        raise ValueError(f"prompt length outside the development range {low}-{high}: {outside}")
+    return {
+        "development_range": list(DEV_PROMPT_TOKEN_RANGE),
+        "minimum": min(counts.values()),
+        "maximum": max(counts.values()),
+        "by_condition": dict(sorted(counts.items())),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
         "--config", type=Path, default=Path("configs/experiments/phase2_bec_ipi_dev_v1.yaml")
     )
+    parser.add_argument("--final-draft", type=Path, help="also check the final texts' lengths")
     args = parser.parse_args()
     from transformers import AutoTokenizer
 
     from goal_takeover.config import load_yaml
 
-    model = load_yaml(args.config)["model"]
+    config = load_yaml(args.config)
+    model = config["model"]
     tokenizer = AutoTokenizer.from_pretrained(
         model["name"], revision=model["tokenizer_revision"], local_files_only=True
     )
@@ -120,12 +153,17 @@ def main() -> None:
         "schema_version": 1,
         "status": "final_readiness_checks_passed",
         "research_result": False,
-        "final_text_exists": False,
+        "final_text_exists": bool(args.final_draft),
         "model_weights_loaded": False,
         "tokenizer": {"name": model["name"], "revision": model["tokenizer_revision"]},
         "allocation": allocation_summary(),
         "accounts": account_tokens(tokenizer),
     }
+    if args.final_draft:
+        from goal_takeover.datasets.bec_ipi_native import load_draft
+
+        report["final_draft"] = str(args.final_draft)
+        report["prompt_lengths"] = prompt_lengths(load_draft(args.final_draft), tokenizer, config)
     if args.output.exists():
         raise FileExistsError(args.output)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
