@@ -1,6 +1,6 @@
-# 実験2 final（held-out topic split）の実行計画（案）
+# 実験2 final（held-out topic split）の実行計画
 
-- 状態：**計画案。承認されたものではない。** 2026-12-18、Claude Code（claude-opus-5-5）が研究実施者の依頼で作成した。
+- 状態：2026-12-18、Claude Code（claude-opus-5-5）が研究実施者の依頼で作成した。**§13のF-1〜F-5は同日に推奨案のとおり承認された（[RDR-2026-12-18-02](decisions/2026-12-18_bec_ipi_final_plan_approval.md)）。** D-1は未決定。F-6（凍結・事前確認・取得・解析）は未承認。
 - finalの条件文は存在しない。finalのモデル出力・内部状態・スコアは取得も閲覧もしていない。今回の作業でGPUも研究用モデルも使っていない。
 - 対象issue：[#8](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8)。共有：[#10](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/10)
 - dev側の点検結果は[点検記録](experiment_logs/2026-12-18_bec_ipi_dev_review_and_final_readiness.md)にある。

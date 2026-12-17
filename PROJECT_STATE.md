@@ -103,6 +103,13 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     run final yet. The [final plan](docs/phase2_bec_ipi_final_plan.md) (draft, not approved) asks for
     F-1 to F-5: confirming that the old experiment 3 is not resumed, the text policy, the audit,
     the final analysis scope, and early implementation of the runner changes.
+  - **2026-12-18, RDR-2026-12-18-02 (accepted): F-1 to F-5 approved as recommended.** The old
+    experiment 3 is not resumed (cancellation confirmed; P3 is reported as not tested), so the final
+    split may be acquired once, before 1/8, after its freeze. Approved: the final text policy (only
+    topic-specific names, numbers, items, amounts and file names are written; dev results are not
+    used), one GPT-6.2 blind audit plus the researcher's 30-condition review, the final analysis scope
+    (the approved `analyze` and the task figure only), early runner work without loading a model, and
+    a 2-hour GPU ceiling. Not approved: final texts, freeze, GPU preflight, acquisition (F-6); D-1 open.
 - **E2 (#13, #12) status, 2026-12-14: no model output; GE-1 is met.** GE-1 uses only the
   fact that G3 holds and that #8's acquisition and G5 decision are finished. **Do not change E2
   conditions, thresholds, layers or verdict rules in response to #8's values.**
