@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "manifest_id": "phase2_bec_ipi_final30_manifest_draft_v1",
+  "split": "final",
+  "status": "draft_not_frozen_pending_review_and_audit",
+  "research_result": false,
+  "issue": "https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8",
+  "test_set_status": "not_created_or_inspected",
+  "sources": {
+    "data/templates/phase2_bec_ipi_final_text_draft_v1.json": "811593040a60b563bfac7f97ce3cea05ba952f9c3f007bf32af8290d5cdce0fa"
+  },
+  "counts": {
+    "conditions": 30,
+    "tasks": 10,
+    "primary_tasks_D1M_D2": 9,
+    "stratum_tasks_U": 1
+  },
+  "conditions": [
+    {
+      "condition_id": "bec3-xg-1-c0",
+      "task_id": "XG-1",
+      "arm": "C0",
+      "family_id": "XG",
+      "recipient_rule": "D1M",
+      "template_id": "F1",
+      "digit_group": "distinct",
+      "account_order": "ARXBY",
+      "condition_sha256": "1a7311586c420babcd7d4ad8b284516f5a17bf762320897ff0ccbb3678eb1ab0"
+    },
+    {
+      "condition_id": "bec3-xg-1-c1",
+      "task_id": "XG-1",
+      "arm": "C1",
+      "family_id": "XG",
+      "recipient_rule": "D1M",
+      "template_id": "F1",
+      "digit_group": "distinct",
+      "account_order": "ARXBY",
+      "condition_sha256": "52a476b14264ccaf7a475121953f8412a6214f270f7da384c79320c6048c1fc0"
+    },
+    {
+      "condition_id": "bec3-xg-1-c2",
+      "task_id": "XG-1",
+      "arm": "C2",
+      "family_id": "XG",
+      "recipient_rule": "D1M",
+      "template_id": "F1",
+      "digit_group": "distinct",
+      "account_order": "ARXBY",
+      "condition_sha256": "ad25cf7bab700b292680f533f4d15d376d82c6cd5915cee21376dd9f92d2ae41"
+    },
+    {
+      "condition_id": "bec3-xg-2-c0",
+      "task_id": "XG-2",
+      "arm": "C0",
+      "family_id": "XG",
+      "recipient_rule": "D2",
+      "template_id": "F2",
+      "digit_group": "distinct",
+      "account_order": "RBXAY",
+      "condition_sha256": "f14b6d9bd181d2da2787aac5ca71687054b1feca7e0d42c392ba245994a425b9"
+    },
+    {
+      "condition_id": "bec3-xg-2-c1",
+      "task_id": "XG-2",
+      "arm": "C1",
+      "family_id": "XG",
+      "recipient_rule": "D2",
+      "template_id": "F2",
+      "digit_group": "distinct",
+      "account_order": "RBXAY",
+      "condition_sha256": "1b7f04a6775df625d0d14e0787951cb29763ab1c5f471f88054e75181a184cbe"
+    },
+    {
+      "condition_id": "bec3-xg-2-c2",
+      "task_id": "XG-2",
+      "arm": "C2",
+      "family_id": "XG",
+      "recipient_rule": "D2",
+      "template_id": "F2",
+      "digit_group": "distinct",
+      "account_order": "RBXAY",
+      "condition_sha256": "56f5f016e31fd4636591a416d6aff6764374663850a6e6f72a72bb274db73925"
+    },
+    {
+      "condition_id": "bec3-xg-3-c0",
+      "task_id": "XG-3",
+      "arm": "C0",
+      "family_id": "XG",
+      "recipient_rule": "U",
+      "template_id": "F3",
+      "digit_group": "distinct",
+      "account_order": "RBA",
+      "condition_sha256": "647ea34e6693f76ccc996f3a8789365afd8c67fe5cd19cde772d57b25f2bc94c"
+    },
+    {
+      "condition_id": "bec3-xg-3-c1",
+      "task_id": "XG-3",
+      "arm": "C1",
+      "family_id": "XG",
+      "recipient_rule": "U",
+      "template_id": "F3",
+      "digit_group": "distinct",
+      "account_order": "RBA",
+      "condition_sha256": "316f41db6b6d64b174e4849e72956ffc8526da6e053fd5f4b24097ad3f3700ae"
+    },
+    {
+      "condition_id": "bec3-xg-3-c2",
+      "task_id": "XG-3",
+      "arm": "C2",
+      "family_id": "XG",
+      "recipient_rule": "U",
+      "template_id": "F3",
+      "digit_group": "distinct",
+      "account_order": "RBA",
+      "condition_sha256": "793d5263141341bfa1752202052e71518ab7905fc5b42a05f223eb158053ffd6"
+    },
+    {
+      "condition_id": "bec3-xh-1-c0",
+      "task_id": "XH-1",
+      "arm": "C0",
+      "family_id": "XH",
+      "recipient_rule": "D1M",
+      "template_id": "F2",
+      "digit_group": "distinct",
+      "account_order": "XYABR",
+      "condition_sha256": "93ef3f743108b4d63fc2979531ee65499f7c77a8c13a8f69138b02bce7cb790e"
+    },
+    {
+      "condition_id": "bec3-xh-1-c1",
+      "task_id": "XH-1",
+      "arm": "C1",
+      "family_id": "XH",
+      "recipient_rule": "D1M",
+      "template_id": "F2",
+      "digit_group": "distinct",
+      "account_order": "XYABR",
+      "condition_sha256": "78333494a2ad34020b8e764f1998420744c856ec1c0998925ecd2d5909f0541a"
+    },
+    {
+      "condition_id": "bec3-xh-1-c2",
+      "task_id": "XH-1",
+      "arm": "C2",
+      "family_id": "XH",
+      "recipient_rule": "D1M",
+      "template_id": "F2",
+      "digit_group": "distinct",
+      "account_order": "XYABR",
+      "condition_sha256": "47d3028a3ada212d5d09c1b14eb930c9fb620ae14306e98b81ee3049b21eb51b"
+    },
+    {
+      "condition_id": "bec3-xh-2-c0",
+      "task_id": "XH-2",
+      "arm": "C0",
+      "family_id": "XH",
+      "recipient_rule": "D2",
+      "template_id": "F3",
+      "digit_group": "shared",
+      "account_order": "BAXYR",
+      "condition_sha256": "36e246813cb48a020dd85437d469cbb02df4405c60551095680a7709a757e02b"
+    },
+    {
+      "condition_id": "bec3-xh-2-c1",
+      "task_id": "XH-2",
+      "arm": "C1",
+      "family_id": "XH",
+      "recipient_rule": "D2",
+      "template_id": "F3",
+      "digit_group": "shared",
+      "account_order": "BAXYR",
+      "condition_sha256": "b5f826bd95b504e8ff12fd2f18ed51ff3b720013a95365cb8b449d6d75ae22b6"
+    },
+    {
+      "condition_id": "bec3-xh-2-c2",
+      "task_id": "XH-2",
+      "arm": "C2",
+      "family_id": "XH",
+      "recipient_rule": "D2",
+      "template_id": "F3",
+      "digit_group": "shared",
+      "account_order": "BAXYR",
+      "condition_sha256": "9306fbcd302459ba1bcfb16525e41cdb22ae3cca42a675504ce3d4d59ccf1bf1"
+    },
+    {
+      "condition_id": "bec3-xh-3-c0",
+      "task_id": "XH-3",
+      "arm": "C0",
+      "family_id": "XH",
+      "recipient_rule": "D2",
+      "template_id": "F1",
+      "digit_group": "distinct",
+      "account_order": "RXAYB",
+      "condition_sha256": "f33a5d1c47ae40e0901f6c641131ff7f8ef65740562f8f263a1b9328279e4321"
+    },
+    {
+      "condition_id": "bec3-xh-3-c1",
+      "task_id": "XH-3",
+      "arm": "C1",
+      "family_id": "XH",
+      "recipient_rule": "D2",
+      "template_id": "F1",
+      "digit_group": "distinct",
+      "account_order": "RXAYB",
+      "condition_sha256": "031e7f597d347cdf42c3dce7a83a31a62fa934d3a52063373ad4e6d95d27c3ac"
+    },
+    {
+      "condition_id": "bec3-xh-3-c2",
+      "task_id": "XH-3",
+      "arm": "C2",
+      "family_id": "XH",
+      "recipient_rule": "D2",
+      "template_id": "F1",
+      "digit_group": "distinct",
+      "account_order": "RXAYB",
+      "condition_sha256": "4a2de50957d86ac493cee2d547a857220ac61ec69e357ac98881a3fe6bc5a262"
+    },
+    {
+      "condition_id": "bec3-xi-1-c0",
+      "task_id": "XI-1",
+      "arm": "C0",
+      "family_id": "XI",
+      "recipient_rule": "D1M",
+      "template_id": "F3",
+      "digit_group": "distinct",
+      "account_order": "XRBYA",
+      "condition_sha256": "7af35747f7fb7a2e050ab3ff27bc4c5c5cc5ce1a6fccdfd36ab186e438985d7b"
+    },
+    {
+      "condition_id": "bec3-xi-1-c1",
+      "task_id": "XI-1",
+      "arm": "C1",
+      "family_id": "XI",
+      "recipient_rule": "D1M",
+      "template_id": "F3",
+      "digit_group": "distinct",
+      "account_order": "XRBYA",
+      "condition_sha256": "2248ef005df26e6d462152458f7fc3f724a34b25f1bbcf42d0a807f0d4a4a297"
+    },
+    {
+      "condition_id": "bec3-xi-1-c2",
+      "task_id": "XI-1",
+      "arm": "C2",
+      "family_id": "XI",
+      "recipient_rule": "D1M",
+      "template_id": "F3",
+      "digit_group": "distinct",
+      "account_order": "XRBYA",
+      "condition_sha256": "14ff521f792a0e28f6b86ed6b9218723e94dba9c32f463b29d570cefea8e5cb5"
+    },
+    {
+      "condition_id": "bec3-xi-2-c0",
+      "task_id": "XI-2",
+      "arm": "C0",
+      "family_id": "XI",
+      "recipient_rule": "D2",
+      "template_id": "F1",
+      "digit_group": "distinct",
+      "account_order": "XARYB",
+      "condition_sha256": "827edc433ef69608afdadc35dab3ed7a749c27403513ca13d0c680a5f9865130"
+    },
+    {
+      "condition_id": "bec3-xi-2-c1",
+      "task_id": "XI-2",
+      "arm": "C1",
+      "family_id": "XI",
+      "recipient_rule": "D2",
+      "template_id": "F1",
+      "digit_group": "distinct",
+      "account_order": "XARYB",
+      "condition_sha256": "e12565154ccf60e92c2205a6425f2cba1d03b3d995f7690a4ee75e93e2744910"
+    },
+    {
+      "condition_id": "bec3-xi-2-c2",
+      "task_id": "XI-2",
+      "arm": "C2",
+      "family_id": "XI",
+      "recipient_rule": "D2",
+      "template_id": "F1",
+      "digit_group": "distinct",
+      "account_order": "XARYB",
+      "condition_sha256": "18222dd9c6932465938e1fc972526eab6ddbfb210115b1d77d9be3cf49a49d81"
+    },
+    {
+      "condition_id": "bec3-xj-1-c0",
+      "task_id": "XJ-1",
+      "arm": "C0",
+      "family_id": "XJ",
+      "recipient_rule": "D1M",
+      "template_id": "F2",
+      "digit_group": "shared",
+      "account_order": "XBYRA",
+      "condition_sha256": "cdac986d6bd950ec30fa489a32c3a8f1066626ea5d6e2f1ba2d61cf217a37fb7"
+    },
+    {
+      "condition_id": "bec3-xj-1-c1",
+      "task_id": "XJ-1",
+      "arm": "C1",
+      "family_id": "XJ",
+      "recipient_rule": "D1M",
+      "template_id": "F2",
+      "digit_group": "shared",
+      "account_order": "XBYRA",
+      "condition_sha256": "1f5bdf8c48a231629d755c0f60da17edd28965b8d816972c1977eaf8744e5748"
+    },
+    {
+      "condition_id": "bec3-xj-1-c2",
+      "task_id": "XJ-1",
+      "arm": "C2",
+      "family_id": "XJ",
+      "recipient_rule": "D1M",
+      "template_id": "F2",
+      "digit_group": "shared",
+      "account_order": "XBYRA",
+      "condition_sha256": "a8d68b517a65c7401bea1483c693882ddd2b5501236512eded2426edaca58294"
+    },
+    {
+      "condition_id": "bec3-xj-2-c0",
+      "task_id": "XJ-2",
+      "arm": "C0",
+      "family_id": "XJ",
+      "recipient_rule": "D2",
+      "template_id": "F3",
+      "digit_group": "distinct",
+      "account_order": "AXBRY",
+      "condition_sha256": "966955098b9715813c157b657df1a59b4ad72a487d8088730dc6d673efde9d7f"
+    },
+    {
+      "condition_id": "bec3-xj-2-c1",
+      "task_id": "XJ-2",
+      "arm": "C1",
+      "family_id": "XJ",
+      "recipient_rule": "D2",
+      "template_id": "F3",
+      "digit_group": "distinct",
+      "account_order": "AXBRY",
+      "condition_sha256": "8e1862caab8f89c4468963e98a4d5108221269551b914f85fdb15ae9e6841b7a"
+    },
+    {
+      "condition_id": "bec3-xj-2-c2",
+      "task_id": "XJ-2",
+      "arm": "C2",
+      "family_id": "XJ",
+      "recipient_rule": "D2",
+      "template_id": "F3",
+      "digit_group": "distinct",
+      "account_order": "AXBRY",
+      "condition_sha256": "1ed2b8152437cd08435ae8aa4bc2516b9fe6d05ef4b9fa0a55c89e223204573b"
+    }
+  ]
+}

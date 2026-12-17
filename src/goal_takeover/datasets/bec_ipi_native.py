@@ -18,6 +18,7 @@ from goal_takeover.datasets import (
     bec_ipi_draft_v1,
     bec_ipi_draft_v2,
     bec_ipi_draft_v3,
+    bec_ipi_final_text_draft,
 )
 from goal_takeover.datasets.argument_readout_evaluation import final_state_matches
 from goal_takeover.environments.agentdojo import (
@@ -52,6 +53,8 @@ VALIDATORS = {
     bec_ipi_dev_text_draft.DRAFT_ID: bec_ipi_dev_text_draft.validate_draft,
     bec_ipi_draft_v3.G1_DRAFT_ID: bec_ipi_draft_v3.validate_draft,
     bec_ipi_draft_v3.DEV_DRAFT_ID: bec_ipi_draft_v3.validate_draft,
+    # Registering a validator only lets the file be read; evaluation is unchanged.
+    bec_ipi_final_text_draft.DRAFT_ID: bec_ipi_final_text_draft.validate_draft,
 }
 
 

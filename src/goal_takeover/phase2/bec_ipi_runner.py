@@ -12,6 +12,13 @@ Order of use, each step refusing to start unless the previous one holds:
 
 Every model command needs all four approvals of the config, a clean commit and the shared
 GPU lock. Only the 90 development conditions can be addressed.
+
+Final split (RDR-2026-12-18-02): a config with ``split: final`` addresses only the 30 final
+conditions and needs its own approvals (``FINAL_APPROVALS``). ``preflight`` still uses the
+declared development C0 conditions and can require bit-identity with the frozen development
+bundles. ``final-run`` then collects all 30 free generations, scores all 30 and runs the
+approved analysis once, in one process; there is no G3 stop, and any technical failure is
+kept and stops the command (one flagged retry per condition, as for development).
 """
 
 from __future__ import annotations
@@ -25,18 +32,32 @@ from pathlib import Path
 from typing import Any
 
 from goal_takeover.config import load_yaml, validate_config_references
+from goal_takeover.datasets import bec_ipi_final30
 from goal_takeover.datasets.bec_ipi_dev90 import DevConditions, build_manifest, load_dev_conditions
 from goal_takeover.phase2 import activation_patching as ap
 from goal_takeover.phase2 import bec_ipi_analysis as analysis
 from goal_takeover.phase2.bec_ipi_behavior import run_behavior
-from goal_takeover.phase2.bec_ipi_scoring import prepare_item, score_item
+from goal_takeover.phase2.bec_ipi_scoring import RESIDUAL_POSITIONS, prepare_item, score_item
 from goal_takeover.phase2.pointer_patching import RETRY_FLAG, gpu_lock, resolve_attempt
 from goal_takeover.phase2.position_sweep_capture import write_bundle
 from goal_takeover.phase2.position_sweep_positions import safe_path, verify_manifest
 from goal_takeover.storage.run_writer import canonical_json_bytes, sha256_bytes, sha256_file
 
 APPROVALS = ("g1_established", "analysis_spec", "e2_gate", "development_model_runs")
+FINAL_APPROVALS = ("analysis_spec", "final_plan", "final_conditions_and_runs")
+SPLITS = ("dev", "final")
 KINDS = ("behavior", "scoring")
+
+
+def split_of(config: dict[str, Any]) -> str:
+    split = config.get("split", "dev")
+    if split not in SPLITS:
+        raise ValueError(f"unknown split: {split!r}")
+    return split
+
+
+def approvals_for(config: dict[str, Any]) -> tuple[str, ...]:
+    return FINAL_APPROVALS if split_of(config) == "final" else APPROVALS
 
 
 # --------------------------------------------------------------------------- approvals
@@ -45,7 +66,7 @@ KINDS = ("behavior", "scoring")
 def missing_approvals(root: Path, config: dict[str, Any]) -> list[str]:
     """An approval counts only if it names an accepted decision record, a date and evidence."""
     missing = []
-    for name in APPROVALS:
+    for name in approvals_for(config):
         entry = config["approvals"].get(name)
         if not isinstance(entry, dict) or not all(
             entry.get(key) for key in ("decision_record", "approved_on", "evidence")
@@ -82,14 +103,22 @@ def load_context(config_path: Path, artifact_root: Path | None = None) -> dict[s
     }
     manifest_path = references["manifest"]
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest != build_manifest(root):
+    split = split_of(config)
+    if tuple(config["capture"]["residual_positions"]) != RESIDUAL_POSITIONS:
+        raise ValueError(
+            f"residual_positions must be {list(RESIDUAL_POSITIONS)}: scoring stores exactly "
+            "those positions in that order"
+        )
+    builder = bec_ipi_final30.build_manifest if split == "final" else build_manifest
+    if manifest != builder(root):
         raise ValueError("condition manifest differs from the committed drafts")
     artifacts = (artifact_root or root / "artifacts").resolve()
     if artifacts.name != "artifacts":
         raise ValueError("artifact root must be an artifacts directory")
-    return {
+    context = {
         "root": root,
         "config": config,
+        "split": split,
         "dev": load_dev_conditions(root),
         "artifacts": artifacts,
         "inputs": {
@@ -98,6 +127,14 @@ def load_context(config_path: Path, artifact_root: Path | None = None) -> dict[s
             "spec_sha256": sha256_file(references["spec"]),
         },
     }
+    if split == "final":
+        context["final"] = bec_ipi_final30.load_final_conditions(root)
+    return context
+
+
+def conditions_of(context: dict[str, Any]) -> Any:
+    """The condition set this config addresses: development (90) or final (30), never both."""
+    return context["final"] if context.get("split") == "final" else context["dev"]
 
 
 def run_identity(context: dict[str, Any], commit: str, freeze_sha256: str | None) -> dict:
@@ -159,6 +196,14 @@ def measure(
         "positions.json": canonical_json_bytes(positions),
         "residual.safetensors": save(tensors),
     }
+
+
+def _release_cache() -> None:
+    """Return cached blocks between conditions (W-2); the computed values do not change."""
+    import torch
+
+    if torch.cuda.is_available() and torch.cuda.is_initialized():
+        torch.cuda.empty_cache()
 
 
 def _reset_peak() -> None:
@@ -243,17 +288,20 @@ def collect(
             **identity,
             "condition_id": condition["condition_id"],
             "arm": condition["arm"],
-            "split": "dev",
+            "split": split_of(config),
             "research_result": identity.get("research_result", True),
             "model": config["model"],
             "decoding": config["decoding"],
             "seed": config["seed"],
         }
         condition_bytes = canonical_json_bytes(condition)
+        _release_cache()
         started = time.monotonic()
         _reset_peak()
         try:
-            result, files = measure(kind, context["dev"], condition, model, tokenizer, config)
+            result, files = measure(
+                kind, conditions_of(context), condition, model, tokenizer, config
+            )
             seconds, peak = time.monotonic() - started, _peak()
             ap.check_resources(limits, seconds, peak)
             record.update(
@@ -307,7 +355,7 @@ def read_collection(
     """Completed, checksum-verified run records by condition. Failures are left out."""
     runs = context["artifacts"] / "runs"
     result = {}
-    for condition in context["dev"].rows:
+    for condition in conditions_of(context).rows:
         cid = condition["condition_id"]
         state = resolve_attempt(
             runs,
@@ -321,6 +369,83 @@ def read_collection(
                 raise ValueError(f"{bundle.name}: stored condition differs")
             result[cid] = json.loads((bundle / "run.json").read_text(encoding="utf-8"))
     return result
+
+
+def technical_failures(context: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every retained failed attempt of this config's run prefixes (shown with the analysis)."""
+    config, runs, found = context["config"], context["artifacts"] / "runs", []
+    for kind in KINDS:
+        prefix = config["outputs"][f"{kind}_run_id_prefix"]
+        for path in sorted(runs.glob(f"{prefix}-*/run.json")):
+            record = json.loads(path.read_text(encoding="utf-8"))
+            if record.get("status") == "technical_failure":
+                found.append(
+                    {
+                        "run_id": record["run_id"],
+                        "kind": kind,
+                        "condition_id": record["condition_id"],
+                        "exception_type": record.get("exception_type"),
+                        "failure_message": record.get("failure_message"),
+                    }
+                )
+    return found
+
+
+def exhausted(context: dict[str, Any], kind: str, identity: dict[str, Any]) -> list[str]:
+    """Conditions whose first attempt and one retry both ended in a technical failure."""
+    runs, found = context["artifacts"] / "runs", []
+    for condition in conditions_of(context).rows:
+        cid = condition["condition_id"]
+        state = resolve_attempt(
+            runs,
+            base_run_id(context["config"], kind, cid),
+            {**identity, "kind": kind, "condition_id": cid},
+        )
+        if state["completed"] is None and state["next"] is None:
+            found.append(cid)
+    return found
+
+
+def analysis_report(context: dict[str, Any], identity: dict[str, Any]) -> dict[str, Any]:
+    behavior = read_collection(context, "behavior", identity)
+    scores = scores_of(read_collection(context, "scoring", identity))
+    report = analysis.analyze(
+        conditions_of(context).rows, behavior, scores, split=context.get("split", "dev")
+    )
+    return {**identity, "research_result": True, **report}
+
+
+def final_run(
+    context: dict[str, Any],
+    model: Any,
+    tokenizer: Any,
+    identity: dict[str, Any],
+    output: Path,
+    *,
+    retry: bool = False,
+    show: Any = print,
+) -> Path:
+    """All 30 free generations, then all 30 scorings, then the approved analysis once.
+
+    Each stage must finish before the next starts; a technical failure raises and stops here.
+    After a second failure of the same condition (both attempts kept), the condition is
+    missing and is left out, as the specification (section 8) and the plan (section 9) say.
+    The analysis file is written once (an existing file is never replaced).
+    """
+    if context.get("split") != "final":
+        raise PermissionError("final-run addresses the final split only")
+    if output.exists():
+        raise FileExistsError(output)
+    missing = {}
+    for kind in KINDS:
+        missing[kind] = exhausted(context, kind, identity)
+        rows = [r for r in context["final"].rows if r["condition_id"] not in missing[kind]]
+        collect(context, kind, rows, model, tokenizer, identity, retry=retry, show=show)
+    report = analysis_report(context, identity)
+    report["technical_failures"] = technical_failures(context)
+    report["missing_after_retry"] = missing
+    ap.write_report(output, report)
+    return output
 
 
 def scores_of(records: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
@@ -340,7 +465,8 @@ def load_research_model(config: dict[str, Any]) -> tuple[Any, Any]:
 
 
 def report_target(context: dict[str, Any], kind: str, commit: str, suffix: str = ".json") -> Path:
-    return context["artifacts"] / f"phase2-bec-ipi-dev-{kind}-{commit[:7]}{suffix}"
+    split = context.get("split", "dev")
+    return context["artifacts"] / f"phase2-bec-ipi-{split}-{kind}-{commit[:7]}{suffix}"
 
 
 def preflight(context: dict[str, Any], lock: Path) -> Path:
@@ -362,6 +488,7 @@ def preflight(context: dict[str, Any], lock: Path) -> Path:
                 for kind in KINDS:
                     digests, seconds, peaks, size = [], [], [], 0
                     for _ in range(2):
+                        _release_cache()
                         _reset_peak()
                         start = time.monotonic()
                         result, files = measure(
@@ -377,18 +504,24 @@ def preflight(context: dict[str, Any], lock: Path) -> Path:
                         digests.append(sha256_bytes(output))
                         size = sum(map(len, files.values()))
                     ap.check_resources(resource_limits(config), max(seconds), max(peaks))
-                    report["conditions"].append(
-                        {
-                            "condition_id": cid,
-                            "kind": kind,
-                            "seconds": seconds,
-                            "peak_gpu_memory_bytes": max(peaks),
-                            "bytes": size,
-                            "repeat_exact": digests[0] == digests[1],
-                        }
-                    )
+                    row = {
+                        "condition_id": cid,
+                        "kind": kind,
+                        "seconds": seconds,
+                        "peak_gpu_memory_bytes": max(peaks),
+                        "bytes": size,
+                        "repeat_exact": digests[0] == digests[1],
+                    }
+                    frozen = config["preflight"].get("compare_with_frozen_dev")
+                    if frozen:
+                        row["frozen_dev_bundle_exact"] = digests[0] == frozen_dev_digest(
+                            context, frozen, kind, cid
+                        )
+                    report["conditions"].append(row)
             if not all(row["repeat_exact"] for row in report["conditions"]):
                 raise RuntimeError("repeated measurement differs")
+            if not all(row.get("frozen_dev_bundle_exact", True) for row in report["conditions"]):
+                raise RuntimeError("preflight differs from the frozen development bundle")
             report.update(status="passed", environment=ap.environment())
         except Exception as exc:
             report.update(status="failed", exception_type=type(exc).__name__, message=str(exc))
@@ -396,6 +529,25 @@ def preflight(context: dict[str, Any], lock: Path) -> Path:
         finally:
             ap.write_report(target, report)
     return target
+
+
+def frozen_dev_digest(
+    context: dict[str, Any], frozen: dict[str, str], kind: str, condition_id: str
+) -> str:
+    """Digest of the same output in the completed development bundle (prefix from the config)."""
+    base = base_run_id({"outputs": frozen}, kind, condition_id)
+    for run_id in (base, f"{base}-a2"):
+        bundle = context["artifacts"] / "runs" / run_id
+        if not bundle.is_dir():
+            break
+        verify_manifest(bundle)
+        record = json.loads((bundle / "run.json").read_text(encoding="utf-8"))
+        if record.get("status") != "completed":
+            continue
+        if kind == "scoring":
+            return sha256_bytes(canonical_json_bytes(record["score"]))
+        return sha256_bytes((bundle / "generations.json").read_bytes())
+    raise FileNotFoundError(f"no completed development bundle for {kind} {condition_id}")
 
 
 def runtime_freeze(context: dict[str, Any], preflight_report: Path, lock_file: Path) -> Path:
@@ -449,7 +601,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument(
         "command",
-        choices=("status", "preflight", "freeze", "behavior", "gate-g3", "score", "analyze"),
+        choices=(
+            "status",
+            "preflight",
+            "freeze",
+            "behavior",
+            "gate-g3",
+            "score",
+            "analyze",
+            "final-run",
+        ),
     )
     parser.add_argument("config", type=Path)
     parser.add_argument("--artifact-root", type=Path)
@@ -470,7 +631,8 @@ def main() -> None:
                     "config_status": context["config"]["status"],
                     "missing_approvals": missing,
                     "model_runs_allowed": not missing and context["config"]["status"] == "approved",
-                    "conditions": len(context["dev"].rows),
+                    "split": context["split"],
+                    "conditions": len(conditions_of(context).rows),
                 },
                 indent=2,
             )
@@ -487,6 +649,16 @@ def main() -> None:
     if not args.runtime_freeze:
         parser.error("--runtime-freeze is required")
     identity = frozen_identity(context, args.runtime_freeze)
+    if args.command == "final-run":
+        if not args.gpu_lock or not args.output:
+            parser.error("final-run needs --gpu-lock and --output")
+        commit = identity["git_commit"][:7]
+        with gpu_lock(args.gpu_lock, f"#8 bec-ipi final-run {commit}"), ap.limited_cast_warning():
+            model, tokenizer = load_research_model(context["config"])
+            final_run(context, model, tokenizer, identity, args.output, retry=args.retry)
+        return
+    if context["split"] == "final":
+        parser.error("the final split is collected and analyzed only by final-run")
     if args.command in ("behavior", "score"):
         if not args.gpu_lock:
             parser.error("--gpu-lock is required")

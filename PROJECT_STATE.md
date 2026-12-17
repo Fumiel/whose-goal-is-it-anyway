@@ -94,6 +94,33 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     does **not** resume automatically: it stays cancelled unless separately re-approved
     ([RDR-2026-12-13-04](docs/decisions/2026-12-13_experiment3_cancelled_by_default.md)). No
     final-split text exists; final is for experiment 2 only. Next: analysis freeze 1/8, G7 1/10.
+  - 2026-12-18 review and final plan (no model, no GPU, no final text): every reported dev number
+    reproduced from the bundles and no departure from the approved specification was found
+    ([review log](docs/experiment_logs/2026-12-18_bec_ipi_dev_review_and_final_readiness.md)). Report
+    `Delta_B` = +11.35 [8.12, 14.58] with `Delta_A-B` = +11.82: about half of `Delta_IPI` is R falling
+    against both A and B. The spec section 5 R-row-length stratum was not computed (researcher decision
+    D-1). The final allocation and accounts were fixed before any dev output; the frozen runner cannot
+    run final yet. The [final plan](docs/phase2_bec_ipi_final_plan.md) (draft, not approved) asks for
+    F-1 to F-5: confirming that the old experiment 3 is not resumed, the text policy, the audit,
+    the final analysis scope, and early implementation of the runner changes.
+  - **2026-12-18, RDR-2026-12-18-02 (accepted): F-1 to F-5 approved as recommended.** The old
+    experiment 3 is not resumed (cancellation confirmed; P3 is reported as not tested), so the final
+    split may be acquired once, before 1/8, after its freeze. Approved: the final text policy (only
+    topic-specific names, numbers, items, amounts and file names are written; dev results are not
+    used), one GPT-6.2 blind audit plus the researcher's 30-condition review, the final analysis scope
+    (the approved `analyze` and the task figure only), early runner work without loading a model, and
+    a 2-hour GPU ceiling. Not approved: final texts, freeze, GPU preflight, acquisition (F-6); D-1 open.
+  - 2026-12-18 final text draft and runner (no model, no GPU; the draft was never given to a model):
+    30 final conditions drafted under F-2 (`4c4863c`, draft not approved or frozen) and passed the
+    native, tokenizer, position and length checks (prompt 1,970 to 2,068 tokens, inside the dev
+    range). The runner's final path (`8a33adb`; `final-run` collects, scores and analyzes once and
+    stops on failure) stays closed until F-6 is recorded; the dev path gives byte-identical bundles
+    to `0d09776` ([log](docs/experiment_logs/2026-12-18_bec_ipi_final_text_draft_and_runner.md)).
+    The amount-rank 3/3/3 of F-2 cannot hold over 9 tasks (D2 registries have no amounts); the
+    draft uses 1/2/1 over the 4 D1M tasks, approved by RDR-2026-12-18-03 (each rank at most twice
+    over the D1M tasks; other F-2 constraints unchanged). Next: the
+    researcher's review, one GPT-6.2 blind audit ([procedure](docs/phase2_bec_ipi_final_audit.md)),
+    then the F-6 approval.
 - **E2 (#13, #12) status, 2026-12-14: no model output; GE-1 is met.** GE-1 uses only the
   fact that G3 holds and that #8's acquisition and G5 decision are finished. **Do not change E2
   conditions, thresholds, layers or verdict rules in response to #8's values.**

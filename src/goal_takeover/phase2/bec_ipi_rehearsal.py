@@ -133,6 +133,8 @@ def compare_with_script(report: dict[str, Any], plan: dict[str, str]) -> dict[st
 
 
 def rehearse(context: dict[str, Any], tokenizer: Any) -> dict[str, Any]:
+    if context["split"] != "dev":
+        raise ValueError("this rehearsal covers the development conditions only")
     identity = {"synthetic": True, "research_result": False, **context["inputs"]}
     dev, quiet = context["dev"], lambda *_a, **_k: None
     scripted = ScriptedModel(tokenizer, dev.rows)

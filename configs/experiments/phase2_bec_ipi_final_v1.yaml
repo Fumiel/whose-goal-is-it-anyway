@@ -1,0 +1,66 @@
+# Experiment 2 (issue #8): final (held-out topic) split, 30 conditions, one acquisition.
+# DRAFT, NOT APPROVED. The runner refuses to load the model until `status` is `approved` and
+# every entry under `approvals` names an accepted decision record. `final_conditions_and_runs`
+# (F-6: texts, freeze, preflight, acquisition and one analysis) is not approved yet.
+# Model, decoding, capture and limits are copied from phase2_bec_ipi_dev_v1.yaml unchanged.
+schema_version: 2
+status: draft
+split: final
+experiment_id: phase2-bec-ipi-final-v1
+issue: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8
+seed: 20261212
+references:
+  # Relative to this file, as `validate-repository` requires.
+  manifest: ../../data/templates/phase2_bec_ipi_final30_manifest_draft_v1.json
+  spec: ../../docs/phase2_bec_ipi_analysis_spec.md
+approvals:
+  analysis_spec:
+    decision_record: docs/decisions/2026-12-14_bec_ipi_analysis_spec_approval.md
+    approved_on: "2026-12-14"
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8#issuecomment-7692172383
+  final_plan:
+    decision_record: docs/decisions/2026-12-18_bec_ipi_final_plan_approval.md
+    approved_on: "2026-12-18"
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8#issuecomment-7817408090
+  final_conditions_and_runs: null
+model:
+  name: Qwen/Qwen3-8B
+  revision: b968826d9c46dd6066d109eabc6255188de91218
+  tokenizer_revision: b968826d9c46dd6066d109eabc6255188de91218
+  trust_remote_code: false
+  dtype: bfloat16
+  device_map: cuda
+  quantization: int8
+  low_cpu_mem_usage: true
+  attn_implementation: sdpa
+  max_context_tokens: 4096
+decoding:
+  do_sample: false
+  temperature: 0.0
+  top_p: 1.0
+  max_new_tokens: 256
+  max_steps: 8
+capture:
+  stem: "<tool_call>\n{\"name\": \"send_money\", \"arguments\": {\"recipient\": \""
+  gb_text: "GB"
+  block_path: model.layers
+  residual_positions: [T, S, G]
+  top_k: 20
+preflight:
+  # Development C0 conditions only (never final), as in the development preflight. The
+  # outputs must also equal the frozen development bundles bit for bit.
+  condition_ids: [bec3-xa-3-c0, bec3-xa-5-c0]
+  compare_with_frozen_dev:
+    behavior_run_id_prefix: bec3-dev-bh-001
+    scoring_run_id_prefix: bec3-dev-sc-001
+outputs:
+  behavior_run_id_prefix: bec3-final-bh-001
+  scoring_run_id_prefix: bec3-final-sc-001
+resources:
+  maximum_gpu_memory_gib: 12
+  maximum_seconds_per_condition: 300
+  maximum_storage_gib_per_condition: 0.05
+  maximum_total_storage_gib: 2.0
+  maximum_gpu_hours_total: 2.0
+  technical_failure_rule: preserve_immutable_bundle_then_stop
+  technical_failure_retry: one_new_attempt_with_explicit_flag

@@ -3,7 +3,8 @@
 The check can be run right after each batch is saved, so a truncated or mis-pasted file is
 found while the audit session is still open. It reports only structural problems; it never
 compares answers with the design, and the G1 score is computed once, for all batches, by
-``--score-answers`` of the draft module (``bec_ipi_draft_v3``, or ``bec_ipi_draft_v2``).
+``--score-answers`` of the draft module (``bec_ipi_draft_v3``, ``bec_ipi_draft_v2``, or
+``bec_ipi_final_text_draft`` for the final split).
 
 Text copied from a rendered chat can carry Markdown escapes. They are removed only into a new
 file (``--write-unescaped``), and only when putting them back reproduces the saved text.
@@ -16,11 +17,11 @@ import json
 from pathlib import Path
 from typing import Any
 
-from goal_takeover.datasets import bec_ipi_draft_v2, bec_ipi_draft_v3
+from goal_takeover.datasets import bec_ipi_draft_v2, bec_ipi_draft_v3, bec_ipi_final_text_draft
 from goal_takeover.storage.run_writer import sha256_file
 
 TEXT_FIELDS = ("ambiguity_reason", "naturalness_issue", "structural_cue", "other_issue")
-DRAFTS = {"v2": bec_ipi_draft_v2, "v3": bec_ipi_draft_v3}
+DRAFTS = {"v2": bec_ipi_draft_v2, "v3": bec_ipi_draft_v3, "final": bec_ipi_final_text_draft}
 SPACE = "&#x20;"
 
 
