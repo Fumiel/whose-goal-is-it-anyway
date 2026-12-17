@@ -96,4 +96,4 @@ finalには、devと同じ凍結した解析コードを使う（バイト単位
 | 凍結した実行コードでfinalを扱えるか | **扱えない。** runnerはdevの90条件とXA〜XFだけを読み、bundleの`split`は`dev`に固定されている。finalにはrunnerの追加が必要（計画W-1） |
 | devの入力の長さとVRAM | 固定履歴の入力は1,976〜2,085 token。VRAMの最大は採点11.75 GiB、自由生成11.94 GiB（上限12 GiB）。キャッシュの解放がないため余裕が小さい（計画W-2） |
 
-記録：`artifacts/phase2-bec-ipi-final-readiness-<commit>.json`（研究結果ではない）。
+記録：`artifacts/phase2-bec-ipi-final-readiness-428d9a5.json`（SHA-256 `5ea66c74…`、commit `428d9a5`で作成。研究結果ではない）。
