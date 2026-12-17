@@ -236,7 +236,21 @@ def check_input_approval(root, plan):
         decision = receipt.get(key, {})
         if decision.get("approved") is not True or not decision.get("evidence"):
             raise PermissionError(f"missing approved {key} evidence")
+    # Optional for older engineering fixtures. Real receipts bind the fixed
+    # conditions/split/spec/config and the approval/audit/review evidence too.
+    for relative, checksum in receipt.get("evidence_sha256", {}).items():
+        if sha256_file(lifecycle.allowed_path(root, relative)) != checksum:
+            raise ValueError("input approval evidence checksum differs")
     return receipt
+
+
+def require_zero_swap(host):
+    """Apply the existing zero-swap rule before weight loading as well as after scoring."""
+    mem = host.get("meminfo") or {}
+    if "SwapTotal_kib" not in mem or "SwapFree_kib" not in mem:
+        raise RuntimeError("swap measurement unavailable")
+    if mem["SwapTotal_kib"] != mem["SwapFree_kib"]:
+        raise RuntimeError("swap must remain zero; resolve host usage before GPU execution")
 
 
 def read_plan(root, path):
@@ -842,6 +856,7 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
         raise ValueError("GPU execution requires --execute-gpu-preflight after operator approval")
     plan, frozen = validate_runtime(root, plan_path, runtime)
     check_input_approval(root, plan)
+    require_zero_swap(ap.host_resources())
     lock = Path(lock)
     if not lock.is_absolute():
         raise ValueError("shared absolute GPU lock required across worktrees")
@@ -992,11 +1007,7 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
                 metrics = span_memory.snapshot()
                 peak = span_memory.peak_bytes(metrics)
                 host = ap.host_resources()
-                mem = host.get("meminfo") or {}
-                if "SwapTotal_kib" not in mem or "SwapFree_kib" not in mem:
-                    raise RuntimeError("swap measurement unavailable")
-                if mem["SwapTotal_kib"] > mem["SwapFree_kib"]:
-                    raise RuntimeError("swap must remain zero")
+                require_zero_swap(host)
                 ap.check_resources(LIMITS, elapsed, peak)
                 cleanup_after = span_memory.release(model)
                 run_record.update(

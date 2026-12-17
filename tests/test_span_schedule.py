@@ -177,11 +177,41 @@ class ScheduleTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 pf.check_input_approval(root, plan)
             plan["source_sha256"] = receipt["source_sha256"]
+            evidence = root / "approved-conditions.json"
+            evidence.write_text("fixed conditions")
+            receipt["evidence_sha256"] = {evidence.name: sha256_file(evidence)}
+            path.write_text(json.dumps(receipt))
+            plan["input_approval"]["sha256"] = sha256_file(path)
+            pf.check_input_approval(root, plan)
+            evidence.write_text("changed conditions")
+            with self.assertRaisesRegex(ValueError, "evidence checksum"):
+                pf.check_input_approval(root, plan)
             receipt["researcher_review"]["approved"] = False
             path.write_text(json.dumps(receipt))
             plan["input_approval"]["sha256"] = sha256_file(path)
             with self.assertRaises(PermissionError):
                 pf.check_input_approval(root, plan)
+
+    def test_zero_swap_gate_is_strict_before_gpu_loading(self):
+        from goal_takeover.phase2 import span_patching_preflight as pf
+
+        pf.require_zero_swap({"meminfo": {"SwapTotal_kib": 16, "SwapFree_kib": 16}})
+        for mem in ({}, {"SwapTotal_kib": 16, "SwapFree_kib": 15}):
+            with self.assertRaises(RuntimeError):
+                pf.require_zero_swap({"meminfo": mem})
+        with (
+            patch.object(pf, "validate_runtime", return_value=({}, {})),
+            patch.object(pf, "check_input_approval"),
+            patch.object(
+                pf.ap,
+                "host_resources",
+                return_value={"meminfo": {"SwapTotal_kib": 16, "SwapFree_kib": 15}},
+            ),
+            patch.object(pf, "load_gpu_model") as loader,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "swap must remain zero"):
+                pf.run(None, None, None, None, execute=True)
+            loader.assert_not_called()
 
     def test_offline_bundle_audit_rejects_different_partitions_and_retains_failure(self):
         import tempfile

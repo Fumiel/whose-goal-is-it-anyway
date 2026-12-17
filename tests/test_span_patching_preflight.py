@@ -505,6 +505,11 @@ class PreflightTest(unittest.TestCase):
             (root / "plan.json").write_bytes(canonical_json_bytes(plan))
             (root / "env.lock").write_text("fixture")
             with (
+                patch.object(
+                    pf.ap,
+                    "host_resources",
+                    return_value={"meminfo": {"SwapTotal_kib": 10, "SwapFree_kib": 10}},
+                ),
                 patch.object(pf, "clean_commit", return_value="a" * 40),
                 patch.object(
                     pf, "load_gpu_model", return_value=(self.model, SimpleNamespace(is_fast=True))
