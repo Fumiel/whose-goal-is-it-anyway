@@ -117,7 +117,8 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     stops on failure) stays closed until F-6 is recorded; the dev path gives byte-identical bundles
     to `0d09776` ([log](docs/experiment_logs/2026-12-18_bec_ipi_final_text_draft_and_runner.md)).
     The amount-rank 3/3/3 of F-2 cannot hold over 9 tasks (D2 registries have no amounts); the
-    draft uses 1/2/1 over the 4 D1M tasks, pending the researcher's confirmation. Next: the
+    draft uses 1/2/1 over the 4 D1M tasks, approved by RDR-2026-12-18-03 (each rank at most twice
+    over the D1M tasks; other F-2 constraints unchanged). Next: the
     researcher's review, one GPT-6.2 blind audit ([procedure](docs/phase2_bec_ipi_final_audit.md)),
     then the F-6 approval.
 - **E2 (#13, #12) status, 2026-12-14: no model output; GE-1 is met.** GE-1 uses only the

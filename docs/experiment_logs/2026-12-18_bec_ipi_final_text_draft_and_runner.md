@@ -46,6 +46,8 @@ RDR-2026-12-18-02のF-2は「Rの行の長さと**金額**の順位を主解析9
 
 これは承認文の制約を満たせない点である。私の判断では緩めていない。定義できる範囲で最も均等にしただけである。この扱いでよいかを、レビューのときに確認していただきたい。
 
+**追記（2026-12-18）：** 研究実施者がこの扱いを承認した（[RDR-2026-12-18-03](../decisions/2026-12-18_bec_ipi_final_amount_rank_scope.md)）。
+
 ## 5. runnerのfinal経路（commit `8a33adb`、F-5、計画§12のW-1〜W-4、W-6）
 
 - **W-1：** `bec_ipi_final30`がfinal 30条件を読み、v2の設計の数（4 family、D1M 4・D2 5・U 1）を検査する。devの読み込みはfinalのfamilyを拒み、finalの読み込みはdevのfamilyを拒む。設定の`split: final`で、承認の組（`analysis_spec`、`final_plan`、`final_conditions_and_runs`）、bundleの`split`、run IDの接頭辞（`bec3-final-bh-001`、`bec3-final-sc-001`）が切り替わる。G3の停止はない。
@@ -75,7 +77,7 @@ RDR-2026-12-18-02のF-2は「Rの行の長さと**金額**の順位を主解析9
 
 ## 6. 残っていること
 
-1. 研究実施者のレビュー（30条件。**監査の回答を見る前に**）と、§4の金額の順位についての確認。
+1. 研究実施者のレビュー（30条件。**監査の回答を見る前に**）。§4の金額の順位は承認済み（RDR-2026-12-18-03）。
 2. GPT-6.2の盲検監査（1回）と採点。手順は`docs/phase2_bec_ipi_final_audit.md`。
 3. F-6の承認：凍結、事前確認、取得、解析。承認されたら、設定の`final_conditions_and_runs`と`status`を記録し、凍結commitを#8に書く。
 4. D-1（devの「Rの行の長さ」の層別）は未決定のまま。
