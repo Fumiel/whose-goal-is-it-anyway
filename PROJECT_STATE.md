@@ -94,6 +94,15 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     does **not** resume automatically: it stays cancelled unless separately re-approved
     ([RDR-2026-12-13-04](docs/decisions/2026-12-13_experiment3_cancelled_by_default.md)). No
     final-split text exists; final is for experiment 2 only. Next: analysis freeze 1/8, G7 1/10.
+  - 2026-12-18 review and final plan (no model, no GPU, no final text): every reported dev number
+    reproduced from the bundles and no departure from the approved specification was found
+    ([review log](docs/experiment_logs/2026-12-18_bec_ipi_dev_review_and_final_readiness.md)). Report
+    `Delta_B` = +11.35 [8.12, 14.58] with `Delta_A-B` = +11.82: about half of `Delta_IPI` is R falling
+    against both A and B. The spec section 5 R-row-length stratum was not computed (researcher decision
+    D-1). The final allocation and accounts were fixed before any dev output; the frozen runner cannot
+    run final yet. The [final plan](docs/phase2_bec_ipi_final_plan.md) (draft, not approved) asks for
+    F-1 to F-5: confirming that the old experiment 3 is not resumed, the text policy, the audit,
+    the final analysis scope, and early implementation of the runner changes.
 - **E2 (#13, #12) status, 2026-12-14: no model output; GE-1 is met.** GE-1 uses only the
   fact that G3 holds and that #8's acquisition and G5 decision are finished. **Do not change E2
   conditions, thresholds, layers or verdict rules in response to #8's values.**
