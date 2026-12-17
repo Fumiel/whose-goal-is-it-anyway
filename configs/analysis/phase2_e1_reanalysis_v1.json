@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "purpose": "Exploratory CPU re-analysis of pt-003 for E1 (Issue #11), defined after dg-016 was seen. Changes no previous classification.",
+  "collection_manifest": "data/manifests/2026-12-12_phase2_pointer_patching_collection.json",
+  "collection_manifest_sha256": "8c103e3e39408e236f704239b9187d3e73a78edbe573d54023032a916fb4c24b",
+  "declaration": "data/templates/phase2_argument_recipient_672_v1.json",
+  "statistics": {
+    "bootstrap_repeats": 2000,
+    "bootstrap_seed": 20261027
+  },
+  "output_id": "argrec672-v1-dg-017-e1-reanalysis"
+}
