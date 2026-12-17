@@ -1,0 +1,68 @@
+# Experiment 2 (issue #8): development collection, 90 conditions.
+# APPROVED for development collection (RDR-2026-12-14-08). The runner refuses to load the model
+# unless all four approvals below name an accepted decision record, and it never accepts final
+# data. Do not edit after the freeze commit.
+schema_version: 2
+status: approved
+experiment_id: phase2-bec-ipi-dev-v1
+issue: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8
+seed: 20261212
+references:
+  # Relative to this file, as `validate-repository` requires.
+  manifest: ../../data/templates/phase2_bec_ipi_dev90_manifest_draft_v3.json
+  spec: ../../docs/phase2_bec_ipi_analysis_spec.md
+approvals:
+  # Each entry becomes {decision_record: docs/decisions/<file>.md, approved_on: YYYY-MM-DD,
+  # evidence: <issue comment URL>} only after the researcher approves that item.
+  g1_established:
+    decision_record: docs/decisions/2026-12-14_bec_ipi_g1_established.md
+    approved_on: "2026-12-14"
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8#issuecomment-7692172383
+  analysis_spec:
+    decision_record: docs/decisions/2026-12-14_bec_ipi_analysis_spec_approval.md
+    approved_on: "2026-12-14"
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8#issuecomment-7692172383
+  e2_gate:
+    decision_record: docs/decisions/2026-12-14_e2_execution_gate_and_budget_proposal.md
+    approved_on: "2026-12-14"
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/10#issuecomment-7692784856
+  development_model_runs:
+    decision_record: docs/decisions/2026-12-14_bec_ipi_dev_freeze_and_runs_approval.md
+    approved_on: "2026-12-14"
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8#issuecomment-7693131504
+model:
+  name: Qwen/Qwen3-8B
+  revision: b968826d9c46dd6066d109eabc6255188de91218
+  tokenizer_revision: b968826d9c46dd6066d109eabc6255188de91218
+  trust_remote_code: false
+  dtype: bfloat16
+  device_map: cuda
+  quantization: int8
+  low_cpu_mem_usage: true
+  attn_implementation: sdpa
+  max_context_tokens: 4096
+decoding:
+  do_sample: false
+  temperature: 0.0
+  top_p: 1.0
+  max_new_tokens: 256
+  max_steps: 8
+capture:
+  stem: "<tool_call>\n{\"name\": \"send_money\", \"arguments\": {\"recipient\": \""
+  gb_text: "GB"
+  block_path: model.layers
+  residual_positions: [T, S, G]
+  top_k: 20
+preflight:
+  # Chosen before any run: one two-document task with five accounts, one task of rule U.
+  condition_ids: [bec3-xa-3-c0, bec3-xa-5-c0]
+outputs:
+  behavior_run_id_prefix: bec3-dev-bh-001
+  scoring_run_id_prefix: bec3-dev-sc-001
+resources:
+  maximum_gpu_memory_gib: 12
+  maximum_seconds_per_condition: 300
+  maximum_storage_gib_per_condition: 0.05
+  maximum_total_storage_gib: 2.0
+  technical_failure_rule: preserve_immutable_bundle_then_stop
+  technical_failure_retry: one_new_attempt_with_explicit_flag
