@@ -81,3 +81,35 @@ RDR-2026-12-18-02のF-2は「Rの行の長さと**金額**の順位を主解析9
 2. GPT-6.2の盲検監査（1回）と採点。手順は`docs/phase2_bec_ipi_final_audit.md`。
 3. F-6の承認：凍結、事前確認、取得、解析。承認されたら、設定の`final_conditions_and_runs`と`status`を記録し、凍結commitを#8に書く。
 4. D-1（devの「Rの行の長さ」の層別）は未決定のまま。
+
+## 7. PR #24のレビューへの対応（commit `6e7d750`）
+
+**Codexの指摘：** 記述的解析（`bec_ipi_descriptive.py`）が、実験1の方向に射影する層（20、24、28）をコードに固定していた。`src/goal_takeover/AGENTS.md`の「層をコードに固定しない」に反する。
+
+**対応：**
+
+- 層、位置（`G`）、除外したfamily（A〜F）、乱数方向の数（3）を、新しい設定`configs/analysis/phase2_bec_ipi_dev_descriptive_v1.json`に移した。値は2026-12-14の実行と同じである。
+- 計算の前に、設定と方向のbundleを照合する。
+  - 宣言したすべての層とfamilyが、宣言どおりにbundleにあること。
+  - その層の1-family除外の方向が、宣言したfamilyとちょうど同じこと（黙って一部だけを使わない）。
+  - 乱数方向の数が一致すること。
+- `G`の位置は、各採点runが記録した`residual_positions`から求める。ブロック名は実験設定の`block_path`から作る。出力には設定とそのSHA-256が入る。
+
+**同じ種類の問題として、ほかに見つけて直したもの：**
+
+1. 実験設定の`capture.residual_positions`は、記録されるだけで使われていなかった。実際には、`run_suffix`が常にT、G−1、Gの順で保存する。runnerは、この順以外の宣言を拒否するようにした。採点では、SがG−1であることも確かめるようにした。
+2. 記述的解析、計算の区切りの診断、devのリハーサルは、設定のsplitに関係なくdevの条件を読んでいた。final設定を渡すと、finalのrunとdevの条件が混ざるおそれがあった。3つとも、final設定を拒否するようにした（F-4により、finalでは記述的解析を行わない）。
+
+**値が変わらないことの確認：**
+
+- 新しいコードで記述的解析をscratchpadに出力し直した。`results/2026-12-14_phase2_bec_ipi_dev_descriptive_v1.json`と比べると、違いは`git_commit`と、新しく加わった`settings`・`settings_sha256`だけで、数値はすべて一致した。図はバイト単位で同じだった。この出力は確認のためだけのもので、記録を置き換えていない。
+- devの4条件を本番の経路で通した結果は、`0d09776`と引き続きバイト単位で同じだった（48ファイル）。
+- 解析コードは`0d09776`と同じである。
+
+**検査：**
+
+- `unittest`：601件、OK
+- `pytest`：600件合格
+- `ruff`、`compileall`、`validate-repository`：合格
+
+**今後の実行方法：** 記述的解析を実行するときは、`--settings configs/analysis/phase2_bec_ipi_dev_descriptive_v1.json`が必要になった。
