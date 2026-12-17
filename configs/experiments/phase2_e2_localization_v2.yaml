@@ -44,6 +44,7 @@ gate:  # approved, RDR-2026-12-14-02
   minimum_share_of_evaluations: 0.90
   branch_match_tolerance_nat: 0.05
   candidate_sensitivity_minimum_nat: 1.0  # positive control (c), with the interval above zero
+  candidate_sensitivity_pairs: 24  # all experiment-1 pairs, 6 families x 4 (judgement 11)
 metrics:  # approved, RDR-2026-12-14-02
   ratio_floor_nat: 1.0
   disrupt_log_mass: -0.6931471805599453

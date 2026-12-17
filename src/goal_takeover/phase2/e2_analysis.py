@@ -210,6 +210,9 @@ def select_candidate_layer(
         raise ValueError("every approved candidate-side layer must be measured")
     if any(set(v) != set(family_of) for v in effects.values()):
         raise ValueError("every layer needs a value for every pair")
+    families = len(set(family_of.values()))
+    if len(family_of) != config["gate"]["candidate_sensitivity_pairs"] or families != 6:
+        raise ValueError("control (c) uses all 24 experiment-1 pairs from 6 families")
     minimum = config["gate"]["candidate_sensitivity_minimum_nat"]
     table = {layer: _summary(effects[layer], family_of) for layer in sorted(effects)}
     passing = [

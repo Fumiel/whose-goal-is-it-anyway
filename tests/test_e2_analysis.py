@@ -41,13 +41,18 @@ class RuleTest(unittest.TestCase):
         )
 
     def test_candidate_layer_is_the_largest_passing_one(self):
-        family_of = {f"t{i}": f"f{i // 2}" for i in range(12)}
+        family_of = {f"t{i}": f"f{i // 4}" for i in range(24)}
         wobble = {t: 0.1 * (i % 3) for i, t in enumerate(family_of)}
 
         def flat(value):
             return {t: value + wobble[t] for t in family_of}
 
         noisy = {t: 12.0 if f == "f0" else 0.0 for t, f in family_of.items()}  # mean 2, unclear
+        fewer = {t: f for t, f in family_of.items() if int(t[1:]) % 2 == 0}  # 12 pairs
+        with self.assertRaisesRegex(ValueError, "all 24"):
+            self.analysis.select_candidate_layer(
+                {layer: {t: 2.0 for t in fewer} for layer in (12, 16, 20, 24)}, fewer, self.config
+            )
         out = self.analysis.select_candidate_layer(
             {12: flat(0.5), 16: flat(1.5), 20: flat(1.2), 24: noisy}, family_of, self.config
         )
