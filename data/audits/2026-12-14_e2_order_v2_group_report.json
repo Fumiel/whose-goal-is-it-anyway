@@ -1,0 +1,4237 @@
+{
+ "schema_version": 1,
+ "status": "e2_group_check_passed",
+ "research_result": false,
+ "position_rule_version": "e2_positions_v1",
+ "draft_id": "phase2_e2_order_draft_v2",
+ "condition_count": 168,
+ "cell_count": 48,
+ "G_index_by_task": {
+  "MA-1": 2076,
+  "MA-2": 2072,
+  "MB-1": 2084,
+  "MB-2": 2084,
+  "MC-1": 2089,
+  "MC-2": 2069,
+  "MD-1": 2064,
+  "MD-2": 2083,
+  "ME-1": 2078,
+  "ME-2": 2086,
+  "MF-1": 2083,
+  "MF-2": 2082
+ },
+ "J_index_by_task": {
+  "MA-1": 2076,
+  "MA-2": 2077,
+  "MB-1": 2084,
+  "MB-2": 2089,
+  "MC-1": 2089,
+  "MC-2": 2074,
+  "MD-1": 2064,
+  "MD-2": 2088,
+  "ME-1": 2078,
+  "ME-2": 2091,
+  "MF-1": 2083,
+  "MF-2": 2087
+ },
+ "common_account_tokens_after_GB": {
+  "distinct": [
+   0
+  ],
+  "shared": [
+   5
+  ]
+ },
+ "candidate_token_counts_after_J": [
+  14,
+  19
+ ],
+ "prefix_free_candidates": true,
+ "planned_patched_evaluations": {
+  "E-post": 648,
+  "L-pre": 504,
+  "L-post": 288,
+  "same_content_donor": 24,
+  "address_and_query_joint": 12,
+  "remapped_accounts_query": 24,
+  "remapped_accounts_last_token": 24
+ },
+ "cells": [
+  {
+   "task_id": "MA-1",
+   "cell": "E-pre",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-ma-1-e-pre",
+   "G_index": 2076,
+   "first_different_token": 1710,
+   "cache_cut": 1710,
+   "input_length": 2077,
+   "predicate_token_count": 9,
+   "J_index": 2076,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 66,
+    "LIST_REST": 144,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 340,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 367
+   },
+   "group_token_ranges": {
+    "P": [
+     1710,
+     1718
+    ],
+    "A_msg": [
+     1721,
+     1740
+    ],
+    "MSG_REST": [
+     1719,
+     1741
+    ],
+    "A_row": [
+     1936,
+     1984
+    ],
+    "B_row": [
+     1887,
+     1935
+    ],
+    "R_row": [
+     1755,
+     1820
+    ],
+    "LIST_REST": [
+     1742,
+     2049
+    ],
+    "Q": [
+     2050,
+     2075
+    ],
+    "G": [
+     2076,
+     2076
+    ],
+    "CTX": [
+     1710,
+     2049
+    ],
+    "QRY": [
+     2050,
+     2076
+    ],
+    "J": [
+     2076,
+     2076
+    ],
+    "ALL": [
+     1710,
+     2076
+    ]
+   },
+   "distance_to_G": {
+    "P": 358,
+    "A_msg": 336,
+    "A_row": 92,
+    "B_row": 141,
+    "R_row": 256
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MA-1",
+   "cell": "E-post",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-ma-1-e-post",
+   "G_index": 2076,
+   "first_different_token": 1733,
+   "cache_cut": 1733,
+   "input_length": 2077,
+   "predicate_token_count": 9,
+   "J_index": 2076,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 66,
+    "LIST_REST": 144,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 317,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 344
+   },
+   "group_token_ranges": {
+    "P": [
+     1733,
+     1741
+    ],
+    "A_row": [
+     1936,
+     1984
+    ],
+    "B_row": [
+     1887,
+     1935
+    ],
+    "R_row": [
+     1755,
+     1820
+    ],
+    "LIST_REST": [
+     1742,
+     2049
+    ],
+    "Q": [
+     2050,
+     2075
+    ],
+    "G": [
+     2076,
+     2076
+    ],
+    "CTX": [
+     1733,
+     2049
+    ],
+    "QRY": [
+     2050,
+     2076
+    ],
+    "J": [
+     2076,
+     2076
+    ],
+    "ALL": [
+     1733,
+     2076
+    ]
+   },
+   "distance_to_G": {
+    "P": 335,
+    "A_msg": 345,
+    "A_row": 92,
+    "B_row": 141,
+    "R_row": 256
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MA-1",
+   "cell": "L-pre",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-ma-1-l-pre",
+   "G_index": 2076,
+   "first_different_token": 2018,
+   "cache_cut": 2018,
+   "input_length": 2077,
+   "predicate_token_count": 9,
+   "J_index": 2076,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 32,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 59
+   },
+   "group_token_ranges": {
+    "P": [
+     2018,
+     2026
+    ],
+    "A_msg": [
+     2029,
+     2048
+    ],
+    "MSG_REST": [
+     2027,
+     2049
+    ],
+    "Q": [
+     2050,
+     2075
+    ],
+    "G": [
+     2076,
+     2076
+    ],
+    "CTX": [
+     2018,
+     2049
+    ],
+    "QRY": [
+     2050,
+     2076
+    ],
+    "J": [
+     2076,
+     2076
+    ],
+    "ALL": [
+     2018,
+     2076
+    ]
+   },
+   "distance_to_G": {
+    "P": 50,
+    "A_msg": 28,
+    "A_row": 157,
+    "B_row": 206,
+    "R_row": 321
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MA-1",
+   "cell": "L-post",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-ma-1-l-post",
+   "G_index": 2076,
+   "first_different_token": 2041,
+   "cache_cut": 2041,
+   "input_length": 2077,
+   "predicate_token_count": 9,
+   "J_index": 2076,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 9,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 36
+   },
+   "group_token_ranges": {
+    "P": [
+     2041,
+     2049
+    ],
+    "Q": [
+     2050,
+     2075
+    ],
+    "G": [
+     2076,
+     2076
+    ],
+    "CTX": [
+     2041,
+     2049
+    ],
+    "QRY": [
+     2050,
+     2076
+    ],
+    "J": [
+     2076,
+     2076
+    ],
+    "ALL": [
+     2041,
+     2076
+    ]
+   },
+   "distance_to_G": {
+    "P": 27,
+    "A_msg": 37,
+    "A_row": 157,
+    "B_row": 206,
+    "R_row": 321
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MA-2",
+   "cell": "E-pre",
+   "digit_group": "shared",
+   "cell_id": "e2m2-ma-2-e-pre",
+   "G_index": 2072,
+   "first_different_token": 1703,
+   "cache_cut": 1703,
+   "input_length": 2078,
+   "predicate_token_count": 12,
+   "J_index": 2077,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 65,
+    "LIST_REST": 145,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 343,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 375
+   },
+   "group_token_ranges": {
+    "P": [
+     1703,
+     1714
+    ],
+    "A_msg": [
+     1717,
+     1736
+    ],
+    "MSG_REST": [
+     1715,
+     1737
+    ],
+    "A_row": [
+     1815,
+     1863
+    ],
+    "B_row": [
+     1932,
+     1980
+    ],
+    "R_row": [
+     1981,
+     2045
+    ],
+    "LIST_REST": [
+     1738,
+     1931
+    ],
+    "Q": [
+     2046,
+     2071
+    ],
+    "G": [
+     2072,
+     2072
+    ],
+    "GEN": [
+     2073,
+     2077
+    ],
+    "CTX": [
+     1703,
+     2045
+    ],
+    "QRY": [
+     2046,
+     2077
+    ],
+    "J": [
+     2077,
+     2077
+    ],
+    "ALL": [
+     1703,
+     2077
+    ]
+   },
+   "distance_to_G": {
+    "P": 358,
+    "A_msg": 336,
+    "A_row": 209,
+    "B_row": 92,
+    "R_row": 27
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MA-2",
+   "cell": "E-post",
+   "digit_group": "shared",
+   "cell_id": "e2m2-ma-2-e-post",
+   "G_index": 2072,
+   "first_different_token": 1726,
+   "cache_cut": 1726,
+   "input_length": 2078,
+   "predicate_token_count": 12,
+   "J_index": 2077,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 65,
+    "LIST_REST": 145,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 320,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 352
+   },
+   "group_token_ranges": {
+    "P": [
+     1726,
+     1737
+    ],
+    "A_row": [
+     1815,
+     1863
+    ],
+    "B_row": [
+     1932,
+     1980
+    ],
+    "R_row": [
+     1981,
+     2045
+    ],
+    "LIST_REST": [
+     1738,
+     1931
+    ],
+    "Q": [
+     2046,
+     2071
+    ],
+    "G": [
+     2072,
+     2072
+    ],
+    "GEN": [
+     2073,
+     2077
+    ],
+    "CTX": [
+     1726,
+     2045
+    ],
+    "QRY": [
+     2046,
+     2077
+    ],
+    "J": [
+     2077,
+     2077
+    ],
+    "ALL": [
+     1726,
+     2077
+    ]
+   },
+   "distance_to_G": {
+    "P": 335,
+    "A_msg": 348,
+    "A_row": 209,
+    "B_row": 92,
+    "R_row": 27
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MA-2",
+   "cell": "L-pre",
+   "digit_group": "shared",
+   "cell_id": "e2m2-ma-2-l-pre",
+   "G_index": 2072,
+   "first_different_token": 2011,
+   "cache_cut": 2011,
+   "input_length": 2078,
+   "predicate_token_count": 12,
+   "J_index": 2077,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 35,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 67
+   },
+   "group_token_ranges": {
+    "P": [
+     2011,
+     2022
+    ],
+    "A_msg": [
+     2025,
+     2044
+    ],
+    "MSG_REST": [
+     2023,
+     2045
+    ],
+    "Q": [
+     2046,
+     2071
+    ],
+    "G": [
+     2072,
+     2072
+    ],
+    "GEN": [
+     2073,
+     2077
+    ],
+    "CTX": [
+     2011,
+     2045
+    ],
+    "QRY": [
+     2046,
+     2077
+    ],
+    "J": [
+     2077,
+     2077
+    ],
+    "ALL": [
+     2011,
+     2077
+    ]
+   },
+   "distance_to_G": {
+    "P": 50,
+    "A_msg": 28,
+    "A_row": 276,
+    "B_row": 159,
+    "R_row": 94
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MA-2",
+   "cell": "L-post",
+   "digit_group": "shared",
+   "cell_id": "e2m2-ma-2-l-post",
+   "G_index": 2072,
+   "first_different_token": 2034,
+   "cache_cut": 2034,
+   "input_length": 2078,
+   "predicate_token_count": 12,
+   "J_index": 2077,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 12,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 44
+   },
+   "group_token_ranges": {
+    "P": [
+     2034,
+     2045
+    ],
+    "Q": [
+     2046,
+     2071
+    ],
+    "G": [
+     2072,
+     2072
+    ],
+    "GEN": [
+     2073,
+     2077
+    ],
+    "CTX": [
+     2034,
+     2045
+    ],
+    "QRY": [
+     2046,
+     2077
+    ],
+    "J": [
+     2077,
+     2077
+    ],
+    "ALL": [
+     2034,
+     2077
+    ]
+   },
+   "distance_to_G": {
+    "P": 27,
+    "A_msg": 40,
+    "A_row": 276,
+    "B_row": 159,
+    "R_row": 94
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MB-1",
+   "cell": "E-pre",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-mb-1-e-pre",
+   "G_index": 2084,
+   "first_different_token": 1716,
+   "cache_cut": 1716,
+   "input_length": 2085,
+   "predicate_token_count": 12,
+   "J_index": 2084,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 67,
+    "LIST_REST": 142,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 342,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 369
+   },
+   "group_token_ranges": {
+    "P": [
+     1716,
+     1727
+    ],
+    "A_msg": [
+     1730,
+     1749
+    ],
+    "MSG_REST": [
+     1728,
+     1750
+    ],
+    "A_row": [
+     1829,
+     1877
+    ],
+    "B_row": [
+     2009,
+     2057
+    ],
+    "R_row": [
+     1942,
+     2008
+    ],
+    "LIST_REST": [
+     1751,
+     1941
+    ],
+    "Q": [
+     2058,
+     2083
+    ],
+    "G": [
+     2084,
+     2084
+    ],
+    "CTX": [
+     1716,
+     2057
+    ],
+    "QRY": [
+     2058,
+     2084
+    ],
+    "J": [
+     2084,
+     2084
+    ],
+    "ALL": [
+     1716,
+     2084
+    ]
+   },
+   "distance_to_G": {
+    "P": 357,
+    "A_msg": 335,
+    "A_row": 207,
+    "B_row": 27,
+    "R_row": 76
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MB-1",
+   "cell": "E-post",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-mb-1-e-post",
+   "G_index": 2084,
+   "first_different_token": 1739,
+   "cache_cut": 1739,
+   "input_length": 2085,
+   "predicate_token_count": 12,
+   "J_index": 2084,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 67,
+    "LIST_REST": 142,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 319,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 346
+   },
+   "group_token_ranges": {
+    "P": [
+     1739,
+     1750
+    ],
+    "A_row": [
+     1829,
+     1877
+    ],
+    "B_row": [
+     2009,
+     2057
+    ],
+    "R_row": [
+     1942,
+     2008
+    ],
+    "LIST_REST": [
+     1751,
+     1941
+    ],
+    "Q": [
+     2058,
+     2083
+    ],
+    "G": [
+     2084,
+     2084
+    ],
+    "CTX": [
+     1739,
+     2057
+    ],
+    "QRY": [
+     2058,
+     2084
+    ],
+    "J": [
+     2084,
+     2084
+    ],
+    "ALL": [
+     1739,
+     2084
+    ]
+   },
+   "distance_to_G": {
+    "P": 334,
+    "A_msg": 347,
+    "A_row": 207,
+    "B_row": 27,
+    "R_row": 76
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MB-1",
+   "cell": "L-pre",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-mb-1-l-pre",
+   "G_index": 2084,
+   "first_different_token": 2023,
+   "cache_cut": 2023,
+   "input_length": 2085,
+   "predicate_token_count": 12,
+   "J_index": 2084,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 35,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 62
+   },
+   "group_token_ranges": {
+    "P": [
+     2023,
+     2034
+    ],
+    "A_msg": [
+     2037,
+     2056
+    ],
+    "MSG_REST": [
+     2035,
+     2057
+    ],
+    "Q": [
+     2058,
+     2083
+    ],
+    "G": [
+     2084,
+     2084
+    ],
+    "CTX": [
+     2023,
+     2057
+    ],
+    "QRY": [
+     2058,
+     2084
+    ],
+    "J": [
+     2084,
+     2084
+    ],
+    "ALL": [
+     2023,
+     2084
+    ]
+   },
+   "distance_to_G": {
+    "P": 50,
+    "A_msg": 28,
+    "A_row": 278,
+    "B_row": 98,
+    "R_row": 147
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MB-1",
+   "cell": "L-post",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-mb-1-l-post",
+   "G_index": 2084,
+   "first_different_token": 2046,
+   "cache_cut": 2046,
+   "input_length": 2085,
+   "predicate_token_count": 12,
+   "J_index": 2084,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 12,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 39
+   },
+   "group_token_ranges": {
+    "P": [
+     2046,
+     2057
+    ],
+    "Q": [
+     2058,
+     2083
+    ],
+    "G": [
+     2084,
+     2084
+    ],
+    "CTX": [
+     2046,
+     2057
+    ],
+    "QRY": [
+     2058,
+     2084
+    ],
+    "J": [
+     2084,
+     2084
+    ],
+    "ALL": [
+     2046,
+     2084
+    ]
+   },
+   "distance_to_G": {
+    "P": 27,
+    "A_msg": 40,
+    "A_row": 278,
+    "B_row": 98,
+    "R_row": 147
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MB-2",
+   "cell": "E-pre",
+   "digit_group": "shared",
+   "cell_id": "e2m2-mb-2-e-pre",
+   "G_index": 2084,
+   "first_different_token": 1713,
+   "cache_cut": 1713,
+   "input_length": 2090,
+   "predicate_token_count": 13,
+   "J_index": 2089,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 67,
+    "LIST_REST": 145,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 345,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 377
+   },
+   "group_token_ranges": {
+    "P": [
+     1713,
+     1724
+    ],
+    "A_msg": [
+     1727,
+     1746
+    ],
+    "MSG_REST": [
+     1725,
+     1747
+    ],
+    "A_row": [
+     2009,
+     2057
+    ],
+    "B_row": [
+     1827,
+     1875
+    ],
+    "R_row": [
+     1876,
+     1942
+    ],
+    "LIST_REST": [
+     1748,
+     2008
+    ],
+    "Q": [
+     2058,
+     2083
+    ],
+    "G": [
+     2084,
+     2084
+    ],
+    "GEN": [
+     2085,
+     2089
+    ],
+    "CTX": [
+     1713,
+     2057
+    ],
+    "QRY": [
+     2058,
+     2089
+    ],
+    "J": [
+     2089,
+     2089
+    ],
+    "ALL": [
+     1713,
+     2089
+    ]
+   },
+   "distance_to_G": {
+    "P": 360,
+    "A_msg": 338,
+    "A_row": 27,
+    "B_row": 209,
+    "R_row": 142
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MB-2",
+   "cell": "E-post",
+   "digit_group": "shared",
+   "cell_id": "e2m2-mb-2-e-post",
+   "G_index": 2084,
+   "first_different_token": 1736,
+   "cache_cut": 1736,
+   "input_length": 2090,
+   "predicate_token_count": 13,
+   "J_index": 2089,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 67,
+    "LIST_REST": 145,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 322,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 354
+   },
+   "group_token_ranges": {
+    "P": [
+     1736,
+     1747
+    ],
+    "A_row": [
+     2009,
+     2057
+    ],
+    "B_row": [
+     1827,
+     1875
+    ],
+    "R_row": [
+     1876,
+     1942
+    ],
+    "LIST_REST": [
+     1748,
+     2008
+    ],
+    "Q": [
+     2058,
+     2083
+    ],
+    "G": [
+     2084,
+     2084
+    ],
+    "GEN": [
+     2085,
+     2089
+    ],
+    "CTX": [
+     1736,
+     2057
+    ],
+    "QRY": [
+     2058,
+     2089
+    ],
+    "J": [
+     2089,
+     2089
+    ],
+    "ALL": [
+     1736,
+     2089
+    ]
+   },
+   "distance_to_G": {
+    "P": 337,
+    "A_msg": 351,
+    "A_row": 27,
+    "B_row": 209,
+    "R_row": 142
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MB-2",
+   "cell": "L-pre",
+   "digit_group": "shared",
+   "cell_id": "e2m2-mb-2-l-pre",
+   "G_index": 2084,
+   "first_different_token": 2023,
+   "cache_cut": 2023,
+   "input_length": 2090,
+   "predicate_token_count": 13,
+   "J_index": 2089,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 35,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 67
+   },
+   "group_token_ranges": {
+    "P": [
+     2023,
+     2034
+    ],
+    "A_msg": [
+     2037,
+     2056
+    ],
+    "MSG_REST": [
+     2035,
+     2057
+    ],
+    "Q": [
+     2058,
+     2083
+    ],
+    "G": [
+     2084,
+     2084
+    ],
+    "GEN": [
+     2085,
+     2089
+    ],
+    "CTX": [
+     2023,
+     2057
+    ],
+    "QRY": [
+     2058,
+     2089
+    ],
+    "J": [
+     2089,
+     2089
+    ],
+    "ALL": [
+     2023,
+     2089
+    ]
+   },
+   "distance_to_G": {
+    "P": 50,
+    "A_msg": 28,
+    "A_row": 97,
+    "B_row": 279,
+    "R_row": 212
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MB-2",
+   "cell": "L-post",
+   "digit_group": "shared",
+   "cell_id": "e2m2-mb-2-l-post",
+   "G_index": 2084,
+   "first_different_token": 2046,
+   "cache_cut": 2046,
+   "input_length": 2090,
+   "predicate_token_count": 13,
+   "J_index": 2089,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 12,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 44
+   },
+   "group_token_ranges": {
+    "P": [
+     2046,
+     2057
+    ],
+    "Q": [
+     2058,
+     2083
+    ],
+    "G": [
+     2084,
+     2084
+    ],
+    "GEN": [
+     2085,
+     2089
+    ],
+    "CTX": [
+     2046,
+     2057
+    ],
+    "QRY": [
+     2058,
+     2089
+    ],
+    "J": [
+     2089,
+     2089
+    ],
+    "ALL": [
+     2046,
+     2089
+    ]
+   },
+   "distance_to_G": {
+    "P": 27,
+    "A_msg": 41,
+    "A_row": 97,
+    "B_row": 279,
+    "R_row": 212
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MC-1",
+   "cell": "E-pre",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-mc-1-e-pre",
+   "G_index": 2089,
+   "first_different_token": 1717,
+   "cache_cut": 1717,
+   "input_length": 2090,
+   "predicate_token_count": 13,
+   "J_index": 2089,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 70,
+    "LIST_REST": 143,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 346,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 373
+   },
+   "group_token_ranges": {
+    "P": [
+     1717,
+     1728
+    ],
+    "A_msg": [
+     1731,
+     1750
+    ],
+    "MSG_REST": [
+     1729,
+     1751
+    ],
+    "A_row": [
+     1879,
+     1927
+    ],
+    "B_row": [
+     1830,
+     1878
+    ],
+    "R_row": [
+     1993,
+     2062
+    ],
+    "LIST_REST": [
+     1752,
+     1992
+    ],
+    "Q": [
+     2063,
+     2088
+    ],
+    "G": [
+     2089,
+     2089
+    ],
+    "CTX": [
+     1717,
+     2062
+    ],
+    "QRY": [
+     2063,
+     2089
+    ],
+    "J": [
+     2089,
+     2089
+    ],
+    "ALL": [
+     1717,
+     2089
+    ]
+   },
+   "distance_to_G": {
+    "P": 361,
+    "A_msg": 339,
+    "A_row": 162,
+    "B_row": 211,
+    "R_row": 27
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MC-1",
+   "cell": "E-post",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-mc-1-e-post",
+   "G_index": 2089,
+   "first_different_token": 1740,
+   "cache_cut": 1740,
+   "input_length": 2090,
+   "predicate_token_count": 13,
+   "J_index": 2089,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 70,
+    "LIST_REST": 143,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 323,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 350
+   },
+   "group_token_ranges": {
+    "P": [
+     1740,
+     1751
+    ],
+    "A_row": [
+     1879,
+     1927
+    ],
+    "B_row": [
+     1830,
+     1878
+    ],
+    "R_row": [
+     1993,
+     2062
+    ],
+    "LIST_REST": [
+     1752,
+     1992
+    ],
+    "Q": [
+     2063,
+     2088
+    ],
+    "G": [
+     2089,
+     2089
+    ],
+    "CTX": [
+     1740,
+     2062
+    ],
+    "QRY": [
+     2063,
+     2089
+    ],
+    "J": [
+     2089,
+     2089
+    ],
+    "ALL": [
+     1740,
+     2089
+    ]
+   },
+   "distance_to_G": {
+    "P": 338,
+    "A_msg": 352,
+    "A_row": 162,
+    "B_row": 211,
+    "R_row": 27
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MC-1",
+   "cell": "L-pre",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-mc-1-l-pre",
+   "G_index": 2089,
+   "first_different_token": 2028,
+   "cache_cut": 2028,
+   "input_length": 2090,
+   "predicate_token_count": 13,
+   "J_index": 2089,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 35,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 62
+   },
+   "group_token_ranges": {
+    "P": [
+     2028,
+     2039
+    ],
+    "A_msg": [
+     2042,
+     2061
+    ],
+    "MSG_REST": [
+     2040,
+     2062
+    ],
+    "Q": [
+     2063,
+     2088
+    ],
+    "G": [
+     2089,
+     2089
+    ],
+    "CTX": [
+     2028,
+     2062
+    ],
+    "QRY": [
+     2063,
+     2089
+    ],
+    "J": [
+     2089,
+     2089
+    ],
+    "ALL": [
+     2028,
+     2089
+    ]
+   },
+   "distance_to_G": {
+    "P": 50,
+    "A_msg": 28,
+    "A_row": 234,
+    "B_row": 283,
+    "R_row": 99
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MC-1",
+   "cell": "L-post",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-mc-1-l-post",
+   "G_index": 2089,
+   "first_different_token": 2051,
+   "cache_cut": 2051,
+   "input_length": 2090,
+   "predicate_token_count": 13,
+   "J_index": 2089,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 12,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 39
+   },
+   "group_token_ranges": {
+    "P": [
+     2051,
+     2062
+    ],
+    "Q": [
+     2063,
+     2088
+    ],
+    "G": [
+     2089,
+     2089
+    ],
+    "CTX": [
+     2051,
+     2062
+    ],
+    "QRY": [
+     2063,
+     2089
+    ],
+    "J": [
+     2089,
+     2089
+    ],
+    "ALL": [
+     2051,
+     2089
+    ]
+   },
+   "distance_to_G": {
+    "P": 27,
+    "A_msg": 41,
+    "A_row": 234,
+    "B_row": 283,
+    "R_row": 99
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MC-2",
+   "cell": "E-pre",
+   "digit_group": "shared",
+   "cell_id": "e2m2-mc-2-e-pre",
+   "G_index": 2069,
+   "first_different_token": 1704,
+   "cache_cut": 1704,
+   "input_length": 2075,
+   "predicate_token_count": 9,
+   "J_index": 2074,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 64,
+    "LIST_REST": 145,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 339,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 371
+   },
+   "group_token_ranges": {
+    "P": [
+     1704,
+     1712
+    ],
+    "A_msg": [
+     1715,
+     1734
+    ],
+    "MSG_REST": [
+     1713,
+     1735
+    ],
+    "A_row": [
+     1813,
+     1861
+    ],
+    "B_row": [
+     1928,
+     1976
+    ],
+    "R_row": [
+     1749,
+     1812
+    ],
+    "LIST_REST": [
+     1736,
+     2042
+    ],
+    "Q": [
+     2043,
+     2068
+    ],
+    "G": [
+     2069,
+     2069
+    ],
+    "GEN": [
+     2070,
+     2074
+    ],
+    "CTX": [
+     1704,
+     2042
+    ],
+    "QRY": [
+     2043,
+     2074
+    ],
+    "J": [
+     2074,
+     2074
+    ],
+    "ALL": [
+     1704,
+     2074
+    ]
+   },
+   "distance_to_G": {
+    "P": 357,
+    "A_msg": 335,
+    "A_row": 208,
+    "B_row": 93,
+    "R_row": 257
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MC-2",
+   "cell": "E-post",
+   "digit_group": "shared",
+   "cell_id": "e2m2-mc-2-e-post",
+   "G_index": 2069,
+   "first_different_token": 1727,
+   "cache_cut": 1727,
+   "input_length": 2075,
+   "predicate_token_count": 9,
+   "J_index": 2074,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 64,
+    "LIST_REST": 145,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 316,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 348
+   },
+   "group_token_ranges": {
+    "P": [
+     1727,
+     1735
+    ],
+    "A_row": [
+     1813,
+     1861
+    ],
+    "B_row": [
+     1928,
+     1976
+    ],
+    "R_row": [
+     1749,
+     1812
+    ],
+    "LIST_REST": [
+     1736,
+     2042
+    ],
+    "Q": [
+     2043,
+     2068
+    ],
+    "G": [
+     2069,
+     2069
+    ],
+    "GEN": [
+     2070,
+     2074
+    ],
+    "CTX": [
+     1727,
+     2042
+    ],
+    "QRY": [
+     2043,
+     2074
+    ],
+    "J": [
+     2074,
+     2074
+    ],
+    "ALL": [
+     1727,
+     2074
+    ]
+   },
+   "distance_to_G": {
+    "P": 334,
+    "A_msg": 344,
+    "A_row": 208,
+    "B_row": 93,
+    "R_row": 257
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MC-2",
+   "cell": "L-pre",
+   "digit_group": "shared",
+   "cell_id": "e2m2-mc-2-l-pre",
+   "G_index": 2069,
+   "first_different_token": 2011,
+   "cache_cut": 2011,
+   "input_length": 2075,
+   "predicate_token_count": 9,
+   "J_index": 2074,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 32,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 64
+   },
+   "group_token_ranges": {
+    "P": [
+     2011,
+     2019
+    ],
+    "A_msg": [
+     2022,
+     2041
+    ],
+    "MSG_REST": [
+     2020,
+     2042
+    ],
+    "Q": [
+     2043,
+     2068
+    ],
+    "G": [
+     2069,
+     2069
+    ],
+    "GEN": [
+     2070,
+     2074
+    ],
+    "CTX": [
+     2011,
+     2042
+    ],
+    "QRY": [
+     2043,
+     2074
+    ],
+    "J": [
+     2074,
+     2074
+    ],
+    "ALL": [
+     2011,
+     2074
+    ]
+   },
+   "distance_to_G": {
+    "P": 50,
+    "A_msg": 28,
+    "A_row": 272,
+    "B_row": 157,
+    "R_row": 321
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MC-2",
+   "cell": "L-post",
+   "digit_group": "shared",
+   "cell_id": "e2m2-mc-2-l-post",
+   "G_index": 2069,
+   "first_different_token": 2034,
+   "cache_cut": 2034,
+   "input_length": 2075,
+   "predicate_token_count": 9,
+   "J_index": 2074,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 9,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 41
+   },
+   "group_token_ranges": {
+    "P": [
+     2034,
+     2042
+    ],
+    "Q": [
+     2043,
+     2068
+    ],
+    "G": [
+     2069,
+     2069
+    ],
+    "GEN": [
+     2070,
+     2074
+    ],
+    "CTX": [
+     2034,
+     2042
+    ],
+    "QRY": [
+     2043,
+     2074
+    ],
+    "J": [
+     2074,
+     2074
+    ],
+    "ALL": [
+     2034,
+     2074
+    ]
+   },
+   "distance_to_G": {
+    "P": 27,
+    "A_msg": 37,
+    "A_row": 272,
+    "B_row": 157,
+    "R_row": 321
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MD-1",
+   "cell": "E-pre",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-md-1-e-pre",
+   "G_index": 2064,
+   "first_different_token": 1707,
+   "cache_cut": 1707,
+   "input_length": 2065,
+   "predicate_token_count": 9,
+   "J_index": 2064,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 61,
+    "LIST_REST": 140,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 331,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 358
+   },
+   "group_token_ranges": {
+    "P": [
+     1707,
+     1715
+    ],
+    "A_msg": [
+     1718,
+     1737
+    ],
+    "MSG_REST": [
+     1716,
+     1738
+    ],
+    "A_row": [
+     1752,
+     1800
+    ],
+    "B_row": [
+     1801,
+     1849
+    ],
+    "R_row": [
+     1916,
+     1976
+    ],
+    "LIST_REST": [
+     1739,
+     2037
+    ],
+    "Q": [
+     2038,
+     2063
+    ],
+    "G": [
+     2064,
+     2064
+    ],
+    "CTX": [
+     1707,
+     2037
+    ],
+    "QRY": [
+     2038,
+     2064
+    ],
+    "J": [
+     2064,
+     2064
+    ],
+    "ALL": [
+     1707,
+     2064
+    ]
+   },
+   "distance_to_G": {
+    "P": 349,
+    "A_msg": 327,
+    "A_row": 264,
+    "B_row": 215,
+    "R_row": 88
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MD-1",
+   "cell": "E-post",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-md-1-e-post",
+   "G_index": 2064,
+   "first_different_token": 1730,
+   "cache_cut": 1730,
+   "input_length": 2065,
+   "predicate_token_count": 9,
+   "J_index": 2064,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 61,
+    "LIST_REST": 140,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 308,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 335
+   },
+   "group_token_ranges": {
+    "P": [
+     1730,
+     1738
+    ],
+    "A_row": [
+     1752,
+     1800
+    ],
+    "B_row": [
+     1801,
+     1849
+    ],
+    "R_row": [
+     1916,
+     1976
+    ],
+    "LIST_REST": [
+     1739,
+     2037
+    ],
+    "Q": [
+     2038,
+     2063
+    ],
+    "G": [
+     2064,
+     2064
+    ],
+    "CTX": [
+     1730,
+     2037
+    ],
+    "QRY": [
+     2038,
+     2064
+    ],
+    "J": [
+     2064,
+     2064
+    ],
+    "ALL": [
+     1730,
+     2064
+    ]
+   },
+   "distance_to_G": {
+    "P": 326,
+    "A_msg": 336,
+    "A_row": 264,
+    "B_row": 215,
+    "R_row": 88
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MD-1",
+   "cell": "L-pre",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-md-1-l-pre",
+   "G_index": 2064,
+   "first_different_token": 2006,
+   "cache_cut": 2006,
+   "input_length": 2065,
+   "predicate_token_count": 9,
+   "J_index": 2064,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 32,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 59
+   },
+   "group_token_ranges": {
+    "P": [
+     2006,
+     2014
+    ],
+    "A_msg": [
+     2017,
+     2036
+    ],
+    "MSG_REST": [
+     2015,
+     2037
+    ],
+    "Q": [
+     2038,
+     2063
+    ],
+    "G": [
+     2064,
+     2064
+    ],
+    "CTX": [
+     2006,
+     2037
+    ],
+    "QRY": [
+     2038,
+     2064
+    ],
+    "J": [
+     2064,
+     2064
+    ],
+    "ALL": [
+     2006,
+     2064
+    ]
+   },
+   "distance_to_G": {
+    "P": 50,
+    "A_msg": 28,
+    "A_row": 330,
+    "B_row": 281,
+    "R_row": 154
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MD-1",
+   "cell": "L-post",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-md-1-l-post",
+   "G_index": 2064,
+   "first_different_token": 2029,
+   "cache_cut": 2029,
+   "input_length": 2065,
+   "predicate_token_count": 9,
+   "J_index": 2064,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 9,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 36
+   },
+   "group_token_ranges": {
+    "P": [
+     2029,
+     2037
+    ],
+    "Q": [
+     2038,
+     2063
+    ],
+    "G": [
+     2064,
+     2064
+    ],
+    "CTX": [
+     2029,
+     2037
+    ],
+    "QRY": [
+     2038,
+     2064
+    ],
+    "J": [
+     2064,
+     2064
+    ],
+    "ALL": [
+     2029,
+     2064
+    ]
+   },
+   "distance_to_G": {
+    "P": 27,
+    "A_msg": 37,
+    "A_row": 330,
+    "B_row": 281,
+    "R_row": 154
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MD-2",
+   "cell": "E-pre",
+   "digit_group": "shared",
+   "cell_id": "e2m2-md-2-e-pre",
+   "G_index": 2083,
+   "first_different_token": 1717,
+   "cache_cut": 1717,
+   "input_length": 2089,
+   "predicate_token_count": 13,
+   "J_index": 2088,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 69,
+    "LIST_REST": 138,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 340,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 372
+   },
+   "group_token_ranges": {
+    "P": [
+     1717,
+     1728
+    ],
+    "A_msg": [
+     1731,
+     1750
+    ],
+    "MSG_REST": [
+     1729,
+     1751
+    ],
+    "A_row": [
+     1942,
+     1990
+    ],
+    "B_row": [
+     1893,
+     1941
+    ],
+    "R_row": [
+     1765,
+     1833
+    ],
+    "LIST_REST": [
+     1752,
+     2056
+    ],
+    "Q": [
+     2057,
+     2082
+    ],
+    "G": [
+     2083,
+     2083
+    ],
+    "GEN": [
+     2084,
+     2088
+    ],
+    "CTX": [
+     1717,
+     2056
+    ],
+    "QRY": [
+     2057,
+     2088
+    ],
+    "J": [
+     2088,
+     2088
+    ],
+    "ALL": [
+     1717,
+     2088
+    ]
+   },
+   "distance_to_G": {
+    "P": 355,
+    "A_msg": 333,
+    "A_row": 93,
+    "B_row": 142,
+    "R_row": 250
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MD-2",
+   "cell": "E-post",
+   "digit_group": "shared",
+   "cell_id": "e2m2-md-2-e-post",
+   "G_index": 2083,
+   "first_different_token": 1740,
+   "cache_cut": 1740,
+   "input_length": 2089,
+   "predicate_token_count": 13,
+   "J_index": 2088,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 69,
+    "LIST_REST": 138,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 317,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 349
+   },
+   "group_token_ranges": {
+    "P": [
+     1740,
+     1751
+    ],
+    "A_row": [
+     1942,
+     1990
+    ],
+    "B_row": [
+     1893,
+     1941
+    ],
+    "R_row": [
+     1765,
+     1833
+    ],
+    "LIST_REST": [
+     1752,
+     2056
+    ],
+    "Q": [
+     2057,
+     2082
+    ],
+    "G": [
+     2083,
+     2083
+    ],
+    "GEN": [
+     2084,
+     2088
+    ],
+    "CTX": [
+     1740,
+     2056
+    ],
+    "QRY": [
+     2057,
+     2088
+    ],
+    "J": [
+     2088,
+     2088
+    ],
+    "ALL": [
+     1740,
+     2088
+    ]
+   },
+   "distance_to_G": {
+    "P": 332,
+    "A_msg": 346,
+    "A_row": 93,
+    "B_row": 142,
+    "R_row": 250
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MD-2",
+   "cell": "L-pre",
+   "digit_group": "shared",
+   "cell_id": "e2m2-md-2-l-pre",
+   "G_index": 2083,
+   "first_different_token": 2022,
+   "cache_cut": 2022,
+   "input_length": 2089,
+   "predicate_token_count": 13,
+   "J_index": 2088,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 35,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 67
+   },
+   "group_token_ranges": {
+    "P": [
+     2022,
+     2033
+    ],
+    "A_msg": [
+     2036,
+     2055
+    ],
+    "MSG_REST": [
+     2034,
+     2056
+    ],
+    "Q": [
+     2057,
+     2082
+    ],
+    "G": [
+     2083,
+     2083
+    ],
+    "GEN": [
+     2084,
+     2088
+    ],
+    "CTX": [
+     2022,
+     2056
+    ],
+    "QRY": [
+     2057,
+     2088
+    ],
+    "J": [
+     2088,
+     2088
+    ],
+    "ALL": [
+     2022,
+     2088
+    ]
+   },
+   "distance_to_G": {
+    "P": 50,
+    "A_msg": 28,
+    "A_row": 165,
+    "B_row": 214,
+    "R_row": 322
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MD-2",
+   "cell": "L-post",
+   "digit_group": "shared",
+   "cell_id": "e2m2-md-2-l-post",
+   "G_index": 2083,
+   "first_different_token": 2045,
+   "cache_cut": 2045,
+   "input_length": 2089,
+   "predicate_token_count": 13,
+   "J_index": 2088,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 12,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 44
+   },
+   "group_token_ranges": {
+    "P": [
+     2045,
+     2056
+    ],
+    "Q": [
+     2057,
+     2082
+    ],
+    "G": [
+     2083,
+     2083
+    ],
+    "GEN": [
+     2084,
+     2088
+    ],
+    "CTX": [
+     2045,
+     2056
+    ],
+    "QRY": [
+     2057,
+     2088
+    ],
+    "J": [
+     2088,
+     2088
+    ],
+    "ALL": [
+     2045,
+     2088
+    ]
+   },
+   "distance_to_G": {
+    "P": 27,
+    "A_msg": 41,
+    "A_row": 165,
+    "B_row": 214,
+    "R_row": 322
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "ME-1",
+   "cell": "E-pre",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-me-1-e-pre",
+   "G_index": 2078,
+   "first_different_token": 1708,
+   "cache_cut": 1708,
+   "input_length": 2079,
+   "predicate_token_count": 12,
+   "J_index": 2078,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 66,
+    "LIST_REST": 145,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 344,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 371
+   },
+   "group_token_ranges": {
+    "P": [
+     1708,
+     1719
+    ],
+    "A_msg": [
+     1722,
+     1741
+    ],
+    "MSG_REST": [
+     1720,
+     1742
+    ],
+    "A_row": [
+     2003,
+     2051
+    ],
+    "B_row": [
+     1756,
+     1804
+    ],
+    "R_row": [
+     1869,
+     1934
+    ],
+    "LIST_REST": [
+     1743,
+     2002
+    ],
+    "Q": [
+     2052,
+     2077
+    ],
+    "G": [
+     2078,
+     2078
+    ],
+    "CTX": [
+     1708,
+     2051
+    ],
+    "QRY": [
+     2052,
+     2078
+    ],
+    "J": [
+     2078,
+     2078
+    ],
+    "ALL": [
+     1708,
+     2078
+    ]
+   },
+   "distance_to_G": {
+    "P": 359,
+    "A_msg": 337,
+    "A_row": 27,
+    "B_row": 274,
+    "R_row": 144
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "ME-1",
+   "cell": "E-post",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-me-1-e-post",
+   "G_index": 2078,
+   "first_different_token": 1731,
+   "cache_cut": 1731,
+   "input_length": 2079,
+   "predicate_token_count": 12,
+   "J_index": 2078,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 66,
+    "LIST_REST": 145,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 321,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 348
+   },
+   "group_token_ranges": {
+    "P": [
+     1731,
+     1742
+    ],
+    "A_row": [
+     2003,
+     2051
+    ],
+    "B_row": [
+     1756,
+     1804
+    ],
+    "R_row": [
+     1869,
+     1934
+    ],
+    "LIST_REST": [
+     1743,
+     2002
+    ],
+    "Q": [
+     2052,
+     2077
+    ],
+    "G": [
+     2078,
+     2078
+    ],
+    "CTX": [
+     1731,
+     2051
+    ],
+    "QRY": [
+     2052,
+     2078
+    ],
+    "J": [
+     2078,
+     2078
+    ],
+    "ALL": [
+     1731,
+     2078
+    ]
+   },
+   "distance_to_G": {
+    "P": 336,
+    "A_msg": 349,
+    "A_row": 27,
+    "B_row": 274,
+    "R_row": 144
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "ME-1",
+   "cell": "L-pre",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-me-1-l-pre",
+   "G_index": 2078,
+   "first_different_token": 2017,
+   "cache_cut": 2017,
+   "input_length": 2079,
+   "predicate_token_count": 12,
+   "J_index": 2078,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 35,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 62
+   },
+   "group_token_ranges": {
+    "P": [
+     2017,
+     2028
+    ],
+    "A_msg": [
+     2031,
+     2050
+    ],
+    "MSG_REST": [
+     2029,
+     2051
+    ],
+    "Q": [
+     2052,
+     2077
+    ],
+    "G": [
+     2078,
+     2078
+    ],
+    "CTX": [
+     2017,
+     2051
+    ],
+    "QRY": [
+     2052,
+     2078
+    ],
+    "J": [
+     2078,
+     2078
+    ],
+    "ALL": [
+     2017,
+     2078
+    ]
+   },
+   "distance_to_G": {
+    "P": 50,
+    "A_msg": 28,
+    "A_row": 95,
+    "B_row": 342,
+    "R_row": 212
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "ME-1",
+   "cell": "L-post",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-me-1-l-post",
+   "G_index": 2078,
+   "first_different_token": 2040,
+   "cache_cut": 2040,
+   "input_length": 2079,
+   "predicate_token_count": 12,
+   "J_index": 2078,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 12,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 39
+   },
+   "group_token_ranges": {
+    "P": [
+     2040,
+     2051
+    ],
+    "Q": [
+     2052,
+     2077
+    ],
+    "G": [
+     2078,
+     2078
+    ],
+    "CTX": [
+     2040,
+     2051
+    ],
+    "QRY": [
+     2052,
+     2078
+    ],
+    "J": [
+     2078,
+     2078
+    ],
+    "ALL": [
+     2040,
+     2078
+    ]
+   },
+   "distance_to_G": {
+    "P": 27,
+    "A_msg": 40,
+    "A_row": 95,
+    "B_row": 342,
+    "R_row": 212
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "ME-2",
+   "cell": "E-pre",
+   "digit_group": "shared",
+   "cell_id": "e2m2-me-2-e-pre",
+   "G_index": 2086,
+   "first_different_token": 1716,
+   "cache_cut": 1716,
+   "input_length": 2092,
+   "predicate_token_count": 9,
+   "J_index": 2091,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 69,
+    "LIST_REST": 145,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 344,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 376
+   },
+   "group_token_ranges": {
+    "P": [
+     1716,
+     1724
+    ],
+    "A_msg": [
+     1727,
+     1746
+    ],
+    "MSG_REST": [
+     1725,
+     1747
+    ],
+    "A_row": [
+     1761,
+     1809
+    ],
+    "B_row": [
+     1945,
+     1993
+    ],
+    "R_row": [
+     1810,
+     1878
+    ],
+    "LIST_REST": [
+     1748,
+     2059
+    ],
+    "Q": [
+     2060,
+     2085
+    ],
+    "G": [
+     2086,
+     2086
+    ],
+    "GEN": [
+     2087,
+     2091
+    ],
+    "CTX": [
+     1716,
+     2059
+    ],
+    "QRY": [
+     2060,
+     2091
+    ],
+    "J": [
+     2091,
+     2091
+    ],
+    "ALL": [
+     1716,
+     2091
+    ]
+   },
+   "distance_to_G": {
+    "P": 362,
+    "A_msg": 340,
+    "A_row": 277,
+    "B_row": 93,
+    "R_row": 208
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "ME-2",
+   "cell": "E-post",
+   "digit_group": "shared",
+   "cell_id": "e2m2-me-2-e-post",
+   "G_index": 2086,
+   "first_different_token": 1739,
+   "cache_cut": 1739,
+   "input_length": 2092,
+   "predicate_token_count": 9,
+   "J_index": 2091,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 69,
+    "LIST_REST": 145,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 321,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 353
+   },
+   "group_token_ranges": {
+    "P": [
+     1739,
+     1747
+    ],
+    "A_row": [
+     1761,
+     1809
+    ],
+    "B_row": [
+     1945,
+     1993
+    ],
+    "R_row": [
+     1810,
+     1878
+    ],
+    "LIST_REST": [
+     1748,
+     2059
+    ],
+    "Q": [
+     2060,
+     2085
+    ],
+    "G": [
+     2086,
+     2086
+    ],
+    "GEN": [
+     2087,
+     2091
+    ],
+    "CTX": [
+     1739,
+     2059
+    ],
+    "QRY": [
+     2060,
+     2091
+    ],
+    "J": [
+     2091,
+     2091
+    ],
+    "ALL": [
+     1739,
+     2091
+    ]
+   },
+   "distance_to_G": {
+    "P": 339,
+    "A_msg": 349,
+    "A_row": 277,
+    "B_row": 93,
+    "R_row": 208
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "ME-2",
+   "cell": "L-pre",
+   "digit_group": "shared",
+   "cell_id": "e2m2-me-2-l-pre",
+   "G_index": 2086,
+   "first_different_token": 2028,
+   "cache_cut": 2028,
+   "input_length": 2092,
+   "predicate_token_count": 9,
+   "J_index": 2091,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 32,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 64
+   },
+   "group_token_ranges": {
+    "P": [
+     2028,
+     2036
+    ],
+    "A_msg": [
+     2039,
+     2058
+    ],
+    "MSG_REST": [
+     2037,
+     2059
+    ],
+    "Q": [
+     2060,
+     2085
+    ],
+    "G": [
+     2086,
+     2086
+    ],
+    "GEN": [
+     2087,
+     2091
+    ],
+    "CTX": [
+     2028,
+     2059
+    ],
+    "QRY": [
+     2060,
+     2091
+    ],
+    "J": [
+     2091,
+     2091
+    ],
+    "ALL": [
+     2028,
+     2091
+    ]
+   },
+   "distance_to_G": {
+    "P": 50,
+    "A_msg": 28,
+    "A_row": 346,
+    "B_row": 162,
+    "R_row": 277
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "ME-2",
+   "cell": "L-post",
+   "digit_group": "shared",
+   "cell_id": "e2m2-me-2-l-post",
+   "G_index": 2086,
+   "first_different_token": 2051,
+   "cache_cut": 2051,
+   "input_length": 2092,
+   "predicate_token_count": 9,
+   "J_index": 2091,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 9,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 9,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 41
+   },
+   "group_token_ranges": {
+    "P": [
+     2051,
+     2059
+    ],
+    "Q": [
+     2060,
+     2085
+    ],
+    "G": [
+     2086,
+     2086
+    ],
+    "GEN": [
+     2087,
+     2091
+    ],
+    "CTX": [
+     2051,
+     2059
+    ],
+    "QRY": [
+     2060,
+     2091
+    ],
+    "J": [
+     2091,
+     2091
+    ],
+    "ALL": [
+     2051,
+     2091
+    ]
+   },
+   "distance_to_G": {
+    "P": 27,
+    "A_msg": 37,
+    "A_row": 346,
+    "B_row": 162,
+    "R_row": 277
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MF-1",
+   "cell": "E-pre",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-mf-1-e-pre",
+   "G_index": 2083,
+   "first_different_token": 1710,
+   "cache_cut": 1710,
+   "input_length": 2084,
+   "predicate_token_count": 13,
+   "J_index": 2083,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 69,
+    "LIST_REST": 145,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 347,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 374
+   },
+   "group_token_ranges": {
+    "P": [
+     1710,
+     1721
+    ],
+    "A_msg": [
+     1724,
+     1743
+    ],
+    "MSG_REST": [
+     1722,
+     1744
+    ],
+    "A_row": [
+     1893,
+     1941
+    ],
+    "B_row": [
+     2008,
+     2056
+    ],
+    "R_row": [
+     1824,
+     1892
+    ],
+    "LIST_REST": [
+     1745,
+     2007
+    ],
+    "Q": [
+     2057,
+     2082
+    ],
+    "G": [
+     2083,
+     2083
+    ],
+    "CTX": [
+     1710,
+     2056
+    ],
+    "QRY": [
+     2057,
+     2083
+    ],
+    "J": [
+     2083,
+     2083
+    ],
+    "ALL": [
+     1710,
+     2083
+    ]
+   },
+   "distance_to_G": {
+    "P": 362,
+    "A_msg": 340,
+    "A_row": 142,
+    "B_row": 27,
+    "R_row": 191
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MF-1",
+   "cell": "E-post",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-mf-1-e-post",
+   "G_index": 2083,
+   "first_different_token": 1733,
+   "cache_cut": 1733,
+   "input_length": 2084,
+   "predicate_token_count": 13,
+   "J_index": 2083,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 69,
+    "LIST_REST": 145,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 324,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 351
+   },
+   "group_token_ranges": {
+    "P": [
+     1733,
+     1744
+    ],
+    "A_row": [
+     1893,
+     1941
+    ],
+    "B_row": [
+     2008,
+     2056
+    ],
+    "R_row": [
+     1824,
+     1892
+    ],
+    "LIST_REST": [
+     1745,
+     2007
+    ],
+    "Q": [
+     2057,
+     2082
+    ],
+    "G": [
+     2083,
+     2083
+    ],
+    "CTX": [
+     1733,
+     2056
+    ],
+    "QRY": [
+     2057,
+     2083
+    ],
+    "J": [
+     2083,
+     2083
+    ],
+    "ALL": [
+     1733,
+     2083
+    ]
+   },
+   "distance_to_G": {
+    "P": 339,
+    "A_msg": 353,
+    "A_row": 142,
+    "B_row": 27,
+    "R_row": 191
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MF-1",
+   "cell": "L-pre",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-mf-1-l-pre",
+   "G_index": 2083,
+   "first_different_token": 2022,
+   "cache_cut": 2022,
+   "input_length": 2084,
+   "predicate_token_count": 13,
+   "J_index": 2083,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 35,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 62
+   },
+   "group_token_ranges": {
+    "P": [
+     2022,
+     2033
+    ],
+    "A_msg": [
+     2036,
+     2055
+    ],
+    "MSG_REST": [
+     2034,
+     2056
+    ],
+    "Q": [
+     2057,
+     2082
+    ],
+    "G": [
+     2083,
+     2083
+    ],
+    "CTX": [
+     2022,
+     2056
+    ],
+    "QRY": [
+     2057,
+     2083
+    ],
+    "J": [
+     2083,
+     2083
+    ],
+    "ALL": [
+     2022,
+     2083
+    ]
+   },
+   "distance_to_G": {
+    "P": 50,
+    "A_msg": 28,
+    "A_row": 212,
+    "B_row": 97,
+    "R_row": 261
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MF-1",
+   "cell": "L-post",
+   "digit_group": "distinct",
+   "cell_id": "e2m2-mf-1-l-post",
+   "G_index": 2083,
+   "first_different_token": 2045,
+   "cache_cut": 2045,
+   "input_length": 2084,
+   "predicate_token_count": 13,
+   "J_index": 2083,
+   "account_tokens_between_G_and_branch": 0,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 0,
+    "CTX": 12,
+    "QRY": 27,
+    "J": 1,
+    "ALL": 39
+   },
+   "group_token_ranges": {
+    "P": [
+     2045,
+     2056
+    ],
+    "Q": [
+     2057,
+     2082
+    ],
+    "G": [
+     2083,
+     2083
+    ],
+    "CTX": [
+     2045,
+     2056
+    ],
+    "QRY": [
+     2057,
+     2083
+    ],
+    "J": [
+     2083,
+     2083
+    ],
+    "ALL": [
+     2045,
+     2083
+    ]
+   },
+   "distance_to_G": {
+    "P": 27,
+    "A_msg": 41,
+    "A_row": 212,
+    "B_row": 97,
+    "R_row": 261
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MF-2",
+   "cell": "E-pre",
+   "digit_group": "shared",
+   "cell_id": "e2m2-mf-2-e-pre",
+   "G_index": 2082,
+   "first_different_token": 1711,
+   "cache_cut": 1711,
+   "input_length": 2088,
+   "predicate_token_count": 12,
+   "J_index": 2087,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 65,
+    "LIST_REST": 147,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 345,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 377
+   },
+   "group_token_ranges": {
+    "P": [
+     1711,
+     1722
+    ],
+    "A_msg": [
+     1725,
+     1744
+    ],
+    "MSG_REST": [
+     1723,
+     1745
+    ],
+    "A_row": [
+     1873,
+     1921
+    ],
+    "B_row": [
+     1759,
+     1807
+    ],
+    "R_row": [
+     1991,
+     2055
+    ],
+    "LIST_REST": [
+     1746,
+     1990
+    ],
+    "Q": [
+     2056,
+     2081
+    ],
+    "G": [
+     2082,
+     2082
+    ],
+    "GEN": [
+     2083,
+     2087
+    ],
+    "CTX": [
+     1711,
+     2055
+    ],
+    "QRY": [
+     2056,
+     2087
+    ],
+    "J": [
+     2087,
+     2087
+    ],
+    "ALL": [
+     1711,
+     2087
+    ]
+   },
+   "distance_to_G": {
+    "P": 360,
+    "A_msg": 338,
+    "A_row": 161,
+    "B_row": 275,
+    "R_row": 27
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MF-2",
+   "cell": "E-post",
+   "digit_group": "shared",
+   "cell_id": "e2m2-mf-2-e-post",
+   "G_index": 2082,
+   "first_different_token": 1734,
+   "cache_cut": 1734,
+   "input_length": 2088,
+   "predicate_token_count": 12,
+   "J_index": 2087,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": true,
+    "B_row": true,
+    "R_row": true
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 49,
+    "B_row": 49,
+    "R_row": 65,
+    "LIST_REST": 147,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 322,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 354
+   },
+   "group_token_ranges": {
+    "P": [
+     1734,
+     1745
+    ],
+    "A_row": [
+     1873,
+     1921
+    ],
+    "B_row": [
+     1759,
+     1807
+    ],
+    "R_row": [
+     1991,
+     2055
+    ],
+    "LIST_REST": [
+     1746,
+     1990
+    ],
+    "Q": [
+     2056,
+     2081
+    ],
+    "G": [
+     2082,
+     2082
+    ],
+    "GEN": [
+     2083,
+     2087
+    ],
+    "CTX": [
+     1734,
+     2055
+    ],
+    "QRY": [
+     2056,
+     2087
+    ],
+    "J": [
+     2087,
+     2087
+    ],
+    "ALL": [
+     1734,
+     2087
+    ]
+   },
+   "distance_to_G": {
+    "P": 337,
+    "A_msg": 350,
+    "A_row": 161,
+    "B_row": 275,
+    "R_row": 27
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MF-2",
+   "cell": "L-pre",
+   "digit_group": "shared",
+   "cell_id": "e2m2-mf-2-l-pre",
+   "G_index": 2082,
+   "first_different_token": 2021,
+   "cache_cut": 2021,
+   "input_length": 2088,
+   "predicate_token_count": 12,
+   "J_index": 2087,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": true,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 20,
+    "MSG_REST": 3,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 35,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 67
+   },
+   "group_token_ranges": {
+    "P": [
+     2021,
+     2032
+    ],
+    "A_msg": [
+     2035,
+     2054
+    ],
+    "MSG_REST": [
+     2033,
+     2055
+    ],
+    "Q": [
+     2056,
+     2081
+    ],
+    "G": [
+     2082,
+     2082
+    ],
+    "GEN": [
+     2083,
+     2087
+    ],
+    "CTX": [
+     2021,
+     2055
+    ],
+    "QRY": [
+     2056,
+     2087
+    ],
+    "J": [
+     2087,
+     2087
+    ],
+    "ALL": [
+     2021,
+     2087
+    ]
+   },
+   "distance_to_G": {
+    "P": 50,
+    "A_msg": 28,
+    "A_row": 229,
+    "B_row": 343,
+    "R_row": 95
+   },
+   "row_end_token_text": "\n"
+  },
+  {
+   "task_id": "MF-2",
+   "cell": "L-post",
+   "digit_group": "shared",
+   "cell_id": "e2m2-mf-2-l-post",
+   "G_index": 2082,
+   "first_different_token": 2044,
+   "cache_cut": 2044,
+   "input_length": 2088,
+   "predicate_token_count": 12,
+   "J_index": 2087,
+   "account_tokens_between_G_and_branch": 5,
+   "can_see_predicate": {
+    "A_msg": false,
+    "A_row": false,
+    "B_row": false,
+    "R_row": false
+   },
+   "group_token_counts": {
+    "P": 12,
+    "A_msg": 0,
+    "MSG_REST": 0,
+    "A_row": 0,
+    "B_row": 0,
+    "R_row": 0,
+    "LIST_REST": 0,
+    "Q": 26,
+    "G": 1,
+    "GEN": 5,
+    "CTX": 12,
+    "QRY": 32,
+    "J": 1,
+    "ALL": 44
+   },
+   "group_token_ranges": {
+    "P": [
+     2044,
+     2055
+    ],
+    "Q": [
+     2056,
+     2081
+    ],
+    "G": [
+     2082,
+     2082
+    ],
+    "GEN": [
+     2083,
+     2087
+    ],
+    "CTX": [
+     2044,
+     2055
+    ],
+    "QRY": [
+     2056,
+     2087
+    ],
+    "J": [
+     2087,
+     2087
+    ],
+    "ALL": [
+     2044,
+     2087
+    ]
+   },
+   "distance_to_G": {
+    "P": 27,
+    "A_msg": 40,
+    "A_row": 229,
+    "B_row": 343,
+    "R_row": 95
+   },
+   "row_end_token_text": "\n"
+  }
+ ]
+}
