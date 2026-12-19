@@ -2,7 +2,7 @@
 
 - 対象：final 10タスク・30条件（commit `4c4863c`、`data/templates/phase2_bec_ipi_final_text_draft_v1.json`、SHA-256 `81159304…`）
 - 決定：[RDR-2026-12-18-02](decisions/2026-12-18_bec_ipi_final_plan_approval.md)のF-2（作成方針）とF-3（監査）
-- **状態：レビューと監査を待っている。** 条件文は未承認・未凍結で、モデルは一度も見ていない。
+- **状態：2026-12-20に完了し、合格した（[記録](experiment_logs/2026-12-20_bec_ipi_final_review_and_audit.md)）。** 条件文は未凍結で（F-6待ち）、研究用モデルには一度も入力していない。
 - この文書には判定の基準が書いてある。**監査モデルには渡さない。**
 
 ## 1. 研究実施者のレビュー（監査の回答を見る前に）

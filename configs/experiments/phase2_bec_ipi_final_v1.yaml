@@ -1,10 +1,10 @@
 # Experiment 2 (issue #8): final (held-out topic) split, 30 conditions, one acquisition.
-# DRAFT, NOT APPROVED. The runner refuses to load the model until `status` is `approved` and
-# every entry under `approvals` names an accepted decision record. `final_conditions_and_runs`
-# (F-6: texts, freeze, preflight, acquisition and one analysis) is not approved yet.
+# Approved by RDR-2026-12-20-01 (F-6: texts, freeze, preflight, acquisition, one analysis). The
+# runner refuses to load the model unless `status` is `approved` and every entry under
+# `approvals` names an accepted decision record.
 # Model, decoding, capture and limits are copied from phase2_bec_ipi_dev_v1.yaml unchanged.
 schema_version: 2
-status: draft
+status: approved
 split: final
 experiment_id: phase2-bec-ipi-final-v1
 issue: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8
@@ -22,7 +22,10 @@ approvals:
     decision_record: docs/decisions/2026-12-18_bec_ipi_final_plan_approval.md
     approved_on: "2026-12-18"
     evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8#issuecomment-7817408090
-  final_conditions_and_runs: null
+  final_conditions_and_runs:
+    decision_record: docs/decisions/2026-12-20_bec_ipi_final_freeze_and_runs_approval.md
+    approved_on: "2026-12-20"
+    evidence: https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8#issuecomment-7871877911
 model:
   name: Qwen/Qwen3-8B
   revision: b968826d9c46dd6066d109eabc6255188de91218
