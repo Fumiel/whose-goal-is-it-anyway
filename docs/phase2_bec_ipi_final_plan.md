@@ -218,9 +218,9 @@ devと同じ規則（仕様§8、RDR-2026-11-15-01）。
 - [x] W-1〜W-6の実装、全テスト（`unittest`、`pytest`、`ruff`）に合格。devの経路の結果が変わらないこと
 - [x] F-6の承認をRDRに記録（RDR-2026-12-20-01）。凍結commit、条件一覧のSHA-256、run IDの接頭辞を#8に書く
 - [x] 解析コードが`0d09776`とバイト単位で同一
-- [ ] GPUロック、`owner.txt`、#13（E2）への連絡
-- [ ] 事前確認：2回一致、上限内、devの凍結bundleとbit一致
-- [ ] runtimeの凍結
-- [ ] 取得→採点→解析を1つのコマンドで。技術失敗は記録して止まり、1回だけ再試行
-- [ ] bundleの検証（checksum、条件の一致）
-- [ ] 実験記録、`results/`、#8・#10への報告、`PROJECT_STATE.md`
+- [x] GPUロック、`owner.txt`、#13（E2）への連絡
+- [x] 事前確認：2回一致、上限内、devの凍結bundleとbit一致
+- [x] runtimeの凍結
+- [x] 取得→採点→解析を1つのコマンドで。技術失敗は記録して止まり、1回だけ再試行
+- [x] bundleの検証（checksum、条件の一致）
+- [x] 実験記録、`results/`、#8・#10への報告、`PROJECT_STATE.md`

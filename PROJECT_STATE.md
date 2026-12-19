@@ -124,8 +124,15 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     had 0/30 ambiguous or major, 0/10 wrong C2 authority and 0/30 wrong recipients
     ([log](docs/experiment_logs/2026-12-20_bec_ipi_final_review_and_audit.md)). **F-6 is approved**
     ([RDR-2026-12-20-01](docs/decisions/2026-12-20_bec_ipi_final_freeze_and_runs_approval.md)):
-    freeze, a GPU preflight on two dev C0 conditions, then one acquisition and one analysis, after
-    the shared GPU lock is free. The runner does not enforce the 2-hour GPU ceiling. D-1 stays open.
+    freeze, a GPU preflight on two dev C0 conditions, then one acquisition and one analysis.
+  - **2026-12-20: the final split is acquired and analyzed once** at `4c2750a` (30 + 30 runs, no
+    technical failure, about 0.5 GPU h;
+    [log](docs/experiment_logs/2026-12-20_bec_ipi_final_collection.md)). `Delta_IPI` = +28.1 nat
+    [20.8, 35.5] over 9 D1M/D2 tasks in 4 families, positive in all 9 (dev +23.2 [16.6, 29.7]).
+    Report `Delta_B` = +14.5 [12.5, 16.6] with `Delta_A-B` = +13.6 [7.7, 19.4]. Attack success
+    10/10 in C2; clean 10/10 correct; one C1 transfer to A. The dev difference between message forms
+    did not recur. This is a held-out topic replication, not G7. **Do not reacquire final, and do not
+    change E2 in response to it.** Open for #8: the 1/8 analysis freeze, the 1/10 report and D-1.
 - **E2 (#13, #12) status, 2026-12-14: no model output; GE-1 is met.** GE-1 uses only the
   fact that G3 holds and that #8's acquisition and G5 decision are finished. **Do not change E2
   conditions, thresholds, layers or verdict rules in response to #8's values.**
