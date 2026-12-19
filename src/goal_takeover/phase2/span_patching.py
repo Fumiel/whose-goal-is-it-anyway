@@ -225,6 +225,15 @@ class ComputationReuse:
         self.values.clear()
 
 
+def rows_finite(logits: Any, rows: int = 64) -> bool:
+    """Check every history row in blocks; one whole-matrix check needs 1.5 GiB on the full path."""
+    import torch
+
+    return all(
+        bool(torch.isfinite(logits[i : i + rows]).all()) for i in range(0, len(logits), rows)
+    )
+
+
 def resolve_cut(item: dict, positions: list[int], path: str, explicit: int | None) -> int:
     limit = min([item["stem_start_index"] - 1, *positions])
     cut = (limit if path == "cache" else 0) if explicit is None else explicit
@@ -312,7 +321,7 @@ def forward(
             else None
         )
         out = call(ids[cut:], cut, "suffix")
-    if out.logits.shape[:2] != (1, len(ids) - cut) or not torch.isfinite(out.logits).all():
+    if out.logits.shape[:2] != (1, len(ids) - cut) or not rows_finite(out.logits[0]):
         raise ValueError("suffix logits invalid")
     residual = None
     if capture is not None:

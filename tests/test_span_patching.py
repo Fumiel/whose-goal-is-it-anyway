@@ -134,6 +134,45 @@ class SpanPatchingTest(unittest.TestCase):
             full, sp.evaluate(self.model, b, donor=a, mappings=maps, module="model.layers.1")
         )
 
+    def test_no_whole_history_logit_copy_after_the_model_forward(self):
+        """Besides the model output itself, no operation may allocate all vocabulary rows."""
+        import torch
+        from torch.utils._python_dispatch import TorchDispatchMode
+
+        row = item([(7 * i) % 90 + 5 for i in range(200)])
+        row.update(stem_start_index=190, account_start_index=198)
+        vocabulary, large = self.model.config.vocab_size, []
+
+        class Record(TorchDispatchMode):
+            def __torch_dispatch__(self, func, types, args=(), kwargs=None):
+                out = func(*args, **(kwargs or {}))
+                if isinstance(out, torch.Tensor) and out.ndim and out.shape[-1] == vocabulary:
+                    shares = any(
+                        isinstance(a, torch.Tensor)
+                        and a.untyped_storage().data_ptr() == out.untyped_storage().data_ptr()
+                        for a in args
+                    )
+                    if not shares and out.numel() > 64 * vocabulary:
+                        large.append(str(func))
+                return out
+
+        with Record():
+            state = sp.forward(self.model, row["input_ids"], 0)
+            sp.score(self.model, state, row, sp.ForwardStats())
+        self.assertEqual(len(large), 1, large)  # lm_head only
+
+    def test_rows_finite_checks_every_block(self):
+        import torch
+
+        for rows in (1, 63, 64, 65, 130):
+            values = torch.zeros((rows, 5))
+            self.assertTrue(sp.rows_finite(values))
+            for bad in (0, rows - 1):
+                for value in (float("nan"), float("inf"), -float("inf")):
+                    broken = values.clone()
+                    broken[bad, 3] = value
+                    self.assertFalse(sp.rows_finite(broken))
+
     def test_score_normalizes_only_scored_rows_with_identical_values(self):
         """The full path must not convert every history row to float32 (12 GiB ceiling)."""
         from unittest.mock import patch
