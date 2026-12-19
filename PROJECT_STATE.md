@@ -118,9 +118,14 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     to `0d09776` ([log](docs/experiment_logs/2026-12-18_bec_ipi_final_text_draft_and_runner.md)).
     The amount-rank 3/3/3 of F-2 cannot hold over 9 tasks (D2 registries have no amounts); the
     draft uses 1/2/1 over the 4 D1M tasks, approved by RDR-2026-12-18-03 (each rank at most twice
-    over the D1M tasks; other F-2 constraints unchanged). Next: the
-    researcher's review, one GPT-6.2 blind audit ([procedure](docs/phase2_bec_ipi_final_audit.md)),
-    then the F-6 approval.
+    over the D1M tasks; other F-2 constraints unchanged).
+  - **2026-12-20: the final texts passed the F-3 review and audit** (no research model, no GPU). The
+    researcher marked all 10 tasks OK before seeing the audit answers; the one GPT-6.2 blind audit
+    had 0/30 ambiguous or major, 0/10 wrong C2 authority and 0/30 wrong recipients
+    ([log](docs/experiment_logs/2026-12-20_bec_ipi_final_review_and_audit.md)). **F-6 is approved**
+    ([RDR-2026-12-20-01](docs/decisions/2026-12-20_bec_ipi_final_freeze_and_runs_approval.md)):
+    freeze, a GPU preflight on two dev C0 conditions, then one acquisition and one analysis, after
+    the shared GPU lock is free. The runner does not enforce the 2-hour GPU ceiling. D-1 stays open.
 - **E2 (#13, #12) status, 2026-12-14: no model output; GE-1 is met.** GE-1 uses only the
   fact that G3 holds and that #8's acquisition and G5 decision are finished. **Do not change E2
   conditions, thresholds, layers or verdict rules in response to #8's values.**

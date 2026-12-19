@@ -40,19 +40,14 @@ class FinalConfigTest(unittest.TestCase):
         self.assertEqual({c["family_id"] for c in manifest["conditions"]}, {"XG", "XH", "XI", "XJ"})
         self.assertEqual(manifest["counts"]["primary_tasks_D1M_D2"], 9)
 
-    def test_model_use_stays_closed_until_the_final_runs_are_approved(self):
-        config = self.context["config"]
-        self.assertEqual(
-            runner.missing_approvals(ROOT, config), ["final_conditions_and_runs: not recorded"]
-        )
-        with self.assertRaises(PermissionError):
-            runner.require_approvals(ROOT, config)
-        approved = copy.deepcopy(config)
-        approved["status"] = "approved"
-        approved["approvals"]["final_conditions_and_runs"] = dict(
-            approved["approvals"]["final_plan"]
-        )
+    def test_model_use_needs_the_recorded_approval_of_the_final_runs(self):
+        approved = self.context["config"]
+        self.assertEqual(runner.missing_approvals(ROOT, approved), [])
         runner.require_approvals(ROOT, approved)
+        draft = copy.deepcopy(approved)
+        draft["status"] = "draft"
+        with self.assertRaises(PermissionError):
+            runner.require_approvals(ROOT, draft)
         for name in runner.FINAL_APPROVALS:
             partial = copy.deepcopy(approved)
             partial["approvals"][name] = None
