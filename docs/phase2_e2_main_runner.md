@@ -18,7 +18,7 @@ not authorization to execute GPU code now.
 `PYTHONPATH=src python -m goal_takeover.phase2.e2_runner --help` offers `prepare`,
 `freeze`, `status`, `capture`, `analyze`. Preparation/status/analysis never load a
 model. Use the installed environment's Python and local tokenizer; CPU tests set
-`HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`.
+`HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`.
 The offline settings prevent the installed Transformers version's remote chat-
 template metadata query. No research weights are loaded by tests.
 
@@ -148,6 +148,8 @@ verdict is added.
   authorized diagnostic/re-preflight. This CPU task does not authorize GPU work.
 - [ ] Passed complete preflight: shared and distinct, reproduction, self/recheck,
   ALL all candidate pairs, candidate-order/cache checks, all 24 sensitivity pairs.
+  The current #12 cases have no explicit GPU candidate-order reversal; record the
+  available CPU evidence separately and resolve this coverage before claiming GE-6.
 - [ ] Candidate layer chosen by approved rule; ten-candidate cost/VRAM assumptions
   checked or explicitly bounded; time-only grid proposal fits the remaining budget.
 - [ ] Researcher approval of the exact main execution plan, new clean runtime and

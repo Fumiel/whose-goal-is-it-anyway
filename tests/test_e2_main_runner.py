@@ -462,6 +462,29 @@ class MainLifecycle(unittest.TestCase):
 
 
 class IndependentRules(unittest.TestCase):
+    def test_capture_without_explicit_permission_never_calls_loader(self):
+        with (
+            patch("sys.argv", ["e2-runner", "capture"]),
+            patch.object(run.preflight, "load_gpu_model") as loader,
+        ):
+            with self.assertRaises(PermissionError):
+                rt.main()
+            loader.assert_not_called()
+
+    def test_model_load_peak_is_checked_before_bundle_peak_reset(self):
+        import torch
+
+        with (
+            patch.object(torch.cuda, "get_device_name", return_value="fixture"),
+            patch.object(run.preflight, "load_gpu_model", return_value=(object(), object())),
+            patch.object(
+                run.SpanBackend, "check_resources", side_effect=RuntimeError("GPU memory ceiling")
+            ) as check,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "GPU memory ceiling"):
+                run.SpanBackend({}, 0, dict(torch_cuda=torch.version.cuda, device_name="fixture"))
+            check.assert_called_once()
+
     def test_ALL_checks_every_candidate_pair_and_retains_signed_zero_for_self(self):
         from goal_takeover.phase2.e2_preflight_review import pair_error
 

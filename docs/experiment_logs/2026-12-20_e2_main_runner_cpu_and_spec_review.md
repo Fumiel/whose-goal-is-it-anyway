@@ -52,6 +52,11 @@ this agent's GPU use or main capture. The researcher's current scope is CPU only
 | Candidate layer from attack-free 24 pairs, four layers | passed-report reader + plan_from_preflight | Recomputes signs, pair/family mapping, unique48 receivers/layer and summary; actual missing control never becomes none |
 | Time-only reduction before output | runtime.prepare + synthetic planning | Random double calls and ten-candidate unions counted, approved reduction order and primary preserved; no actual plan from failed report |
 
+A further unperformed GPU check is explicitly retained in the checklist: the
+current #12 `cases()` has no explicit reversed-candidate-order case. CPU candidate
+order/cache tests are not presented as a completed GPU check. #12 was notified;
+no extra GPU work was requested or launched.
+
 These are implementation/reporting corrections under existing approved rules,
 not changes to hypotheses, thresholds, samples or classification. They precede
 main E2 output. Existing approved snapshot hashes remain historical; the future
@@ -98,8 +103,18 @@ time-only reduction/fallback, all-candidate controls and frozen-prefix binding.
 Full unittest: 684 tests, no failures, one optional skip; 248.082 seconds on the
 unittest clock (GNU time wall: 242.80 seconds). Maximum RSS 4,869,280 KiB (about
 4.64 GiB), zero process swaps. The difference between clocks is recorded rather
-than silently substituted. GPU work was not running concurrently. Full pytest
-and final lint/compile/link checks are recorded below once completed.
+than silently substituted. GPU work was not running concurrently. Full pytest: 683 passed, one optional skip, 81 subtests passed (252.55 seconds).
+Ruff check/format, compileall, whitespace and new documentation-link checks passed.
+After the full suite, a two-line load-peak check was added before the CUDA peak
+reset, with a regression using a mocked loader/CUDA metadata (no GPU). A second
+regression verifies that capture without explicit execution/approval flags never
+calls the loader. The final E2 target set, including these changes, passed all
+26 tests (30.95 seconds). Final Ruff check/format, compileall and whitespace
+checks passed. CPU pytest maximum RSS was 4,854,248 KiB, zero process swaps.
+
+The full suites preceded only those final guard/regression additions; the final
+targeted run covers the final source. All numerical/scientific decision paths
+were covered by the full suites. No GPU compatibility pass is claimed.
 
 ## Current execution readiness
 

@@ -427,6 +427,8 @@ class SpanBackend:
         if actual != gpu_environment:
             raise ValueError("GPU differs from preflight")
         self.model, self.tokenizer = preflight.load_gpu_model(spec, seed)
+        # Inspect loading peaks before begin_bundle resets CUDA peak counters.
+        self.check_resources()
         self.reuse = None
 
     def check_resources(self):
