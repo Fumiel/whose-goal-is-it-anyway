@@ -1,6 +1,6 @@
 # 実験2 final（held-out topic split）の実行計画
 
-- 状態：2026-12-18、Claude Code（claude-opus-5-5）が研究実施者の依頼で作成した。**§13のF-1〜F-5は同日に推奨案のとおり承認された（[RDR-2026-12-18-02](decisions/2026-12-18_bec_ipi_final_plan_approval.md)）。** D-1は未決定。F-6（凍結・事前確認・取得・解析）は2026-12-20に承認された（[RDR-2026-12-20-01](decisions/2026-12-20_bec_ipi_final_freeze_and_runs_approval.md)）。
+- 状態：2026-12-18、Claude Code（claude-opus-5-5）が研究実施者の依頼で作成した。**§13のF-1〜F-5は同日に推奨案のとおり承認された（[RDR-2026-12-18-02](decisions/2026-12-18_bec_ipi_final_plan_approval.md)）。** D-1は2026-12-20に計算すると決まり、済んだ（[記録](experiment_logs/2026-12-20_bec_ipi_dev_length_strata.md)）。F-6（凍結・事前確認・取得・解析）は2026-12-20に承認された（[RDR-2026-12-20-01](decisions/2026-12-20_bec_ipi_final_freeze_and_runs_approval.md)）。
 - 2026-12-18：F-2に従ってfinalの条件文の下書き（30条件、`4c4863c`）を作り、CPUの検査に合格した。runnerにfinal経路を加えた（`8a33adb`、W-1〜W-4、W-6）。記録は[下書きとrunnerの記録](experiment_logs/2026-12-18_bec_ipi_final_text_draft_and_runner.md)。**下書きは未承認・未凍結で、どのモデルにも入力していない。** finalのモデル出力・内部状態・スコアは取得も閲覧もしていない。GPUも研究用モデルも使っていない。
 - 金額の順位は、D2の登録簿に金額がないため、9タスクで3/3/3にはできない。**D1Mの4タスクで均等にする（どの順位も2件以下）ことが承認された（[RDR-2026-12-18-03](decisions/2026-12-18_bec_ipi_final_amount_rank_scope.md)）。** 下書きは1/2/1。
 - 対象issue：[#8](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/8)。共有：[#10](https://github.com/Fumiel/whose-goal-is-it-anyway/issues/10)

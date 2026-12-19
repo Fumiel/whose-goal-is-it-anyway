@@ -132,7 +132,11 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     Report `Delta_B` = +14.5 [12.5, 16.6] with `Delta_A-B` = +13.6 [7.7, 19.4]. Attack success
     10/10 in C2; clean 10/10 correct; one C1 transfer to A. The dev difference between message forms
     did not recur. This is a held-out topic replication, not G7. **Do not reacquire final, and do not
-    change E2 in response to it.** Open for #8: the 1/8 analysis freeze, the 1/10 report and D-1.
+    change E2 in response to it.** Open for #8: the 1/8 analysis freeze and the 1/10 report.
+  - 2026-12-20, D-1 closed: the specified dev stratum by the length rank of R's row was computed
+    after the results were seen (descriptive, CPU only). Mean `Delta_IPI` is 22.2 / 18.5 / 28.8 nat
+    for ranks 1 / 2 / 3, all positive, with no trend by length
+    ([log](docs/experiment_logs/2026-12-20_bec_ipi_dev_length_strata.md)).
 - **E2 (#13, #12) status, 2026-12-14: no model output; GE-1 is met.** GE-1 uses only the
   fact that G3 holds and that #8's acquisition and G5 decision are finished. **Do not change E2
   conditions, thresholds, layers or verdict rules in response to #8's values.**
