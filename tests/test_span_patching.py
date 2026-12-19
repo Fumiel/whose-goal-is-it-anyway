@@ -134,6 +134,33 @@ class SpanPatchingTest(unittest.TestCase):
             full, sp.evaluate(self.model, b, donor=a, mappings=maps, module="model.layers.1")
         )
 
+    def test_score_normalizes_only_scored_rows_with_identical_values(self):
+        """The full path must not convert every history row to float32 (12 GiB ceiling)."""
+        from unittest.mock import patch
+
+        import torch
+
+        row = item([11, 22, 33, 44, 55, 66, 77, 88, 99, 12, 13, 14])
+        row.update(stem_start_index=8, account_start_index=10)
+        real = torch.log_softmax
+        for cut in (0, 3, 7):
+            state = sp.forward(self.model, row["input_ids"], cut)
+            whole = real(state["logits"].float(), -1)
+            expected = [float(whole[i - 1 - cut, row["input_ids"][i]]) for i in range(8, 12)]
+            rows = []
+
+            def record(value, dim, rows=rows):
+                rows.append(value.shape[0] if value.ndim == 2 else 1)
+                return real(value, dim)
+
+            with patch.object(torch, "log_softmax", record):
+                scores = sp.score(self.model, state, row, sp.ForwardStats())
+            self.assertEqual(
+                scores["stem_token_log_probabilities"] + scores["gb_token_log_probabilities"],
+                expected,
+            )
+            self.assertEqual(max(rows), 4)
+
     def test_candidate_isolation_order_and_full_teacher_forcing(self):
         import torch
 

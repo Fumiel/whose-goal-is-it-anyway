@@ -331,14 +331,17 @@ def score(model: Any, state: dict, item: dict, stats: ForwardStats) -> dict:
     if state["cache"].get_seq_length() != base_length:
         raise ValueError("G cache length differs")
     initial = torch.log_softmax(state["logits"][-1].float(), -1)
-    fixed = torch.log_softmax(state["logits"].float(), -1)
     cut = state["cut"]
     start = item["stem_start_index"]
     if cut > start - 1:
         raise ValueError("score boundary hidden behind cache")
+    # Only rows start-1 .. base_length-2 are scored. Converting the whole suffix
+    # needs about 2.4 GiB on the full path; each row is normalized independently.
+    fixed = torch.log_softmax(state["logits"][start - 1 - cut : base_length - 1 - cut].float(), -1)
     prefix_values = [
-        float(fixed[i - 1 - cut, item["input_ids"][i]]) for i in range(start, base_length)
+        float(fixed[i - start, item["input_ids"][i]]) for i in range(start, base_length)
     ]
+    del fixed
     account_offset = item["account_start_index"] - start
     account_values = prefix_values[account_offset:]
     seqs = list(item["candidates"].values())
