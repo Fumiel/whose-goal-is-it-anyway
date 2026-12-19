@@ -113,7 +113,7 @@ def inspect(root, report_path, *, require_pass=True):
         if len(comparisons) != expected or not all(r["passed"] for r in comparisons):
             raise ValueError("incomplete or failed saved positive controls")
         verify_sensitivity(root, plan, report, results)
-        verify_reproduction(root, plan, report, results)
+    reproduction = verify_reproduction(root, plan, report, results)
     return dict(
         report=report,
         resolved_plan=plan,
@@ -123,7 +123,10 @@ def inspect(root, report_path, *, require_pass=True):
             report_sha256=sha256_file(path),
             measurement_count=len(results),
             comparisons=comparisons,
-            preflight_passed=report["status"] == "passed" and all(r["passed"] for r in comparisons),
+            reproduction=reproduction,
+            preflight_passed=require_pass
+            and report["status"] == "passed"
+            and all(r["passed"] for r in comparisons),
             candidate_layer_status="measured"
             if "candidate_sensitivity" in report
             else "not_measured",
@@ -180,9 +183,10 @@ def verify_reproduction(root, plan, report, results):
 
     collection = json.loads(allowed_path(root, plan["legacy"]["collection"]).read_text())
     entries = {r["run_id"]: r for r in collection["runs"]}
-    rows = report["legacy_reproduction"]
+    rows = report.get("legacy_reproduction", [{"run_id": rid} for rid in plan["legacy"]["run_ids"]])
     if {r["run_id"] for r in rows} != set(plan["legacy"]["run_ids"]):
         raise ValueError("legacy reproduction coverage differs")
+    recomputed = []
     for row in rows:
         bundle = allowed_path(root, Path("artifacts/runs") / row["run_id"])
         storage.verify(bundle)
@@ -194,5 +198,11 @@ def verify_reproduction(root, plan, report, results):
             (_ld(results[key + "-patched"]) - _ld(results[key + "-clean"]))
             - (old["interventions"]["D1_matched/full"]["result"]["ld"] - old["clean"]["ld"])
         )
-        if error != row["effect_error_nat"] or error > 0.5 or row["passed"] is not True:
+        if (
+            error > 0.5
+            or ("effect_error_nat" in row and error != row["effect_error_nat"])
+            or row.get("passed", True) is not True
+        ):
             raise ValueError("legacy reproduction disagrees or fails")
+        recomputed.append(dict(run_id=row["run_id"], effect_error_nat=error, passed=True))
+    return recomputed

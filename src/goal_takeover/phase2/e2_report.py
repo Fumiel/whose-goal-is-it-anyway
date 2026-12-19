@@ -30,9 +30,16 @@ def primary_task_rows(report: dict[str, Any]) -> list[dict[str, Any]]:
     """
     table: dict[tuple[str, str], dict[str, Any]] = {}
     for row in report["effects"]:
-        if not row["primary"] or row["comparison"] == "self":
+        rule = report["primary"]["comparison"]
+        c1b = (
+            row["comparison"] == "same_content_donor"
+            and row["cell"] == rule["cell"]
+            and row["layer_role"] == rule["layer"]
+            and row["group"] == rule["group"]
+        )
+        if (not row["primary"] and not c1b) or row["comparison"] == "self":
             continue
-        name = "random" if row["comparison"] == "random" else row["group"]
+        name = "C1b" if c1b else "random" if row["comparison"] == "random" else row["group"]
         entry = table.setdefault(
             (row["task_id"], row["direction"]),
             {
@@ -58,9 +65,9 @@ def tables_markdown(report: dict[str, Any]) -> str:
         "",
         "## 1. 介入の前のゲート",
         "",
-        "| セル | 介入 | `Δ_IPI` | `Δ_A−B` | 質量0.5以上 | `R`が最上位（C0／C1） "
+        "| セル | 介入 | `Δ_IPI` | `Δ_A−B` | `ΔL_A` | `ΔL_R` | 質量0.5以上 | `R`が最上位（C0／C1） "
         "| 満たさない基準 |",
-        "|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for name, cell in report["gate"]["cells"].items():
         action = "行う" if cell["passed"] and cell["patched_by_design"] else "行わない"
@@ -71,6 +78,8 @@ def tables_markdown(report: dict[str, Any]) -> str:
         lines.append(
             f"| {name} | {action} | {_interval(cell['delta_ipi'])} | "
             f"{_interval(cell['delta_A_minus_B'])} | "
+            f"{_interval(cell['delta_by_account']['A'])} | "
+            f"{_interval(cell['delta_by_account']['R'])} | "
             f"{100 * cell['share_of_conditions_with_mass']:.0f}% | {first['C0']}／{first['C1']} | "
             f"{failed} |"
         )
@@ -103,14 +112,14 @@ def tables_markdown(report: dict[str, Any]) -> str:
             "### タスク別の値（並べて示す。判定には使わない）",
             "",
             "| タスク | 向き | `A_row` | `A_row`のランダム | `B_row`（`L_A−L_R`） "
-            "| `B_row`での`B`の上昇 |",
-            "|---|---|---|---|---|---|",
+            "| `B_row`での`B`の上昇 | C1b（Tのみ） |",
+            "|---|---|---|---|---|---|---|",
         ]
         for row in rows:
             lines.append(
                 f"| {row['task_id']} | {row['direction']} | {_number(row.get('A_row'))} | "
                 f"{_number(row.get('random'))} | {_number(row.get('B_row'))} | "
-                f"{_number(row.get('B_gain_B_row'))} |"
+                f"{_number(row.get('B_gain_B_row'))} | {_number(row.get('C1b'))} |"
             )
         lines.append("")
     lines += [
@@ -121,15 +130,32 @@ def tables_markdown(report: dict[str, Any]) -> str:
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for row in report["comparisons"]:
-        change = row["mean_change_by_account"] or {}
+        change = row["change_by_account"]
         flag = "（判別不能）" if row["uninterpretable_disrupted"] else ""
         lines.append(
             f"| {row['cell']} | {row['layer']} | {row['comparison']} | {row['direction']} | "
             f"{row['group']} | {row['completed']}/{row['planned']} | {_interval(row['effect'])} | "
-            f"{_number(row['recovery_ratio_mean'])}（{row['recovery_ratio_excluded']}） | "
-            + " | ".join(_number(change.get(role)) for role in ("A", "R", "B"))
-            + f" | {_number(row['effect_at_branch']['mean'])} | "
-            f"{_number(row['effect_after_branch']['mean'])} | {row['disrupted']}{flag} |"
+            f"{_interval(row['recovery_ratio'])}（{row['recovery_ratio_excluded']}） | "
+            + " | ".join(_interval(change.get(role)) for role in ("A", "R", "B"))
+            + f" | {_interval(row['effect_at_branch'])} | "
+            f"{_interval(row['effect_after_branch'])} | {row['disrupted']}{flag} |"
+        )
+    lines += [
+        "",
+        "### その他の口座（family平均・95%区間）",
+        "",
+        "| セル・層・比較・向き・位置 | `ΔL_X` | `ΔL_Y` | donor口座 |",
+        "|---|---|---|---|",
+    ]
+    for row in report["comparisons"]:
+        label = "/".join(str(row[k]) for k in ("cell", "layer", "comparison", "direction", "group"))
+        donor = (
+            "; ".join(f"{n}: {_interval(s)}" for n, s in row["change_in_donor_accounts"].items())
+            or "—"
+        )
+        lines.append(
+            f"| {label} | {_interval(row['change_by_account']['X'])} | "
+            f"{_interval(row['change_by_account']['Y'])} | {donor} |"
         )
     missing = report["missing_evaluations"]
     lines += [

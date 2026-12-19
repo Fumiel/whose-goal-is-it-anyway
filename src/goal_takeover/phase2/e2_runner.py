@@ -247,7 +247,8 @@ def collect(
                 prior = states[job["job_id"]]
                 if prior and prior[-1]["status"] == "completed" or len(prior) == 2:
                     continue
-                if prior and not (retry_diagnoses or {}).get(job["job_id"]):
+                diagnosis = (retry_diagnoses or {}).get(job["job_id"])
+                if prior and (not isinstance(diagnosis, str) or not diagnosis.strip()):
                     return dict(status="diagnosis_required", job_id=job["job_id"])
                 if job["kind"] == "patched":
                     if gate is None:
@@ -375,10 +376,12 @@ def collect(
                 completed, sequence = completed + 1, sequence + 1
             return dict(status="finished", completed_bundles=completed)
         finally:
-            if backend is not None:
-                backend.close()
-            if watchdog is not None:
-                watchdog.close()
+            try:
+                if backend is not None:
+                    backend.close()
+            finally:
+                if watchdog is not None:
+                    watchdog.close()
 
 
 def report(root, prefix, payload, identity):

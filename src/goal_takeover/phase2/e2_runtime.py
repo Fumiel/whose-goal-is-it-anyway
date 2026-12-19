@@ -22,7 +22,7 @@ SCOPE = "e2_main_acquisition_v1"
 LOCK = Path("/home/fumiel/projects/research/.gpu-lock/gpu.lock")
 
 
-def prepare(config, draft, records, report, ge1):
+def prepare(config, draft, records, report, ge1, *, run_prefix=None):
     handoff = bridge.plan_from_preflight(config, draft, records, report)
     resolved, plan, requests = (
         st.json_config(handoff["config"]),
@@ -88,6 +88,7 @@ def prepare(config, draft, records, report, ge1):
     cells = e2_plan.cell_layouts(draft, records)
     return dict(
         scope=SCOPE,
+        run_prefix=run_prefix,
         schema_version=1,
         config=resolved,
         draft=draft,
@@ -112,6 +113,7 @@ def prepare(config, draft, records, report, ge1):
 
 
 def validate(payload):
+    e2_runner.base_id(payload["run_prefix"], {"scope": SCOPE})
     if (
         payload["scope"] != SCOPE
         or payload["limits"] != pf.LIMITS
@@ -268,7 +270,9 @@ def main():
         )
         if draft != declared:
             raise ValueError("generated draft differs from approved fixed conditions")
-        payload = prepare(config, draft, records, checked["report"], ge1["checks"])
+        payload = prepare(
+            config, draft, records, checked["report"], ge1["checks"], run_prefix=args.run_prefix
+        )
         payload.update(
             source_sha256=sources,
             preflight_root=str(evidence_root.relative_to(root)),
@@ -287,6 +291,9 @@ def main():
     if args.action == "capture" and (not args.execute_gpu or args.approval is None):
         raise PermissionError("capture requires explicit approval receipt and --execute-gpu")
     payload, expected = identity(root, args.payload, args.freeze)
+    if args.run_prefix is not None and args.run_prefix != payload["run_prefix"]:
+        raise ValueError("run prefix differs from the approved frozen payload")
+    args.run_prefix = payload["run_prefix"]
     artifacts = root / "artifacts"
     if args.action == "capture":
         approval(root, args.approval, expected)
@@ -337,7 +344,11 @@ def main():
     if output.exists():
         raise FileExistsError("the one immutable analysis already exists")
     with gpu_lock(LOCK, "#13 CPU analysis; refuse concurrent capture"):
+        if output.exists():
+            raise FileExistsError("the one immutable analysis already exists")
+        charged_seconds = st.Budget(LOCK.parent / "e2-main-budget-20261214-sessions").usage()
         report = e2_runner.report(artifacts, args.run_prefix, payload, expected)
+        report["provenance"]["charged_gpu_seconds"] = charged_seconds
         files = {
             "analysis.json": canonical_json_bytes(report),
             "tables.md": e2_report.tables_markdown(report).encode(),
