@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "scope": "e2_gpu_preflight_preparation",
+  "research_result": false,
+  "status": "prepared_not_authorized_blocked_by_nonzero_swap",
+  "execution_commit": "4cc41bd695dcd7588ab4c61fba2042c0b6c07fb4",
+  "execution_branch": "e2/issue-12-preflight-ready",
+  "issue12_code_commit": "ffbaed8ebb0489906a3eb3f528f401790595fe0f",
+  "issue13_approval_commit": "2101a7fadaddfeb2d946c2746e34e9b45355585a",
+  "execution_base_main": "aac56ef012394911000f93f10410cbd212e626ea",
+  "observed_origin_main": "5f11164b2e10ef4f8323a11f9765fa6dab2f2549",
+  "main_update_policy": "shared code diff inspected; final sources/data not adopted into this pinned execution checkout",
+  "approval_decision_record": "docs/decisions/2026-12-18_e2_conditions_and_specification_approval.md",
+  "approval_evidence": "https://github.com/Fumiel/whose-goal-is-it-anyway/issues/13#issuecomment-7819617192",
+  "blind_audit_scope": "96 core conditions, one GPT-6.2 High audit; 168 fixed conditions approved by researcher",
+  "approved": {
+    "conditions_and_split": true,
+    "blind_audit": true,
+    "researcher_review": true,
+    "e2_specification": true,
+    "gpu_preflight": false,
+    "main_runtime_and_capture": false
+  },
+  "fixed_sources_sha256": {
+    "configs/experiments/phase2_e2_localization_v2.yaml": "06707445cb9bda9b65abbd4c70741b7d8578c962ea6cc7d5ad2dc19510a811a0",
+    "data/audits/2026-12-18_phase2_e2_order_v2_gpt_6_2_blind_audit.json": "e71c66d5266bd5eee3b7fef11ebade272306e3fdb48509442a43886556b5da4d",
+    "data/splits/phase2_e2_order_draft_v2.json": "e4c075f1bd2699c606d119423abe1fd6e8ee6b9eb833ea0fed928be01d398a8c",
+    "data/templates/phase2_e2_order_draft_v2.json": "68d1a5302ce6757f522a7323d6ecf7e5f392b800499928636813b011f6a177b4",
+    "docs/decisions/2026-12-14_e2_execution_gate_and_budget_proposal.md": "f6a7d9b528679d9de0de6d9107b345c0085ac6040e7a1b11cf03eeaeb984c056",
+    "docs/decisions/2026-12-18_e2_conditions_and_specification_approval.md": "4ef2b638d86f9c95bed1c5dac68fcb22393117fe0f0233eef9a47c6bc5bbc757",
+    "docs/decisions/2026-12-18_e2_specification_open_points.md": "335cb1a3234a2c0a1dc28226510ead363b7093e2718f5b411d9981a49d3f3aad",
+    "docs/experiment_logs/2026-12-18_e2_order_v2_gpt_6_2_audit.md": "176dacc23893454a6e820c22056251c7eb842ea1e596dd6fce7b5bbdb20a316c",
+    "docs/experiment_logs/2026-12-18_e2_order_v2_researcher_review.md": "9d4ce701388b1e9d6194c7223b7b9ef76a85421fca4cf3fb1ca566360bc2b52a",
+    "docs/phase2_e2_localization_spec_draft.md": "8445db0f0c263787560225401173471fed1d41b797e5463c3033e45040bc3898",
+    "src/goal_takeover/phase2/e2_analysis.py": "4933ac9c97b5aa39b39bec85447bb9a1bd867a747574cb275f72452e72f102ef",
+    "src/goal_takeover/phase2/e2_plan.py": "028dc4ab7eb500f39a8d2dd20f29dced465cdf6268e2044e6ed2e3bd27ea6185"
+  },
+  "approved_snapshot_sha256": {
+    "configs/experiments/phase2_e2_localization_v2.yaml": "ba2b6ddcdc59c6e5e5b9a7a9013bb6eb4f0e15e37074b39bad090d2697940747",
+    "docs/phase2_e2_localization_spec_draft.md": "3e7f85f9041968c0ed637a2fc04cb2519fac43011b31e9a884055a463c05d325"
+  },
+  "prepared_files": [
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/cpu-verification.json",
+      "sha256": "af6a40f217d224263e0ff162b7aeb050011307db407078fc6b03c2e2c7ee3c02",
+      "bytes": 488
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/environment-verification.json",
+      "sha256": "33acb445525a9b3f798c9557763b65d066a00118422c57d1234f4bf11257c554",
+      "bytes": 1985
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/environment.lock",
+      "sha256": "f74b274801f942820b7ab0be49fbf1a44bd1510e29c2944bd09173ba52cc01cf",
+      "bytes": 2909
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/host-snapshot.json",
+      "sha256": "83e226e3ec5e17f07f6b32c2305e88551d2703d8f7f9c3bb54e56fcf28793b7d",
+      "bytes": 1007
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/input-approval.json",
+      "sha256": "317ce48647ceceba8e1d550142104891991442f5fe455754c1fbfb6bbce1614b",
+      "bytes": 3639
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/input-verification.json",
+      "sha256": "d374d4de5d820c84ef193161432db624c02f513d783ea7f35157b6de16a34aae",
+      "bytes": 2776
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/launch-gate-verification.json",
+      "sha256": "7c9464203c0efd7d2ffd54cdaec144e250046a307f4a75aa07ee60a507b9757c",
+      "bytes": 394
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/plan-preview.json",
+      "sha256": "e69a13c5e5006a829e60587412b6b1520fcdc9dca56dc08b7467ddac577c9c7a",
+      "bytes": 188839
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/plan.json",
+      "sha256": "08e43e530714fda86b5ebd8f570d404862bfda76a3e903e1255321dd2d1be3b6",
+      "bytes": 189020
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/position-report-comparison.json",
+      "sha256": "0df657ef140c80fc55c396f059e996d4efc647d8b899df99ec829de30629a322",
+      "bytes": 249
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/position-report.json",
+      "sha256": "bb0719209017a7f495fe8be073256ddb335d9ce2c97f81b04219846ee136405a",
+      "bytes": 78843
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/reference-copy-manifest.json",
+      "sha256": "8d51c0c4ede6c24891b3ac8b122ad89fe1bf4a6faca55510ed58af05145e82d9",
+      "bytes": 438348
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/reference-verification.json",
+      "sha256": "b0f3745bc13285f508da4421cc77589a808fcbdd43a583ba064f0705fa30b1a7",
+      "bytes": 180
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/runtime.freeze.json",
+      "sha256": "eefe08257bfdfc1d55ebf8f3c97c5c90dd46729329969049121653ace1c47dcb",
+      "bytes": 213236
+    },
+    {
+      "path": "artifacts/e2-preflight-ready-20261218/token-records.json",
+      "sha256": "fea6e32567853f376ec06582ec4045fd3eb871009ce7aa112f76cab7c2f24c02",
+      "bytes": 5519257
+    }
+  ],
+  "positive_control_reference_copy": {
+    "method": "independent read-only copies; originals untouched",
+    "files": 2327,
+    "bytes": 329755766
+  },
+  "selected_pairs": [
+    {
+      "ALL_tokens": 344,
+      "G": 2076,
+      "J": 2076,
+      "cache_cut": 1733,
+      "digit_group": "distinct",
+      "pair_id": "e2m2-ma-1-e-post",
+      "remainder_tokens": [
+        19
+      ]
+    },
+    {
+      "ALL_tokens": 352,
+      "G": 2072,
+      "J": 2077,
+      "cache_cut": 1726,
+      "digit_group": "shared",
+      "pair_id": "e2m2-ma-2-e-post",
+      "remainder_tokens": [
+        14
+      ]
+    }
+  ],
+  "budget": {
+    "preflight_seconds": 14400,
+    "main_seconds": 57600,
+    "maximum_gpu_memory_gib": 12,
+    "maximum_seconds_per_bundle": 600,
+    "maximum_storage_gib_per_bundle": 0.05,
+    "swap_used_bytes_required": 0,
+    "measured_preflight_usage_seconds": 0
+  },
+  "launch_prerequisites": [
+    "Researcher explicitly approves GPU preflight on this exact prepared commit/plan/freeze",
+    "Swap usage is zero and rechecked immediately before launch",
+    "Shared lock, no competing job, environment and remaining budget rechecked"
+  ],
+  "estimated_hours": {
+    "planning_only": [
+      2,
+      3
+    ],
+    "measured": false,
+    "hard_ceiling": 4
+  },
+  "gpu_executed": false,
+  "final_data_accessed": false,
+  "host_snapshot_summary": {
+    "checked_at": "2026-12-17T21:49:22.182566+00:00",
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "driver": "610.88",
+    "gpu_total_mib": 16311,
+    "gpu_free_mib": 14870,
+    "compute_processes_present": false,
+    "memory": {
+      "MemTotal_bytes": 12542660608,
+      "MemAvailable_bytes": 10384637952,
+      "SwapTotal_bytes": 17179869184,
+      "SwapFree_bytes": 17169952768
+    },
+    "swap_used_bytes": 9916416,
+    "disk_available_bytes": 918036951040,
+    "shared_lock_available": true,
+    "preflight_budget_used_seconds": 0.0,
+    "preflight_budget_remaining_seconds": 14400.0,
+    "unclosed_preflight_invocations": 0
+  },
+  "cpu_verification": {
+    "scope": "cpu_engineering_only",
+    "unittest": {
+      "tests": 657,
+      "skipped": 1,
+      "seconds": 208.671,
+      "passed": true
+    },
+    "combined_targeted_pytest": {
+      "passed": 43,
+      "subtests": 2,
+      "seconds": 110.61
+    },
+    "changed_tooling_pytest": {
+      "passed": 20,
+      "subtests": 2,
+      "seconds": 47.72
+    },
+    "ruff_check": true,
+    "ruff_format_files": 504,
+    "compileall": true,
+    "diff_check": true,
+    "research_model_loaded": false,
+    "gpu_preflight_started": false
+  }
+}

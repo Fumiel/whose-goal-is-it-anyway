@@ -187,3 +187,17 @@ Use the offline `span_schedule` command to independently check paired immutable
 bundles; see the runner documentation. The implementation/specification audit,
 CPU integration evidence, limitations and #13 handoff are recorded in
 [the 2026-12-18 log](experiment_logs/2026-12-18_span_patching_cpu_completion.md).
+
+## Concrete WSL preparation after the input/specification approval
+
+The approved inputs, exact integrated execution commit, environment lock,
+technical runtime freeze, source/reference hashes, host findings, commands and
+#13 handoff are recorded in the
+[execution preparation log](experiment_logs/2026-12-18_e2_preflight_execution_preparation.md)
+and [small readiness manifest](../data/manifests/2026-12-18_e2_preflight_readiness.json).
+The conditions/specification are approved; GPU execution is not. The input
+receipt includes `evidence_sha256` for the fixed conditions/split/spec/config and
+approval/review/audit records; validation checks these before loading weights.
+A zero-swap gate now also runs before model loading. Nonzero swap is a launch
+block, including a small historical allocation; the requirement is not relaxed.
+No existing raw bundle, freeze or environment lock was edited during preparation.
