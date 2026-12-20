@@ -53,13 +53,26 @@ starts with layer24 for the technical ALL/G comparison; this does not select the
 candidate-side research main layer. For each pair and both directions, it runs
 fresh cached, reuse cached, and full-recompute modes. Each mode includes no-op,
 recheck, self, ALL, G, alternating X and its complement, and per-token equal-norm
-random ALL. The two-pair technical grid is 96 evaluations, one immutable bundle
-per evaluation. ALL may cover up to 377 positions. Ten-candidate union support
+random ALL. Under [RDR-2026-12-20-02](decisions/2026-12-20_e2_full_path_positive_control.md)
+(option B, accepted 2026-12-21), fresh and reuse also score no-op and ALL with the
+candidates in reverse declared order (mass groups keep their declared order), and
+full adds a whole-history swap (every history row from position 0). The two-pair
+technical grid is 116 evaluations, one immutable bundle per evaluation. ALL may cover up to 377 positions. Ten-candidate union support
 is CPU-tested; the main two-pair C1/C2 comparison uses the five declared accounts.
 Remapped-donor candidate unions must be supplied by #13 at a correctly audited J.
 
-Self/recheck/reuse mismatch and ALL error >0.05 stop the technical grid and write
-a failed report. The report shows numerical differences, resource metrics, and the approved attack-free
+Verdict rules (RDR-2026-12-20-02, option B): GE-5(b) is judged on the acquisition
+paths only. On fresh and reuse, ALL must match the donor within 0.05 nat for the
+first branch-token logp difference of **every** candidate pair (not only A/R), and
+the reversed-order no-op and ALL must be bit-exact to the declared order. On full,
+self and recheck must be bit-exact and the whole-history swap must give the donor's
+first branch-token logps bit-exactly (later candidate tokens still read the
+receiver's lower layers, so they are not compared). The full-path ALL is computed
+and reported (`full_path_ALL_reported_not_judged`) but never judged: int8 outlier
+columns are chosen over every row of a forward, so rows before the first difference
+differ between C1 and C2 on that path (GPU diagnosis, 2026-12-21). The tolerance is
+unchanged. Any self/recheck/reuse/reversed/whole-history mismatch or acquisition
+ALL error >0.05 stops the technical grid and writes a failed report. The report shows numerical differences, resource metrics, and the approved attack-free
 sensitivity aggregate; it does not print E2 Delta_IPI or account rankings. Full-series
 logp remains in protected engineering bundles, but is never the ALL pass rule.
 Full/cache residual relative L2 and all candidate token score differences are
@@ -87,7 +100,7 @@ identifiability is false; the other technical checks still run.
 
 The sensitivity adapter adds 576 small bundles (48 directions ×4 layers ×3
 no-op/self/patch evaluations). Alongside eight legacy reproduction evaluations
-and 96 E2 technical evaluations, the full preparation has 680 evaluations,
+and 116 E2 technical evaluations, the full preparation has 700 evaluations,
 all under the same four-hour budget. Legacy reproduction and the two-pair
 technical grid run first so an implementation failure stops before the long
 sensitivity scan. Judgments9–11 were approved while #12 was being implemented;
@@ -179,7 +192,7 @@ cache before cloning the next. Persist cleanup before/after snapshots. The
 existing `recheck` evaluations explicitly follow both reuse clear and allocator
 release, then require bit equality and the same effective schedule. This
 prepares a real-GPU invariance check without adding research conditions or
-increasing the 680-evaluation/four-hour grid. Actual GPU cleanup invariance is
+increasing the then 680-evaluation/four-hour grid (700 since RDR-2026-12-20-02). Actual GPU cleanup invariance is
 unmeasured until execution is separately authorized.
 
 All saved evaluation/report resumes audit their effective forward partitions.

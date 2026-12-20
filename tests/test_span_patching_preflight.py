@@ -83,15 +83,87 @@ class PreflightTest(unittest.TestCase):
             return result
 
         report = pf.benchmark(self.model, plan, perform)
-        self.assertEqual(len(counts), 96)
+        self.assertEqual(len(counts), 116)
+        names = [name for name, _ in counts]
+        self.assertEqual(len(names), len(set(names)))
+        for a in names:
+            # Resume and failure lookups must never confuse two cells by prefix.
+            self.assertFalse([b for b in names if b != a and b.startswith(a + "-")])
         for row in report:
             for mode in ("fresh", "reuse", "full"):
                 self.assertTrue(row["checks"][mode]["self"]["scores_bit_exact"])
                 self.assertTrue(row["checks"][mode]["recheck"]["scores_bit_exact"])
                 self.assertEqual(row["checks"][mode]["all"]["first_branch_margin_error"], 0)
+                self.assertEqual(row["checks"][mode]["all"]["all_pairs_branch_margin_error"], 0)
+                self.assertEqual(row["checks"][mode]["all_judged"], mode != "full")
                 self.assertLess(row["checks"][mode]["complement_identity_error"], 1e-6)
+            for mode in ("fresh", "reuse"):
+                for site in ("reversed_no_op", "reversed_ALL"):
+                    self.assertTrue(row["checks"][mode][site]["scores_bit_exact"])
+            self.assertTrue(row["checks"]["full"]["whole_history"]["first_branch_bit_exact"])
             for site in ("ALL", "G", "no_op"):
                 self.assertTrue(row["checks"]["reuse_vs_fresh_" + site]["scores_bit_exact"])
+
+    def run_perturbed(self, suffix, name="A", plan=None):
+        """Benchmark with one cell's first branch logp moved by one bf16 step (0.25)."""
+        from goal_takeover.phase2 import span_patching as sp
+
+        plan = plan or plan_fixture()
+        seen = []
+
+        def perform(cell, receiver, kwargs):
+            result = sp.evaluate(self.model, receiver, **kwargs)
+            if cell.endswith(suffix):
+                seen.append(cell)
+                result = copy.deepcopy(result)
+                result["scores"]["candidates"][name]["token_log_probabilities"][0] += 0.25
+            return result
+
+        try:
+            return pf.benchmark(self.model, plan, perform)
+        finally:
+            self.assertTrue(seen, suffix)
+
+    def test_full_path_all_is_reported_but_not_judged(self):
+        report = self.run_perturbed("-t-full-ALL")
+        for row in report:
+            error = row["checks"]["full"]["all"]["all_pairs_branch_margin_error"]
+            self.assertEqual(error, 0.25 if row["direction"] == "T" else 0)
+            self.assertFalse(row["checks"]["full"]["all_judged"])
+
+    def test_acquisition_all_is_judged_over_every_candidate_pair(self):
+        plan = plan_fixture()
+        for pair in plan["pairs"]:
+            for arm in ("c1", "c2"):
+                pair[arm]["candidates"]["B"] = [71, 72, 73]
+        pf.validate_plan(plan)
+        # B is outside the A/R margin; only the all-pairs rule sees this change.
+        for mode in ("fresh", "reuse"):
+            with self.subTest(mode=mode), self.assertRaisesRegex(pf.ControlFailure, "ALL"):
+                self.run_perturbed(f"-t-{mode}-ALL", name="B", plan=copy.deepcopy(plan))
+
+    def test_whole_history_and_reversed_order_must_be_bit_exact(self):
+        for suffix, message in (
+            ("-r-full-whole-history", "whole-history"),
+            ("-t-fresh-reversed-no-op", "reversed candidate order"),
+            ("-r-reuse-reversed-ALL", "reversed candidate order"),
+        ):
+            with self.subTest(suffix), self.assertRaisesRegex(pf.ControlFailure, message):
+                self.run_perturbed(suffix)
+
+    def test_reversed_cases_really_reverse_the_scoring_order(self):
+        plan = plan_fixture()
+        for case in pf.cases(plan["pairs"][0]):
+            names = list(case["receiver"]["candidates"])
+            original = list(plan["pairs"][0]["c1"]["candidates"])
+            if case["site"].startswith("reversed_"):
+                self.assertEqual(names, original[::-1])
+                self.assertIn(case["mode"], ("fresh", "reuse"))
+            else:
+                self.assertEqual(names, original)
+            if case["site"] == "whole_history":
+                self.assertEqual(case["mode"], "full")
+                self.assertEqual(case["positions"][0], 0)
 
     def test_gpu_loader_is_pinned_int8_local_only_without_running_it(self):
         spec = dict(
@@ -235,7 +307,9 @@ class PreflightTest(unittest.TestCase):
                 )
                 report = json.loads(report_path.read_text())
                 self.assertEqual(report["status"], "passed")
-                self.assertEqual(len(report["measurements"]), 96)
+                self.assertEqual(len(report["measurements"]), 116)
+                self.assertIn("RDR-2026-12-20-02", report["verdict_rule"])
+                self.assertEqual(len(report["full_path_ALL_reported_not_judged"]), 4)
                 with patch.object(
                     pf, "load_gpu_model", side_effect=AssertionError("resume loaded model")
                 ):

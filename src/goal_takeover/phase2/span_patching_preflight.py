@@ -408,6 +408,23 @@ def margin(result, names=("A", "R")):
     return c[names[0]]["token_log_probabilities"][0] - c[names[1]]["token_log_probabilities"][0]
 
 
+def branch_values(result):
+    """First branch-token log-probabilities, by candidate name (index 0, as in margin)."""
+    return {n: c["token_log_probabilities"][0] for n, c in result["scores"]["candidates"].items()}
+
+
+def all_pairs_branch_error(a, b):
+    """Largest change, over every candidate pair, of the first branch-token logp difference."""
+    x, y = branch_values(a), branch_values(b)
+    if set(x) != set(y):
+        raise ValueError("candidate sets differ")
+    names = sorted(x)
+    return max(
+        (abs((x[i] - x[j]) - (y[i] - y[j])) for i in names for j in names if i < j),
+        default=0.0,
+    )
+
+
 def compare(a, b, *, same_schedule=True):
     """Technical comparison only. Never emits Delta_IPI or full-series gate decisions."""
     if same_schedule:
@@ -426,6 +443,8 @@ def compare(a, b, *, same_schedule=True):
         scores_bit_exact=ap.records_exact(a["scores"], b["scores"]),
         maximum_token_logp_error=max(differences),
         first_branch_margin_error=abs(margin(a, names) - margin(b, names)),
+        all_pairs_branch_margin_error=all_pairs_branch_error(a, b),
+        first_branch_bit_exact=ap.records_exact(branch_values(a), branch_values(b)),
     )
     for key in ("donor_vectors", "receiver_vectors"):
         x, y = a.get(key), b.get(key)
@@ -437,19 +456,50 @@ def compare(a, b, *, same_schedule=True):
     return out
 
 
+SITES = ("no_op", "recheck", "self", "ALL", "G", "X", "complement", "random")
+# RDR-2026-12-20-02 (option B): reversed candidate order on the acquisition paths, and a
+# whole-history swap on the full path. No name is a prefix of another site's run ID.
+EXTRA_SITES = dict(
+    fresh=("reversed_no_op", "reversed_ALL"),
+    reuse=("reversed_no_op", "reversed_ALL"),
+    full=("whole_history",),
+)
+ACQUISITION_MODES = ("fresh", "reuse")
+
+
+def reversed_candidates(item):
+    """The same record with its candidates scored in reverse declared order.
+
+    Only the scoring order changes: the mass groups keep their declared names and order
+    (the evaluator's default group would otherwise follow the candidate order).
+    """
+    groups = item.get("candidate_groups", {"receiver_and_donor": list(item["candidates"])})
+    return {
+        **item,
+        "candidates": dict(reversed(list(item["candidates"].items()))),
+        "candidate_groups": groups,
+    }
+
+
 def cases(pair):
     """Each evaluation gets its own immutable bundle and independent cache branch."""
     for mode in ("fresh", "reuse", "full"):
-        for site in ("no_op", "recheck", "self", "ALL", "G", "X", "complement", "random"):
+        for site in SITES + EXTRA_SITES[mode]:
             for direction, receiver, donor in (
                 ("T", pair["c1"], pair["c2"]),
                 ("R", pair["c2"], pair["c1"]),
             ):
-                positions = pair["ALL"] if site in ("self", "ALL", "random") else pair["G"]
+                positions = (
+                    pair["ALL"] if site in ("self", "ALL", "random", "reversed_ALL") else pair["G"]
+                )
                 if site == "X":
                     positions = pair["ALL"][::2]
                 if site == "complement":
                     positions = pair["ALL"][1::2]
+                if site == "whole_history":
+                    positions = list(range(len(receiver["input_ids"])))
+                if site.startswith("reversed_"):
+                    receiver = reversed_candidates(receiver)
                 yield dict(
                     direction=direction,
                     mode=mode,
@@ -486,7 +536,7 @@ def benchmark(model, plan, perform):
                     cache_cut=0 if mode == "full" else pair["cache_cut"],
                     reuse=reuse if mode == "reuse" else None,
                 )
-                if site not in ("no_op", "recheck"):
+                if site not in ("no_op", "recheck", "reversed_no_op"):
                     kwargs.update(donor=donor, mappings=mapping(donor, receiver, positions, site))
                 if site == "random":
                     # Seeded control uses same-path selected vectors, without extra inference.
@@ -510,15 +560,32 @@ def benchmark(model, plan, perform):
                     and not compare(result, outputs[direction, mode, "no_op"])["scores_bit_exact"]
                 ):
                     raise ControlFailure(f"{rid}: self/recheck is not bit exact")
-                if site == "ALL":
-                    opposite = "R" if direction == "T" else "T"
+                opposite = "R" if direction == "T" else "T"
+                if site == "ALL" and mode in ACQUISITION_MODES:
+                    # GE-5(b) on the acquisition paths, over every candidate pair. The full
+                    # path's ALL is reported but not judged (RDR-2026-12-20-02).
                     error = compare(result, outputs[opposite, mode, "no_op"])[
-                        "first_branch_margin_error"
+                        "all_pairs_branch_margin_error"
                     ]
                     if error > 0.05:
                         raise ControlFailure(
                             f"{rid}: ALL branch-margin error {error} nat exceeds 0.05"
                         )
+                if (
+                    site == "whole_history"
+                    and not compare(result, outputs[opposite, mode, "no_op"])[
+                        "first_branch_bit_exact"
+                    ]
+                ):
+                    # Later candidate tokens still read the receiver's lower layers.
+                    raise ControlFailure(f"{rid}: whole-history swap is not bit exact")
+                if (
+                    site.startswith("reversed_")
+                    and not compare(
+                        result, outputs[direction, mode, site.removeprefix("reversed_")]
+                    )["scores_bit_exact"]
+                ):
+                    raise ControlFailure(f"{rid}: reversed candidate order is not bit exact")
                 if (
                     mode == "reuse"
                     and not compare(result, outputs[direction, "fresh", site])["scores_bit_exact"]
@@ -533,6 +600,7 @@ def benchmark(model, plan, perform):
                         self=compare(outputs[direction, mode, "self"], clean),
                         recheck=compare(outputs[direction, mode, "recheck"], clean),
                         all=compare(outputs[direction, mode, "ALL"], donor),
+                        all_judged=mode in ACQUISITION_MODES,
                         complement_identity_error=abs(
                             margin(outputs[direction, mode, "X"])
                             - margin(clean)
@@ -541,6 +609,16 @@ def benchmark(model, plan, perform):
                             - (margin(donor) - margin(clean))
                         ),
                     )
+                    if mode in ACQUISITION_MODES:
+                        for site in ("no_op", "ALL"):
+                            checks[mode]["reversed_" + site] = compare(
+                                outputs[direction, mode, "reversed_" + site],
+                                outputs[direction, mode, site],
+                            )
+                    else:
+                        checks[mode]["whole_history"] = compare(
+                            outputs[direction, mode, "whole_history"], donor
+                        )
                 for site in ("ALL", "G", "no_op"):
                     checks["reuse_vs_fresh_" + site] = compare(
                         outputs[direction, "reuse", site], outputs[direction, "fresh", site]
@@ -1101,9 +1179,15 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
             )
             return output
         all_ok = all(
-            v["checks"][mode]["all"]["first_branch_margin_error"] <= 0.05
-            and v["checks"][mode]["self"]["scores_bit_exact"]
+            v["checks"][mode]["self"]["scores_bit_exact"]
             and v["checks"][mode]["recheck"]["scores_bit_exact"]
+            and (
+                v["checks"][mode]["all"]["all_pairs_branch_margin_error"] <= 0.05
+                and v["checks"][mode]["reversed_no_op"]["scores_bit_exact"]
+                and v["checks"][mode]["reversed_ALL"]["scores_bit_exact"]
+                if mode in ACQUISITION_MODES
+                else v["checks"][mode]["whole_history"]["first_branch_bit_exact"]
+            )
             for v in checks
             for mode in ("fresh", "reuse", "full")
         )
@@ -1138,6 +1222,25 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
             ),
             "research_result": False,
             "research_gate_passed": False,
+            "verdict_rule": (
+                "RDR-2026-12-20-02 option B: GE-5(b) on fresh/reuse over all candidate pairs "
+                "(0.05 nat); full path requires bit-exact self, recheck and whole-history swap; "
+                "reversed candidate order bit-exact; full-path ALL reported, not judged"
+            ),
+            "full_path_ALL_reported_not_judged": [
+                dict(
+                    pair_id=v["pair_id"],
+                    direction=v["direction"],
+                    layer=v["layer"],
+                    all_pairs_branch_margin_error=v["checks"]["full"]["all"][
+                        "all_pairs_branch_margin_error"
+                    ],
+                    first_branch_margin_error=v["checks"]["full"]["all"][
+                        "first_branch_margin_error"
+                    ],
+                )
+                for v in checks
+            ],
             "not_evaluated": [],
             "gpu_environment": dict(
                 torch_cuda=torch.version.cuda, device_name=torch.cuda.get_device_name(0)
