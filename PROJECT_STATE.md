@@ -150,8 +150,13 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     2026-12-21 (option B):** GE-5(b) is judged on the acquisition paths (`fresh`, `reuse`) over all
     candidate pairs at 0.05 nat; the `full` path must pass bit-exact whole-history swap, `self` and
     recheck, and its ALL is reported but not judged; reversed candidate order must be bit-exact.
-    Being implemented with CPU tests (no GPU). The preflight rerun and E2 capture each still need
-    the researcher's approval.
+    Implemented at `378e5bf` on `e2/issue-12-preflight-ready-4` (grid 96 -> 116, total 700; all
+    CPU tests pass). The rerun is prepared in the clean checkout
+    `whose-goal-is-it-anyway-e2-preflight-run4` (plan byte-equal to the failed run's, new runtime
+    freeze; estimate 5,500-6,500 s of the 9,798 s left); see the
+    [preparation log](docs/experiment_logs/2026-12-21_e2_preflight_rerun_preparation.md). #13 must
+    align `e2_preflight_review.inspect`. The rerun and E2 capture each still need the researcher's
+    approval.
   - Keep the computation split identical within every E2 pair (already required by
     RDR-2026-12-14-02, section 3.3) and show the individual random-control values. This adds no
     verdict condition.
