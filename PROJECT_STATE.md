@@ -155,8 +155,14 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     `whose-goal-is-it-anyway-e2-preflight-run4` (plan byte-equal to the failed run's, new runtime
     freeze; estimate 5,500-6,500 s of the 9,798 s left); see the
     [preparation log](docs/experiment_logs/2026-12-21_e2_preflight_rerun_preparation.md). #13 must
-    align `e2_preflight_review.inspect`. The rerun and E2 capture each still need the researcher's
-    approval.
+    align `e2_preflight_review.inspect` (done in PR #29 at `6dee14c`, checked end to end by #12).
+  - **#12 GPU preflight rerun, 2026-12-21 (approved): technical failure, not complete; main layer
+    unmeasured.** The first whole-history bundle exceeded the 0.05 GiB per-bundle storage ceiling
+    (vectors for all 2,077 rows); no retry. Before it stopped, every judged check on the distinct
+    pair passed (acquisition ALL 0 nat on all candidate pairs, self/recheck/reversed/reuse
+    bit-exact); the shared pair and candidate sensitivity were not reached. 1,120 s charged; used
+    5,722 s, left 8,678 s. See the [run log](docs/experiment_logs/2026-12-21_e2_preflight_rerun.md).
+    A fix and another rerun each need the researcher's approval; E2 capture is not approved.
   - Keep the computation split identical within every E2 pair (already required by
     RDR-2026-12-14-02, section 3.3) and show the individual random-control values. This adds no
     verdict condition.

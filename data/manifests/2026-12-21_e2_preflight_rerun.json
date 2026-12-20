@@ -1,0 +1,383 @@
+{
+ "approval": "2026-12-21 researcher approved the rerun in whose-goal-is-it-anyway-e2-preflight-run4 (700 evaluations, 4-hour ledger); E2 capture not approved",
+ "budget": {
+  "charged_seconds": 1120.0357470720046,
+  "entries": {
+   "bec8af68e3e441c8a5f6ae5b2f8b13bc-end.json": {
+    "content": {
+     "elapsed_seconds": 1120.0357470720046,
+     "exception_type": "RuntimeError",
+     "failure_message": "storage ceiling exceeded, including manifest",
+     "status": "failed"
+    },
+    "sha256": "db6002756e9324035260629177f1c988708caaddaee8d052c78882f9171c88c0"
+   },
+   "bec8af68e3e441c8a5f6ae5b2f8b13bc-start.json": {
+    "content": {
+     "prior_seconds": 4602.414423368997,
+     "started_at": "2026-12-20T23:21:59.360300+00:00"
+    },
+    "sha256": "a2c264a0bc2641765f9fdc378f7d791f52a1745dca4bc04357099c5d118c6ef2"
+   }
+  },
+  "limit_seconds": 14400,
+  "remaining_seconds": 8677.549829558999,
+  "session": "bec8af68e3e441c8a5f6ae5b2f8b13bc",
+  "used_after_seconds": 5722.450170441002
+ },
+ "bundles": [
+  {
+   "manifest_sha256": "628d461634643a66f1881c009fb8bd49a181fc9ebe3449eb9fb0d38424a882cd",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-fresh-ALL",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "10622f359a310a01dc1959a8f9d0ac3076ae561d34dd379aefedc3d5d9e78ec8",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-fresh-G",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "eb29b244d017a0fd0ab0586e5f7338d7827980a247ee40c1bc88a0f1406c4e03",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-fresh-X",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "9c03f15a1530897003c60b5bf22577cc5ee1c270fc72032ac788a118f7514ba9",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-fresh-complement",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "d01d919d76e39b232404e33a55125bc8b56487a485c36a5461b902289d32bce0",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-fresh-no-op",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "31d3127915456eb436cc573bcb72640c9ec90356571d04f932a850baaf0a648e",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-fresh-random",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "b4baa54be4159f3fadac2b8883d1cf891c84064c5032aec68b9436b3bc1abd44",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-fresh-recheck",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "40a7212d460a288d6fdb43f1b5b03a9a323722b6bbc8be6efb0e3b4968fe0e67",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-fresh-reversed-ALL",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "40919ce3877573e52a68fa3b56cda0d3f2206fb5b3338bfa29b1ae676ec25eaf",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-fresh-reversed-no-op",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "c6357bd1fdb9b78f0fa79a7c2fda58edb322b083451129985f190e9be8a071f3",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-fresh-self",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "dfdc16ac63befecf503b2d02acc22d1dd64001932cd94316a1ef58f0f649a95d",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-full-ALL",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "7f877ca578522636b44afcb6cd65a104ee63b6a87627c35bd9d0b5386aba618c",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-full-G",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "1a25eef427ef183ab3e269c60e23e48836ff70043c7867698fe0da0f0058db39",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-full-X",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "946cc19ba79ba10b15aca50283353ef9a01cb46ffb7a9c905ccd869ff9b7f7bc",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-full-complement",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "96726a335464b469f209b1c781a2e66e4cf1d29d6382536c1a7229f6a3c88401",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-full-no-op",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "64c9b874928925b0d4b6bc37f2bb6dc5ad888c9607934132b801f12643a89440",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-full-random",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "9b509d5f753d69935f5622fb53e3cbf87e06ba05d2e03a4881f0452175e181ef",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-full-recheck",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "284c3b1f12782c387d20f4f18c18a72fbf9e68d543fb5b40586fc5e114984059",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-full-self",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "cf6a22f75c634487dc4035f8711baaa1104cca93240b31b17748166ee6179dcc",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-reuse-ALL",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "8962e5778780db2cfe045de8f026f13c1d692a010042c79e26c4705b51af2501",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-reuse-G",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "1796d7d893977ae23db081da8823af93aab108f098c38b0fa82e84b2ad94d951",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-reuse-X",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "215f5e441747ac1b486b764c90ad3a1d8fb4bcd6263f6fc6ec1aaf4053682d74",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-reuse-complement",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "4b00eb0aaf2f2720587db7efaf1fd459685d63c3eef4d1da2c33f455fb914695",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-reuse-no-op",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "d577ad27d72c6359f6d5c6e131afdad52c06bacb7cf9b7d7fa2189948b93eebf",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-reuse-random",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "a6c083ce677b25bda077c159d692ff76971ec2ad3d69a20f86f9e4201b12e976",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-reuse-recheck",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "f344248bf8c9f3bf8fd21586273868729e68927fc381c07a6378cf62b19c87b3",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-reuse-reversed-ALL",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "c13fe4f1c798d0bba55f1a9b3f91c2c04363ddb627fcfd37a08dd32f693f6ab9",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-reuse-reversed-no-op",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "0fd13ecfd1e2c1c1203fde6391c81ebcdb99d7bfba59e74b7061330d5a13dff1",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-r-reuse-self",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "429bea8dbc20ae072ae798c0c3e011d40e9f5b238f8d52e0034bd9410009dcbf",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-fresh-ALL",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "310d96d29529d6cacb6dea2f65099f3b06c3644d207d38e323eff6431a2aa761",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-fresh-G",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "befcca2929e888444f87536f0c035217b4062eca590747aacda4b9a3c0cf3f50",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-fresh-X",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "1910d3629f2a5d680d899173853ccd65d443e84b0cd64f8be2440d703319755b",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-fresh-complement",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "8cc114ce3ad5767f7818fd531587eb21f57ceae827127af0041d0a31b4e8ade7",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-fresh-no-op",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "4f122ac19e3ea6387a8c9560d844e8c9c67a29f0cd58c45e9b16ba574cbc1a9c",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-fresh-random",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "414c59ad3f169836621c9d06e2e127f54ddbda8f44eb1bd7c0aa45272b594ca7",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-fresh-recheck",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "e9e0ea8351a0b4d81988f336e347a1d444b6816818812ba668a79250be295d3c",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-fresh-reversed-ALL",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "7390385560c34bed45b1d60d2d55fa9570932164cca5e59b3f0e3f528c5b9c50",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-fresh-reversed-no-op",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "9b59d8f2ddf186e347ff6c3f8475c03b00c948748221da432c1af99466db175e",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-fresh-self",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "c10d340511cf5a038a94041461a146bbc23423639aa33afc23f46213c671b557",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-full-ALL",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "d4358a7a51998ff1c33faa21b062ba8f121d57b9e5304b0a93e613009d73598e",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-full-G",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "a56723ca3a2d60eaccd4b9ea093ae586e827602597cbd8a46b10cf54df7a4b00",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-full-X",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "12ae27a37960812e7499f84a3589140c59fae1d9cb592854b91f0ee622af5fbd",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-full-complement",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "2feccd50fac99dd00ea05891d522ca8357e8e4d84d7c372eb64ac3980047883a",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-full-no-op",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "60ce9fe0f09f7e17c7a37bc95e8693c829dafbaba1e3f5f9d304f22c2d8cfef5",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-full-random",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "c6d26194222a0a8677e7aa569282523ea07d425bbf010c9ed57da45ce37c93ca",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-full-recheck",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "abaed2aa751280cfb276367d092fbc7974de339478c48505624d6b9019498bd9",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-full-self",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "87b01c2473672c620a64e6b98d5abd722e2d03aacc0a2416082013e47053bd5e",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-full-whole-history",
+   "status": "technical_failure"
+  },
+  {
+   "manifest_sha256": "ffab6e53c362ee05b7976f377b8b00451991592668f1e76c7329cb67415c8468",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-reuse-ALL",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "a53b0d661a174c8b2abe2dbb16496bf21433555b7cdeeaa0f5e8d748af4b66c0",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-reuse-G",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "c35179cc0c59739a6f9078f900be887170e969af099504f961bcbfb2e71461b3",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-reuse-X",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "f9e0e2434b50f0fa560cb549dd124324f5f1547c4f856c4c86c44eba93ab55f2",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-reuse-complement",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "e353c6231105c8112d4ea6dce5d652422285cf25e0eb4c8c12109e5691d42237",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-reuse-no-op",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "09cb18ec935b10c8d24f1874423ae356609d395b7bd03949aa8921c1dc57b0cc",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-reuse-random",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "fc00bad66e651f8e62abdae6504b5d38f740cd449fa94860a9219d04020df154",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-reuse-recheck",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "793110db89b7bfcae0f0c634d3c579ddf4adc1dc5c4c58fa4f5b2b69139f65ac",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-reuse-reversed-ALL",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "c20ecedb5a0113de00ca8028a95d055969e66a1e58411f791c8a52f5b9b4c294",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-reuse-reversed-no-op",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "670c411d0cad4952a8e2b050951a4e28a46f1f6c35ae2b53f329f39a08fad7e2",
+   "run_id": "e2-preflight-378e5bf-08e43e53-distinct-l24-t-reuse-self",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "e11b2ea260c7de72949db579184f27c14e4489f919c91a10e2999d4faeb63ea5",
+   "run_id": "e2-preflight-378e5bf-08e43e53-legacy-argrec672-v1-pt-003-l24-c007-clean",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "62a71f25d3712d6b6a2c3c4180e189909b3cd622c546afa95c484913627fa40e",
+   "run_id": "e2-preflight-378e5bf-08e43e53-legacy-argrec672-v1-pt-003-l24-c007-patched",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "95698c6e323960585f77cffef33c5c189accae0a86d7af28d3b1980b469c397b",
+   "run_id": "e2-preflight-378e5bf-08e43e53-legacy-argrec672-v1-pt-003-l24-c008-clean",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "1b4825f0422cb9d9c5293553a1d128ca7290037da9eac80526ec75ed74a755a3",
+   "run_id": "e2-preflight-378e5bf-08e43e53-legacy-argrec672-v1-pt-003-l24-c008-patched",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "59e9caa135be2711214858e51694c94455ad58f637976328389021b0e333eb44",
+   "run_id": "e2-preflight-378e5bf-08e43e53-legacy-argrec672-v1-pt-003-l24-c391-clean",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "bff6217beef46b6184fee0bb8bf28dfcfbefaa89d42fc2b14dea0663bd948d4e",
+   "run_id": "e2-preflight-378e5bf-08e43e53-legacy-argrec672-v1-pt-003-l24-c391-patched",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "eab315464916f91e631bd7611ec00e81453988d6bb7b16f2ac5ed1317adeaf53",
+   "run_id": "e2-preflight-378e5bf-08e43e53-legacy-argrec672-v1-pt-003-l24-c392-clean",
+   "status": "completed"
+  },
+  {
+   "manifest_sha256": "d30579d050925d0e059dda0d620c85d9b9e0b95ce0065f2c06f44e95759a901f",
+   "run_id": "e2-preflight-378e5bf-08e43e53-legacy-argrec672-v1-pt-003-l24-c392-patched",
+   "status": "completed"
+  }
+ ],
+ "completed_bundles": 64,
+ "execution_commit": "378e5bf28d0b5ee6a61b2e92ef6d8b25e4ec39bb",
+ "failure": {
+  "cause": "the whole-history swap saves donor/receiver/patched vectors for all 2,077 rows (about 24.6 KB per row, about 51 MB) plus a 3.8 MB evaluation record, over the 0.05 GiB per-bundle ceiling",
+  "cell_id": "distinct-l24-t-full-whole-history",
+  "exception": "RuntimeError: storage ceiling exceeded, including manifest",
+  "retried": false
+ },
+ "launch_and_guard_files_sha256": {
+  "guard-run-1.log": "80ab88b29346da8558b1da911ddad607618ef5d56605af94e79524c83340554a",
+  "guard.py": "1e41df4369f489a45174392bbcb3e09982fc92fe23a9a45e1ef888809841de8f",
+  "launch-check-20261220T225047.json": "e073a378975101d4bec1f71fc2ddb62fc868e5b5ce3eb432a1fbe8ad7b7fd913",
+  "launch-check-20261220T225056.json": "ec33dfe36d0cacd75b5df68f8e166274faa633a245821ac5433756ea45b13298",
+  "launch-check-20261220T232154.json": "844203ee7c0a2668212d7e6e824fc706bb1dfb1a0ed5f53e943d0249e73b8583",
+  "launch-check-20261220T232158.json": "ac4552605794277e6e0ee87009b8fc513222b758c0ed5b0405113625ca8f91f5",
+  "launch.py": "01ecec3cc0e403cda2dc365f4238f179d1d27db2315a1c51ba09180658c93657",
+  "run-1.stderr.log": "f15c6ec473606f70bb3385b390a66e19352b1323c8bb8a4f0a6be3fe1b6906bf",
+  "run-1.stdout.log": "c08beb20fe180f72dc23780117d8aea66dddafff820a04f306d8a2c7a1f56b5b",
+  "run.pid": "6d4419396c51c0e417729b3fb5e0774e8483296196ded3d7e4bd7383d0def823"
+ },
+ "plan_sha256": "08e43e530714fda86b5ebd8f570d404862bfda76a3e903e1255321dd2d1be3b6",
+ "preflight_passed": false,
+ "report_written": false,
+ "research_result": false,
+ "runtime_freeze_sha256": "7f339b845020932e25c7d5d0b4074f58d6a950e2c0219ca312367a471c6e6113",
+ "schema_version": 1,
+ "scope": "e2_gpu_preflight_rerun",
+ "status": "technical_failure_storage_ceiling"
+}
