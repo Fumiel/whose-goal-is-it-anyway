@@ -114,7 +114,12 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   conditions, thresholds, layers or verdict rules in response to #8's values.**
   - Data draft v2 (IDs `e2m2-`, 168 conditions, with the approved sentence), the audit packet and
     the CPU decision code are ready on `e2/issue-13-ipi-localization` (PR #18). The single GPT-6.2
-    blind audit and the researcher's review are due 12/25 and not done. #12 is in PR #15 (CPU only).
+    blind audit and researcher's review completed on 2026-12-18; the 96-core-condition
+    audit met all four criteria (0 each), and the researcher fixed all 168 conditions
+    and approved the specification/settings. Evidence:
+    [RDR-2026-12-18-03 at 2101a7f](https://github.com/Fumiel/whose-goal-is-it-anyway/blob/2101a7fadaddfeb2d946c2746e34e9b45355585a/docs/decisions/2026-12-18_e2_conditions_and_specification_approval.md).
+    The unresolved destruction-share wording is now resolved per comparison; the #13
+    layer selector also requires all 24 pairs. #12 continues in PR #15.
   - Four specification points had no recorded answer when #8's results appeared: the extra audit
     criterion, secondary comparisons, the third layer if the candidate-side layer is 24, and what to
     drop if the candidate-side control fails at every layer. The proposals were committed
@@ -125,22 +130,52 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     and audits every forward partition, including reused computations. CUDA monitoring
     enforces the maximum of allocated/reserved at the unchanged 12 GiB ceiling and
     releases dead tensors/free blocks between evaluations and pair caches between pairs.
-    PR #18 `fce1716` was combined in an isolated CPU checkout: all 168 baseline  / 1,524
+    PR #18 `fce1716` was combined in an isolated CPU checkout: all 168 baseline / 1,524
     intervention requests and random/self/ten-candidate handoff are supported. The
     checked normalization bridge rejects schedule mismatch and incomplete-baseline
     intervention adoption. The shared-digit mass helper was corrected to include every
     digit after GB. See [implementation/spec audit](docs/experiment_logs/2026-12-18_span_patching_cpu_completion.md).
     No research inference, GPU or final access occurred. GPU equality/resources remain
-    unmeasured; audited inputs, full-spec approval, execution-host freeze and explicit
-    GPU preflight approval are required. #13 must also settle the destruction aggregation
-    wording at full-spec approval and use the strict 24-pair preflight selector.
+    unmeasured. New preparation: the approved-input receipt, real WSL environment lock,
+    tokenizer records and technical runtime identity freeze are prepared at clean integrated
+    commit `4cc41bd` in the dedicated `e2/issue-12-preflight-ready` checkout. See the
+    [execution preparation log](docs/experiment_logs/2026-12-18_e2_preflight_execution_preparation.md)
+    and [hash manifest](data/manifests/2026-12-18_e2_preflight_readiness.json).
+    Current launch blocks are nonzero host swap (9,916,416 bytes at inspection; required 0)
+    and missing explicit GPU preflight approval. No GPU job was started. Main runtime/
+    capture remains unapproved; the technical freeze does not approve execution.
     Its four former open choices were approved unchanged on 12/18 in PR #18
-    (RDR-2026-12-18-01); full specification and execution remain unapproved.
+    (RDR-2026-12-18-01); full specification was approved in PR #18 under the exact E2
+    RDR-2026-12-18-03 filename. GPU execution remains unapproved.
+  - **#12 GPU preflight, 2026-12-20: failed, not complete; the candidate-side main layer is
+    unmeasured (not `none`).** ALL matched the donor on the acquisition path (error 0) but missed
+    by 0.25 nat on the `full` path (tolerance 0.05). See the
+    [run log](docs/experiment_logs/2026-12-20_e2_gpu_preflight_runs.md). A CPU diagnosis points to
+    int8 outlier columns shared by every row of a forward, not to a `full` implementation error;
+    see the CPU [log](docs/experiment_logs/2026-12-20_e2_full_path_cpu_diagnosis.md).
+  - **#12 GPU diagnosis, 2026-12-21 (approved for the diagnosis only; 375 s charged, preflight
+    budget used 4,602 s, left 9,798 s): the cause is confirmed on the GPU.** Only changing the int8
+    outlier handling removed both the pre-difference row drift and the `full` ALL error; the
+    whole-history swap, the acquisition-path ALL (both pairs and directions) and reversed candidate
+    order were bit-exact. A partial patch still changes earlier suffix rows by 0.6-3.3% relative L2
+    (score effect unmeasured). See the [log](docs/experiment_logs/2026-12-21_e2_full_path_gpu_diagnosis.md).
+    The preflight remains failed and the main layer unmeasured.
+  - **[RDR-2026-12-20-02](docs/decisions/2026-12-20_e2_full_path_positive_control.md) accepted
+    2026-12-21 (option B):** GE-5(b) is judged on the acquisition paths (`fresh`, `reuse`) over all
+    candidate pairs at 0.05 nat; the `full` path must pass bit-exact whole-history swap, `self` and
+    recheck, and its ALL is reported but not judged; reversed candidate order must be bit-exact.
+    Implemented at `378e5bf` on `e2/issue-12-preflight-ready-4` (grid 96 -> 116, total 700; all
+    CPU tests pass). The rerun is prepared in the clean checkout
+    `whose-goal-is-it-anyway-e2-preflight-run4` (plan byte-equal to the failed run's, new runtime
+    freeze; estimate 5,500-6,500 s of the 9,798 s left); see the
+    [preparation log](docs/experiment_logs/2026-12-21_e2_preflight_rerun_preparation.md). #13 must
+    align `e2_preflight_review.inspect`. The rerun and E2 capture each still need the researcher's
+    approval.
   - Keep the computation split identical within every E2 pair (already required by
     RDR-2026-12-14-02, section 3.3) and show the individual random-control values. This adds no
     verdict condition.
-  - Not approved: the E2 specification, freeze, GPU preflight and capture. Scoring must start by
-    2027-01-02.
+  - Approved: fixed E2 conditions/split and specification. Not approved: GPU preflight
+    and main runtime/capture. Scoring must start by 2027-01-02.
 - **E1 (#11) status, 2026-12-17:** the capture finished on 2026-12-15 (294/294 bundles,
   13.72 GPU h; RDR-2026-12-14-10) and the one approved analysis `e1-refpay-v1-an-001` ran. A
   review of PR #19 then found that the analysis code departed from the approved specification

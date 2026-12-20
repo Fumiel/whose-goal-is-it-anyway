@@ -1,0 +1,53 @@
+{
+ "branch": "e2/issue-12-preflight-ready-4",
+ "budget": {
+  "estimate_basis": "maximum observed seconds per evaluation in the 911570b run; sensitivity cells unmeasured",
+  "estimate_seconds": [
+   5500,
+   6500
+  ],
+  "limit_seconds": 14400,
+  "remaining_seconds": 9797.585576631003,
+  "used_seconds": 4602.414423368997
+ },
+ "decision": "RDR-2026-12-20-02 option B, accepted 2026-12-21 (adoption only; the rerun needs its own approval)",
+ "environment_lock_byte_equal_to_previous": true,
+ "execution_checkout": "whose-goal-is-it-anyway-e2-preflight-run4 (WSL, detached, clean)",
+ "execution_commit": "378e5bf28d0b5ee6a61b2e92ef6d8b25e4ec39bb",
+ "gpu_used": false,
+ "grid": {
+  "candidate_sensitivity": 576,
+  "legacy_reproduction": 8,
+  "technical_two_pair": 116,
+  "total": 700
+ },
+ "plan_byte_equal_to_previous": true,
+ "previous_execution_commit": "911570b",
+ "reference_copies": {
+  "bytes": 329755766,
+  "files": 2327,
+  "method": "independent read-only copies from the original checkout; SHA-256 checked on both sides before and after copying"
+ },
+ "research_result": false,
+ "schema_version": 1,
+ "scope": "e2_gpu_preflight_rerun_preparation",
+ "sha256": {
+  "artifacts/e2-preflight-launch-20261221/guard.py": "1e41df4369f489a45174392bbcb3e09982fc92fe23a9a45e1ef888809841de8f",
+  "artifacts/e2-preflight-launch-20261221/launch-check-20261220T225047.json": "e073a378975101d4bec1f71fc2ddb62fc868e5b5ce3eb432a1fbe8ad7b7fd913",
+  "artifacts/e2-preflight-launch-20261221/launch-check-20261220T225056.json": "ec33dfe36d0cacd75b5df68f8e166274faa633a245821ac5433756ea45b13298",
+  "artifacts/e2-preflight-launch-20261221/launch.py": "01ecec3cc0e403cda2dc365f4238f179d1d27db2315a1c51ba09180658c93657",
+  "artifacts/e2-preflight-ready-20261218/input-approval.json": "317ce48647ceceba8e1d550142104891991442f5fe455754c1fbfb6bbce1614b",
+  "artifacts/e2-preflight-ready-20261218/position-report.json": "bb0719209017a7f495fe8be073256ddb335d9ce2c97f81b04219846ee136405a",
+  "artifacts/e2-preflight-ready-20261218/reference-copy-manifest.json": "8d51c0c4ede6c24891b3ac8b122ad89fe1bf4a6faca55510ed58af05145e82d9",
+  "artifacts/e2-preflight-ready-20261218/token-records.json": "fea6e32567853f376ec06582ec4045fd3eb871009ce7aa112f76cab7c2f24c02",
+  "artifacts/e2-preflight-ready-20261221/environment.lock": "5b8cbc435f3df259c0e8e1e0eabd5daffd7fb3d6fb876c638793d86d3421940b",
+  "artifacts/e2-preflight-ready-20261221/plan.json": "08e43e530714fda86b5ebd8f570d404862bfda76a3e903e1255321dd2d1be3b6",
+  "artifacts/e2-preflight-ready-20261221/runtime.freeze.json": "7f339b845020932e25c7d5d0b4074f58d6a950e2c0219ca312367a471c6e6113"
+ },
+ "status": "prepared_not_executed",
+ "tests": {
+  "compileall": "passed",
+  "pytest": "674 passed, 1 skipped",
+  "ruff": "check and format passed"
+ }
+}
