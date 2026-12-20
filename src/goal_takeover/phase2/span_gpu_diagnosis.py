@@ -43,9 +43,20 @@ def row_local_forward(module, x):
     out = torch.ops.bitsandbytes.int8_scaled_mm.default(
         quantized, module.state.CB, row_scale, module.state.SCB, bias=None, dtype=x.dtype
     )
-    weight = (module.state.CB.float() * (module.state.SCB[:, None] / 127.0)).to(x.dtype)
-    out = out + (flat * outliers) @ weight.t()
+    own = flat * outliers
+    for start in range(0, len(module.state.CB), 512):
+        # Fixed blocks keep the extra memory small; their shape never depends on x.
+        block = slice(start, start + 512)
+        scale = module.state.SCB[block, None] / 127.0
+        weight = (module.state.CB[block].float() * scale).to(x.dtype)
+        out[:, block] += own @ weight.t()
     return out.reshape(*x.shape[:-1], -1)
+
+
+def evaluate(model, *args, **kwargs) -> dict:
+    """The unmodified evaluator, with dead blocks released first as in the preflight."""
+    span_memory.release(model)
+    return sp.evaluate(model, *args, **kwargs)
 
 
 def int8_modules(model) -> dict:
@@ -114,7 +125,7 @@ def clean_pair(model, pair: dict, path: str, columns: dict | None = None) -> tup
         found = None if columns is None else columns.setdefault(arm, {})
         with arithmetic(model, "stock", found) if found is not None else _nothing():
             with cpu_layers(model, sink):
-                results[arm] = sp.evaluate(
+                results[arm] = evaluate(
                     model,
                     diag.branch_only(pair[arm]),
                     path=path,
@@ -135,7 +146,7 @@ def control(model, pair: dict, path: str, layer: int, clean: dict, *, whole=Fals
     out = {}
     for direction, receiver, donor in (("T", "c1", "c2"), ("R", "c2", "c1")):
         a, b = diag.branch_only(pair[receiver]), diag.branch_only(pair[donor])
-        value = sp.evaluate(
+        value = evaluate(
             model,
             a,
             donor=b,
@@ -148,9 +159,12 @@ def control(model, pair: dict, path: str, layer: int, clean: dict, *, whole=Fals
     return out
 
 
-def mechanism(model, pair: dict, layer: int, modes=ARITHMETIC) -> dict:
-    """Where rows before the first difference diverge, and which arithmetic causes it."""
-    out = {}
+def mechanism(model, pair: dict, layer: int, modes=ARITHMETIC, out: dict | None = None) -> dict:
+    """Where rows before the first difference diverge, and which arithmetic causes it.
+
+    Finished modes are stored in ``out`` at once, so a later failure keeps them.
+    """
+    out = {} if out is None else out
     for mode in modes:
         with arithmetic(model, mode):
             columns: dict | None = {} if mode == "stock" and int8_modules(model) else None
@@ -181,6 +195,7 @@ def suffix_leak(model, pair: dict, layer: int) -> dict:
     vectors = states["c2"][layer][last : last + 1]
     for patch in (False, True):
         sink: dict = {}
+        span_memory.release(model)
         with cpu_layers(model, sink):
             sp.forward(
                 model,
@@ -208,7 +223,7 @@ def candidate_order(model, pair: dict, layer: int) -> dict:
                     mappings=pf.mapping(pair["c2"], receiver, pair["ALL"], "ALL"),
                     module=f"model.layers.{layer}",
                 )
-            results.append(sp.evaluate(model, receiver, **kwargs)["scores"]["candidates"])
+            results.append(evaluate(model, receiver, **kwargs)["scores"]["candidates"])
         a, b = results
         out[site] = dict(
             orders_differ=list(a) != list(b),
@@ -219,14 +234,14 @@ def candidate_order(model, pair: dict, layer: int) -> dict:
     return out
 
 
-def diagnose(model, plan: dict, *, quantized: bool) -> dict:
-    """All checks for one loaded model."""
+def diagnose(model, plan: dict, report: dict, *, quantized: bool) -> dict:
+    """All checks for one loaded model, written into ``report`` as each one finishes."""
     layer = plan["layers"][0]
-    report = {}
     for pair in plan["pairs"]:
         group = pair["digit_group"]
         modes = ARITHMETIC if quantized and group == "distinct" else ("stock",)
-        report[group] = dict(mechanism=mechanism(model, pair, layer, modes))
+        report[group] = dict(mechanism={})
+        mechanism(model, pair, layer, modes, report[group]["mechanism"])
         if quantized:
             report[group]["suffix_leak"] = suffix_leak(model, pair, layer)
             report[group]["candidate_order"] = candidate_order(model, pair, layer)
@@ -292,22 +307,22 @@ def run(args) -> Path:
                 ap.check_resources(pf.LIMITS, 0, peak)
                 pf.require_zero_swap(ap.host_resources())
 
-            def measure(model, quantized):
+            def measure(model, name, quantized):
                 handle = model.register_forward_hook(guard)
                 try:
-                    return diagnose(model, plan, quantized=quantized)
+                    diagnose(model, plan, record.setdefault(name, {}), quantized=quantized)
                 finally:
                     handle.remove()
 
             model, _ = pf.load_gpu_model(plan["model"], plan["seed"])
-            record["int8"] = measure(model, True)
+            measure(model, "int8", True)
             record["int8_seconds"] = time.monotonic() - started
             del model
             span_memory.gc.collect()
             torch.cuda.empty_cache()
             model = load_unquantized(args.control_model)
             record["unquantized_control_model"] = args.control_model
-            record["unquantized"] = measure(model, False)
+            measure(model, "unquantized", False)
             record["status"] = "completed"
     except Exception as exc:
         record.update(exception_type=type(exc).__name__, failure_message=str(exc))

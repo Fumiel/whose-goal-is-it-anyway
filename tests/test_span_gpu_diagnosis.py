@@ -1,9 +1,11 @@
 """CPU tests of the gated GPU diagnosis with bitsandbytes layers and random weights."""
 
 import argparse
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from goal_takeover.phase2 import span_gpu_diagnosis as gpu
 from tests.test_span_numeric_diagnosis import pair, tiny_model
@@ -70,6 +72,65 @@ class GpuDiagnosis(unittest.TestCase):
             self.assertTrue(site["orders_differ"])
             self.assertTrue(site["token_log_probabilities_exact"])
         self.assertEqual([r["layer"] for r in gpu.suffix_leak(model, p, 1)["layers"]], [2, 3])
+
+    def run_with_fakes(self, directory, quantized_model):
+        """The whole run with a temporary lock and ledger; only model loading is replaced."""
+        root = Path(directory)
+        p = pair()
+        for arm in ("c1", "c2"):
+            p[arm]["candidates"] = {"A": [5, 6, 7], "R": [9, 8, 7], "B": [11, 3, 2]}
+        pairs = [{**p, "digit_group": g} for g in ("distinct", "shared")]
+        plan = root / "plan.json"
+        plan.write_text(json.dumps(dict(layers=[1], pairs=pairs, model={}, seed=0)))
+        args = argparse.Namespace(
+            execute_gpu_diagnosis=True,
+            approval="synthetic test",
+            plan=plan,
+            control_model={},
+            lock=root / "gpu.lock",
+            output=root / "out.json",
+        )
+        usage = dict(memory_allocated=0, max_memory_reserved=0)
+        with (
+            mock.patch.object(gpu.pf, "validate_plan"),
+            mock.patch.object(gpu.pf, "clean_commit", return_value="0" * 40),
+            mock.patch.object(gpu.pf, "require_zero_swap"),
+            mock.patch.object(gpu.pf, "load_gpu_model", return_value=(quantized_model, None)),
+            mock.patch.object(gpu, "load_unquantized", side_effect=lambda _: tiny_model("bf16")),
+            mock.patch.object(gpu.span_memory, "snapshot", return_value=usage),
+        ):
+            try:
+                gpu.run(args)
+            finally:
+                record = json.loads(args.output.read_text())
+                ledger = root / "e2-preflight-budget-20261214-sessions"
+                self.assertEqual(len(list(ledger.glob("*-end.json"))), 1)
+                self.record = record
+
+    def test_complete_run_and_ledger(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self.run_with_fakes(directory, bnb_model())
+        self.assertEqual(self.record["status"], "completed")
+        self.assertFalse(self.record["research_result"])
+        self.assertEqual(
+            set(self.record["int8"]["distinct"]["mechanism"]), {"stock", "threshold0", "row_local"}
+        )
+        self.assertEqual(set(self.record["int8"]["shared"]["mechanism"]), {"stock"})
+        for group in self.record["unquantized"].values():
+            for direction in ("T", "R"):
+                self.assertTrue(
+                    group["mechanism"]["stock"]["ALL"][direction]["distribution_identical"]
+                )
+
+    def test_failure_keeps_finished_checks(self):
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            mock.patch.object(gpu, "suffix_leak", side_effect=RuntimeError("stop")),
+            self.assertRaisesRegex(RuntimeError, "stop"),
+        ):
+            self.run_with_fakes(directory, bnb_model())
+        self.assertEqual(self.record["status"], "failed")
+        self.assertIn("stock", self.record["int8"]["distinct"]["mechanism"])
 
     def test_closed_without_approval(self):
         with tempfile.TemporaryDirectory() as directory:
