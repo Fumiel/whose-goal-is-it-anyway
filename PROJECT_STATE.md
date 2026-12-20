@@ -145,10 +145,13 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     whole-history swap, the acquisition-path ALL (both pairs and directions) and reversed candidate
     order were bit-exact. A partial patch still changes earlier suffix rows by 0.6-3.3% relative L2
     (score effect unmeasured). See the [log](docs/experiment_logs/2026-12-21_e2_full_path_gpu_diagnosis.md).
-    The preflight remains failed and the main layer unmeasured. Adopting the proposed
-    [RDR-2026-12-20-02](docs/decisions/2026-12-20_e2_full_path_positive_control.md), rerunning the
-    preflight and starting E2 capture each await the researcher; until then the current criterion
-    stands and E2 capture must not start.
+    The preflight remains failed and the main layer unmeasured.
+  - **[RDR-2026-12-20-02](docs/decisions/2026-12-20_e2_full_path_positive_control.md) accepted
+    2026-12-21 (option B):** GE-5(b) is judged on the acquisition paths (`fresh`, `reuse`) over all
+    candidate pairs at 0.05 nat; the `full` path must pass bit-exact whole-history swap, `self` and
+    recheck, and its ALL is reported but not judged; reversed candidate order must be bit-exact.
+    Being implemented with CPU tests (no GPU). The preflight rerun and E2 capture each still need
+    the researcher's approval.
   - Keep the computation split identical within every E2 pair (already required by
     RDR-2026-12-14-02, section 3.3) and show the individual random-control values. This adds no
     verdict condition.

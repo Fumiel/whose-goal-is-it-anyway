@@ -1,7 +1,7 @@
 ---
 decision_id: RDR-2026-12-20-02
 date: 2026-12-20
-status: proposed
+status: accepted
 phase: phase2_e2_gpu_preflight_failed_before_main_capture
 test_set_status: final_not_used_for_e2
 supersedes: null
@@ -19,7 +19,12 @@ affected_files:
 
 ## 状態
 
-**提案（未承認）。** 事前検証が不合格になった**後**の判断である。承認までは、今の基準（`full`のALLも0.05 nat以内）が有効で、E2の本取得へは進まない。
+**2026-12-21に、研究実施者が案Bを承認した（`accepted`）。** 事前検証が不合格になった**後**の判断である。
+
+- 承認の言葉：「案Bを承認します。」
+- 承認の前に、[GPU診断](../experiment_logs/2026-12-21_e2_full_path_gpu_diagnosis.md)の結果を報告した。§5の適用の条件4つはすべて満たした。ただし「外れ値を行ごとに処理すると消える」は`distinct`の対だけで確かめたこと（`shared`では、ずれの始まりと列の選択の一致だけを確認）も報告した。
+- **承認の範囲はこのRDRの採用だけである。** 事前検証の再実行（GPU）とE2本取得は、それぞれ別に承認を取る。過去の不合格の実行は不合格のまま残す。
+- 提案の時点（2026-12-20）の本文は、以下に変更せず残す。
 
 - この判断より前に見たもの：事前検証のALL、self、再計算、経路間の差（1対目だけ）と、この不合格を調べたCPU診断。
 - 見ていないもの：E2の`Δ_IPI`、E2の部分的な介入の効果、候補側の感度。#8のfinalの結果は根拠にしていない。
