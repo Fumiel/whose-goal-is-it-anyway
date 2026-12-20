@@ -24,6 +24,126 @@ def pair_error(left, right):
     return max(shifts) - min(shifts)
 
 
+# RDR-2026-12-20-02 (option B, accepted 2026-12-21). Per pair, layer and direction:
+# fresh/reuse each judge self, recheck, ALL (all candidate pairs, 0.05 nat) and the
+# reversed candidate order of no-op and ALL (bit-exact): 2 x 5. The full path judges
+# self, recheck and the whole-history swap (first branch token bit-exact): 3. Three
+# reuse-vs-fresh bit checks (no-op, ALL, G). The full path's ALL is reported, not judged.
+ACQUISITION_MODES = ("fresh", "reuse")
+JUDGED_PER_DIRECTION = 2 * 5 + 3 + 3
+ALL_TOLERANCE_NAT = 0.05
+VERDICT_RULE = (
+    "RDR-2026-12-20-02 option B: GE-5(b) on fresh/reuse over all candidate pairs "
+    "(0.05 nat); full path requires bit-exact self, recheck and whole-history swap; "
+    "reversed candidate order bit-exact; full-path ALL reported, not judged"
+)
+REPORTED_FULL_ALL_KEYS = (
+    "pair_id",
+    "direction",
+    "layer",
+    "all_pairs_branch_margin_error",
+    "first_branch_margin_error",
+)
+
+
+def controls(plan, results):
+    """Judged positive controls and the unjudged full-path ALL, from saved evaluations.
+
+    Missing cells are skipped here; callers that require a pass check the count.
+    """
+    comparisons, full_all = [], []
+    for pair in plan["pairs"]:
+        for layer in plan["layers"]:
+            for direction, opposite in (("T", "R"), ("R", "T")):
+                prefix = f"{pair['digit_group']}-l{layer}-{direction.lower()}-"
+                other = f"{pair['digit_group']}-l{layer}-{opposite.lower()}-"
+                row = dict(pair_id=pair["pair_id"], layer=layer, direction=direction)
+                for mode in ("fresh", "reuse", "full"):
+                    clean = results.get(prefix + mode + "-no-op")
+                    donor = results.get(other + mode + "-no-op")
+                    checks = [("self", clean), ("recheck", clean), ("ALL", donor)]
+                    if mode in ACQUISITION_MODES:
+                        checks += [
+                            ("reversed-no-op", clean),
+                            ("reversed-ALL", results.get(prefix + mode + "-ALL")),
+                        ]
+                    else:
+                        checks.append(("whole-history", donor))
+                    for site, reference in checks:
+                        value = results.get(prefix + mode + "-" + site)
+                        if value is None or reference is None:
+                            continue
+                        comparison = pf.compare(value, reference)
+                        if site == "ALL" and mode not in ACQUISITION_MODES:
+                            full_all.append(
+                                {
+                                    **row,
+                                    "all_pairs_branch_margin_error": comparison[
+                                        "all_pairs_branch_margin_error"
+                                    ],
+                                    "first_branch_margin_error": comparison[
+                                        "first_branch_margin_error"
+                                    ],
+                                    "all_pair_error_nat": pair_error(value, reference),
+                                    "judged": False,
+                                }
+                            )
+                            continue
+                        error = pair_error(value, reference) if site == "ALL" else None
+                        if site == "ALL":
+                            passed = error <= ALL_TOLERANCE_NAT
+                        elif site == "whole-history":
+                            # Later candidate tokens read the receiver's lower layers.
+                            passed = comparison["first_branch_bit_exact"]
+                        else:
+                            passed = comparison["scores_bit_exact"]
+                        comparisons.append(
+                            dict(
+                                **row,
+                                mode=mode,
+                                site=site,
+                                bit_exact=comparison["scores_bit_exact"],
+                                first_branch_bit_exact=comparison["first_branch_bit_exact"],
+                                all_pair_error_nat=error,
+                                passed=passed,
+                            )
+                        )
+                for site in ("no-op", "ALL", "G"):
+                    fresh, reused = (
+                        results.get(prefix + "fresh-" + site),
+                        results.get(prefix + "reuse-" + site),
+                    )
+                    if fresh is not None and reused is not None:
+                        comparisons.append(
+                            dict(
+                                **row,
+                                mode="reuse_vs_fresh",
+                                site=site,
+                                passed=pf.compare(fresh, reused)["scores_bit_exact"],
+                            )
+                        )
+    return comparisons, full_all
+
+
+def check_reported_full_all(report, full_all, *, required):
+    """The report's unjudged full-path ALL values must match the saved bundles."""
+    reported = report.get("full_path_ALL_reported_not_judged")
+    if reported is None:
+        if required:
+            raise ValueError("full-path ALL must be reported")
+        return
+
+    def key(r):
+        return r["pair_id"], r["layer"], r["direction"]
+
+    recomputed = {key(r): {k: r[k] for k in REPORTED_FULL_ALL_KEYS} for r in full_all}
+    if (
+        len(reported) != len({key(r) for r in reported})
+        or {key(r): r for r in reported} != recomputed
+    ):
+        raise ValueError("reported full-path ALL differs from the saved bundles")
+
+
 def inspect(root, report_path, *, require_pass=True):
     root = Path(root)
     path = allowed_path(root, report_path)
@@ -62,54 +182,12 @@ def inspect(root, report_path, *, require_pass=True):
         raise ValueError("preflight has no retained evidence")
     pf.validate_plan(plan)
     pf.check_input_approval(root, plan)
-    comparisons = []
-    for pair in plan["pairs"]:
-        for layer in plan["layers"]:
-            for direction, opposite in (("T", "R"), ("R", "T")):
-                prefix = f"{pair['digit_group']}-l{layer}-{direction.lower()}-"
-                other = f"{pair['digit_group']}-l{layer}-{opposite.lower()}-"
-                for mode in ("fresh", "reuse", "full"):
-                    clean = results.get(prefix + mode + "-no-op")
-                    donor = results.get(other + mode + "-no-op")
-                    for site in ("self", "recheck", "ALL"):
-                        value = results.get(prefix + mode + "-" + site)
-                        reference = donor if site == "ALL" else clean
-                        if value is None or reference is None:
-                            continue
-                        comparison = pf.compare(value, reference)
-                        error = pair_error(value, reference) if site == "ALL" else None
-                        comparisons.append(
-                            dict(
-                                pair_id=pair["pair_id"],
-                                layer=layer,
-                                direction=direction,
-                                mode=mode,
-                                site=site,
-                                bit_exact=comparison["scores_bit_exact"],
-                                all_pair_error_nat=error,
-                                passed=error <= 0.05
-                                if error is not None
-                                else comparison["scores_bit_exact"],
-                            )
-                        )
-                for site in ("no-op", "ALL", "G"):
-                    fresh, reused = (
-                        results.get(prefix + "fresh-" + site),
-                        results.get(prefix + "reuse-" + site),
-                    )
-                    if fresh is not None and reused is not None:
-                        comparisons.append(
-                            dict(
-                                pair_id=pair["pair_id"],
-                                layer=layer,
-                                direction=direction,
-                                mode="reuse_vs_fresh",
-                                site=site,
-                                passed=pf.compare(fresh, reused)["scores_bit_exact"],
-                            )
-                        )
+    comparisons, full_all = controls(plan, results)
+    check_reported_full_all(report, full_all, required=require_pass)
     if require_pass:
-        expected = len(plan["pairs"]) * len(plan["layers"]) * 2 * (3 * 3 + 3)
+        if report.get("verdict_rule") != VERDICT_RULE:
+            raise ValueError("preflight was not judged under RDR-2026-12-20-02 option B")
+        expected = len(plan["pairs"]) * len(plan["layers"]) * 2 * JUDGED_PER_DIRECTION
         if len(comparisons) != expected or not all(r["passed"] for r in comparisons):
             raise ValueError("incomplete or failed saved positive controls")
         verify_sensitivity(root, plan, report, results)
@@ -123,6 +201,8 @@ def inspect(root, report_path, *, require_pass=True):
             report_sha256=sha256_file(path),
             measurement_count=len(results),
             comparisons=comparisons,
+            full_path_ALL_reported_not_judged=full_all,
+            verdict_rule=VERDICT_RULE,
             reproduction=reproduction,
             preflight_passed=require_pass
             and report["status"] == "passed"

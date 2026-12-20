@@ -101,9 +101,11 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   The #12 preflight at `911570b` failed its `full` ALL numerical control (0.25 nat
   versus 0.05). Candidate sensitivity was not measured: the main layer is unknown,
   not `none`. Do not create a main plan/freeze or start capture from this partial
-  failed report. A researcher decision/RDR is needed before changing how `full`
-  is treated, and any new GPU work needs its own authorization. #13's current work
-  is CPU implementation/review only. Its
+  failed report. Any new GPU work needs its own authorization. #13's current work
+  is CPU implementation/review only. On 2026-12-21, after RDR-2026-12-20-02 (option B)
+  was accepted, #13 aligned `e2_preflight_review.inspect` with it (16 judged controls
+  per pair/layer/direction; `full` ALL reported, not judged) on PR #29, now based on
+  `e2/issue-12-preflight-ready-4`; see the [runner doc](docs/phase2_e2_main_runner.md). Its
   [independent artifact check](data/manifests/2026-12-20_e2_independent_preflight_review.json)
   verifies 130 bundles/473 artifacts and 4,227.141902293 charged preflight seconds;
   the [CPU log](docs/experiment_logs/2026-12-20_e2_main_runner_cpu_and_spec_review.md)
@@ -168,8 +170,8 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     CPU tests pass). The rerun is prepared in the clean checkout
     `whose-goal-is-it-anyway-e2-preflight-run4` (plan byte-equal to the failed run's, new runtime
     freeze; estimate 5,500-6,500 s of the 9,798 s left); see the
-    [preparation log](docs/experiment_logs/2026-12-21_e2_preflight_rerun_preparation.md). #13 must
-    align `e2_preflight_review.inspect`. The rerun and E2 capture each still need the researcher's
+    [preparation log](docs/experiment_logs/2026-12-21_e2_preflight_rerun_preparation.md). #13
+    aligned `e2_preflight_review.inspect` on 2026-12-21 (PR #29, CPU only). The rerun and E2 capture each still need the researcher's
     approval.
   - Keep the computation split identical within every E2 pair (already required by
     RDR-2026-12-14-02, section 3.3) and show the individual random-control values. This adds no

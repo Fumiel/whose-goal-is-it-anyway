@@ -130,3 +130,28 @@ preflight's illustrative 8.4/7.5-hour projection into a frozen estimate. The for
 7–10-hour estimate was also unmeasured. After a passed complete preflight the
 implemented estimator includes measured setup/overhead, all baselines, random
 capture calls, union candidates, controls and all planned interventions.
+
+## Addendum 2026-12-21: `inspect` aligned with RDR-2026-12-20-02 (option B)
+
+CPU only; no model, GPU, preflight rerun, main plan or freeze. Requested by #12 on
+Issue #13 after the researcher accepted option B.
+
+- Merged `e2/issue-12-preflight-ready-4` (`f35c28e`, implementation `378e5bf`) into
+  this branch; one `PROJECT_STATE.md` conflict, resolved by keeping the newer #13 text.
+- `e2_preflight_review.controls` now builds 16 judged controls per pair/layer/direction:
+  `fresh`/`reuse` self, recheck, ALL over every candidate pair (0.05 nat), reversed
+  `no-op` and reversed `ALL` (bit-exact); `full` self, recheck and the whole-history swap
+  (first branch token bit-exact against the opposite `full-no-op`); three reuse-vs-fresh
+  bit checks. The `full` ALL is returned as `full_path_ALL_reported_not_judged` and never
+  decides a pass. A passed report must carry option B's `verdict_rule` and a
+  `full_path_ALL_reported_not_judged` that matches the bundles. The required count for
+  2 pairs x layer 24 is 64 (was 48). Tolerance, pairs, layer, conditions and verdict rules
+  are unchanged.
+- New synthetic tests (`tests/test_e2_preflight_review_controls.py`, 7) check the count,
+  that a large `full` ALL error alone never fails, the all-pairs ALL rule, reversed order
+  and whole-history rules, missing cells, and the reported-value cross-check.
+- Checks: pytest 707 passed / 1 skipped / 104 subtests (6:06 wall, max RSS 4.67 GiB);
+  unittest 708 tests OK (1 skipped); `ruff check .`, `ruff format --check .`, compileall
+  and `git diff --check` pass. Run alone after confirming the shared GPU lock was free.
+- Not checked: `inspect` against a real option-B report (none exists until an approved
+  rerun). Its pass path is exercised here only with synthetic records.
