@@ -12,6 +12,8 @@ inside the linear layers changes between modes, so each mode tests one cause:
 * ``int8_t0``       same int8 rounding, outlier handling disabled.
 * ``int8_rowlocal`` same threshold, but each row uses only its own outliers. The one
                     difference from ``int8`` is that rows no longer share columns.
+* ``int8_rowlocal_wide`` the same values, but the outlier product always uses every
+                    column, so its matrix shape does not depend on the input either.
 
 The kernels reproduce bitsandbytes 0.50.2 arithmetic, not CUDA bit patterns. Weights
 are read layer by layer from disk, so about 4 GiB of memory is enough.
@@ -29,8 +31,9 @@ from pathlib import Path
 from goal_takeover.phase2 import span_patching as sp
 from goal_takeover.phase2.span_patching_preflight import mapping
 
-MODES = ("fp32", "bf16", "int8", "int8_t0", "int8_rowlocal")
-THRESHOLD = {"int8": 6.0, "int8_rowlocal": 6.0, "int8_t0": 0.0}
+MODES = ("fp32", "bf16", "int8", "int8_t0", "int8_rowlocal", "int8_rowlocal_wide")
+ROW_LOCAL = ("int8_rowlocal", "int8_rowlocal_wide")
+THRESHOLD = {"int8": 6.0, "int8_t0": 0.0, **dict.fromkeys(ROW_LOCAL, 6.0)}
 
 
 def round_away(x):
@@ -49,7 +52,7 @@ def quantize_weight(weight):
     return round_away(w * (127.0 / scale[:, None])).to(torch.int8), scale
 
 
-def int8_linear(x, weight, scale, threshold: float, *, row_local: bool = False, stats=None):
+def int8_linear(x, weight, scale, threshold: float, *, row_local=False, wide=False, stats=None):
     """LLM.int8() matmul for ``x`` [rows, in] and int8 ``weight`` [out, in]."""
     import torch
 
@@ -67,7 +70,10 @@ def int8_linear(x, weight, scale, threshold: float, *, row_local: bool = False, 
     out = (quantized @ w.t()).round_()
     out = (out * (row_scale[:, None] * scale[None] / (127.0 * 127.0))).to(torch.float16)
     out = out.to(x.dtype)
-    if len(columns):
+    if wide:
+        sub = (w * (scale[:, None] / 127.0)).to(x.dtype).float()
+        out = (out.float() + (x.float() * outliers) @ sub.t()).to(x.dtype)
+    elif len(columns):
         source = x[:, columns].float()
         if row_local:
             source = source * outliers[:, columns]
@@ -101,7 +107,8 @@ def make_linear(name: str, shape: tuple, store: dict, mode: str, log: dict):
                     weight,
                     scale,
                     THRESHOLD[mode],
-                    row_local=mode == "int8_rowlocal",
+                    row_local=mode in ROW_LOCAL,
+                    wide=mode == "int8_rowlocal_wide",
                     stats=found,
                 )
                 if found is not None:
@@ -197,12 +204,14 @@ def build_model(snapshot: Path, cache: Path, mode: str, log: dict):
 
 
 @contextmanager
-def all_layers(model, sink: dict):
-    """Keep every block output of the history rows, keyed by layer, joined over calls."""
+def all_layers(model, sink: dict, only: tuple | None = None):
+    """Keep block outputs of the history rows, keyed by layer, joined over calls."""
     import torch
 
     handles = []
     for i, layer in enumerate(model.model.layers):
+        if only is not None and i not in only:
+            continue
 
         def hook(_module, _inputs, output, i=i):
             value = output[0] if isinstance(output, tuple) else output
@@ -369,6 +378,42 @@ def diagnose(model, pair: dict, layer: int, log: dict, *, extended: bool) -> tup
     return report, kept
 
 
+def compare_paths(model, pair: dict, layer: int) -> dict:
+    """No intervention, little memory: full path against the aligned cache path.
+
+    A position, mask or cache error would remain in float32. Reported per condition as
+    differences between paths only, never as a C1-C2 effect.
+    """
+    layers = (layer, len(model.model.layers) - 1)
+    cut, states, results = pair["cache_cut"], {}, {}
+    for arm in ("c1", "c2"):
+        for path in ("full", "cache"):
+            sink = states[arm, path] = {}
+            with all_layers(model, sink, layers):
+                results[arm, path] = sp.evaluate(
+                    model,
+                    branch_only(pair[arm]),
+                    path=path,
+                    cache_cut=0 if path == "full" else cut,
+                )
+    rows = len(pair["c1"]["input_ids"])
+    return dict(
+        pair_id=pair["pair_id"],
+        layers=list(layers),
+        full_vs_cache={
+            arm: dict(
+                states=row_difference(states[arm, "cache"], states[arm, "full"], rows)["layers"],
+                branch=branch_error(results[arm, "full"], results[arm, "cache"]),
+            )
+            for arm in ("c1", "c2")
+        },
+        rows_before_first_difference_c1_vs_c2={
+            path: row_difference(states["c1", path], states["c2", path], cut)["layers"]
+            for path in ("full", "cache")
+        },
+    )
+
+
 def compare_saved(states: dict, bundles: dict) -> dict:
     """Distance from the saved GPU states; read-only use of the failed preflight bundles."""
     from safetensors.torch import load_file
@@ -391,7 +436,9 @@ def main():
     parser.add_argument("--int8-cache", type=Path, required=True)
     parser.add_argument("--pair", choices=("distinct", "shared"), required=True)
     parser.add_argument("--saved-runs", type=Path)
-    parser.add_argument("--extended", action="store_true")
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--extended", action="store_true")
+    choice.add_argument("--paths-only", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -402,8 +449,11 @@ def main():
     log: dict = {}
     started = time.monotonic()
     model = build_model(args.snapshot, args.int8_cache, args.mode, log)
-    report, states = diagnose(model, pair, plan["layers"][0], log, extended=args.extended)
-    if args.saved_runs is not None:
+    if args.paths_only:
+        report, states = compare_paths(model, pair, plan["layers"][0]), None
+    else:
+        report, states = diagnose(model, pair, plan["layers"][0], log, extended=args.extended)
+    if states is not None and args.saved_runs is not None:
         stem = f"{args.pair}-l{plan['layers'][0]}"
         bundles = {}
         for path, mode in (("cache", "fresh"), ("full", "full")):
@@ -420,7 +470,7 @@ def main():
         torch=torch.__version__,
         elapsed_seconds=time.monotonic() - started,
     )
-    if not math.isfinite(report["full"]["T"]["ALL"]["all_pairs_error_nat"]):
+    if not args.paths_only and not math.isfinite(report["full"]["T"]["ALL"]["all_pairs_error_nat"]):
         raise ValueError("nonfinite diagnosis")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x") as stream:

@@ -93,7 +93,7 @@ class Kernels(unittest.TestCase):
     def test_later_outlier_changes_earlier_rows_only_with_shared_columns(self):
         a, b = self.run_both()
         self.assertFalse(torch.equal(a[:5], b[:5]))
-        for kwargs in (dict(row_local=True), dict(threshold=0.0)):
+        for kwargs in (dict(row_local=True), dict(row_local=True, wide=True), dict(threshold=0.0)):
             a, b = self.run_both(**kwargs)
             self.assertTrue(torch.equal(a[:5], b[:5]))
             self.assertFalse(torch.equal(a[5], b[5]))
@@ -143,6 +143,16 @@ class Evaluator(unittest.TestCase):
             with self.subTest(mode=mode):
                 self.assertTrue(self.all_error(mode, "cache")["distribution_identical"])
                 self.assertTrue(self.all_error(mode, "full", whole=True)["distribution_identical"])
+
+    def test_paths_agree_without_quantization(self):
+        report = diag.compare_paths(tiny_model("fp32"), pair(), 1)
+        for arm in ("c1", "c2"):
+            entry = report["full_vs_cache"][arm]
+            self.assertLess(entry["branch"]["all_pairs_error_nat"], 2e-6)
+            self.assertTrue(all(x["relative_l2"] < 1e-5 for x in entry["states"]))
+        for path in ("full", "cache"):
+            layers = report["rows_before_first_difference_c1_vs_c2"][path]
+            self.assertEqual([x["different_rows"] for x in layers], [0, 0])
 
     def test_diagnose_reports_first_difference_without_partial_effects(self):
         log = {}
