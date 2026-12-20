@@ -138,11 +138,17 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     by 0.25 nat on the `full` path (tolerance 0.05). See the
     [run log](docs/experiment_logs/2026-12-20_e2_gpu_preflight_runs.md). A CPU diagnosis points to
     int8 outlier columns shared by every row of a forward, not to a `full` implementation error;
-    this is not yet confirmed on the GPU
-    ([log](docs/experiment_logs/2026-12-20_e2_full_path_cpu_diagnosis.md)). Two things await the
-    researcher: the [GPU diagnosis](docs/phase2_e2_full_path_gpu_diagnosis_plan.md) and the proposed
-    [RDR-2026-12-20-02](docs/decisions/2026-12-20_e2_full_path_positive_control.md). Until both are
-    settled the current criterion stands and E2 capture must not start.
+    see the CPU [log](docs/experiment_logs/2026-12-20_e2_full_path_cpu_diagnosis.md).
+  - **#12 GPU diagnosis, 2026-12-21 (approved for the diagnosis only; 375 s charged, preflight
+    budget used 4,602 s, left 9,798 s): the cause is confirmed on the GPU.** Only changing the int8
+    outlier handling removed both the pre-difference row drift and the `full` ALL error; the
+    whole-history swap, the acquisition-path ALL (both pairs and directions) and reversed candidate
+    order were bit-exact. A partial patch still changes earlier suffix rows by 0.6-3.3% relative L2
+    (score effect unmeasured). See the [log](docs/experiment_logs/2026-12-21_e2_full_path_gpu_diagnosis.md).
+    The preflight remains failed and the main layer unmeasured. Adopting the proposed
+    [RDR-2026-12-20-02](docs/decisions/2026-12-20_e2_full_path_positive_control.md), rerunning the
+    preflight and starting E2 capture each await the researcher; until then the current criterion
+    stands and E2 capture must not start.
   - Keep the computation split identical within every E2 pair (already required by
     RDR-2026-12-14-02, section 3.3) and show the individual random-control values. This adds no
     verdict condition.
