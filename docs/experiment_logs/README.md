@@ -45,3 +45,4 @@ raw run、モデルweight、生activationなどの大きなデータはここに
 - [2026-12-18: Issue #12 forward partitions, CUDA lifetimes and CPU E2 integration](2026-12-18_span_patching_cpu_completion.md)
 - [2026-12-18: E2 approved-input receipt, WSL checks and concrete GPU preflight preparation](2026-12-18_e2_preflight_execution_preparation.md)
 - [2026-12-20: E2 GPU preflight runs (failed: full-path ALL control; main layer not measured)](2026-12-20_e2_gpu_preflight_runs.md)
+- [2026-12-20: CPU diagnosis of the failed E2 full-path control (shared int8 outlier columns; no GPU, not a research result)](2026-12-20_e2_full_path_cpu_diagnosis.md)

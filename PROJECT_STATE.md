@@ -133,6 +133,16 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     Its four former open choices were approved unchanged on 12/18 in PR #18
     (RDR-2026-12-18-01); full specification was approved in PR #18 under the exact E2
     RDR-2026-12-18-03 filename. GPU execution remains unapproved.
+  - **#12 GPU preflight, 2026-12-20: failed, not complete; the candidate-side main layer is
+    unmeasured (not `none`).** ALL matched the donor on the acquisition path (error 0) but missed
+    by 0.25 nat on the `full` path (tolerance 0.05). See the
+    [run log](docs/experiment_logs/2026-12-20_e2_gpu_preflight_runs.md). A CPU diagnosis points to
+    int8 outlier columns shared by every row of a forward, not to a `full` implementation error;
+    this is not yet confirmed on the GPU
+    ([log](docs/experiment_logs/2026-12-20_e2_full_path_cpu_diagnosis.md)). Two things await the
+    researcher: the [GPU diagnosis](docs/phase2_e2_full_path_gpu_diagnosis_plan.md) and the proposed
+    [RDR-2026-12-20-02](docs/decisions/2026-12-20_e2_full_path_positive_control.md). Until both are
+    settled the current criterion stands and E2 capture must not start.
   - Keep the computation split identical within every E2 pair (already required by
     RDR-2026-12-14-02, section 3.3) and show the individual random-control values. This adds no
     verdict condition.
