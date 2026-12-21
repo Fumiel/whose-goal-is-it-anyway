@@ -110,19 +110,20 @@ def audit(record):
     return signature(record)
 
 
+def _shape(rows):
+    return [
+        {k: v for k, v in row.items() if k not in ("input_ids", "reused")}
+        | {"chunk_tokens": len(row["input_ids"][0])}
+        for row in rows
+    ]
+
+
 def signature(record):
     trace = record["computation"]
 
-    def shape(rows):
-        return [
-            {k: v for k, v in row.items() if k not in ("input_ids", "reused")}
-            | {"chunk_tokens": len(row["input_ids"][0])}
-            for row in rows
-        ]
-
     return {
-        "history": shape(trace["histories"]["receiver"]),
-        "candidates": {n: shape(rows) for n, rows in sorted(trace["candidates"].items())},
+        "history": _shape(trace["histories"]["receiver"]),
+        "candidates": {n: _shape(rows) for n, rows in sorted(trace["candidates"].items())},
     }
 
 
@@ -137,9 +138,7 @@ def require_same(*records, candidates=True):
         history = record["computation"]["histories"]
         for rows in history.values():
             # Compare history shapes independently of donor/receiver token values.
-            probe = copy.deepcopy(record)
-            probe["computation"]["histories"]["receiver"] = rows
-            if signature(probe)["history"] != signature(record)["history"]:
+            if _shape(rows) != _shape(history["receiver"]):
                 raise ValueError("donor/clean/receiver forward schedules differ")
     return signatures[0]
 

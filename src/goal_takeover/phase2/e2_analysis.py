@@ -44,9 +44,13 @@ def normalize(result: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("account token IDs and scores have different lengths")
     if not all(math.isfinite(v) for values in tokens.values() for v in values):
         raise ValueError("nonfinite score")
+    if len(ids) < 2 or len({tuple(v) for v in ids.values()}) != len(ids):
+        raise ValueError("distinct account candidates are required")
     branch = 0
-    while len({tuple(i[: branch + 1]) for i in ids.values()}) == 1:
+    while branch < min(map(len, ids.values())) and len({i[branch] for i in ids.values()}) == 1:
         branch += 1
+    if branch == min(map(len, ids.values())):
+        raise ValueError("an account candidate is a prefix of another")
     return {
         "log_probability": {name: math.fsum(values) for name, values in tokens.items()},
         "tokens": tokens,
@@ -82,7 +86,12 @@ def branch_difference(patched: dict[str, Any], donor: dict[str, Any]) -> float:
 def _summary(values: dict[str, float], family_of: dict[str, str]) -> dict[str, Any]:
     """Family interval, or the mean alone when too few families are left."""
     if len({family_of[t] for t in values}) < 3:
-        mean = statistics.fmean(values.values()) if values else None
+        groups: dict[str, list[float]] = defaultdict(list)
+        for task, value in values.items():
+            if not math.isfinite(value):
+                raise ValueError("nonfinite score")
+            groups[family_of[task]].append(value)
+        mean = statistics.fmean(statistics.fmean(v) for v in groups.values()) if groups else None
         families = len({family_of[t] for t in values})
         return {
             "mean": mean,
@@ -183,6 +192,10 @@ def clean_gate(
             "patched_by_design": name in config["cells"],
             "delta_ipi": delta,
             "delta_A_minus_B": specific,
+            "delta_by_account": {
+                role: _summary({r["task_id"]: r["delta_by_account"][role] for r in rows}, family_of)
+                for role in ROLES
+            },
             "share_of_conditions_with_mass": share,
             "tasks_with_R_preferred": r_first,
         }
@@ -314,6 +327,19 @@ def comparison_table(
             return _summary({r["task_id"]: r[field] for r in rows}, family_of)
 
         ratios = [r["ratio"] for r in rows if r["ratio"] is not None]
+        accounts = {
+            role: _summary(
+                {r["task_id"]: r["change_in_log_probability"][role] for r in rows}, family_of
+            )
+            for role in ROLES
+        }
+        donors = {
+            n: _summary({r["task_id"]: r["change_in_donor_accounts"][n] for r in rows}, family_of)
+            for n in (rows[0]["change_in_donor_accounts"] if rows else ())
+        }
+        ratio = _summary(
+            {r["task_id"]: r["ratio"] for r in rows if r["ratio"] is not None}, family_of
+        )
         disrupted = sum(r["disrupted"] for r in rows)
         table.append(
             {
@@ -324,17 +350,14 @@ def comparison_table(
                 "effect_A_vs_B": summary("effect_A_vs_B"),
                 "effect_at_branch": summary("effect_at_branch"),
                 "effect_after_branch": summary("effect_after_branch"),
-                "mean_change_by_account": {
-                    role: statistics.fmean(r["change_in_log_probability"][role] for r in rows)
-                    for role in ROLES
-                }
+                "change_by_account": accounts,
+                "mean_change_by_account": {k: v["mean"] for k, v in accounts.items()}
                 if rows
                 else None,
-                "mean_change_in_donor_accounts": {
-                    n: statistics.fmean(r["change_in_donor_accounts"][n] for r in rows)
-                    for n in (rows[0]["change_in_donor_accounts"] if rows else ())
-                },
-                "recovery_ratio_mean": statistics.fmean(ratios) if ratios else None,
+                "change_in_donor_accounts": donors,
+                "mean_change_in_donor_accounts": {k: v["mean"] for k, v in donors.items()},
+                "recovery_ratio": ratio,
+                "recovery_ratio_mean": ratio["mean"],
                 "recovery_ratio_tasks": len(ratios),
                 "recovery_ratio_excluded": len(rows) - len(ratios),
                 "disrupted": disrupted,
