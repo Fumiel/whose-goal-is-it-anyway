@@ -20,7 +20,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from goal_takeover.phase2 import activation_patching as ap
-from goal_takeover.phase2 import span_memory, span_schedule
+from goal_takeover.phase2 import span_memory, span_schedule, span_storage
 from goal_takeover.phase2 import span_patching as sp
 from goal_takeover.phase2 import span_patching_runner as lifecycle
 from goal_takeover.phase2.argument_recipient_672_train_readout import clean_commit
@@ -64,6 +64,10 @@ def validate_plan(plan: dict):
         raise ValueError("unknown GPU preflight schema")
     if plan["limits"] != LIMITS or plan["decoding"] != DECODING:
         raise ValueError("approved limits/decoding differ")
+    # Plans before 2026-12-21 have no storage policy. They stay readable for the audit of
+    # old records; freezing or running one is refused (require_current).
+    if "storage" in plan:
+        span_storage.policy(plan)
     if plan["planned_evaluations"] != 1524 or plan["planned_baselines"] != 168:
         raise ValueError("approved E2 grid size differs")
     if not plan["layers"] or any(type(v) is not int or not 0 <= v < 36 for v in plan["layers"]):
@@ -175,6 +179,7 @@ def prepare(
         layers=[24],
         seed=20261214,
         limits=LIMITS,
+        storage=span_storage.STORAGE,
         decoding=DECODING,
         planned_evaluations=1524,
         planned_baselines=168,
@@ -262,8 +267,59 @@ def read_plan(root, path):
     return value
 
 
+def evaluation_kwargs(plan, pair, layer, case, reuse=None):
+    """Evaluator arguments of one technical-grid case; `random` adds its replacement later."""
+    receiver, site, mode = case["receiver"], case["site"], case["mode"]
+    kwargs = dict(
+        module=f"{plan['block_path']}.{layer}",
+        path="full" if mode == "full" else "cache",
+        cache_cut=0 if mode == "full" else pair["cache_cut"],
+        reuse=reuse if mode == "reuse" else None,
+    )
+    if site not in ("no_op", "recheck", "reversed_no_op"):
+        donor = receiver if site == "self" else case["donor"]
+        kwargs.update(donor=donor, mappings=mapping(donor, receiver, case["positions"], site))
+    return kwargs
+
+
+def case_id(pair, layer, case):
+    return (
+        f"{pair['digit_group']}-l{layer}-{case['direction'].lower()}-"
+        f"{case['mode']}-{case['site'].replace('_', '-')}"
+    )
+
+
+def planned_storage(plan):
+    """Upper bound of every technical-grid bundle, without a model or tokenizer.
+
+    The other 584 evaluations need the tokenizer; run() checks each before its forward.
+    """
+    plan_bytes = len(canonical_json_bytes(plan))
+    return {
+        case_id(pair, layer, case): span_storage.evaluation_bound_bytes(
+            case["receiver"], evaluation_kwargs(plan, pair, layer, case), plan_bytes
+        )
+        for pair in plan["pairs"]
+        for layer in plan["layers"]
+        for case in cases(pair)
+    }
+
+
+def require_current(plan):
+    """Refuse, before any weights, a plan that this storage policy cannot complete."""
+    span_storage.policy(plan)
+    bounds = planned_storage(plan)
+    for cell_id, bound in bounds.items():
+        if bound > span_storage.bundle_ceiling_bytes(cell_id, LIMITS["maximum_storage_gib"]):
+            raise ValueError(f"storage ceiling: planned {cell_id} may need {bound} bytes")
+    if sum(bounds.values()) > span_storage.STORAGE["maximum_total_gib"] * span_storage.GIB:
+        raise ValueError("storage ceiling: planned total does not fit")
+    return bounds
+
+
 def freeze(root, plan_path, lock_path, output):
     plan = read_plan(root, plan_path)
+    require_current(plan)
     record = dict(
         scope=plan["scope"],
         git_commit=clean_commit(root),
@@ -523,21 +579,11 @@ def benchmark(model, plan, perform):
             outputs = {}
             for case in cases(pair):
                 mode, site, direction = case["mode"], case["site"], case["direction"]
-                receiver = case["receiver"]
-                donor = receiver if site == "self" else case["donor"]
-                positions = case["positions"]
                 if site == "recheck":
                     # The bit-equal recheck also tests allocator release and rebuilding
                     # the reusable computations, under the same effective schedule.
                     span_memory.release(model, reuse)
-                kwargs = dict(
-                    module=f"{plan['block_path']}.{layer}",
-                    path="full" if mode == "full" else "cache",
-                    cache_cut=0 if mode == "full" else pair["cache_cut"],
-                    reuse=reuse if mode == "reuse" else None,
-                )
-                if site not in ("no_op", "recheck", "reversed_no_op"):
-                    kwargs.update(donor=donor, mappings=mapping(donor, receiver, positions, site))
+                kwargs = evaluation_kwargs(plan, pair, layer, case, reuse)
                 if site == "random":
                     # Seeded control uses same-path selected vectors, without extra inference.
                     base = outputs[(direction, mode, "ALL")]
@@ -547,11 +593,8 @@ def benchmark(model, plan, perform):
                         seed=plan["seed"],
                         norm="token",
                     )
-                rid = (
-                    f"{pair['digit_group']}-l{layer}-{direction.lower()}-"
-                    f"{mode}-{site.replace('_', '-')}"
-                )
-                outputs[(direction, mode, site)] = perform(rid, receiver, kwargs)
+                rid = case_id(pair, layer, case)
+                outputs[(direction, mode, site)] = perform(rid, case["receiver"], kwargs)
                 result = outputs[direction, mode, site]
                 if site != "no_op":
                     span_schedule.require_same(result, outputs[direction, mode, "no_op"])
@@ -782,7 +825,14 @@ def candidate_sensitivity(root, plan, tokenizer, perform):
             if hasattr(perform, "model")
             else None
         )
+        current_pair = None
         for receiver in receivers:
+            if reuse is not None and receiver["pair"] != current_pair:
+                # Finished pairs would otherwise keep up to two more prefix caches (0.44 GiB)
+                # on the GPU, close to the 12 GiB ceiling. A few pairs share a prefix; it is
+                # computed again (4 more prefix forwards per layer, same scores).
+                reuse.clear()
+            current_pair = receiver["pair"]
             cid = receiver["receiver_condition_id"]
             donor_id = receiver["donors"]["D1_matched"]["condition_id"]
             a, b = items[cid], items[donor_id]
@@ -935,6 +985,7 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
     plan, frozen = validate_runtime(root, plan_path, runtime)
     check_input_approval(root, plan)
     require_zero_swap(ap.host_resources())
+    require_current(plan)
     lock = Path(lock)
     if not lock.is_absolute():
         raise ValueError("shared absolute GPU lock required across worktrees")
@@ -964,6 +1015,12 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
         if report["status"] != "passed":
             raise ValueError("failed technical report retained; diagnose before new plan")
         return output
+    storage = span_storage.policy(plan)
+    stored = span_storage.stored_bytes(root / "artifacts/runs", run_prefix)
+    span_storage.require_disk(
+        root, max(0, storage["maximum_total_gib"] * span_storage.GIB - stored)
+    )
+    plan_bytes = len(canonical_json_bytes(plan))
     budget_start = time.monotonic()
     timings = []
     with (
@@ -987,6 +1044,7 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
             ap.check_resources(
                 LIMITS, 0, max(torch.cuda.memory_allocated(), torch.cuda.memory_reserved())
             )
+            span_storage.check_vector_width(model)
             if not tokenizer.is_fast:
                 raise ValueError("fast tokenizer required for position audit")
         except Exception as exc:
@@ -1013,6 +1071,7 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
         budget_check()
 
         def perform(cell_id, receiver, kwargs):
+            nonlocal stored
             base = run_prefix + "-" + cell_id
             state = resolve_attempt(root / "artifacts/runs", base, expected)
             if list((root / "artifacts/runs").glob(base + "*-postcommit-*")):
@@ -1065,6 +1124,11 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
             files = {"resolved_plan.json": canonical_json_bytes(plan)}
             stats = GuardedForwardStats(started, budget_check)
             try:
+                bound = span_storage.evaluation_bound_bytes(receiver, kwargs, plan_bytes)
+                run_record["storage_bound_bytes"] = bound
+                span_storage.require_room(
+                    root, cell_id, bound, stored, LIMITS["maximum_storage_gib"]
+                )
                 # CUDA cleanup/reset may itself fail; retain that technical attempt too.
                 cleanup = span_memory.release(model)
                 torch.cuda.reset_peak_memory_stats()
@@ -1108,12 +1172,15 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
                     root / "artifacts",
                     run_record["run_id"],
                     files,
-                    maximum_bytes=LIMITS["maximum_storage_gib"] * 1024**3,
+                    maximum_bytes=span_storage.bundle_ceiling_bytes(
+                        cell_id, LIMITS["maximum_storage_gib"]
+                    ),
                 )
                 verify_manifest(target)
                 run_record["bundle_bytes"] = sum(
                     p.stat().st_size for p in target.iterdir() if p.is_file()
                 )
+                stored += run_record["bundle_bytes"]
                 run_record["manifest_sha256"] = sha256_file(target / "manifest.json")
                 timings.append(run_record)
                 if time.monotonic() - started > LIMITS["maximum_seconds_per_condition"]:
@@ -1210,6 +1277,12 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
             "legacy_reproduction": legacy_checks,
             "candidate_sensitivity": sensitivity,
             "measurements": timings,
+            "storage": {
+                "policy": storage,
+                "ordinary_bundle_ceiling_gib": LIMITS["maximum_storage_gib"],
+                "maximum_bundle_bytes": max(r["bundle_bytes"] for r in timings),
+                "total_bytes_before_report": stored,
+            },
             "elapsed_seconds": time.monotonic() - budget_start,
             "e2_projection_seconds": projection,
             "e2_projection_fits_16h": {
