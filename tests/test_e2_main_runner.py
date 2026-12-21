@@ -474,6 +474,22 @@ class MainLifecycle(unittest.TestCase):
 
 
 class IndependentRules(unittest.TestCase):
+    def test_config_references_are_repository_relative_for_the_cli(self):
+        config = Path("configs/experiments/phase2_e2_localization_v2.yaml")
+        root = Path.cwd()
+        for value in load_yaml(config)["references"].values():
+            path = rt.config_reference(config, value)
+            self.assertFalse(path.is_absolute())
+            self.assertEqual(rt.allowed_path(root, path), root / path)
+            self.assertTrue((root / path).is_file())
+        self.assertEqual(
+            rt.config_reference(config, "../../data/templates/x.json"),
+            Path("data/templates/x.json"),
+        )
+        for bad in ("../../../outside.json", "/etc/passwd"):
+            with self.assertRaises(ValueError):
+                rt.config_reference(config, bad)
+
     def test_preflight_bundle_is_compared_with_its_own_ceiling(self):
         from goal_takeover.phase2.span_storage import GIB, STORAGE
 

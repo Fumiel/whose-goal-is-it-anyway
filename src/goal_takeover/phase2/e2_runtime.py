@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import tempfile
 from pathlib import Path
 
@@ -32,6 +33,18 @@ def oversized(row):
         row.get("cell_id", ""), pf.LIMITS["maximum_storage_gib"]
     )
     return row["bundle_bytes"] > ceiling
+
+
+def config_reference(config_path, value):
+    """Repository-relative path of a reference written relative to the config file.
+
+    allowed_path refuses absolute paths, so the reference is normalized lexically
+    instead of resolved; a reference that leaves the repository is refused.
+    """
+    path = Path(os.path.normpath(Path(config_path).parent / value))
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError(f"config reference leaves the repository: {value}")
+    return path
 
 
 def prepare(config, draft, records, report, ge1, *, run_prefix=None):
@@ -273,11 +286,11 @@ def main():
                 raise ValueError("GE-1 evidence differs")
             sources[ref] = checksum
         for value in config["references"].values():
-            path = allowed_path(root, (args.config.parent / value).resolve())
+            path = allowed_path(root, config_reference(args.config, value))
             sources[str(path.relative_to(root))] = sha256_file(path)
         declared = json.loads(
             allowed_path(
-                root, (args.config.parent / config["references"]["draft"]).resolve()
+                root, config_reference(args.config, config["references"]["draft"])
             ).read_text()
         )
         if draft != declared:
