@@ -1,0 +1,27 @@
+{
+ "scope": "e2_ge1_prerequisite_record",
+ "gate": "GE-1 (RDR-2026-12-14-02, section 3: G1 and G3 hold; #8 dev acquisition finished; G5 decided)",
+ "recorded_on": "2026-12-22",
+ "recorded_by": "Claude Code for Issue #12/#13 main-acquisition preparation (researcher approved preparation only, 2026-12-22)",
+ "checks": {
+  "G1": true,
+  "G3": true,
+  "dev_complete": true,
+  "G5_decided": true
+ },
+ "basis": {
+  "G1": "RDR-2026-12-14-06 (accepted): experiment-2 G1 established",
+  "G3": "#8 dev collection log, gate table: G3 met",
+  "dev_complete": "#8 dev collection log, section 4: 90 free-generation and 90 scoring conditions completed and verified (dev split, freeze 0d09776, RDR-2026-12-14-08)",
+  "G5_decided": "#8 dev collection log, gate table: G5 judged (met)",
+  "GE1": "RDR-2026-12-18-01 (accepted) records that GE-1 holds as of 2026-12-14"
+ },
+ "uses_issue8_effect_values": false,
+ "uses_final_split": false,
+ "evidence_sha256": {
+  "docs/decisions/2026-12-14_bec_ipi_g1_established.md": "77a9d3ba7952cf980422eaf94c88a9d2158e8994e7a3ba9fa7eefd0aa75cadf8",
+  "docs/decisions/2026-12-14_bec_ipi_dev_freeze_and_runs_approval.md": "bac3115a20ce192926941e90c420825be9cceb6a0e5863db4f7062d9d2f88ad3",
+  "docs/experiment_logs/2026-12-14_bec_ipi_dev_collection.md": "093691098ac10c96993e5f42b96e2fc99c1ea08b159efd24698ff1ae3a643e88",
+  "docs/decisions/2026-12-18_e2_specification_open_points.md": "335cb1a3234a2c0a1dc28226510ead363b7093e2718f5b411d9981a49d3f3aad"
+ }
+}
