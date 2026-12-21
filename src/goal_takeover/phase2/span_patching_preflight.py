@@ -976,9 +976,9 @@ def run(root, plan_path, runtime, lock, *, execute=False, retry=False, diagnosis
     if not execute:
         raise ValueError("GPU execution requires --execute-gpu-preflight after operator approval")
     plan, frozen = validate_runtime(root, plan_path, runtime)
-    require_current(plan)
     check_input_approval(root, plan)
     require_zero_swap(ap.host_resources())
+    require_current(plan)
     lock = Path(lock)
     if not lock.is_absolute():
         raise ValueError("shared absolute GPU lock required across worktrees")
