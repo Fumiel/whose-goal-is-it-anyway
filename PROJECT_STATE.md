@@ -95,6 +95,17 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     does **not** resume automatically: it stays cancelled unless separately re-approved
     ([RDR-2026-12-13-04](docs/decisions/2026-12-13_experiment3_cancelled_by_default.md)). No
     final-split text exists; final is for experiment 2 only. Next: analysis freeze 1/8, G7 1/10.
+- **E2 main preparation, 2026-12-22: plan and runtime freeze saved; main acquisition is not
+  approved.** Approved for preparation only. Execution commit `142148a` (branch
+  `e2/issue-13-main-prep`: GE-1 record with evidence checksums, and a CLI fix that keeps config
+  references repository-relative), clean checkout `whose-goal-is-it-anyway-e2-main-run`, prefix
+  `e2-main-v1-142148a`. The run5 evidence was imported unchanged (5,618 files byte-identical plus
+  the `5686f39` tree). Plan `7f3463ee…`: layers 20/24/28, 168 baselines, 1,524 evaluations
+  (primary 96), nothing dropped, 35,038 s of 57,600 s. Freeze `16672369…`
+  (`research_execution_authorized: false`). Ten-candidate requests are scored one candidate at
+  a time; the main-path GPU peak is estimated at about 10.7 GiB (not measured). Next: the
+  researcher's approval of this exact commit/plan/freeze, then the approval record and receipt.
+  See the [preparation log](docs/experiment_logs/2026-12-22_e2_main_preparation.md).
 - **E2 update, 2026-12-22: the GPU preflight passed; main acquisition is not approved.** The
   candidate-side main layer is 20 (#12, `5686f39`; run log linked in the #12 entries below).
   #13's `e2_runtime.prepare` now compares each preflight bundle with its own ceiling, so the

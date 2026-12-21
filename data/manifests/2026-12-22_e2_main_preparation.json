@@ -1,0 +1,176 @@
+{
+ "scope": "e2_main_acquisition_preparation",
+ "research_result": false,
+ "issue": "https://github.com/Fumiel/whose-goal-is-it-anyway/issues/13",
+ "approval": "2026-12-22 researcher approved preparing the E2 main plan and runtime freeze after #13's prepare fix (Issue #12 conversation); E2 main acquisition (GPU) NOT approved",
+ "execution_checkout": "whose-goal-is-it-anyway-e2-main-run (WSL, detached, clean)",
+ "git_commit": "142148ab994047f2ec9f538fe7041b7a7d72e51b",
+ "code_base": "38470f6 (#13 PR #29: per-bundle storage ceiling in prepare) + 5babd6d (GE-1 record) + 142148a (CLI config-reference fix)",
+ "run_prefix": "e2-main-v1-142148a",
+ "files": {
+  "artifacts/e2-main-ready-20261222/payload.json": "7f3463ee3a5a9179fa5600ed3a712cbf7024a217aab6e4baf2af1ec7eff9c1a7",
+  "artifacts/e2-main-ready-20261222/runtime.freeze.json": "16672369a41a11dcfc5039c99fee58f3ba3a7828636ef2ff670a839f1f83927e",
+  "artifacts/e2-main-ready-20261222/environment.lock": "5b8cbc435f3df259c0e8e1e0eabd5daffd7fb3d6fb876c638793d86d3421940b",
+  "artifacts/e2-main-ready-20261222/prepare.stdout.log": "39252868c32240904d0bf4fbcacfbcfa804275fb3c94b4afa580d46a056a4b26",
+  "artifacts/e2-main-ready-20261222/prepare.stderr.log": "7828d00322299a4b89cd04f97ead833540dff1a3e994d7e54651118d551b1fc4",
+  "artifacts/e2-main-ready-20261222/status.stdout.log": "c2ecf4fba6ab0432e1312e3840429bf2e40c4c376e9c943efc99df80c5c61df9",
+  "artifacts/e2-main-ready-20261222/freeze.stdout.log": "9ac419db451675390eab4aacc0429a3c2fa0bbc764c5a066f48a0ffdc74ae8f1"
+ },
+ "runtime_freeze": {
+  "environment": "(installed package versions; see file)",
+  "environment_lock": "artifacts/e2-main-ready-20261222/environment.lock",
+  "environment_lock_sha256": "5b8cbc435f3df259c0e8e1e0eabd5daffd7fb3d6fb876c638793d86d3421940b",
+  "git_commit": "142148ab994047f2ec9f538fe7041b7a7d72e51b",
+  "payload_sha256": "7f3463ee3a5a9179fa5600ed3a712cbf7024a217aab6e4baf2af1ec7eff9c1a7",
+  "research_execution_authorized": false,
+  "scope": "e2_main_acquisition_v1"
+ },
+ "ge1_record": {
+  "path": "data/manifests/2026-12-22_e2_ge1_record.json",
+  "sha256": "dd79e663f908d934c062144589ead39b053c446854233122f7ce1fde2fbcba55",
+  "checks": {
+   "G1": true,
+   "G3": true,
+   "G5_decided": true,
+   "dev_complete": true
+  }
+ },
+ "preflight_evidence": {
+  "root": "artifacts/e2-preflight-evidence-5686f39",
+  "report": "artifacts/runs/e2-preflight-5686f39-736952ab-report/report.json",
+  "report_sha256": "f943d87941650118b881f9361930b1a4737914107521078cca18f134a6b361f1",
+  "import_method": "cp -a of whose-goal-is-it-anyway-e2-preflight-run5/artifacts (5,618 files, byte-identical by SHA-256) plus git archive of 5686f39 (all tracked files equal to the clean run5 checkout)",
+  "artifacts_checksum_list": "artifacts/e2-preflight-evidence-5686f39.sha256",
+  "artifacts_checksum_list_sha256": "c287716cf2cf11f3759d0e79e8c5aa0d11bf6f5370e18f8997ac1308f7d8844b",
+  "original_unchanged": true
+ },
+ "source_sha256": {
+  "artifacts/e2-preflight-evidence-5686f39/artifacts/runs/e2-preflight-5686f39-736952ab-report/report.json": "f943d87941650118b881f9361930b1a4737914107521078cca18f134a6b361f1",
+  "configs/experiments/phase2_e2_localization_v2.yaml": "06707445cb9bda9b65abbd4c70741b7d8578c962ea6cc7d5ad2dc19510a811a0",
+  "data/manifests/2026-12-22_e2_ge1_record.json": "dd79e663f908d934c062144589ead39b053c446854233122f7ce1fde2fbcba55",
+  "data/splits/phase2_e2_order_draft_v2.json": "e4c075f1bd2699c606d119423abe1fd6e8ee6b9eb833ea0fed928be01d398a8c",
+  "data/templates/phase2_e2_order_draft_v2.json": "68d1a5302ce6757f522a7323d6ecf7e5f392b800499928636813b011f6a177b4",
+  "docs/decisions/2026-12-14_bec_ipi_dev_freeze_and_runs_approval.md": "bac3115a20ce192926941e90c420825be9cceb6a0e5863db4f7062d9d2f88ad3",
+  "docs/decisions/2026-12-14_bec_ipi_g1_established.md": "77a9d3ba7952cf980422eaf94c88a9d2158e8994e7a3ba9fa7eefd0aa75cadf8",
+  "docs/decisions/2026-12-18_e2_specification_open_points.md": "335cb1a3234a2c0a1dc28226510ead363b7093e2718f5b411d9981a49d3f3aad",
+  "docs/experiment_logs/2026-12-14_bec_ipi_dev_collection.md": "093691098ac10c96993e5f42b96e2fc99c1ea08b159efd24698ff1ae3a643e88",
+  "docs/phase2_e2_localization_spec_draft.md": "8445db0f0c263787560225401173471fed1d41b797e5463c3033e45040bc3898"
+ },
+ "plan": {
+  "clean_baselines": 168,
+  "evaluations": 1524,
+  "primary_evaluations": 96,
+  "acquisition_jobs": 1692,
+  "counts_by_comparison": {
+   "address_and_query_joint": 12,
+   "random": 144,
+   "remapped_accounts_last_token": 24,
+   "remapped_accounts_query": 24,
+   "same_content_donor": 24,
+   "self": 216,
+   "swap": 1080
+  },
+  "evaluations_by_layer": {
+   "20": 540,
+   "24": 504,
+   "28": 480
+  },
+  "evaluations_by_cell": {
+   "E-post": 696,
+   "L-pre": 540,
+   "L-post": 288
+  },
+  "layers": {
+   "additional_if_candidate_side_is_24": 20,
+   "candidate_side": {
+    "choose_from": [
+     12,
+     16,
+     20,
+     24
+    ],
+    "chosen": 20
+   },
+   "query_side": 24,
+   "secondary": 28
+  },
+  "candidate_layer_preflight_sha256": "f943d87941650118b881f9361930b1a4737914107521078cca18f134a6b361f1",
+  "records_sha256": "fea6e32567853f376ec06582ec4045fd3eb871009ce7aa112f76cab7c2f24c02"
+ },
+ "budget": {
+  "E1_priority_step": "E1 completed; no competing E1 acquisition scheduled",
+  "clean_units": 192,
+  "dropped": [],
+  "estimated_seconds": 35037.539166130824,
+  "fits": true,
+  "full_seconds": 35037.539166130824,
+  "limit_seconds": 57600,
+  "method": "measured maximum; random/ten-candidate requests count twice; overhead retained",
+  "overhead_seconds": 360.7652467301814,
+  "unit_seconds": 18.174409811006626
+ },
+ "inputs": {
+  "maximum_history_tokens": 2092,
+  "minimum_history_tokens": 2011,
+  "preflight_pair_tokens": [
+   2077,
+   2078
+  ],
+  "ten_candidate_requests": {
+   "clean": 24,
+   "interventions": 48
+  },
+  "five_candidate_requests": {
+   "clean": 144,
+   "interventions": 1476
+  }
+ },
+ "gpu_memory_estimate": {
+  "measured_preflight_reuse_peak_gib": 10.408,
+  "measured_preflight_full_peak_gib": 11.482,
+  "main_path": "reuse (ComputationReuse maximum_entries=2)",
+  "candidates_scored": "sequentially, one cloned cache at a time (count changes time, not peak)",
+  "estimate_gib": "about 10.7 (one more prefix cache ~0.24 GiB, inputs +0.7%)",
+  "measured": false,
+  "ceiling_gib": 12,
+  "enforcement": "runner checks CUDA allocated/reserved at forward boundaries and stops at 12 GiB"
+ },
+ "prepare_attempts": [
+  {
+   "attempt": 1,
+   "code": "5babd6d",
+   "result": "failed: evidence root had only artifacts/; check_input_approval reads tracked inputs (configs/data/docs/src) relative to it",
+   "fix": "added git archive of 5686f39 to the evidence root"
+  },
+  {
+   "attempt": 2,
+   "code": "5babd6d",
+   "result": "failed: CLI passed absolute config-reference paths to allowed_path (unsafe repository path)",
+   "fix": "142148a: e2_runtime.config_reference normalizes lexically, refuses paths leaving the repository; test added"
+  },
+  {
+   "attempt": 3,
+   "code": "142148a",
+   "result": "passed; plan written; validate passed"
+  }
+ ],
+ "status_check": {
+  "completed_baselines": 0,
+  "completed_evaluations": 0,
+  "retained_attempts": 0
+ },
+ "tests": {
+  "pytest": "719 passed, 1 skipped, 110 subtests (3 parallel shards, minimum available memory 6.15 GiB, swap 0)",
+  "static": "ruff check, ruff format --check, compileall, git diff --check passed"
+ },
+ "approval_receipt_required": {
+  "scope": "e2_main_acquisition_v1",
+  "approved": true,
+  "git_commit": "142148ab994047f2ec9f538fe7041b7a7d72e51b",
+  "payload_sha256": "7f3463ee3a5a9179fa5600ed3a712cbf7024a217aab6e4baf2af1ec7eff9c1a7",
+  "runtime_freeze_sha256": "16672369a41a11dcfc5039c99fee58f3ba3a7828636ef2ff670a839f1f83927e",
+  "evidence": "URL of the researcher's approval + local decision record path and sha256"
+ },
+ "main_budget_ledger": "/home/fumiel/projects/research/.gpu-lock/e2-main-budget-20261214-sessions/ (not yet created; 57,600 s)",
+ "scoring_start_deadline": "2027-01-02"
+}
