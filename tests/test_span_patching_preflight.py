@@ -542,6 +542,16 @@ class PreflightTest(unittest.TestCase):
                 }
             }
 
+        held = []
+
+        def perform_with_reuse(name, receiver, kwargs):
+            # Like the evaluator: one shared prefix cache per pair, kept in the session.
+            pair = receiver["condition_id"].rsplit("-", 1)[0]
+            kwargs["reuse"].put(("prefix", kwargs["module"], pair), {})
+            held.append(len(kwargs["reuse"].values))
+            return perform(name, receiver, kwargs)
+
+        perform_with_reuse.model = self.model
         with (
             patch.object(pp, "load_capture", return_value=context),
             patch.object(pp, "prepare", return_value=(items, {})),
@@ -549,7 +559,11 @@ class PreflightTest(unittest.TestCase):
             patch.object(pf, "compare", return_value={"scores_bit_exact": True}),
         ):
             report = pf.candidate_sensitivity(Path("/tmp"), plan, object(), perform)
-        self.assertEqual(len(calls), 576)
+            count = len(calls)
+            bounded = pf.candidate_sensitivity(Path("/tmp"), plan, object(), perform_with_reuse)
+        self.assertEqual(count, 576)
+        self.assertEqual(set(held), {1})  # finished pairs leave no cache on the GPU
+        self.assertEqual(bounded, report)
         self.assertEqual(report["chosen_layer"], 12)
         self.assertEqual(report["maximum_mean_tied_layers"], [12, 16, 20, 24])
 

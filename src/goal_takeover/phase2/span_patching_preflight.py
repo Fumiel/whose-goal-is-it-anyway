@@ -825,7 +825,13 @@ def candidate_sensitivity(root, plan, tokenizer, perform):
             if hasattr(perform, "model")
             else None
         )
+        current_pair = None
         for receiver in receivers:
+            if reuse is not None and receiver["pair"] != current_pair:
+                # Nothing is shared between pairs. Finished pairs would otherwise keep up to
+                # two more prefix caches (0.45 GiB) on the GPU, close to the 12 GiB ceiling.
+                reuse.clear()
+            current_pair = receiver["pair"]
             cid = receiver["receiver_condition_id"]
             donor_id = receiver["donors"]["D1_matched"]["condition_id"]
             a, b = items[cid], items[donor_id]
