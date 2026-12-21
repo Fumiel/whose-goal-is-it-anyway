@@ -12,6 +12,7 @@ from unittest.mock import patch
 import test_span_patching_e2 as e2tests
 
 from goal_takeover.phase2 import span_patching_preflight as pf
+from goal_takeover.phase2 import span_storage
 from goal_takeover.storage.run_writer import canonical_json_bytes, sha256_file
 
 AVAILABLE = importlib.util.find_spec("torch") and importlib.util.find_spec("transformers")
@@ -40,6 +41,7 @@ def plan_fixture():
         seed=13,
         decoding=pf.DECODING,
         limits=pf.LIMITS,
+        storage=span_storage.STORAGE,
         model=dict(
             max_context_tokens=1024,
             name="local/model",
