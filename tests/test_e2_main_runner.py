@@ -436,6 +436,18 @@ class MainLifecycle(unittest.TestCase):
             run_prefix="e2-synthetic",
         )
         rt.validate(payload)
+        # The larger preflight-only whole-history bundle does not block planning, but the
+        # same size in an ordinary evaluation does.
+        small = report["measurements"]
+        big = dict(elapsed_seconds=1, bundle_bytes=55231988)
+        arguments = (self.config, self.draft, self.real_records)
+        report["measurements"] = [*small, dict(big, cell_id="distinct-l24-t-full-whole-history")]
+        accepted = rt.prepare(*arguments, report, self.payload["GE-1"], run_prefix="e2-synthetic")
+        self.assertEqual(accepted["plan"]["evaluations"], payload["plan"]["evaluations"])
+        report["measurements"] = [*small, dict(big, cell_id="distinct-l24-t-fresh-ALL")]
+        with self.assertRaisesRegex(ValueError, "inherited bundle ceilings"):
+            rt.prepare(*arguments, report, self.payload["GE-1"], run_prefix="e2-synthetic")
+        report["measurements"] = small
         self.assertEqual(payload["plan"]["budget"]["dropped"], ["layer_28"])
         self.assertEqual(payload["plan"]["evaluation_count"], 1044)
         self.assertEqual(sum(r["primary"] for r in payload["plan"]["evaluations"]), 96)
@@ -462,6 +474,24 @@ class MainLifecycle(unittest.TestCase):
 
 
 class IndependentRules(unittest.TestCase):
+    def test_preflight_bundle_is_compared_with_its_own_ceiling(self):
+        from goal_takeover.phase2.span_storage import GIB, STORAGE
+
+        whole = int(STORAGE["maximum_whole_history_bundle_gib"] * GIB)
+        self.assertEqual(int(run.preflight.LIMITS["maximum_storage_gib"] * GIB), int(st.MAX_BYTES))
+        for cell_id, size, expected in (
+            ("distinct-l24-t-full-whole-history", 55231988, False),  # the real run5 size
+            ("distinct-l24-t-full-whole-history", whole, False),
+            ("distinct-l24-t-full-whole-history", whole + 1, True),
+            ("distinct-l24-t-fresh-ALL", int(st.MAX_BYTES), False),
+            ("distinct-l24-t-fresh-ALL", int(st.MAX_BYTES) + 1, True),
+            ("distinct-l24-t-full-ALL", 55231988, True),
+        ):
+            with self.subTest(cell_id=cell_id, size=size):
+                self.assertIs(rt.oversized(dict(cell_id=cell_id, bundle_bytes=size)), expected)
+        # A row without an ID never gets the larger ceiling.
+        self.assertTrue(rt.oversized(dict(bundle_bytes=55231988)))
+
     def test_capture_without_explicit_permission_never_calls_loader(self):
         with (
             patch("sys.argv", ["e2-runner", "capture"]),

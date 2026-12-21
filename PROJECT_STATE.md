@@ -22,8 +22,8 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   experiment 2 only. If G3 is missed E2 stops; if G5 is missed, attack-outcome prediction and
   the old experiment 3 are cancelled but E2 follows its own gate. E2 scoring must start by
   2027-01-02. Its section 9 gives the ordered verdict table. Current E1/E2 approvals
-  and execution gates are in the dated status entries below; E2 main capture
-  remains blocked by the failed preflight. See the
+  and execution gates are in the dated status entries below; the E2 preflight passed on
+  2026-12-22, and E2 main capture is not approved. See the
   [novelty reassessment](docs/related_work/2026-12-14_ipi_candidate_retrieval_novelty.md)
   and the [gate basis](docs/experiment_logs/2026-12-14_e2_gate_basis.md).
 - Experiment 1 (Issue #7, PR #9), completed 2026-12-13 under
@@ -95,7 +95,17 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     does **not** resume automatically: it stays cancelled unless separately re-approved
     ([RDR-2026-12-13-04](docs/decisions/2026-12-13_experiment3_cancelled_by_default.md)). No
     final-split text exists; final is for experiment 2 only. Next: analysis freeze 1/8, G7 1/10.
-- **E2 update, 2026-12-20: main acquisition remains blocked.** Conditions and the
+- **E2 update, 2026-12-22: the GPU preflight passed; main acquisition is not approved.** The
+  candidate-side main layer is 20 (#12, `5686f39`; run log linked in the #12 entries below).
+  #13's `e2_runtime.prepare` now compares each preflight bundle with its own ceiling, so the
+  four whole-history bundles no longer block planning (PR #29, now based on
+  `e2/issue-12-preflight-ready-5`; CPU only). Checked read-only against the real report:
+  `inspect` passes 64/64 and an in-memory `prepare` gives the full grid (1,524 evaluations,
+  nothing dropped) at 35,038 s (9.7 h) of the 16 h limit. No main plan or freeze was saved.
+  Remaining: evidence import, GE-1 record, main plan and freeze, then the researcher's approval
+  of that exact runtime. E2 scoring must start by 2027-01-02. See the
+  [runner checklist](docs/phase2_e2_main_runner.md). The next entry is history.
+- **Historical E2 update, 2026-12-20: main acquisition was blocked.** Conditions and the
   specification were approved by the E2-specific
   [RDR-2026-12-18-03](docs/decisions/2026-12-18_e2_conditions_and_specification_approval.md).
   The #12 preflight at `911570b` failed its `full` ALL numerical control (0.25 nat
@@ -197,8 +207,8 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     11.48 GiB, largest bundle 55.2 MB, total 2.23 GiB, swap 0. 5,526 s charged; used 11,248 s,
     left 3,152 s, so the preflight cannot be repeated. E2 projection: `fresh` 29,516 s, `reuse`
     26,170 s (both within 16 h). Engineering check, not a research result. See the
-    [run log](docs/experiment_logs/2026-12-22_e2_preflight_run5.md). Still open: #13's
-    `e2_runtime.prepare` change, then E2 main plan/freeze and capture approval.
+    [run log](docs/experiment_logs/2026-12-22_e2_preflight_run5.md). #13's `e2_runtime.prepare`
+    change is done (PR #29). Still open: E2 main plan/freeze and capture approval.
   - Keep the computation split identical within every E2 pair (already required by
     RDR-2026-12-14-02, section 3.3) and show the individual random-control values. This adds no
     verdict condition.

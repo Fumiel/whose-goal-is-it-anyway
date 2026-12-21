@@ -155,3 +155,29 @@ Issue #13 after the researcher accepted option B.
   and `git diff --check` pass. Run alone after confirming the shared GPU lock was free.
 - Not checked: `inspect` against a real option-B report (none exists until an approved
   rerun). Its pass path is exercised here only with synthetic records.
+
+## Addendum 2026-12-22: `prepare` accepts the passed preflight
+
+CPU only; no model, GPU, main plan or freeze. Requested by #12 on Issue #13.
+
+- Merged `e2/issue-12-preflight-ready-5` (`07b30b3`) into this branch; one `PROJECT_STATE.md`
+  conflict, resolved with #12's newer text.
+- Problem: `prepare` compared all preflight bundles with 0.05 GiB, but the four whole-history
+  bundles are 54.3-55.2 MB, so a passed preflight could not produce a plan.
+- Change: each bundle is compared with its own ceiling (`span_storage.bundle_ceiling_bytes`).
+  #12 proposed leaving the whole-history rows out of the check; comparing them with their
+  declared 0.0625 GiB keeps them bounded. The ordinary ceiling, time limits, grid, conditions
+  and verdict rules are unchanged.
+- Real report (`f943d879...`, read-only): `inspect` passes, 700 measurements, 64/64 judged
+  controls, reproduction error 0 for all four. The old check would refuse exactly the four
+  whole-history bundles; the new one refuses none.
+- In-memory `prepare` and `validate` on that report, with GE-1 flags set by hand and nothing
+  saved: layers 20/24/28, 168 baselines, 1,524 evaluations (96 primary), nothing dropped,
+  35,038 s (9.7 h) of 57,600 s. Unit 18.17 s (a whole-history evaluation, so conservative),
+  overhead 360.8 s. This is not a main plan.
+- Not checked: the CLI `prepare`, which needs the evidence imported under this repository's
+  `artifacts/` and a GE-1 record; GPU memory of ten-candidate requests.
+- Checks: all 94 test files in four parallel shards. pytest 718 passed / 1 skipped / 110
+  subtests; unittest 719 tests OK (1 skipped); ruff, format, compileall and `git diff --check`
+  pass. Largest shard RSS 4.57 GiB, lowest available host memory 4.77 GiB, swap unused. The
+  shared GPU lock was free before the run.

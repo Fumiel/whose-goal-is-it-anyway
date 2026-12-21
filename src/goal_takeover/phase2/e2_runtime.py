@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 from goal_takeover.config import load_yaml
-from goal_takeover.phase2 import e2_plan, e2_preflight_review, e2_report, e2_runner
+from goal_takeover.phase2 import e2_plan, e2_preflight_review, e2_report, e2_runner, span_storage
 from goal_takeover.phase2 import e2_storage as st
 from goal_takeover.phase2 import span_e2_bridge as bridge
 from goal_takeover.phase2 import span_patching_preflight as pf
@@ -20,6 +20,18 @@ from goal_takeover.storage.run_writer import canonical_json_bytes, sha256_file
 
 SCOPE = "e2_main_acquisition_v1"
 LOCK = Path("/home/fumiel/projects/research/.gpu-lock/gpu.lock")
+
+
+def oversized(row):
+    """Compare one preflight bundle with its own ceiling.
+
+    Only the whole-history swap has a larger one. It is a preflight-only control: the main
+    acquisition never patches every history row, and its bundles keep ``st.MAX_BYTES``.
+    """
+    ceiling = span_storage.bundle_ceiling_bytes(
+        row.get("cell_id", ""), pf.LIMITS["maximum_storage_gib"]
+    )
+    return row["bundle_bytes"] > ceiling
 
 
 def prepare(config, draft, records, report, ge1, *, run_prefix=None):
@@ -37,7 +49,7 @@ def prepare(config, draft, records, report, ge1, *, run_prefix=None):
     if not math.isfinite(overhead) or overhead <= 0:
         raise ValueError("resumed preflight needs measured loading/overhead evidence")
     unit = max(times)
-    if 2 * unit > 600 or max(sizes) > st.MAX_BYTES:
+    if 2 * unit > 600 or any(oversized(r) for r in report["measurements"]):
         raise ValueError("evaluation cannot fit inherited bundle ceilings")
     clean_units = sum(
         math.ceil(len(r["receiver"]["candidates"]) / 5) for r in requests["clean"].values()
