@@ -162,7 +162,16 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     pair passed (acquisition ALL 0 nat on all candidate pairs, self/recheck/reversed/reuse
     bit-exact); the shared pair and candidate sensitivity were not reached. 1,120 s charged; used
     5,722 s, left 8,678 s. See the [run log](docs/experiment_logs/2026-12-21_e2_preflight_rerun.md).
-    A fix and another rerun each need the researcher's approval; E2 capture is not approved.
+  - **#12 storage fix and next rerun prepared on CPU, 2026-12-21; not executed.** Ordinary bundles
+    keep 0.05 GiB; only the whole-history swap may use 0.0625 GiB; new 4 GiB execution total and
+    20 GiB disk reserve, all checked before GPU work. A full-size CPU rehearsal saved all 700
+    evaluations (largest 55.2 MB, total 2.24 GiB). The sensitivity scan now frees finished pairs'
+    GPU caches. No verdict rule, tolerance, sample, intervention or layer rule changed. Execution
+    commit `5686f39`, checkout `whose-goal-is-it-anyway-e2-preflight-run5`; estimate 5,900-6,100 s
+    of the 8,678 s left, so a second full attempt would probably not fit. #13 must exclude the
+    whole-history bundles from the size check in `e2_runtime.prepare` (`inspect` works unchanged).
+    See the [storage fix log](docs/experiment_logs/2026-12-21_e2_preflight_storage_fix.md). The
+    rerun and E2 capture each still need the researcher's approval.
   - Keep the computation split identical within every E2 pair (already required by
     RDR-2026-12-14-02, section 3.3) and show the individual random-control values. This adds no
     verdict condition.

@@ -214,3 +214,26 @@ approval/review/audit records; validation checks these before loading weights.
 A zero-swap gate now also runs before model loading. Nonzero swap is a launch
 block, including a small historical allocation; the requirement is not relaxed.
 No existing raw bundle, freeze or environment lock was edited during preparation.
+
+## 2026-12-21 storage policy
+
+The plan declares `storage` (`span_storage.STORAGE`); the runner refuses to freeze or run
+a plan without it. Older plans stay readable for the audit of old records.
+
+| Limit | Value | Checked |
+|---|---|---|
+| Ordinary bundle and report | 0.05 GiB (`LIMITS`, unchanged; #13's acquisition also uses it) | before the forward, and at publication |
+| Whole-history swap bundle | 0.0625 GiB | before weights load, before the forward, and at publication |
+| All bundles of one execution | 4 GiB | before weights load (technical grid), and before each forward |
+| Disk space that must stay free | 20 GiB | before weights load (plus the remaining total), and before each forward |
+
+`evaluation_bound_bytes` gives an upper bound from token counts, patched rows and
+candidate lengths. All three vector sets are still stored. The sensitivity scan clears its
+reuse session at each pair boundary, so at most one prefix cache stays on the GPU.
+
+`span_storage_rehearsal` runs the whole plan on CPU with a stand-in model of the real
+shapes. Use it after any change to the grid, the saved records or the limits. It needs a
+disposable checkout with `artifacts/REHEARSAL_ONLY` and its own lock directory; it refuses
+the shared lock. Its bundles carry real run IDs, so never copy them into an execution
+checkout. See the
+[2026-12-21 log](experiment_logs/2026-12-21_e2_preflight_storage_fix.md).

@@ -828,8 +828,9 @@ def candidate_sensitivity(root, plan, tokenizer, perform):
         current_pair = None
         for receiver in receivers:
             if reuse is not None and receiver["pair"] != current_pair:
-                # Nothing is shared between pairs. Finished pairs would otherwise keep up to
-                # two more prefix caches (0.45 GiB) on the GPU, close to the 12 GiB ceiling.
+                # Finished pairs would otherwise keep up to two more prefix caches (0.44 GiB)
+                # on the GPU, close to the 12 GiB ceiling. A few pairs share a prefix; it is
+                # computed again (4 more prefix forwards per layer, same scores).
                 reuse.clear()
             current_pair = receiver["pair"]
             cid = receiver["receiver_condition_id"]

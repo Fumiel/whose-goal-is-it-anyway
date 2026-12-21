@@ -1,0 +1,120 @@
+{
+ "branch": "e2/issue-12-preflight-ready-5",
+ "budget": {
+  "conservative_seconds": 7800,
+  "estimate_basis": "linear time model fitted on the 64 bundles saved at 378e5bf, with exact forward counts from the rehearsal; sensitivity and shared pair not yet measured on the GPU",
+  "estimate_seconds": [
+   5900,
+   6100
+  ],
+  "limit_seconds": 14400,
+  "remaining_seconds": 8677.549829558999,
+  "used_seconds": 5722.450170441001
+ },
+ "decision": "RDR-2026-12-20-02 option B unchanged; the rerun and E2 capture each need their own approval",
+ "execution_checkout": "whose-goal-is-it-anyway-e2-preflight-run5 (WSL, detached, clean)",
+ "execution_commit": "5686f3947a56d4b89db80b14db1007fac93c2b6a",
+ "gpu_used": false,
+ "issue_13": {
+  "branch_modified": false,
+  "inspect_at_6dee14c": "passed: 700 bundles, 64 judged controls, 4 full-path ALL reported",
+  "inspect_merged": "passed, same result",
+  "merged_related_tests": "155 passed",
+  "runtime_prepare_unchanged": "fails: evaluation cannot fit inherited bundle ceilings (whole-history bundles)",
+  "runtime_prepare_with_proposed_exclusion": "passed"
+ },
+ "limits_after": {
+  "maximum_total_gib": 4,
+  "maximum_whole_history_bundle_gib": 0.0625,
+  "minimum_free_disk_gib": 20,
+  "ordinary_bundle_gib": 0.05,
+  "vector_bytes_per_value": 2,
+  "vector_hidden_size": 4096
+ },
+ "limits_before": {
+  "every_bundle_gib": 0.05,
+  "execution_total_gib": null,
+  "free_disk_gib": null
+ },
+ "plan_changes_from_previous": {
+  "added": {
+   "storage": {
+    "maximum_total_gib": 4,
+    "maximum_whole_history_bundle_gib": 0.0625,
+    "minimum_free_disk_gib": 20,
+    "vector_bytes_per_value": 2,
+    "vector_hidden_size": 4096
+   }
+  },
+  "changed": [],
+  "removed": []
+ },
+ "previous_execution_commit": "378e5bf28d0b5ee6a61b2e92ef6d8b25e4ec39bb",
+ "rehearsal": {
+  "actual_over_bound": [
+   0.686,
+   0.972
+  ],
+  "bundles_retained": false,
+  "bundles_total_bytes": 2398119370,
+  "code_commit": "5686f3947a56d4b89db80b14db1007fac93c2b6a",
+  "evaluations": 700,
+  "maximum_bundle_bytes": 55204485,
+  "maximum_prefix_caches_held_in_sensitivity": 1,
+  "parts": {
+   "candidate_sensitivity": {
+    "evaluations": 576,
+    "maximum_bundle_bytes": 2785937,
+    "total_bytes": 1292241046
+   },
+   "legacy_reproduction": {
+    "evaluations": 8,
+    "maximum_bundle_bytes": 1878269,
+    "total_bytes": 13452168
+   },
+   "technical_distinct": {
+    "evaluations": 58,
+    "maximum_bundle_bytes": 55204485,
+    "total_bytes": 569796338
+   },
+   "technical_shared": {
+    "evaluations": 58,
+    "maximum_bundle_bytes": 54320069,
+    "total_bytes": 522629818
+   }
+  },
+  "peak_rss_mib": 2242,
+  "plan_sha256": "736952abba9e82517fd496b200bbe4008358f5cfbdc51cd0fe3c72a68b9eab05",
+  "report_file_bytes": 8868749,
+  "report_sha256": "4edc7037a86a82e5871553753fbe4073bf170ce0425f824fe3f03ac6c6e81cad",
+  "report_status": "passed",
+  "size_difference_from_64_saved_gpu_bundles_max": 0.0008,
+  "stand_in_model": true,
+  "summary_sha256": "f6b4473b14aa53b4a99fd4f9cf521c029a57df908f6a1e6b694a4656eb02ee81",
+  "wall_seconds": 592
+ },
+ "research_result": false,
+ "schema_version": 1,
+ "scope": "e2_gpu_preflight_storage_fix_and_rerun_preparation",
+ "sha256": {
+  "artifacts/e2-preflight-launch-20261221b/guard.py": "1e41df4369f489a45174392bbcb3e09982fc92fe23a9a45e1ef888809841de8f",
+  "artifacts/e2-preflight-launch-20261221b/launch-check-20261221T061055.json": "6341428f2fe519b9928393132d1c1122f49363cbf166f3ead9ad576eaec33548",
+  "artifacts/e2-preflight-launch-20261221b/launch.py": "76c27cac6e185cd9c8d826854201fd5e3ac320640a930f0ba85c7cb2fa45b511",
+  "artifacts/e2-preflight-ready-20261218/input-approval.json": "317ce48647ceceba8e1d550142104891991442f5fe455754c1fbfb6bbce1614b",
+  "artifacts/e2-preflight-ready-20261218/position-report.json": "bb0719209017a7f495fe8be073256ddb335d9ce2c97f81b04219846ee136405a",
+  "artifacts/e2-preflight-ready-20261218/reference-copy-manifest.json": "8d51c0c4ede6c24891b3ac8b122ad89fe1bf4a6faca55510ed58af05145e82d9",
+  "artifacts/e2-preflight-ready-20261218/token-records.json": "fea6e32567853f376ec06582ec4045fd3eb871009ce7aa112f76cab7c2f24c02",
+  "artifacts/e2-preflight-ready-20261221b/environment.lock": "5b8cbc435f3df259c0e8e1e0eabd5daffd7fb3d6fb876c638793d86d3421940b",
+  "artifacts/e2-preflight-ready-20261221b/plan.json": "736952abba9e82517fd496b200bbe4008358f5cfbdc51cd0fe3c72a68b9eab05",
+  "artifacts/e2-preflight-ready-20261221b/runtime.freeze.json": "2791a55c316273fd8d6a017f7e0bad5530e93d0a36c301a7aaf7d420ad8b63dc"
+ },
+ "status": "prepared_not_executed",
+ "tests": {
+  "commit": "5686f3947a56d4b89db80b14db1007fac93c2b6a",
+  "compileall": "passed",
+  "launch_check": "24 of 24 passed, check only",
+  "pytest": "684 passed, 1 skipped, 104 subtests (three parallel parts)",
+  "ruff": "check and format passed",
+  "saved_gpu_requests_compared": "64 of 64 identical inputs, mappings, layers, cuts and forward schedules"
+ }
+}
