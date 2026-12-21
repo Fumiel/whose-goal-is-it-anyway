@@ -172,11 +172,22 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     whole-history bundles from the size check in `e2_runtime.prepare` (`inspect` works unchanged).
     See the [storage fix log](docs/experiment_logs/2026-12-21_e2_preflight_storage_fix.md). The
     rerun and E2 capture each still need the researcher's approval.
+  - **#12 GPU preflight at `5686f39`, 2026-12-22 (approved, from scratch): passed.** All 700
+    evaluations completed on the first attempt; all 64 option-B checks passed (acquisition ALL
+    0.0 nat on all candidate pairs; `full` self/recheck/whole-history bit-exact; `full` ALL
+    0.25-0.50 nat reported only; `pt-003` reproduction error 0). Candidate sensitivity fixed the
+    E2 candidate-side main layer at **20** (mean 24.6 nat, 95% interval [17.6, 31.5]; layers 16 and
+    24 also eligible, 12 not). #13's `inspect` at `6dee14c` (unchanged) passes the report. Peak GPU
+    11.48 GiB, largest bundle 55.2 MB, total 2.23 GiB, swap 0. 5,526 s charged; used 11,248 s,
+    left 3,152 s, so the preflight cannot be repeated. E2 projection: `fresh` 29,516 s, `reuse`
+    26,170 s (both within 16 h). Engineering check, not a research result. See the
+    [run log](docs/experiment_logs/2026-12-22_e2_preflight_run5.md). Still open: #13's
+    `e2_runtime.prepare` change, then E2 main plan/freeze and capture approval.
   - Keep the computation split identical within every E2 pair (already required by
     RDR-2026-12-14-02, section 3.3) and show the individual random-control values. This adds no
     verdict condition.
-  - Approved: fixed E2 conditions/split and specification. Not approved: GPU preflight
-    and main runtime/capture. Scoring must start by 2027-01-02.
+  - Approved: fixed E2 conditions/split and specification; the GPU preflight (passed
+    2026-12-22). Not approved: main runtime/capture. Scoring must start by 2027-01-02.
 - **E1 (#11) status, 2026-12-17:** the capture finished on 2026-12-15 (294/294 bundles,
   13.72 GPU h; RDR-2026-12-14-10) and the one approved analysis `e1-refpay-v1-an-001` ran. A
   review of PR #19 then found that the analysis code departed from the approved specification
