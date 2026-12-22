@@ -56,3 +56,4 @@ raw run、モデルweight、生activationなどの大きなデータはここに
 - [2026-12-21: E2 GPU preflight storage fix and rerun preparation (0.0625 GiB for the whole-history swap only; 700-evaluation full-size CPU rehearsal; not executed on the GPU, needs approval)](2026-12-21_e2_preflight_storage_fix.md)
 - [2026-12-22: E2 GPU preflight at 5686f39 passed (700/700 evaluations, all option-B checks passed, candidate-side main layer 20; engineering check, not a research result; E2 capture not approved)](2026-12-22_e2_preflight_run5.md)
 - [2026-12-22: E2 main plan and runtime freeze prepared at 142148a (layers 20/24/28, 1,524 evaluations, 35,038 s of 16 h; GE-1 record; CLI path fix; main acquisition not approved)](2026-12-22_e2_main_preparation.md)
+- [2026-12-22: E2 main acquisition at 142148a finished (168 baselines, 696 E-post interventions; L-pre and L-post failed the pre-registered GE-4 gate and were not patched; 14,529 s of 16 h; analysis not yet approved)](2026-12-22_e2_main_acquisition.md)

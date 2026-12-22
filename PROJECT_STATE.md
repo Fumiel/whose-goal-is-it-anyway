@@ -23,7 +23,7 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   the old experiment 3 are cancelled but E2 follows its own gate. E2 scoring must start by
   2027-01-02. Its section 9 gives the ordered verdict table. Current E1/E2 approvals
   and execution gates are in the dated status entries below; the E2 preflight passed on
-  2026-12-22, and E2 main capture is not approved. See the
+  2026-12-22, and E2 main capture finished on 2026-12-22 (analysis not yet approved). See the
   [novelty reassessment](docs/related_work/2026-12-14_ipi_candidate_retrieval_novelty.md)
   and the [gate basis](docs/experiment_logs/2026-12-14_e2_gate_basis.md).
 - Experiment 1 (Issue #7, PR #9), completed 2026-12-13 under
@@ -95,6 +95,15 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     does **not** resume automatically: it stays cancelled unless separately re-approved
     ([RDR-2026-12-13-04](docs/decisions/2026-12-13_experiment3_cancelled_by_default.md)). No
     final-split text exists; final is for experiment 2 only. Next: analysis freeze 1/8, G7 1/10.
+- **E2 main acquisition, 2026-12-22: capture finished; post-capture analysis is not approved.**
+  Approved by the researcher ([RDR-2026-12-22-01](docs/decisions/2026-12-22_e2_main_acquisition_approval.md);
+  capture only). Ran 02:22-06:25 UTC at `142148a`, prefix `e2-main-v1-142148a`, plan `7f3463ee…`,
+  freeze `16672369…`; 14,529 s charged of 57,600 s, one closed ledger session, no failures or
+  retries. All 168 baselines and the 696 E-post interventions were captured. The pre-registered
+  clean gate (GE-2..GE-4) passed only E-post; L-pre (C1 R-first 9/12) and L-post (4/12) failed
+  GE-4, so their 828 planned interventions were not run, by rule. GPU peak 10.04 GiB allocated,
+  swap 0. Next: the researcher's approval of the single frozen `analyze` run. See the
+  [acquisition log](docs/experiment_logs/2026-12-22_e2_main_acquisition.md).
 - **E2 main preparation, 2026-12-22: plan and runtime freeze saved; main acquisition is not
   approved.** Approved for preparation only. Execution commit `142148a` (branch
   `e2/issue-13-main-prep`: GE-1 record with evidence checksums, and a CLI fix that keeps config

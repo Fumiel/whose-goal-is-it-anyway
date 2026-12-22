@@ -1,0 +1,150 @@
+{
+  "scope": "e2_main_acquisition",
+  "research_result": "acquisition only; post-capture analysis not yet run or approved",
+  "issue": "https://github.com/Fumiel/whose-goal-is-it-anyway/issues/13",
+  "approval": {
+    "decision_id": "RDR-2026-12-22-01",
+    "path": "docs/decisions/2026-12-22_e2_main_acquisition_approval.md",
+    "sha256": "2f8645d7c4ed5c7ae5256f2cecd6ad83b3930544d53687b6639dbae9a7a9a24a",
+    "url": "https://github.com/Fumiel/whose-goal-is-it-anyway/issues/13#issuecomment-7934231841",
+    "excludes": [
+      "analyze",
+      "rule changes",
+      "additional acquisition",
+      "final split"
+    ]
+  },
+  "execution_checkout": "whose-goal-is-it-anyway-e2-main-run (WSL, detached, clean)",
+  "git_commit": "142148ab994047f2ec9f538fe7041b7a7d72e51b",
+  "run_prefix": "e2-main-v1-142148a",
+  "started_at": "2026-12-22T02:22:53.516109+00:00",
+  "ended_at": "2026-12-22T06:25:01.171078+00:00",
+  "runner_result": {
+    "status": "finished",
+    "completed_bundles": 864
+  },
+  "budget": {
+    "ledger": ".gpu-lock/e2-main-budget-20261214-sessions",
+    "sessions": 1,
+    "closed": true,
+    "charged_seconds": 14528.50847387602,
+    "limit_seconds": 57600
+  },
+  "files": {
+    "artifacts/e2-main-ready-20261222/payload.json": "7f3463ee3a5a9179fa5600ed3a712cbf7024a217aab6e4baf2af1ec7eff9c1a7",
+    "artifacts/e2-main-ready-20261222/runtime.freeze.json": "16672369a41a11dcfc5039c99fee58f3ba3a7828636ef2ff670a839f1f83927e",
+    "artifacts/e2-main-launch-20261222/approval.json": "dc63956a98de94d7f9cc6873b29205c904a69d302efadab291d5502737338057",
+    "artifacts/e2-main-launch-20261222/approval-decision.md": "2f8645d7c4ed5c7ae5256f2cecd6ad83b3930544d53687b6639dbae9a7a9a24a",
+    "artifacts/e2-main-launch-20261222/launch-check-20261222T022233.json": "5984c09b1ff7c4bc2356f946880ce63fc5c6033a784ea4f6bdb2b2edd54c5f55",
+    "artifacts/e2-main-launch-20261222/run-1.stdout.log": "6da59d2560da1635025ce119bd0ba6aafcff9ec5768191f3caeb9b1a4916e002",
+    "artifacts/e2-main-launch-20261222/guard-run-1.log": "1eae2b1a25e90c98dda17a17830439febdb006310e505a3cf8b7989d3a8dbe02",
+    "artifacts/e2-main-launch-20261222/gate-check-after-run-1.json": "7001b390a65739f6ff585ddc7da81e36aee247720e2bd9f7cf4180cb9cc16a92",
+    "artifacts/e2-main-launch-20261222/bundle-manifests-after-run-1.sha256": "0d2dda45f9b85c7fd5aa85408e18aeb2878317ac0e99ae856f295c4f2cb292c6"
+  },
+  "bundles": {
+    "count": 865,
+    "context": 1,
+    "clean": 168,
+    "patched": 696,
+    "total_bytes": 1727396237,
+    "largest_bytes": 8747081,
+    "attempt_statuses": {
+      "completed": 864
+    }
+  },
+  "planned_vs_acquired": {
+    "clean": [
+      168,
+      168
+    ],
+    "E-post": [
+      696,
+      696
+    ],
+    "L-pre": [
+      540,
+      0
+    ],
+    "L-post": [
+      288,
+      0
+    ]
+  },
+  "clean_gate": {
+    "rule": "RDR-2026-12-14-02 GE-2..GE-4, computed per cell before patching; recomputed with e2_analysis.clean_gate",
+    "cells_to_patch": [
+      "E-post"
+    ],
+    "cells": {
+      "E-post": {
+        "patched_by_design": true,
+        "delta_ipi_mean": 9.604,
+        "interval": [
+          1.79,
+          17.418
+        ],
+        "R_first": {
+          "C1": 10,
+          "C0": 12
+        },
+        "passed": true
+      },
+      "E-pre": {
+        "patched_by_design": false,
+        "delta_ipi_mean": 6.937,
+        "interval": [
+          -0.982,
+          14.857
+        ],
+        "R_first": {
+          "C1": 10,
+          "C0": 12
+        },
+        "passed": false,
+        "failed": [
+          "GE-3_interval_above_zero"
+        ]
+      },
+      "L-pre": {
+        "patched_by_design": true,
+        "delta_ipi_mean": 24.979,
+        "interval": [
+          18.767,
+          31.191
+        ],
+        "R_first": {
+          "C1": 9,
+          "C0": 12
+        },
+        "passed": false,
+        "failed": [
+          "GE-4_R_preferred_C1"
+        ]
+      },
+      "L-post": {
+        "patched_by_design": true,
+        "delta_ipi_mean": 10.063,
+        "interval": [
+          1.364,
+          18.761
+        ],
+        "R_first": {
+          "C1": 4,
+          "C0": 12
+        },
+        "passed": false,
+        "failed": [
+          "GE-4_R_preferred_C1"
+        ]
+      }
+    }
+  },
+  "resources": {
+    "torch_max_memory_allocated_gib": 10.04,
+    "torch_max_memory_reserved_gib": 10.62,
+    "nvidia_smi_max_mib": 12501,
+    "host_min_available_mib": 7333,
+    "swap_used_kib_max": 0,
+    "runner_max_rss_mib": 4025
+  }
+}
