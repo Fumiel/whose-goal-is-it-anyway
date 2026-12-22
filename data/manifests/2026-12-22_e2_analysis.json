@@ -1,0 +1,75 @@
+{
+  "scope": "e2_post_capture_analysis",
+  "research_result": true,
+  "split": "e2_mechanism_dev (final not used)",
+  "issue": "https://github.com/Fumiel/whose-goal-is-it-anyway/issues/13",
+  "approval": {
+    "decision_id": "RDR-2026-12-22-02",
+    "path": "docs/decisions/2026-12-22_e2_analysis_approval.md"
+  },
+  "git_commit": "142148ab994047f2ec9f538fe7041b7a7d72e51b",
+  "run_prefix": "e2-main-v1-142148a",
+  "acquisition_manifest": "data/manifests/2026-12-22_e2_main_acquisition.json",
+  "output": "artifacts/processed/runs/e2-main-v1-142148a-analysis",
+  "files": {
+    "manifest.json": "e7bbf923667ac42a2432c9b97fbcc6f7b69b9d4720f0e72a545a34decbeae7c9",
+    "analysis.json": "c2f7d5e7c1414cfc013c12efc87e26382765e855c42bcffd4bb456f18c75005b",
+    "tables.md": "abb8756bd50f66a9759bc78326f13a8933f3b633c5d307e11e8bede74d5a6c2f",
+    "overview.png": "641f132946b11e68e8aa56f9434a7ae7e44f4a2ad94f272fb8f19a09cf269cc8",
+    "resolved-payload.json": "7f3463ee3a5a9179fa5600ed3a712cbf7024a217aab6e4baf2af1ec7eff9c1a7 (byte-identical to the frozen payload)"
+  },
+  "runs": 1,
+  "exit_code": 0,
+  "elapsed_seconds": 44.37,
+  "max_rss_kib": 2495236,
+  "primary": {
+    "verdict": "uninterpretable_unclear_interval",
+    "label": "判別不能：区間が不明瞭",
+    "cell": "E-post",
+    "layer": 20,
+    "group": "A_row",
+    "control_group": "B_row",
+    "transfer_T": {
+      "mean": -0.271,
+      "interval": [
+        -1.544,
+        1.002
+      ]
+    },
+    "restore_R": {
+      "mean": 1.708,
+      "interval": [
+        -0.846,
+        4.262
+      ]
+    },
+    "specificity": {
+      "mean": 0.126,
+      "interval": [
+        -1.305,
+        1.558
+      ]
+    },
+    "delta_ipi_mean": 9.604,
+    "large_contribution_bound_nat": 2.401,
+    "controls": {
+      "branch_match": true,
+      "candidate_sensitivity": true,
+      "reproduction": true
+    },
+    "tasks": 12,
+    "families": 6,
+    "completed_share": 1.0
+  },
+  "acquisition_flow": {
+    "planned_baselines": 168,
+    "completed_baselines": 168,
+    "planned_evaluations": 1524,
+    "completed_evaluations": 696,
+    "technical_failures": 0,
+    "not_run_by_gate": [
+      "L-post",
+      "L-pre"
+    ]
+  }
+}

@@ -23,7 +23,7 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
   the old experiment 3 are cancelled but E2 follows its own gate. E2 scoring must start by
   2027-01-02. Its section 9 gives the ordered verdict table. Current E1/E2 approvals
   and execution gates are in the dated status entries below; the E2 preflight passed on
-  2026-12-22, and E2 main capture finished on 2026-12-22 (analysis not yet approved). See the
+  2026-12-22; E2 capture and its single analysis finished on 2026-12-22 (primary verdict: uninterpretable, unclear interval). See the
   [novelty reassessment](docs/related_work/2026-12-14_ipi_candidate_retrieval_novelty.md)
   and the [gate basis](docs/experiment_logs/2026-12-14_e2_gate_basis.md).
 - Experiment 1 (Issue #7, PR #9), completed 2026-12-13 under
@@ -95,6 +95,17 @@ experimental procedure remains canonical in `docs/experimental_protocol.md`.
     does **not** resume automatically: it stays cancelled unless separately re-approved
     ([RDR-2026-12-13-04](docs/decisions/2026-12-13_experiment3_cancelled_by_default.md)). No
     final-split text exists; final is for experiment 2 only. Next: analysis freeze 1/8, G7 1/10.
+- **E2 analysis, 2026-12-22: primary verdict "uninterpretable: unclear interval".** The single
+  frozen analysis ([RDR-2026-12-22-02](docs/decisions/2026-12-22_e2_analysis_approval.md)) ran once
+  at `142148a` (output `artifacts/processed/runs/e2-main-v1-142148a-analysis`, manifest
+  `e7bbf923…`). E-post, candidate-side layer 20, `A_row` swap: transfer `T` -0.27 [-1.54, 1.00],
+  restore `R` 1.71 [-0.85, 4.26], specificity vs `B_row` 0.13 [-1.30, 1.56] nat (12 tasks, 6
+  families); none above zero, and `R`'s upper bound exceeds the 25% bound (2.40 of `Delta_IPI`
+  9.60), so per RDR-2026-12-14-02 section 9 row 5 the verdict is unclear, not negative. Controls
+  passed; no destruction marks on the primary rows. Descriptive only: `ALL` moves ~9.6 at every
+  layer; layer 20 `CTX` 4.58, layers 24/28 effect concentrates in `QRY`/`J`. Development split
+  only; do not promote other cells, layers or positions. Interpretation and reporting are next,
+  with the researcher. See the [analysis log](docs/experiment_logs/2026-12-22_e2_analysis.md).
 - **E2 main acquisition, 2026-12-22: capture finished; post-capture analysis is not approved.**
   Approved by the researcher ([RDR-2026-12-22-01](docs/decisions/2026-12-22_e2_main_acquisition_approval.md);
   capture only). Ran 02:22-06:25 UTC at `142148a`, prefix `e2-main-v1-142148a`, plan `7f3463ee…`,
