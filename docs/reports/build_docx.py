@@ -40,6 +40,10 @@ NAVY, GRAY = RGBColor(0x1F, 0x3A, 0x5F), RGBColor(0x59, 0x59, 0x59)
 INK2 = RGBColor(0x40, 0x40, 0x40)
 LINK = RGBColor(0x1F, 0x5F, 0xA8)
 TEXT_WIDTH = Mm(210 - 24 - 24)
+# A block quote that starts with one of these bold labels becomes a colored callout,
+# and a table cell that starts with one of these marks is tinted: (edge or none, fill).
+CALLOUTS = {"要点": ("1BAF7A", "E6F6EF"), "注意": ("EB6834", "FDEEE6")}
+STATUS = {"✓": "E6F6EF", "▲": "FDF4DC", "✕": "FDEEE6"}
 
 
 def element(tag: str, **attributes: str):
@@ -386,13 +390,18 @@ class Report:
                     p.paragraph_format.keep_with_next = True
                 if r == 0:
                     self.shade(cell, "E4EAF2")
+                elif p.text[:1] in STATUS:
+                    self.shade(cell, STATUS[p.text[0]])
         table.rows[0]._tr.get_or_add_trPr().append(element("w:tblHeader"))
 
     def quote(self, blocks) -> None:
         table = self.grid(1, [int(TEXT_WIDTH)])
-        self.borders(table, left=(36, "1F3A5F"))
+        lead = blocks[0]["c"][0] if blocks[0]["t"] in ("Para", "Plain") else {"t": ""}
+        label = stringify(lead).rstrip("：") if lead["t"] == "Strong" else ""
+        edge, fill = CALLOUTS.get(label.split("：")[0], ("1F3A5F", "F1F4F8"))
+        self.borders(table, left=(36, edge))
         cell = table.rows[0].cells[0]
-        self.shade(cell, "F1F4F8")
+        self.shade(cell, fill)
         first = True
         for block in blocks:
             entries = (
